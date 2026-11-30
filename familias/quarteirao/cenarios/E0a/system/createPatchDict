@@ -1,0 +1,15 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      createPatchDict;
+}
+
+// Gerado por malha/gera_malha.py (D49); nao editar a mao.
+
+pointSync false;
+
+patches
+(
+);

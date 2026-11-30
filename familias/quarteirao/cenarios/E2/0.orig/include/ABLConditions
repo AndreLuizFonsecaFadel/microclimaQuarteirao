@@ -1,0 +1,9 @@
+// Gerado por contorno/gera_contorno.py (D58) a partir de fisica/. Nao editar aqui.
+kappa                0.4;
+Cmu                  0.09;
+flowDir              (0 1 0);
+zDir                 (0 0 1);
+Uref                 3;
+Zref                 10;
+z0                   uniform 0.01;
+d                    uniform 0;

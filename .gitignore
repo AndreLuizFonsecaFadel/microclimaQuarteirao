@@ -1,0 +1,34 @@
+# Execucao e resultados brutos: regeneraveis, fora do Git
+workspace/
+processor*/
+postProcessing/
+VTK/
+*.foam
+slurm-*.out
+logs/
+
+# Derivados da geometria: regeneram por geometria/gera_geometria.py
+# (o geometria.json de cada cenario, com MD5 dos STL, e versionado)
+familias/*/cenarios/*/constant/triSurface/*.stl
+familias/*/cenarios/*/constant/polyMesh/
+
+# Saida das ferramentas de malha (blockMesh, snappyHexMesh, topoSet, ...):
+# regeneram por malha/submete_malha.sh. O malha.json de cada cenario e versionado.
+familias/*/cenarios/*/log.*
+
+# Tempos numericos de execucao
+[1-9]*/
+0.*[1-9]*/
+
+# Auxiliares
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc
+
+# Compilacao local das ferramentas OpenFOAM
+execucao/controle_passo/lnInclude/
+execucao/controle_passo/Make/linux*/
+verificacao/termica/solar_24h/Make/linux*/

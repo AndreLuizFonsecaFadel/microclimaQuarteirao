@@ -1,0 +1,38 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+
+// Gerado por contorno/gera_contorno.py (D58) a partir de fisica/. Nao editar aqui.
+// Valores-base; a rodada recebe o perfil interno da Fase 6 na preparacao.
+
+dimensions      [0 1 -1 0 0 0 0];
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    sul
+    {
+        type            atmBoundaryLayerInletVelocity;
+        #include        "include/ABLConditions"
+        value           uniform (0 0 0);
+    }
+    norte
+    {
+        type            inletOutlet;
+        inletValue      uniform (0 0 0);
+        value           $internalField;
+    }
+    topo
+    {
+        type            fixedShearStress;
+        tau             (0 0.030169 0);
+        value           uniform (0 0 0);
+    }
+    "(oeste|leste)" { type symmetry; }
+    terreno_grama { type noSlip; }
+    "(casa_.*|rua_asfalto|calcada|garagem_.*)" { type noSlip; }
+}

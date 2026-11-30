@@ -1,0 +1,63 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+
+// Fase 4 (D57). Fonte unica: modelo/system/controlDict. Base: tutorial
+// atmDownstreamDevelopment (v2606). Os nomes das sondas e os pontos sao meus.
+// Os pontos ficam sobre o eixo x = 0,5 m e fora das casas nos seis cenarios;
+// interpolationScheme cellPoint evita que o valor dependa do tamanho da celula.
+
+libs            (atmosphericModels);    // como no tutorial; necessario aos atmBoundaryLayer*, atmNutkWallFunction e fixedShearStress das Fases 5 e 6
+
+application     simpleFoam;
+
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         2000;                   // meu: sondas estaveis em ~200 it no teste de fumaca (E0a e E4); margem de 10x. Tutorial usa 5000 em dominio de 5 km
+deltaT          1;
+
+writeControl    timeStep;
+writeInterval   500;
+purgeWrite      0;
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+
+runTimeModifiable yes;
+
+functions
+{
+    sondas
+    {
+        type            probes;
+        libs            (sampling);
+        fields          (U k p);
+        interpolationScheme cellPoint;
+        writeControl    timeStep;
+        writeInterval   1;
+        probeLocations
+        (
+            (0.5 -40.0  1.5)    // 0 montante_1p5   (celulas de 1 m, como no centro; y = -60 cai em celulas de 2 m)
+            (0.5 -40.0 10.5)    // 1 montante_10p5
+            (0.5   0.5  1.5)    // 2 rua_centro_1p5
+            (0.5   0.5 10.5)    // 3 centro_10p5
+            (-6.5  0.5  1.5)    // 4 rua_oeste_1p5
+            ( 5.5  0.5  1.5)    // 5 rua_leste_1p5
+        );
+    }
+
+    minMax
+    {
+        type            fieldMinMax;
+        libs            (fieldFunctionObjects);
+        fields          (U);
+        writeControl    writeTime;
+    }
+}

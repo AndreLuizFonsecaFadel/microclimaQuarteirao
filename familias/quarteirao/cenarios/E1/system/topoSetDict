@@ -1,0 +1,30 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      topoSetDict;
+}
+
+// Gerado por malha/gera_malha.py (D49). Separa o patch terreno_grama (fundo do dominio)
+// por material, pelas pegadas retangulares da geometria; o que sobra e grama.
+
+actions
+(
+    { name t_rua_asfalto_0; type faceSet; action new; source patchToFace; patch terreno_grama; }
+    { name t_rua_asfalto_0; type faceSet; action subset; source boxToFace;
+      box (-12 -3.5 -0.1) (12 3.5 0.1); }
+    { name set_rua_asfalto; type faceSet; action new; source faceToFace; set t_rua_asfalto_0; }
+    { name t_calcada_0; type faceSet; action new; source patchToFace; patch terreno_grama; }
+    { name t_calcada_0; type faceSet; action subset; source boxToFace;
+      box (-12 -6 -0.1) (12 -3.501 0.1); }
+    { name t_calcada_1; type faceSet; action new; source patchToFace; patch terreno_grama; }
+    { name t_calcada_1; type faceSet; action subset; source boxToFace;
+      box (-12 3.501 -0.1) (12 6 0.1); }
+    { name set_calcada; type faceSet; action new; source faceToFace; set t_calcada_0; }
+    { name set_calcada; type faceSet; action add; source faceToFace; set t_calcada_1; }
+    { name t_garagem_A_0; type faceSet; action new; source patchToFace; patch terreno_grama; }
+    { name t_garagem_A_0; type faceSet; action subset; source boxToFace;
+      box (-11 6 -0.1) (-8 11 0.1); }
+    { name set_garagem_A; type faceSet; action new; source faceToFace; set t_garagem_A_0; }
+);

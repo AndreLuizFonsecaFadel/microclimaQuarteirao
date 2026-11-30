@@ -1,0 +1,16 @@
+{
+  "versao": 1,
+  "aviso": "Fase 3. Os valores marcados 'hipotese' foram adotados pelo autor em 2026-11-23 para nao parar o trabalho; nenhum tem fonte verificada e nenhum vem de medicao. Trocar pelos dados da estacao A652 quando houver serie. Ver DECISOES.md, D56.",
+  "convencao_direcao": "meteorologica: de onde o vento VEM, em graus no sentido horario a partir do norte (180 = vem do sul e sopra para +y). Eixos de D43: x leste, y norte.",
+  "parametros": {
+    "direcao_vento_de_graus": {"valor": 180.0, "decisao": "D56", "estado": "hipotese", "fonte": "sem fonte; vento do sul, perpendicular a rua (eixo x) e coerente com o dominio de D45"},
+    "Uref_m_s": {"valor": 3.0, "decisao": "D56", "estado": "hipotese", "fonte": "sem fonte; valor de ordem de grandeza, nao e medida da A652. No RANS neutro e isotermico a razao U/Uref quase nao depende dele; so importa na Fase B"},
+    "Zref_m": {"valor": 10.0, "decisao": "D56", "estado": "hipotese", "fonte": "sem fonte; altura meteorologica usual de 10 m. Altura real do anemometro da A652 nao verificada"},
+    "z0_m": {"valor": 0.01, "decisao": "D31", "estado": "provisorio", "fonte": "entrada da Tabela 1 de Hargreaves e Wright (2007), lida so no README do tutorial atmDownstreamDevelopment; nao e classe de terreno"},
+    "d_m": {"valor": 0.0, "decisao": "D56", "estado": "hipotese", "fonte": "sem deslocamento de plano zero: terreno vazio, sem vizinhanca construida (D30); mesmo valor do tutorial"},
+    "kappa": {"valor": 0.40, "decisao": "D56", "estado": "do tutorial", "fonte": "0.40 em setups.orig/common/0.orig/include/ABLConditions do tutorial atmDownstreamDevelopment (HW:p. 358); lido no arquivo"},
+    "Cmu": {"valor": 0.09, "decisao": "D56", "estado": "do tutorial", "fonte": "0.09 no mesmo arquivo; lido"},
+    "nu_m2_s": {"valor": 1.5e-5, "decisao": "D56", "estado": "do tutorial", "fonte": "constant/transportProperties do mesmo tutorial; lido. Vale para ar a cerca de 20 C, valor de memoria"},
+    "rho_kg_m3": {"valor": 1.2, "decisao": "D56", "estado": "hipotese", "fonte": "sem fonte; ar a cerca de 20 C ao nivel do mar. So aparece na tensao do topo e na Fase B; o solver da Fase A e cinematico"}
+  }
+}

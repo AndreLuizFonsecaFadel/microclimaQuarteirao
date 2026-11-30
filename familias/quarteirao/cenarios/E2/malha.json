@@ -1,0 +1,95 @@
+{
+  "celulas": 99157,
+  "cenario": "E2",
+  "gerado_por": "malha/confere_malha.py",
+  "md5_blockMeshDict": "52b26eaf4714493875034fc25dc66820",
+  "patches": {
+    "calcada": {
+      "faces": 96,
+      "malha_m2": 95.886,
+      "stl_m2": 120.0,
+      "variacao_pct": -20.1
+    },
+    "casa_A_paredes": {
+      "faces": 136,
+      "malha_m2": 138.149,
+      "stl_m2": 138.15,
+      "variacao_pct": -0.0
+    },
+    "casa_A_telhado": {
+      "faces": 108,
+      "malha_m2": 112.754,
+      "stl_m2": 112.75531,
+      "variacao_pct": -0.0
+    },
+    "casa_B_paredes": {
+      "faces": 136,
+      "malha_m2": 138.15,
+      "stl_m2": 138.15,
+      "variacao_pct": 0.0
+    },
+    "casa_B_telhado": {
+      "faces": 108,
+      "malha_m2": 112.755,
+      "stl_m2": 112.75531,
+      "variacao_pct": -0.0
+    },
+    "garagem_A": {
+      "faces": 15,
+      "malha_m2": 15.578,
+      "stl_m2": 15.0,
+      "variacao_pct": 3.85
+    },
+    "garagem_B": {
+      "faces": 15,
+      "malha_m2": 15.583,
+      "stl_m2": 15.0,
+      "variacao_pct": 3.89
+    },
+    "leste": {
+      "faces": 545,
+      "malha_m2": 12992.002,
+      "stl_m2": null
+    },
+    "norte": {
+      "faces": 91,
+      "malha_m2": 5824.0,
+      "stl_m2": null
+    },
+    "oeste": {
+      "faces": 545,
+      "malha_m2": 12992.014,
+      "stl_m2": null
+    },
+    "rua_asfalto": {
+      "faces": 192,
+      "malha_m2": 190.976,
+      "stl_m2": 168.0,
+      "variacao_pct": 13.68
+    },
+    "sul": {
+      "faces": 325,
+      "malha_m2": 5824.004,
+      "stl_m2": null
+    },
+    "terreno_grama": {
+      "faces": 5240,
+      "malha_m2": 23594.054,
+      "stl_m2": 23594.0,
+      "variacao_pct": 0.0
+    },
+    "topo": {
+      "faces": 377,
+      "malha_m2": 24128.0,
+      "stl_m2": null
+    }
+  },
+  "patches_a_mais": [],
+  "patches_faltando": [],
+  "pontos": 108913,
+  "pontos_fora_da_caixa_nivel3": 38428,
+  "pontos_fora_da_caixa_nivel3_diferentes_do_E0a": 0,
+  "volume_esperado_m3": 1350374.2,
+  "volume_malha_m3": 1350374.2,
+  "volume_variacao_pct": -0.0
+}

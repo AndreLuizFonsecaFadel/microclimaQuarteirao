@@ -1,0 +1,44 @@
+{
+  "versao": 2,
+  "aviso": "Todos os valores sao hipotese de trabalho do autor (2026-11-23), salvo onde a coluna fonte disser o contrario. Nenhum tem referencia verificada. Ver DECISOES.md e FONTES_A_BUSCAR.md.",
+  "convencao_eixos": {
+    "x": "leste",
+    "y": "norte",
+    "z": "cima",
+    "origem": "centro do quarteirao, ao nivel do solo",
+    "decisao": "D43"
+  },
+  "parametros": {
+    "rua_pista_m": {"valor": 7.0, "decisao": "D10", "fonte": "sem fonte"},
+    "calcada_m": {"valor": 2.5, "decisao": "D10", "fonte": "sem fonte"},
+    "lote_frente_m": {"valor": 12.0, "decisao": "D11", "fonte": "sem fonte"},
+    "lote_profundidade_m": {"valor": 30.0, "decisao": "D11", "fonte": "sem fonte"},
+    "lotes_ao_longo_da_rua": {"valor": 2, "decisao": "D15", "fonte": "sem fonte"},
+    "altura_referencia_H_m": {"valor": 8.0, "decisao": "PLANO.md secao 7", "fonte": "cumeeira do sobrado, sem fonte"},
+    "dominio_montante_em_H": {"valor": 5, "decisao": "D20", "fonte": "COST 732 e AIJ, de memoria, a verificar"},
+    "dominio_jusante_em_H": {"valor": 15, "decisao": "D20", "fonte": "COST 732 e AIJ, de memoria, a verificar"},
+    "dominio_lateral_em_H": {"valor": 5, "decisao": "D20", "fonte": "COST 732 e AIJ, de memoria, a verificar"},
+    "dominio_topo_acima_das_casas_em_H": {"valor": 6, "decisao": "D20", "fonte": "COST 732 e AIJ, de memoria, a verificar"},
+    "celula_contexto_m": {"valor": 8.0, "decisao": "D45", "fonte": "so para visualizar o dominio; nao e a malha do estudo"},
+    "espessura_solo_m": {"valor": 1.0, "decisao": "D33", "fonte": "sem fonte; usada so na Fase 2; ver tutorial externalSolarLoad (regiao floor de 1 m)"},
+    "casa_largura_m": {"valor": 9.0, "decisao": "D12", "fonte": "sem fonte; ao longo da rua (x)"},
+    "casa_profundidade_m": {"valor": 12.0, "decisao": "D12", "fonte": "sem fonte; perpendicular a rua (y)"},
+    "recuo_frontal_m": {"valor": 5.0, "decisao": "D11", "fonte": "sem fonte; da calcada ate a fachada"},
+    "recuo_lateral_m": {"valor": 1.0, "decisao": "D55 (era 1,5 em D11)", "fonte": "sem fonte; lado oeste do lote (a casa encosta mais a oeste: 1,0 m a oeste, 2,0 m a leste); alinha as paredes a grade de 1 m da malha"},
+    "garagem_largura_m": {"valor": 3.0, "decisao": "D11", "fonte": "sem fonte; pavimento no recuo frontal, no lado oeste da fachada"},
+    "pe_direito_m": {"valor": 2.8, "decisao": "D12", "fonte": "sem fonte"},
+    "espessura_laje_m": {"valor": 0.2, "decisao": "D55 (era 0,3 em D47)", "fonte": "sem fonte; valor meu, so para fechar a altura do beiral em 3,0 m e alinha-lo a grade de 1 m da malha"},
+    "inclinacao_telhado": {"valor": 0.30, "decisao": "D12", "fonte": "sem fonte; 30 % = subida/vao; cumeeira paralela a y"}
+  },
+  "casas": {
+    "decisao": "D15, D46 e D75",
+    "A": {"etapa": "E1", "lado": "norte", "lote": 0, "pavimentos": 1},
+    "B": {"etapa": "E2", "lado": "sul", "lote": 0, "pavimentos": 1},
+    "C": {"etapa": "E3", "lado": "norte", "lote": 1, "pavimentos": 2},
+    "D": {"etapa": "E4", "lado": "sul", "lote": 1, "pavimentos": 1, "cobertura": "laje_exposta", "decisao_cobertura": "D75"}
+  },
+  "dominio_exemplo": {
+    "descricao": "vento perpendicular a rua, do sul para o norte (+y); so dimensiona o dominio, a direcao real do vento sai da Fase 3",
+    "decisao": "D45"
+  }
+}

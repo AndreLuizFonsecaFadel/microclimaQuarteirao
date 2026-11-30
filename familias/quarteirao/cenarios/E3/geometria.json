@@ -1,0 +1,375 @@
+{
+  "casas": "ABC",
+  "celulas_blockMesh_contexto": [
+    13,
+    29,
+    7
+  ],
+  "cenario": "E3",
+  "conferencia_de_area": {
+    "calcada": {
+      "esperado_m2": 120.0,
+      "medido_m2": 120.0,
+      "ok": true
+    },
+    "casa_A_paredes": {
+      "esperado_m2": 138.15,
+      "medido_m2": 138.15,
+      "ok": true
+    },
+    "casa_A_piso": {
+      "esperado_m2": 108.0,
+      "medido_m2": 108.0,
+      "ok": true
+    },
+    "casa_A_telhado": {
+      "esperado_m2": 112.75531,
+      "medido_m2": 112.75531,
+      "ok": true
+    },
+    "casa_B_paredes": {
+      "esperado_m2": 138.15,
+      "medido_m2": 138.15,
+      "ok": true
+    },
+    "casa_B_piso": {
+      "esperado_m2": 108.0,
+      "medido_m2": 108.0,
+      "ok": true
+    },
+    "casa_B_telhado": {
+      "esperado_m2": 112.75531,
+      "medido_m2": 112.75531,
+      "ok": true
+    },
+    "casa_C_paredes": {
+      "esperado_m2": 264.15,
+      "medido_m2": 264.15,
+      "ok": true
+    },
+    "casa_C_piso": {
+      "esperado_m2": 108.0,
+      "medido_m2": 108.0,
+      "ok": true
+    },
+    "casa_C_telhado": {
+      "esperado_m2": 112.75531,
+      "medido_m2": 112.75531,
+      "ok": true
+    },
+    "garagem_A": {
+      "esperado_m2": 15.0,
+      "medido_m2": 15.0,
+      "ok": true
+    },
+    "garagem_B": {
+      "esperado_m2": 15.0,
+      "medido_m2": 15.0,
+      "ok": true
+    },
+    "garagem_C": {
+      "esperado_m2": 15.0,
+      "medido_m2": 15.0,
+      "ok": true
+    },
+    "rua_asfalto": {
+      "esperado_m2": 168.0,
+      "medido_m2": 168.0,
+      "ok": true
+    },
+    "soma_igual_ao_dominio": true,
+    "terreno_grama": {
+      "esperado_m2": 23471.0,
+      "medido_m2": 23471.0,
+      "ok": true
+    }
+  },
+  "conferencia_de_volume_por_casa": {
+    "A": {
+      "beiral_m": 3.0,
+      "cumeeira_m": 4.35,
+      "esperado_m3": 396.9,
+      "medido_m3": 396.9,
+      "ok": true
+    },
+    "B": {
+      "beiral_m": 3.0,
+      "cumeeira_m": 4.35,
+      "esperado_m3": 396.9,
+      "medido_m3": 396.9,
+      "ok": true
+    },
+    "C": {
+      "beiral_m": 6.0,
+      "cumeeira_m": 7.35,
+      "esperado_m3": 720.9,
+      "medido_m3": 720.9,
+      "ok": true
+    }
+  },
+  "convencao_eixos": "x leste, y norte, z cima; origem no centro do quarteirao, ao nivel do solo",
+  "dominio_x_m": [
+    -52.0,
+    52.0
+  ],
+  "dominio_y_m": [
+    -76.0,
+    156.0
+  ],
+  "dominio_z_m": [
+    0.0,
+    56.0
+  ],
+  "gerado_por": "geometria/gera_geometria.py",
+  "parametros": "geometria/parametros.json",
+  "quarteirao_x_m": [
+    -12.0,
+    12.0
+  ],
+  "quarteirao_y_m": [
+    -36.0,
+    36.0
+  ],
+  "superficies": {
+    "calcada": {
+      "area_m2": 120.0,
+      "arquivo": "constant/triSurface/calcada.stl",
+      "caixa_max": [
+        12.0,
+        6.0,
+        0.0
+      ],
+      "caixa_min": [
+        -12.0,
+        -6.0,
+        0.0
+      ],
+      "md5": "9f62b9ebf9b9020af96479d325425966",
+      "triangulos": 28
+    },
+    "casa_A_paredes": {
+      "area_m2": 138.15,
+      "arquivo": "constant/triSurface/casa_A_paredes.stl",
+      "caixa_max": [
+        -2.0,
+        23.0,
+        4.35
+      ],
+      "caixa_min": [
+        -11.0,
+        11.0,
+        0.0
+      ],
+      "md5": "b2a0aa3b365c9e7a3e3bc2cab56013be",
+      "triangulos": 10
+    },
+    "casa_A_piso": {
+      "area_m2": 108.0,
+      "arquivo": "constant/triSurface/casa_A_piso.stl",
+      "caixa_max": [
+        -2.0,
+        23.0,
+        0.0
+      ],
+      "caixa_min": [
+        -11.0,
+        11.0,
+        0.0
+      ],
+      "md5": "97c7354c3e869281c3a158c9b6141dc8",
+      "triangulos": 2
+    },
+    "casa_A_telhado": {
+      "area_m2": 112.75531,
+      "arquivo": "constant/triSurface/casa_A_telhado.stl",
+      "caixa_max": [
+        -2.0,
+        23.0,
+        4.35
+      ],
+      "caixa_min": [
+        -11.0,
+        11.0,
+        3.0
+      ],
+      "md5": "633f3b7bdecc857276ad5687ff54b5a3",
+      "triangulos": 4
+    },
+    "casa_B_paredes": {
+      "area_m2": 138.15,
+      "arquivo": "constant/triSurface/casa_B_paredes.stl",
+      "caixa_max": [
+        -2.0,
+        -11.0,
+        4.35
+      ],
+      "caixa_min": [
+        -11.0,
+        -23.0,
+        0.0
+      ],
+      "md5": "dd76ac63ee5c729b69d1ffe23bc855de",
+      "triangulos": 10
+    },
+    "casa_B_piso": {
+      "area_m2": 108.0,
+      "arquivo": "constant/triSurface/casa_B_piso.stl",
+      "caixa_max": [
+        -2.0,
+        -11.0,
+        0.0
+      ],
+      "caixa_min": [
+        -11.0,
+        -23.0,
+        0.0
+      ],
+      "md5": "1326d44a3dbbc159355995571760f30d",
+      "triangulos": 2
+    },
+    "casa_B_telhado": {
+      "area_m2": 112.75531,
+      "arquivo": "constant/triSurface/casa_B_telhado.stl",
+      "caixa_max": [
+        -2.0,
+        -11.0,
+        4.35
+      ],
+      "caixa_min": [
+        -11.0,
+        -23.0,
+        3.0
+      ],
+      "md5": "8a24c3ad4ed1e4c371de2c54296f7b41",
+      "triangulos": 4
+    },
+    "casa_C_paredes": {
+      "area_m2": 264.15,
+      "arquivo": "constant/triSurface/casa_C_paredes.stl",
+      "caixa_max": [
+        10.0,
+        23.0,
+        7.35
+      ],
+      "caixa_min": [
+        1.0,
+        11.0,
+        0.0
+      ],
+      "md5": "a63375e33811bb373db31f341101009c",
+      "triangulos": 10
+    },
+    "casa_C_piso": {
+      "area_m2": 108.0,
+      "arquivo": "constant/triSurface/casa_C_piso.stl",
+      "caixa_max": [
+        10.0,
+        23.0,
+        0.0
+      ],
+      "caixa_min": [
+        1.0,
+        11.0,
+        0.0
+      ],
+      "md5": "66e3e35844423620ab4a3c1f55f8e47f",
+      "triangulos": 2
+    },
+    "casa_C_telhado": {
+      "area_m2": 112.75531,
+      "arquivo": "constant/triSurface/casa_C_telhado.stl",
+      "caixa_max": [
+        10.0,
+        23.0,
+        7.35
+      ],
+      "caixa_min": [
+        1.0,
+        11.0,
+        6.0
+      ],
+      "md5": "2e4691e8d6c771cce9563a402387c90e",
+      "triangulos": 4
+    },
+    "garagem_A": {
+      "area_m2": 15.0,
+      "arquivo": "constant/triSurface/garagem_A.stl",
+      "caixa_max": [
+        -8.0,
+        11.0,
+        0.0
+      ],
+      "caixa_min": [
+        -11.0,
+        6.0,
+        0.0
+      ],
+      "md5": "eb3629bebc66d9e285bde9883495b1f7",
+      "triangulos": 2
+    },
+    "garagem_B": {
+      "area_m2": 15.0,
+      "arquivo": "constant/triSurface/garagem_B.stl",
+      "caixa_max": [
+        -8.0,
+        -6.0,
+        0.0
+      ],
+      "caixa_min": [
+        -11.0,
+        -11.0,
+        0.0
+      ],
+      "md5": "5bd2e77b73783541e7572d559eee86e4",
+      "triangulos": 2
+    },
+    "garagem_C": {
+      "area_m2": 15.0,
+      "arquivo": "constant/triSurface/garagem_C.stl",
+      "caixa_max": [
+        4.0,
+        11.0,
+        0.0
+      ],
+      "caixa_min": [
+        1.0,
+        6.0,
+        0.0
+      ],
+      "md5": "7d00e22d3538c266ef3e3633073ce445",
+      "triangulos": 2
+    },
+    "rua_asfalto": {
+      "area_m2": 168.0,
+      "arquivo": "constant/triSurface/rua_asfalto.stl",
+      "caixa_max": [
+        12.0,
+        3.5,
+        0.0
+      ],
+      "caixa_min": [
+        -12.0,
+        -3.5,
+        0.0
+      ],
+      "md5": "07555038d287542d17c4d07c4ca69feb",
+      "triangulos": 14
+    },
+    "terreno_grama": {
+      "area_m2": 23471.0,
+      "arquivo": "constant/triSurface/terreno_grama.stl",
+      "caixa_max": [
+        52.0,
+        156.0,
+        0.0
+      ],
+      "caixa_min": [
+        -52.0,
+        -76.0,
+        0.0
+      ],
+      "md5": "0b51450234bf8804ca95eef28743fff5",
+      "triangulos": 102
+    }
+  }
+}

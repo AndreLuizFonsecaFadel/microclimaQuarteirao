@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Prepara ensaio experimental de 05h a 09h em 50 passos CFD."""
+import argparse
+import json
+import os
+import re
+import shutil
+import sys
+
+
+RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, os.path.join(RAIZ, "termica"))
+import modelo_zona
+
+
+def substitui_entrada(texto, chave, valor):
+    padrao = r"(?m)^([ \t]*" + re.escape(chave) + r"[ \t]+)[^;]+;"
+    texto, quantidade = re.subn(padrao, r"\g<1>" + str(valor) + ";", texto)
+    if quantidade != 1:
+        raise ValueError("entrada ausente ou ambigua: " + chave)
+    return texto
+
+
+def prepara(base, destino):
+    if os.path.exists(destino):
+        raise ValueError("destino ja existe: " + destino)
+    for nome in ("0", "constant", "system"):
+        shutil.copytree(os.path.join(base, nome), os.path.join(destino, nome))
+    with open(os.path.join(base, "caso_janelas.json")) as f:
+        contrato = json.load(f)
+    if not contrato.get("janelas_reais"):
+        raise ValueError("caso-base requer janelas reais")
+    contrato["instante"]["data"] = "2026-01-15"
+    contrato["instante"]["hora_local"] = "05:00:00"
+    contrato["temperatura_ceu_K"] = 293.15
+    for casa in contrato["casas"]:
+        zonas = casa.get("zonas", [casa])
+        for zona in zonas:
+            for componente in zona["componentes"]:
+                componente["temperatura_externa_K"] = 293.15
+                componente["irradiancia_solar_W_m2"] = 0.0
+                componente["fluxo_lw_externo_W_m2"] = 0.0
+    resultado = modelo_zona.calcula_dados(contrato)
+    estado = modelo_zona.extrai_estado_temico(resultado)
+    for casa in estado["casas"].values():
+        zonas = casa.get("zonas", {"unica": casa})
+        for zona in zonas.values():
+            valores = [zona["temperatura_ar_interno_K"]]
+            for face in zona["superficies"].values():
+                valores.extend(face.values())
+            if any(abs(valor - 293.15) > 1e-6 for valor in valores):
+                raise ValueError("estado inicial das zonas nao e uniforme a 20 C")
+    with open(os.path.join(destino, "caso_janelas.json"), "w") as f:
+        json.dump(contrato, f, indent=2, sort_keys=True)
+        f.write("\n")
+    caminho = os.path.join(destino, "0", "T")
+    with open(caminho) as f:
+        texto = f.read()
+    if re.search(r"\bnonuniform\b", texto):
+        raise ValueError("campo T inicial nao suporta valores nao uniformes")
+    texto, quantidade = re.subn(
+        r"\buniform\s+[-+0-9.eE]+(?=\s*;)", "uniform 293.15", texto)
+    if quantidade < 2:
+        raise ValueError("campo T inicial nao contem valores uniformes esperados")
+    with open(caminho, "w") as f:
+        f.write(texto)
+    caminho = os.path.join(destino, "system", "controlDict")
+    with open(caminho) as f:
+        texto = f.read()
+    for chave, valor in (("endTime", 14400), ("deltaT", 288),
+                         ("writeInterval", 1)):
+        texto = substitui_entrada(texto, chave, valor)
+    with open(caminho, "w") as f:
+        f.write(texto)
+    caminho = os.path.join(destino, "constant", "radiationProperties")
+    with open(caminho) as f:
+        texto = f.read()
+    for chave, valor in (("startDay", 15), ("startTime", 5),
+                         ("sunTrackingUpdateInterval", 288)):
+        texto = substitui_entrada(texto, chave, valor)
+    with open(caminho, "w") as f:
+        f.write(texto)
+    os.makedirs(os.path.join(destino, "comms"))
+    print("Preparado: 05:00--09:00, 50 passos de 288 s, temperaturas iniciais 20 C.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("base")
+    parser.add_argument("destino")
+    args = parser.parse_args()
+    prepara(os.path.abspath(args.base), os.path.abspath(args.destino))
+
+
+if __name__ == "__main__":
+    main()

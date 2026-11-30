@@ -1,0 +1,67 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+
+// Malha de fundo (8 m), igual nos seis cenarios: base do snappyHexMesh (D49).
+// Gerado por geometria/gera_geometria.py; nao editar a mao.
+
+scale 1;
+
+vertices
+(
+    (-52 -76 0)
+    (52 -76 0)
+    (52 156 0)
+    (-52 156 0)
+    (-52 -76 56)
+    (52 -76 56)
+    (52 156 56)
+    (-52 156 56)
+);
+
+blocks
+(
+    hex (0 1 2 3 4 5 6 7) (13 29 7) simpleGrading (1 1 1)
+);
+
+edges ();
+
+boundary
+(
+    terreno_grama
+    {
+        type wall;
+        faces ((0 3 2 1));
+    }
+    topo
+    {
+        type patch;
+        faces ((4 5 6 7));
+    }
+    sul
+    {
+        type patch;
+        faces ((0 1 5 4));
+    }
+    norte
+    {
+        type patch;
+        faces ((3 7 6 2));
+    }
+    oeste
+    {
+        type patch;
+        faces ((0 4 7 3));
+    }
+    leste
+    {
+        type patch;
+        faces ((1 2 6 5));
+    }
+);
+
+mergePatchPairs ();

@@ -1,0 +1,16 @@
+{
+  "caso": "workspace/teste_solar_D83_confirmado_08h",
+  "direcao_raios": [
+    -0.8110749283650628,
+    0.15473562561701648,
+    -0.5641049075681922
+  ],
+  "faces_por_classe": {
+    "0": 330,
+    "1": 272,
+    "2": 5832
+  },
+  "horario_local": "2026-01-15T08:00:00.200000",
+  "tempo": 0.2,
+  "tempo_solar_s": 0.2
+}

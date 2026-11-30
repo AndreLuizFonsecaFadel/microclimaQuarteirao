@@ -1,0 +1,27 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      turbulenceProperties;
+}
+
+// Gerado por modelo/aplica_modelo.py (D57) a partir de fisica/parametros_fisicos.json.
+// Nao editar aqui: edite a fonte e rode de novo.
+
+simulationType  RAS;
+
+RAS
+{
+    RASModel        kEpsilon;
+    turbulence      on;
+    printCoeffs     on;
+
+    kEpsilonCoeffs
+    {
+        Cmu         0.09;
+        C1          1.44;
+        C2          1.92;
+        sigmaEps    1.1111;   // kappa^2/((C2-C1)*sqrt(Cmu))
+    }
+}

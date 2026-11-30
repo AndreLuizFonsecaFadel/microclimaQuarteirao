@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Supervisiona ensaio MPI de passo adaptativo, sem retomada."""
+import argparse
+import fcntl
+import json
+import math
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+
+import roda_transiente_termico as serial
+
+
+def valida(caso):
+    with open(os.path.join(caso, "system", "controlDict")) as arquivo:
+        control = arquivo.read()
+    principal = control.split("functions", 1)[0]
+    quadrantes = os.path.isfile(os.path.join(caso, "caso_quadrantes.json"))
+    entradas = {"application": "buoyantPimpleFoam", "startFrom": "startTime",
+                "startTime": "0", "adjustTimeStep": "yes", "maxCo": "0.95",
+                "writeControl": "runTime" if quadrantes else "adjustableRunTime",
+                "writeFormat": "ascii",
+                "writeCompression": "off"}
+    for chave, esperado in entradas.items():
+        if serial.entrada(principal, chave) != esperado:
+            raise ValueError("configuracao adaptativa invalida: " + chave)
+    if not re.search(r"(?m)^\s*calcFrequency\s+1\s*;", control):
+        raise ValueError("requer acoplamento a cada passo")
+    if control.index("tempoCfdAdaptativo") >= control.index("acoplamentoCasas"):
+        raise ValueError("publicacao de tempo deve preceder o acoplamento")
+    fim = float(serial.entrada(principal, "endTime"))
+    delta = float(serial.entrada(principal, "deltaT"))
+    max_delta = float(serial.entrada(principal, "maxDeltaT"))
+    intervalo = float(serial.entrada(principal, "writeInterval"))
+    if (not all(math.isfinite(x) for x in (fim, delta, max_delta, intervalo))
+            or fim <= 0 or delta <= 0 or max_delta < delta or intervalo <= 0):
+        raise ValueError("endTime, deltaT ou intervalo de escrita invalido")
+    if quadrantes:
+        bloco = re.search(r"limitePassoQuadrantes\s*\{([^{}]*)\}", control)
+        if not bloco:
+            raise ValueError("limitador de passo de quadrantes ausente")
+        config = bloco.group(1)
+        if (serial.entrada(config, "type") != "controlePasso" or
+                "libmicroclimaControlePasso" not in config):
+            raise ValueError("limitador de passo invalido")
+        inicial = float(serial.entrada(config, "tetoInicial"))
+        periodo = float(serial.entrada(config, "periodo"))
+        fator = float(serial.entrada(config, "fator"))
+        escrita = float(serial.entrada(config, "intervaloEscrita"))
+        if (not all(math.isfinite(x) for x in (inicial, periodo, fator, escrita))
+                or inicial <= 0 or periodo <= 0 or fator < 1
+                or not math.isclose(escrita, intervalo, rel_tol=1e-12)
+                or delta > inicial
+                or max_delta < inicial * fator ** max(0, math.ceil(fim / periodo) - 1) - 1e-12):
+            raise ValueError("parametros do limitador inconsistentes")
+    if os.path.exists(os.path.join(caso, "termica_estado.json")):
+        raise ValueError("estado anterior presente")
+    if any(t > 0 for t, _ in serial.checkpoint.tempos(caso)):
+        raise ValueError("caso contem tempos anteriores")
+    return fim
+
+
+def executa(caso):
+    fim = valida(caso)
+    caminho_lock = os.path.join(caso, "comms", "termica_supervisor.lock")
+    with open(caminho_lock, "a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        for i in range(8):
+            pasta = os.path.join(caso, "processor{}".format(i))
+            if (not os.path.isfile(os.path.join(pasta, "0", "T")) or
+                    any(t > 0 for t, _ in serial.checkpoint.tempos(pasta))):
+                raise ValueError("decomposicao incompleta ou contaminada: " + pasta)
+        mpi, solver = shutil.which("mpirun"), shutil.which("buoyantPimpleFoam")
+        if not mpi or not solver:
+            raise RuntimeError("ative OpenFOAM v2606 e MPI")
+        callback = solver_proc = None
+        try:
+            callback = subprocess.Popen(
+                [sys.executable, "-u", os.path.join(
+                    serial.RAIZ, "termica", "external_coupled_adaptativo.py"), caso],
+                pass_fds=(lock.fileno(),))
+            solver_proc = subprocess.Popen(
+                [mpi, "--bind-to", "none", "-np", "8", solver,
+                 "-case", caso, "-parallel"],
+                pass_fds=(lock.fileno(),))
+            while True:
+                if serial.SINAL_INTERRUPCAO is not None:
+                    return 128 + serial.SINAL_INTERRUPCAO
+                a, b = callback.poll(), solver_proc.poll()
+                if a not in (None, 0):
+                    return a
+                if b not in (None, 0):
+                    return b
+                if a == 0 and b == 0:
+                    with open(os.path.join(caso, "termica_estado.json")) as arquivo:
+                        estado = json.load(arquivo)
+                    if not math.isclose(estado["tempo_s"], fim, abs_tol=1e-8):
+                        raise ValueError("tempo final Python diferente do solicitado")
+                    for i in range(8):
+                        pasta = os.path.join(caso, "processor{}".format(i))
+                        tempos = serial.checkpoint.tempos(pasta)
+                        if not tempos or not math.isclose(tempos[-1][0], fim, abs_tol=1e-8):
+                            raise ValueError("tempo final CFD ausente: " + pasta)
+                        if not os.path.isfile(os.path.join(pasta, tempos[-1][1], "T")):
+                            raise ValueError("campo final T ausente: " + pasta)
+                    serial.acoplamento.grava_json(
+                        os.path.join(caso, "termica_concluida.json"),
+                        {"tempo_s": estado["tempo_s"], "passos": estado["passos"],
+                         "processos": 8, "modo": "ensaio_mpi_adaptativo",
+                         "retomada_paralela": "nao_suportada"})
+                    return 0
+                time.sleep(0.1)
+        finally:
+            if solver_proc is not None:
+                serial.termina(solver_proc)
+            if callback is not None:
+                serial.termina(callback)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("caso")
+    parser.add_argument("--validar", action="store_true")
+    args = parser.parse_args()
+    caso = os.path.abspath(args.caso)
+    for sinal in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(sinal, serial.registra_interrupcao)
+    try:
+        if args.validar:
+            valida(caso)
+            return 0
+        return executa(caso)
+    except (OSError, ValueError, RuntimeError) as erro:
+        print("ERRO: {}".format(erro), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

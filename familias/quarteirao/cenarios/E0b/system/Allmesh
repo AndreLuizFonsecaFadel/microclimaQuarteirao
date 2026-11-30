@@ -1,0 +1,13 @@
+#!/bin/sh
+# Gerado por malha/gera_malha.py (D49). Serial de proposito: o snappyHexMesh em
+# paralelo da malhas que dependem da decomposicao, e aqui os 6 cenarios precisam
+# ter a mesma malha longe das casas.
+cd "${0%/*}/.." || exit 1
+set -e
+blockMesh                         > log.blockMesh 2>&1
+snappyHexMesh -overwrite          > log.snappyHexMesh 2>&1
+topoSet                           > log.topoSet 2>&1
+createPatch -overwrite            > log.createPatch 2>&1
+changeDictionary -constant        > log.changeDictionary 2>&1
+checkMesh -allGeometry -allTopology > log.checkMesh 2>&1
+touch case.foam

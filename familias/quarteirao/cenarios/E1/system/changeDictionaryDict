@@ -1,0 +1,15 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      changeDictionaryDict;
+}
+
+// Gerado por malha/gera_malha.py (D58); nao editar a mao.
+
+boundary
+{
+    oeste { type symmetry; inGroups List<word> 1(symmetry); }
+    leste { type symmetry; inGroups List<word> 1(symmetry); }
+}

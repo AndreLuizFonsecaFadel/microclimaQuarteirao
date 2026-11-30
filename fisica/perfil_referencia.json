@@ -1,0 +1,66 @@
+{
+  "entrada": {
+    "Cmu": 0.09,
+    "Uref_m_s": 3.0,
+    "Zref_m": 10.0,
+    "d_m": 0.0,
+    "direcao_vento_de_graus": 180.0,
+    "kappa": 0.4,
+    "nu_m2_s": 1.5e-05,
+    "rho_kg_m3": 1.2,
+    "z0_m": 0.01
+  },
+  "flowDir": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "gerado_por": "fisica/perfil_vento.py",
+  "k_m2_s2": 0.10056,
+  "perfil": [
+    {
+      "U_m_s": 2.1787,
+      "U_sobre_Uref": 0.7262,
+      "epsilon_m2_s3": 0.008676,
+      "z_m": 1.5
+    },
+    {
+      "U_m_s": 2.4782,
+      "U_sobre_Uref": 0.8261,
+      "epsilon_m2_s3": 0.004352,
+      "z_m": 3.0
+    },
+    {
+      "U_m_s": 2.8665,
+      "U_sobre_Uref": 0.9555,
+      "epsilon_m2_s3": 0.00178,
+      "z_m": 7.35
+    },
+    {
+      "U_m_s": 2.9032,
+      "U_sobre_Uref": 0.9677,
+      "epsilon_m2_s3": 0.001636,
+      "z_m": 8.0
+    },
+    {
+      "U_m_s": 3.0,
+      "U_sobre_Uref": 1.0,
+      "epsilon_m2_s3": 0.001309,
+      "z_m": 10.0
+    },
+    {
+      "U_m_s": 3.3008,
+      "U_sobre_Uref": 1.1003,
+      "epsilon_m2_s3": 0.000655,
+      "z_m": 20.0
+    },
+    {
+      "U_m_s": 3.6016,
+      "U_sobre_Uref": 1.2005,
+      "epsilon_m2_s3": 0.000327,
+      "z_m": 40.0
+    }
+  ],
+  "tensao_topo_sobre_rho_m2_s2": 0.030169,
+  "ustar_m_s": 0.17369
+}

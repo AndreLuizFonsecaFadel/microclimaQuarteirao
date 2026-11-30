@@ -1,0 +1,39 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      createPatchDict;
+}
+
+// Gerado por malha/gera_malha.py (D49); nao editar a mao.
+
+pointSync false;
+
+patches
+(
+    {
+        name rua_asfalto;
+        patchInfo { type wall; }
+        constructFrom set;
+        set set_rua_asfalto;
+    }
+    {
+        name calcada;
+        patchInfo { type wall; }
+        constructFrom set;
+        set set_calcada;
+    }
+    {
+        name garagem_A;
+        patchInfo { type wall; }
+        constructFrom set;
+        set set_garagem_A;
+    }
+    {
+        name garagem_B;
+        patchInfo { type wall; }
+        constructFrom set;
+        set set_garagem_B;
+    }
+);

@@ -1,0 +1,131 @@
+{
+  "celulas": 98125,
+  "cenario": "E4",
+  "gerado_por": "malha/confere_malha.py",
+  "md5_blockMeshDict": "52b26eaf4714493875034fc25dc66820",
+  "patches": {
+    "calcada": {
+      "faces": 96,
+      "malha_m2": 96.175,
+      "stl_m2": 120.0,
+      "variacao_pct": -19.85
+    },
+    "casa_A_paredes": {
+      "faces": 136,
+      "malha_m2": 138.149,
+      "stl_m2": 138.15,
+      "variacao_pct": -0.0
+    },
+    "casa_A_telhado": {
+      "faces": 108,
+      "malha_m2": 112.754,
+      "stl_m2": 112.75531,
+      "variacao_pct": -0.0
+    },
+    "casa_B_paredes": {
+      "faces": 136,
+      "malha_m2": 138.15,
+      "stl_m2": 138.15,
+      "variacao_pct": 0.0
+    },
+    "casa_B_telhado": {
+      "faces": 108,
+      "malha_m2": 112.755,
+      "stl_m2": 112.75531,
+      "variacao_pct": -0.0
+    },
+    "casa_C_paredes": {
+      "faces": 262,
+      "malha_m2": 264.149,
+      "stl_m2": 264.15,
+      "variacao_pct": -0.0
+    },
+    "casa_C_telhado": {
+      "faces": 108,
+      "malha_m2": 112.753,
+      "stl_m2": 112.75531,
+      "variacao_pct": -0.0
+    },
+    "casa_D_laje_cobertura": {
+      "faces": 108,
+      "malha_m2": 108.0,
+      "stl_m2": 108.0,
+      "variacao_pct": 0.0
+    },
+    "casa_D_paredes": {
+      "faces": 126,
+      "malha_m2": 126.0,
+      "stl_m2": 126.0,
+      "variacao_pct": 0.0
+    },
+    "garagem_A": {
+      "faces": 15,
+      "malha_m2": 15.569,
+      "stl_m2": 15.0,
+      "variacao_pct": 3.79
+    },
+    "garagem_B": {
+      "faces": 15,
+      "malha_m2": 15.576,
+      "stl_m2": 15.0,
+      "variacao_pct": 3.84
+    },
+    "garagem_C": {
+      "faces": 15,
+      "malha_m2": 15.381,
+      "stl_m2": 15.0,
+      "variacao_pct": 2.54
+    },
+    "garagem_D": {
+      "faces": 15,
+      "malha_m2": 15.512,
+      "stl_m2": 15.0,
+      "variacao_pct": 3.41
+    },
+    "leste": {
+      "faces": 545,
+      "malha_m2": 12992.019,
+      "stl_m2": null
+    },
+    "norte": {
+      "faces": 91,
+      "malha_m2": 5824.0,
+      "stl_m2": null
+    },
+    "oeste": {
+      "faces": 545,
+      "malha_m2": 12992.016,
+      "stl_m2": null
+    },
+    "rua_asfalto": {
+      "faces": 192,
+      "malha_m2": 190.993,
+      "stl_m2": 168.0,
+      "variacao_pct": 13.69
+    },
+    "sul": {
+      "faces": 325,
+      "malha_m2": 5824.001,
+      "stl_m2": null
+    },
+    "terreno_grama": {
+      "faces": 4994,
+      "malha_m2": 23346.922,
+      "stl_m2": 23348.0,
+      "variacao_pct": -0.0
+    },
+    "topo": {
+      "faces": 377,
+      "malha_m2": 24128.0,
+      "stl_m2": null
+    }
+  },
+  "patches_a_mais": [],
+  "patches_faltando": [],
+  "pontos": 108055,
+  "pontos_fora_da_caixa_nivel3": 38428,
+  "pontos_fora_da_caixa_nivel3_diferentes_do_E0a": 0,
+  "volume_esperado_m3": 1349329.3,
+  "volume_malha_m3": 1349329.3,
+  "volume_variacao_pct": -0.0
+}

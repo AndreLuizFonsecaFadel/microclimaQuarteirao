@@ -1,0 +1,40 @@
+{
+  "versao": 3,
+  "decisao": "D69, D75 e D76",
+  "estado": "entrada sintetica para verificacao de software; nao e resultado do solarLoad nem dado meteorologico",
+  "instante": {
+    "data": "2026-01-15",
+    "hora_local": "15:00:00",
+    "fuso_utc_h": -3,
+    "latitude_graus": -22.98833,
+    "longitude_graus": -43.19056,
+    "ceu": "claro, hipotese"
+  },
+  "vento": {
+    "direcao_de_graus": 180.0,
+    "Uref_m_s": 0.5,
+    "Zref_m": 10.0
+  },
+  "modelo_solar": {
+    "modelo": "fairWeather do OpenFOAM v2606",
+    "A_W_m2": 2229.78119355,
+    "B": 0.142064516129,
+    "C": 0.058064516129,
+    "refletancia_solo": 0.20,
+    "uso_no_piloto": "ganho nas janelas virtuais; sem sombras de edificios"
+  },
+  "temperaturas": {
+    "ar_externo_K": 303.15,
+    "solo_profundo_K": 299.15
+  },
+  "condicoes_por_orientacao": {
+    "norte": {"h_externo_W_m2K": 5.0, "irradiancia_solar_W_m2": 250.0, "fluxo_lw_externo_W_m2": 0.0},
+    "sul": {"h_externo_W_m2K": 5.0, "irradiancia_solar_W_m2": 80.0, "fluxo_lw_externo_W_m2": 0.0},
+    "leste": {"h_externo_W_m2K": 5.0, "irradiancia_solar_W_m2": 50.0, "fluxo_lw_externo_W_m2": 0.0},
+    "oeste": {"h_externo_W_m2K": 5.0, "irradiancia_solar_W_m2": 550.0, "fluxo_lw_externo_W_m2": 0.0},
+    "telhado_leste": {"h_externo_W_m2K": 6.0, "irradiancia_solar_W_m2": 100.0, "fluxo_lw_externo_W_m2": 0.0},
+    "telhado_oeste": {"h_externo_W_m2K": 6.0, "irradiancia_solar_W_m2": 700.0, "fluxo_lw_externo_W_m2": 0.0},
+    "cobertura_horizontal": {"h_externo_W_m2K": 6.0, "irradiancia_solar_W_m2": 700.0, "fluxo_lw_externo_W_m2": 0.0},
+    "solo": {"h_externo_W_m2K": 1000.0, "irradiancia_solar_W_m2": 0.0, "fluxo_lw_externo_W_m2": 0.0}
+  }
+}

@@ -1,0 +1,23 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p;
+}
+
+// Gerado por contorno/gera_contorno.py (D58) a partir de fisica/. Nao editar aqui.
+// Valores-base; a rodada recebe o perfil interno da Fase 6 na preparacao.
+
+dimensions      [0 2 -2 0 0 0 0];
+internalField   uniform 0;
+
+boundaryField
+{
+    sul     { type zeroGradient; }
+    norte   { type uniformFixedValue; uniformValue constant 0; }
+    topo    { type zeroGradient; }
+    "(oeste|leste)" { type symmetry; }
+    terreno_grama { type zeroGradient; }
+    "(casa_.*|rua_asfalto|calcada|garagem_.*)" { type zeroGradient; }
+}

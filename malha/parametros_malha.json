@@ -1,0 +1,20 @@
+{
+  "versao": 1,
+  "aviso": "Malha GROSSEIRA da Fase 2 (D49). Todos os valores sao escolha de projeto minha, sem fonte; a ordem de grandeza vem do PLANO.md secao 7, que era conta de mao. Quem decide se a malha serve e o checkMesh e, depois, a serie de independencia.",
+  "celula_fundo_m": {"valor": 8.0, "decisao": "D45/D49", "fonte": "a mesma do blockMeshDict, igual nos 6 cenarios"},
+  "nivel_superficie_casa": {"valor": 3, "decisao": "D49", "fonte": "nivel 3 = 8/2^3 = 1 m; 3 celulas no vao de 3 m entre casas"},
+  "caixas_de_refino": {
+    "decisao": "D49",
+    "fonte": "PLANO.md secao 7 (10/25/40 m de margem e 16/30/44 m de altura); fixas nos 6 cenarios para o campo longe das casas ser igual",
+    "referencia": "quarteirao (x -12..12, y -36..36), margem em x e y",
+    "niveis": [
+      {"nivel": 3, "margem_m": 10.0, "altura_m": 16.0},
+      {"nivel": 2, "margem_m": 25.0, "altura_m": 30.0},
+      {"nivel": 1, "margem_m": 40.0, "altura_m": 44.0}
+    ]
+  },
+  "arestas": {"valor": {"modo": "implicito", "nivel": 3}, "decisao": "D54", "fonte": "modo implicito = situacao da D49; explicito = surfaceFeatureExtract + features no snappyHexMeshDict. Padrao muda para o vencedor do teste em workspace/arestas/"},
+  "ponto_no_ar": {"valor": [-41.3, -63.7, 29.1], "decisao": "D49", "fonte": "ao sul e a oeste do quarteirao, no interior de uma celula de fundo (nenhuma face de 8 m passa por ali)"},
+  "camadas_de_parede": {"valor": false, "decisao": "D49", "fonte": "sem camadas nesta malha; o tratamento de parede depende do modelo (Fase 4)"},
+  "cota_do_solo_para_separar_patches_m": {"valor": 0.1, "decisao": "D49", "fonte": "tolerancia em z do boxToFace sobre as faces do fundo do dominio"}
+}

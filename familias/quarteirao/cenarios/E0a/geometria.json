@@ -1,0 +1,59 @@
+{
+  "casas": "",
+  "celulas_blockMesh_contexto": [
+    13,
+    29,
+    7
+  ],
+  "cenario": "E0a",
+  "conferencia_de_area": {
+    "soma_igual_ao_dominio": true,
+    "terreno_grama": {
+      "esperado_m2": 24128.0,
+      "medido_m2": 24128.0,
+      "ok": true
+    }
+  },
+  "conferencia_de_volume_por_casa": {},
+  "convencao_eixos": "x leste, y norte, z cima; origem no centro do quarteirao, ao nivel do solo",
+  "dominio_x_m": [
+    -52.0,
+    52.0
+  ],
+  "dominio_y_m": [
+    -76.0,
+    156.0
+  ],
+  "dominio_z_m": [
+    0.0,
+    56.0
+  ],
+  "gerado_por": "geometria/gera_geometria.py",
+  "parametros": "geometria/parametros.json",
+  "quarteirao_x_m": [
+    -12.0,
+    12.0
+  ],
+  "quarteirao_y_m": [
+    -36.0,
+    36.0
+  ],
+  "superficies": {
+    "terreno_grama": {
+      "area_m2": 24128.0,
+      "arquivo": "constant/triSurface/terreno_grama.stl",
+      "caixa_max": [
+        52.0,
+        156.0,
+        0.0
+      ],
+      "caixa_min": [
+        -52.0,
+        -76.0,
+        0.0
+      ],
+      "md5": "ddfb53fc1e4522f917fee2f07a66a493",
+      "triangulos": 2
+    }
+  }
+}

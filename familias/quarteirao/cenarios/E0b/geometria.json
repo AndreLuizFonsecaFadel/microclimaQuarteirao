@@ -1,0 +1,101 @@
+{
+  "casas": "",
+  "celulas_blockMesh_contexto": [
+    13,
+    29,
+    7
+  ],
+  "cenario": "E0b",
+  "conferencia_de_area": {
+    "calcada": {
+      "esperado_m2": 120.0,
+      "medido_m2": 120.0,
+      "ok": true
+    },
+    "rua_asfalto": {
+      "esperado_m2": 168.0,
+      "medido_m2": 168.0,
+      "ok": true
+    },
+    "soma_igual_ao_dominio": true,
+    "terreno_grama": {
+      "esperado_m2": 23840.0,
+      "medido_m2": 23840.0,
+      "ok": true
+    }
+  },
+  "conferencia_de_volume_por_casa": {},
+  "convencao_eixos": "x leste, y norte, z cima; origem no centro do quarteirao, ao nivel do solo",
+  "dominio_x_m": [
+    -52.0,
+    52.0
+  ],
+  "dominio_y_m": [
+    -76.0,
+    156.0
+  ],
+  "dominio_z_m": [
+    0.0,
+    56.0
+  ],
+  "gerado_por": "geometria/gera_geometria.py",
+  "parametros": "geometria/parametros.json",
+  "quarteirao_x_m": [
+    -12.0,
+    12.0
+  ],
+  "quarteirao_y_m": [
+    -36.0,
+    36.0
+  ],
+  "superficies": {
+    "calcada": {
+      "area_m2": 120.0,
+      "arquivo": "constant/triSurface/calcada.stl",
+      "caixa_max": [
+        12.0,
+        6.0,
+        0.0
+      ],
+      "caixa_min": [
+        -12.0,
+        -6.0,
+        0.0
+      ],
+      "md5": "20faf596527157d5c71e8f0e4dfc6677",
+      "triangulos": 4
+    },
+    "rua_asfalto": {
+      "area_m2": 168.0,
+      "arquivo": "constant/triSurface/rua_asfalto.stl",
+      "caixa_max": [
+        12.0,
+        3.5,
+        0.0
+      ],
+      "caixa_min": [
+        -12.0,
+        -3.5,
+        0.0
+      ],
+      "md5": "83bb5c22967a393e243f54d9fe8da704",
+      "triangulos": 2
+    },
+    "terreno_grama": {
+      "area_m2": 23840.0,
+      "arquivo": "constant/triSurface/terreno_grama.stl",
+      "caixa_max": [
+        52.0,
+        156.0,
+        0.0
+      ],
+      "caixa_min": [
+        -52.0,
+        -76.0,
+        0.0
+      ],
+      "md5": "ada848d3fe1c78d32c281e094a3cfb0e",
+      "triangulos": 24
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "celulas": 98449,
+  "cenario": "E3",
+  "gerado_por": "malha/confere_malha.py",
+  "md5_blockMeshDict": "52b26eaf4714493875034fc25dc66820",
+  "patches": {
+    "calcada": {
+      "faces": 98,
+      "malha_m2": 98.09,
+      "stl_m2": 120.0,
+      "variacao_pct": -18.26
+    },
+    "casa_A_paredes": {
+      "faces": 136,
+      "malha_m2": 138.149,
+      "stl_m2": 138.15,
+      "variacao_pct": -0.0
+    },
+    "casa_A_telhado": {
+      "faces": 108,
+      "malha_m2": 112.754,
+      "stl_m2": 112.75531,
+      "variacao_pct": -0.0
+    },
+    "casa_B_paredes": {
+      "faces": 136,
+      "malha_m2": 138.15,
+      "stl_m2": 138.15,
+      "variacao_pct": 0.0
+    },
+    "casa_B_telhado": {
+      "faces": 108,
+      "malha_m2": 112.755,
+      "stl_m2": 112.75531,
+      "variacao_pct": -0.0
+    },
+    "casa_C_paredes": {
+      "faces": 262,
+      "malha_m2": 264.149,
+      "stl_m2": 264.15,
+      "variacao_pct": -0.0
+    },
+    "casa_C_telhado": {
+      "faces": 108,
+      "malha_m2": 112.753,
+      "stl_m2": 112.75531,
+      "variacao_pct": -0.0
+    },
+    "garagem_A": {
+      "faces": 15,
+      "malha_m2": 15.571,
+      "stl_m2": 15.0,
+      "variacao_pct": 3.81
+    },
+    "garagem_B": {
+      "faces": 15,
+      "malha_m2": 15.58,
+      "stl_m2": 15.0,
+      "variacao_pct": 3.87
+    },
+    "garagem_C": {
+      "faces": 15,
+      "malha_m2": 15.386,
+      "stl_m2": 15.0,
+      "variacao_pct": 2.57
+    },
+    "leste": {
+      "faces": 545,
+      "malha_m2": 12992.016,
+      "stl_m2": null
+    },
+    "norte": {
+      "faces": 91,
+      "malha_m2": 5824.0,
+      "stl_m2": null
+    },
+    "oeste": {
+      "faces": 545,
+      "malha_m2": 12992.017,
+      "stl_m2": null
+    },
+    "rua_asfalto": {
+      "faces": 190,
+      "malha_m2": 189.193,
+      "stl_m2": 168.0,
+      "variacao_pct": 12.61
+    },
+    "sul": {
+      "faces": 325,
+      "malha_m2": 5824.002,
+      "stl_m2": null
+    },
+    "terreno_grama": {
+      "faces": 5117,
+      "malha_m2": 23470.282,
+      "stl_m2": 23471.0,
+      "variacao_pct": -0.0
+    },
+    "topo": {
+      "faces": 377,
+      "malha_m2": 24128.0,
+      "stl_m2": null
+    }
+  },
+  "patches_a_mais": [],
+  "patches_faltando": [],
+  "pontos": 108319,
+  "pontos_fora_da_caixa_nivel3": 38428,
+  "pontos_fora_da_caixa_nivel3_diferentes_do_E0a": 0,
+  "volume_esperado_m3": 1349653.3,
+  "volume_malha_m3": 1349653.3,
+  "volume_variacao_pct": -0.0
+}

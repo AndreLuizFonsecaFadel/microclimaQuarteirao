@@ -1,0 +1,55 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+
+// Fase 4 (D57). Fonte unica: modelo/system/fvSolution. Base: tutorial
+// atmDownstreamDevelopment (v2606). Diferenca "meu": nNonOrthogonalCorrectors.
+// Sem residualControl de proposito: no teste de fumaca os residuos estacionaram
+// num piso (Ux 8e-5 no E0a, 2e-4 no E4) enquanto as sondas ja estavam estaveis, e
+// um limite que o piso nao atinge nunca dispararia. A convergencia se julga pela
+// deriva das sondas (modelo/le_sondas.py), ver D57.
+
+solvers
+{
+    p
+    {
+        solver           GAMG;
+        smoother         GaussSeidel;
+        tolerance        1e-8;
+        relTol           0.01;
+    }
+
+    "(U|k|epsilon)"
+    {
+        solver           smoothSolver;
+        smoother         GaussSeidel;
+        tolerance        1e-8;
+        relTol           0.01;
+    }
+}
+
+SIMPLE
+{
+    nNonOrthogonalCorrectors 1;     // meu: tutorial usa 0 (malha ortogonal); aqui ate 26 graus
+    consistent               true;  // SIMPLEC, como no tutorial
+    pRefCell                 0;
+    pRefValue                0;
+}
+
+relaxationFactors
+{
+    equations
+    {
+        U                    0.9;
+        "(k|epsilon)"        0.7;
+    }
+}
+
+cache
+{
+    grad(U);
+}

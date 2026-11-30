@@ -1,0 +1,26 @@
+# CLAUDE.md — microclimaQuarteirao
+
+Regras gerais: `br79-hpc-docs/CLAUDE.md` e
+`br79-hpc-docs/padroes/ORGANIZACAO_PROJETOS.md`. Este arquivo so acrescenta o
+que e especifico deste projeto e nao duplica aquelas regras.
+
+## Antes de qualquer acao
+
+1. Ler as regras globais acima.
+2. Ler `infoParaInteligencia` e `PLANO.md`.
+3. Verificar o estado do Git.
+
+## Regras do projeto
+
+- Ativar o ambiente com `source ../ativar_v2606.sh`. Scripts de fila nunca
+  dependem do menu do `~/.bashrc`.
+- Atualizar `infoParaInteligencia` na mesma sessao em que o estado mudar;
+  narrativa vai em `sessoes/`, nunca em `logs/`.
+- Nome ou identificador de modelo de IA nunca entra em arquivo; so no chat.
+- Caminhos versionados sao relativos ou parametrizados, nunca absolutos da area
+  pessoal.
+- Nao criar pastas vazias por antecipacao.
+- Nao versionar tempos, `processor*/`, frames ou resultados brutos.
+- Compatibilidade nao se infere da presenca de uma instalacao: so de evidencia
+  registrada.
+- Medidas de geometria vem do artefato gerado, nunca copiadas de outro lugar.

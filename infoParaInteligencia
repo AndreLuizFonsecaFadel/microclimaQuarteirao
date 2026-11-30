@@ -1,0 +1,1014 @@
+# infoParaInteligencia — microclimaQuarteirao
+
+Atualizado em: 2026-11-30
+
+Arquivo de retomada. Leia `CLAUDE.md` antes deste arquivo.
+
+## Estado atual
+
+- **Piloto de 24 h com aposentos, integrado e testado em smoke:**
+  dividir cada pavimento em quatro zonas iguais (20 zonas no total), com
+  paredes internas, sem troca de ar por portas e propriedades provisoriamente
+  iguais as das paredes externas; manter laje interzonal do sobrado e
+  condicoes externas simplificadas do piloto anterior. Inicio as 05h, do zero,
+  com temperaturas iniciais de 20 C. Aumentar o teto `maxDeltaT` em 10% a
+  cada 0,5 h simulada, preservando controle de Courant; teste e estudo de
+  convergencia temporal sao necessarios antes de confiar em seus resultados.
+  `termica/gera_quadrantes.py` cria contrato com areas da malha;
+  `termica/multizona_quadrantes.py` resolve a rede e
+  `termica/external_coupled_quadrantes.py` integra as 20 zonas ao CFD por
+  face, usando recorte geometrico e ponderacao conservativa de fluxo e retorno.
+  O modo anterior continua disponivel. `execucao/controle_passo/` limita o
+  passo apos o controle de Courant e alinha eventos usando `writeControl
+  runTime`, evitando o excesso de `adjustableRunTime`. Compilacao e comandos:
+  `README.md`, secao Piloto experimental de 20 aposentos.
+  No smoke noturno `workspace/D93_quadrantes_desalinhado/`, jobs
+  7738581/7738582/7738589 concluiram simulacao, reconstrucao e
+  pos-processamento. Foram 40 trocas em 8 s, sem exceder os quatro tetos
+  0,2/0,22/0,242/0,2662 s; degraus em 2,3/4,6/6,9 s e gravacoes em
+  2/4/6/8 s. Co maximo 0,150758; residuo maximo 1,25e-7 W/m2. Graficos e
+  videos estao em `workspace/D93_quadrantes_desalinhado/resultados_smoke/`.
+  O smoke final diurno `workspace/D93_quadrantes_solar/`, iniciado as 15h
+  para exercitar insolacao, concluiu simulacao, reconstrucao e
+  pos-processamento nos jobs 7738596/7738597/7738600. Foram 40 trocas em
+  8 s, tetos respeitados, Co maximo 0,151006 e residuo maximo 9,96e-7 W/m2.
+  Fluxo solar direto maximo nas janelas 120,615 W/m2, com 40 das 80 faces de
+  janela iluminadas no tempo final. Os dois MP4 de quatro quadros e o PNG
+  por aposento estao em `workspace/D93_quadrantes_solar/resultados_smoke/`.
+  Teste sintetico das 1.092 faces MPI confirmou soma dos fluxos e retorno
+  ponderado; o curto smoke nao valida balanco energetico global acoplado
+  nem estabilidade de 24 h. As faces sao conferidas por area, o que nao
+  identifica permutacoes entre faces de mesma area.
+  A comparacao do `solarCalculator` nativo com horario normalizado, amostrada
+  a cada 60 s de 05h a 05h, mostrou direcao diferente apos meia-noite, mas
+  diferencas maximas de irradiancia direta vetorial 8,23e-59 W/m2 e difusa
+  1,99e-60 W/m2 para este caso. Nao generalizar a outros dias ou horarios;
+  nao e validacao da radiacao nem da passagem em CFD transiente.
+  Nao ha retomada paralela validada. O caso de 24 h em
+  `workspace/D93_quadrantes_24h_preparado/` foi submetido no job 7738668,
+  com teto inicial 0,2 s, periodo 1.800 s e teto final 17,639497 s,
+  300 gravacoes em intervalos de 288 s mais o instante inicial. A reconstrucao
+  7738669 depende do sucesso da simulacao; o pos-processamento 7738672 depende
+  do sucesso da reconstrucao e deve gerar dois videos de 300 quadros e o
+  grafico em `workspace/D93_quadrantes_24h_preparado/resultados_24h/`.
+  Consultar o SLURM para o estado corrente; a submissao nao garante conclusao.
+  Os 48 intervalos da programacao de 24 h nao foram
+  percorridos em teste MPI; previsao de
+  duracao, estabilidade longa, convergencia e propriedades fisicas seguem
+  nao validadas. A particao `cpu` nao tinha teto proprio, mas o wrapper
+  `--longo` solicita 72 h; `--tempo` permite solicitar outro limite, sujeito
+  a aceitacao do cluster. Detalhes em
+  `sessoes/log_sessao_2026-11-28_1636.md`.
+- Repositorio Git local na branch `main`, com remoto principal `origin`
+  configurado para `AndreLuizFonsecaFadel/microclimaQuarteirao` no GitHub.
+  O espelho ainda nao esta configurado; a publicacao depende de defini-lo
+  conforme o padrao global. Conferir o estado dos commits com `git status`.
+- **Piloto termico permanente (D69-D76):** nucleo implementado em `termica/`
+  com uma zona em A, B e D e duas zonas acopladas em C. Resolve faces externa
+  e interna da envoltoria, conveccao, conducao em camadas, radiacao interna conservativa,
+  infiltracao e solar transmitido pelas janelas. As areas totais sao conferidas
+  contra `familias/quarteirao/cenarios/E4/geometria.json`. Passou solucao
+  analitica, limite isotermico e balancos. Por D76, o caso de 15 de janeiro,
+  15h BRT, ceu claro e vento sul 0,5 m/s usa ar externo a 30 C, uma renovacao
+  por hora em cada zona e irradiancias sinteticas: e verificacao de
+  software, nao resultado fisico. O caso `buoyantSimpleFoam` com `solarLoad`,
+  a extracao dos patches e a iteracao CFD--zona foram implementados e
+  testados em 1 m por D71, mas nao convergiram para resultado. Esse piloto e
+  anterior a D75 e conserva historicamente o telhado da casa D. A geometria
+  atual preparada tem 27 patches termicos: quatro fachadas em A/B/D, oito
+  fachadas separadas por pavimento em C, duas aguas em A/B/C e uma laje
+  horizontal exposta em D. D73-D74 estao implementadas: C tem terreo
+  e superior de 302,4 m3, laje intermediaria conservativa de 108 m2 e paredes
+  externas separadas pelo centro das faces em z = 3,0 m. O caso termico
+  preparado possui 27 patches das casas. Testes isotermico, balancos por zona,
+  conservacao da laje, contrato CFD e uma iteracao real do v2606 na malha
+  oficial de 1 m passaram. A D72 migrou o ciclo manual para o
+  `externalCoupled` nativo do v2606, mantendo o modelo de zona em Python.
+  Duas trocas em serial e em 8 processos passaram com 27 patches/1.092 faces;
+  contra D71 nos mesmos campos, a diferenca maxima de temperatura de zona foi
+  0,0 K. Timeout/retomada interrompida e rodada longa ainda faltam. As
+  hipoteses fisicas de D74 exigem sensibilidade antes de produzir resultado.
+- **D76 implementada:** a renovacao de cada zona com o exterior foi dobrada de
+  0,5 para 1,0 h-1 e o ar externo foi reduzido de 35 para 30 C. A troca pela
+  escada entre os pavimentos de C permanece zero. O preparador do caso CFD le
+  a temperatura diretamente de `condicoes_teste_15h.json`, sem literal
+  divergente. Caso e resultado sinteticos foram regenerados e os testes
+  passaram.
+- **D78 implementada: piloto termico transiente metodologico.** O gerador
+  prepara `buoyantPimpleFoam` com Euler, Sol `tracking` (300 s entre
+  atualizacoes por padrao) e `externalCoupled` a cada passo. O supervisor
+  `execucao/roda_transiente_termico.sh CASO DELTA_T_S` inicia e monitora o
+  solver e o callback Python. O callback persiste estado de cada passo em
+  `termica_estado.json`; as capacidades do ar, paredes, lajes e cobertura
+  estao incluidas no Euler implicito. A capacidade areal e concentrada metade
+  em cada face, nao e conducao transiente distribuida nas camadas. O modulo
+  `termica/forcantes_solares.py` varia o ganho das janelas virtuais com tempo e
+  orientacao; elas usam a media solar da fachada, nao a sombra na posicao exata
+  da janela.
+  Valores de capacidade sao hipoteses sem fonte. Teste integrado v2606 de
+  0,2 s (2 passos de 0,1 s): 27 patches/1.092 faces, max Co 0,1531, estado
+  persistido em 0,2 s e residuo maximo de zona 1,04e-7 W. Falha induzida no
+  callback tambem retornou erro e encerrou o solver. A/B = 50,911 C,
+  C terreo = 48,338 C, C superior = 53,702 C e D = 64,659 C nas duas trocas;
+  sao estados sinteticos iniciais, sem variacao diaria mensuravel e nao sao
+  resultado fisico ou validacao.
+- **D77, alternativa quase estacionaria nao implementada:** blocos de 5 min
+  com ate 1.000 ciclos continuam registrados como ideia, mas foram superados
+  como proximo passo pela D78. Os 300 s sao apenas intervalo de atualizacao
+  solar opcional, nao passo CFD nem bloco estacionario.
+- **D80/D82, janelas do piloto:** duas de 2 x 1 m por fachada e
+  pavimento, peitoril de 1 m; 40 janelas em cinco pavimentos, agrupadas em 20
+  patches. Posicoes e dimensoes sao hipotese sem fonte. O gerador
+  `geometria/gera_janelas_piloto.py` seleciona faces em uma copia da malha E4
+  de 1 m sem alterar o caso oficial. A variante em
+  `workspace/E4_janelas_D80_20261127/` tem 80 faces nos patches;
+  area total 81,099 m2 contra 80 m2 ideais, desvio individual maximo 7,96%.
+  Sao STL extraidos da malha e oito PNGs em `geometria/figuras/janelas_piloto/`;
+  a variante tambem exporta STL dos retangulos ideais, mas nenhum deles recorta
+  os STL canonicos. ParaView reconheceu os patches no
+  `case.foam` da variante. O autor avaliou as imagens positivamente. D82
+  integra os patches ao modelo termico em modo transiente opcional:
+  `termica/prepara_caso_externo.py BASE DESTINO --transiente --duracao-s 0.2
+  --delta-t-s 0.1 --janelas-reais`; o supervisor seleciona o contrato
+  `caso_janelas.json` do caso. Areas de paredes e janelas sao medidas no
+  `polyMesh`; as temperaturas e fluxos sao separados por patch. O campo
+  `qprimaryRad_0` permite separar a contribuicao direta de `qr` sem escalar
+  novamente a irradiancia CFD. Foram duas trocas em 0,2 s, 47 patches/1.092
+  faces, Co maximo 0,1531, residuo maximo 5,12e-7 W/m2. E teste de software.
+  A D83 acrescenta geracao opcional e teste controlado de sombra. Faltam
+  reflexao nao nula, paralelismo, fontes e convergencia. O modo legado de janelas
+  virtuais usa `-qr` e precisa de revisao de sinais antes de resultado fisico.
+  `checkMesh -allGeometry` reporta a mesma falha da base: 3.622 celulas
+  marcadas como concavas; nao houve mudanca na contagem de 98.125 celulas.
+- **D83, variantes integradas e vistas solares:** `gera_geometria.py --janelas
+  --destino=DIR` recorta STL de janela; `gera_malha.py --geometria=DIR
+  --destino=OUTRO_DIR` usa casca auxiliar no snappy e cria patches depois.
+  Os casos canonicos nao sao alterados. Em 1 m, E1 tem 16 faces/16,464 m2 e
+  E4 80 faces/81,099 m2 de janela. `checkMesh` ainda falha em concavidade
+  (2.986 celulas marcadas em E1 e 3.545 em E4); a base ja tinha falha,
+  mas as contagens nao sao identicas. Em E4, duas trocas transientes e dois
+  testes solares sinteticos de 0,2 s passaram. A sombra em cinco patches foi
+  conferida face a face por raios contra as demais casas. Quatro PNGs em
+  `geometria/figuras/sol_sombra_D83/` mostram sol direto, sombra e face nao
+  voltada ao sol; nao mostram radiacao total. O renderizador exige o instante
+  efetivo de atualizacao solar apos o primeiro intervalo; instrucoes no
+  `README.md`. E valido apenas para o piloto serial testado, nao e validacao
+  fisica. Janelas ainda sao aproximadas pela malha; MP4 e radiacao difusa D79
+  permanecem pendentes.
+- **Pipeline de malha de janelas:** a pedido do autor, gerar E4 com janelas em
+  0,5 m e comparar areas por janela e mascaras de sombra com 1 m; nao executado.
+- **D84, diagnostico e testes temporais:** as 3.545 celulas E4 marcadas tem
+  nove faces, associadas a transicoes de refinamento; nenhuma compartilha face
+  com patch de casa ou janela. A maior distancia normal entre centros de faces
+  no criterio testado foi 3,24 mm. A base E4 sem janelas tambem falha e marca
+  3.622 celulas; nao foi provado que a falha seja irrelevante para o resultado.
+  `verificacao/geometria/analisa_concavidade.py` reproduz a classificacao.
+  O estado termico transiente agora preserva precisao em Kelvin: arredondar
+  cada passo eliminava variacoes inferiores a 1e-6 K. Em teste sintetico
+  separado de zonas, os passos 600/300 e 300/150 s deram diferencas maximas
+  no ar de 0,0227 e 0,0120 K apos uma hora; e tendencia, nao validacao.
+  Nos testes CFD de 1 s e passos 0,2/0,1/0,05 s, a diferenca maxima de T
+  interno entre pares foi 0,280 e 0,128 K, mas a maxima de U por componente
+  cresceu de 0,287 para 0,393 m/s. A convergencia acoplada nao esta provada;
+  relaxacao fixa por troca tambem depende do passo.
+  Na D84, contra execucao continua, a retomada em 1 s teve diferenca maxima
+  de T CFD de 0,0347 K. O mecanismo anterior foi substituido pela D86.
+  **Nao usar retomada para producao.** Detalhes e controles no log D84.
+- **D85, retomada e relaxacao:** a primeira divergencia aparece no passo
+  0,5 s apos reiniciar em 0,4 s. O `K.oldTime()` do solver reiniciado diferiu
+  ate 6,999 J/kg; o solver tambem reinicializa `dpdt` e recompoe `p_rgh`.
+  Um `functionObject` de diagnostico em
+  `verificacao/termica/retomada_diagnostico.inc` preservou esses estados e
+  reduziu a diferenca maxima de T CFD em 0,5 s a 1,70e-6 K. A divergencia
+  voltou a crescer em 1 s; a correcao e **apenas diagnostica**, nao integrada
+  ao piloto nem validada para producao. Um SIGTERM real no supervisor apos
+  duas trocas encerrou os dois filhos; naquele teste a retomada foi recusada.
+  `--relaxacao` permite ensaios, padrao 0,2 preservado; retomada exige o mesmo
+  valor. Sem relaxacao (1,0), a serie de passos 0,2/0,1/0,05 s repetiu o
+  aumento da diferenca maxima de U: 0,286 e 0,393 m/s. Nenhuma convergencia
+  CFD esta demonstrada, e uma rodada de 1 s nao valida a escolha fisica.
+- **D86, checkpoint conjunto:** o Python avanca a cada troca; nos tempos
+  gravados pelo solver, salva estado, `T.in`, `T` preparado para retomada e
+  manifesto com hashes. O manifesto so e publicado depois dos campos e
+  retorno completos. `--retomar` escolhe o ultimo checkpoint valido, arquiva
+  tempos/trocas posteriores, preserva o T original, restaura o estado e
+  ajusta `startFrom`. O lock e herdado pelos dois processos. Com `deltaT=0,1`
+  e gravacao a cada dois passos, SIGTERM apos tres trocas retomou em 0,2 s
+  e completou seis trocas; checkpoints em 0,2/0,4/0,6 s. Em 0,6 s a diferenca
+  maxima contra o continuo foi 0,109821 K em T CFD, 0,009704 m/s por
+  componente de U, 1,84336 Pa em p_rgh, 3,98e-13 K no ar das zonas e
+  2,61e-5 K no conjunto de temperaturas termicas. O RMS em T CFD foi
+  0,074764 K; 80,22% das celulas diferiram mais de 0,05 K. A faixa de T
+  do caso continuo era 302,938--303,694 K. **Retomada CFD nao
+  validada, nao usar em producao.** Requer solverFreq 1 e intervalo solar
+  <= deltaT/2: o padrao 300 s nao e suportado na retomada. SIGKILL, perda de
+  no, paralelo e equivalencia da trajetoria permanecem sem validacao.
+  Contrato de configuracao e uso no `README.md`; testes e controles no log D86.
+- **D87, ensaio paralelo de 10 s concluido:** o piloto com janelas reais usou
+  8 processos OpenFOAM e callback Python, sem retomada. O teste de 0,2 s
+  (`workspace/D87_termico_mpi_fumaca/`, jobs 7729500/7729501) e o de 10 s
+  (`workspace/D87_termico_mpi_10s/`, jobs 7729514/7729515) terminaram com
+  sucesso e foram reconstruidos. O segundo fez 100 trocas, `Co` maximo de
+  0,25053 e seis avisos `bounding epsilon`. Em 0,2 s a diferenca maxima
+  serial-paralelo foi 0,0005033 K em T CFD; nao e teste de retomada. Ambos
+  usam `deltaT=0,1 s` e tracking solar de 300 s. O Python salva trocas e
+  estado corrente, **nao checkpoints conjuntos paralelos**; a retomada paralela
+  continua indisponivel. Condicoes e detalhes estao no log D87.
+- **D88, amanhecer em 50 passos CFD:** o autor escolheu explicitamente 50
+  passos de 288 s para 15/01/2026, 05h--09h, com temperaturas iniciais de
+  20 C. `execucao/prepara_amanhecer.py` gerou o caso a partir do E4 com
+  janelas reais; foram conferidos 109 valores de estado termico em 293,15 K.
+  O job 7729687 falhou no primeiro passo com excecao de ponto flutuante em
+  `GAMGSolver::scale`, `Co` inicial maximo 208,14, sem troca termica ou
+  tempo CFD concluido. A reconstrucao dependente 7729688 foi cancelada.
+  No diagnostico com as mesmas condicoes e `deltaT=0,1 s`, jobs
+  7729699/7729700 concluiram duas trocas e reconstruiram 0,2 s, com `Co`
+  maximo 0,15741; nao e teste das quatro horas. A pedido do autor, mantendo
+  288 s, desativar a escala GAMG e trocar GAMG por PCG tambem falhou no
+  primeiro passo. Com PCG, a pressao nao convergiu em 500 iteracoes e o
+  erro local de continuidade atingiu 1393,60. Logo nao existem videos ou
+  graficos da rodada de amanhecer. O supervisor MPI aceita
+  `temperatura_ceu_K` opcional no contrato, preservando o padrao anterior
+  se ausente. Detalhes e diagnostico em `sessoes/log_sessao_2026-11-27_1105.md`.
+  O autor pediu que uma eventual rodada com passo pequeno grave apenas 50
+  tempos de campos. `deltaT=0,1 s` implica 144.000 passos e escrita a cada
+  2.880 passos (288 s); e candidato nao validado, nao garantia de
+  convergencia. Estimativa linear pelo D87: cerca de 46--51 h em 8 ranks,
+  sem fila, reconstrucao e videos. Para rodada longa ver D91; a retomada
+  paralela segura permanece indisponivel.
+- **D89, smoke do amanhecer com vento reduzido:** a pedido do autor, o caso
+  `workspace/D89_smoke_dt05_vento025/` usou 0,25 m/s a 10 m, 20 C iniciais
+  e `deltaT=0,5 s`, com alvo de 10 s e escrita CFD a cada 1 s. O job MPI
+  7729821 falhou durante o passo de 4 s; havia sete trocas concluidas ate
+  3,5 s e tempos CFD em `processor*/` ate 3 s. `Co` maximo antes da falha
+  chegou a 3,0996; houve limitacoes de k e epsilon. O job de reconstrucao
+  dependente foi cancelado. Nao ha demonstracao de estabilidade nem de
+  convergencia temporal. O preparador e o log constam de
+  `sessoes/log_sessao_2026-11-27_1120.md`.
+- **D90, smoke com `maxCo=0,95`:** novo modo experimental MPI publica, antes
+  de cada troca, indice, tempo e `deltaT` reais do CFD; o callback verifica
+  sequencia e soma do passo e usa o `deltaT` efetivo no modelo termico. Nao
+  altera os arquivos que integram a identidade dos checkpoints seriais e
+  nao oferece checkpoint ou retomada paralela. Com vento de 0,25 m/s e
+  limite de passo 0,5 s, job 7729852 falhou no passo seguinte a 3,5 s;
+  `Co` chegou a 3,0996. Repeticao com passo inicial 0,1 s e limite 0,2 s
+  concluiu 10 s em 51 trocas, `Co` maximo 0,48684; jobs 7729872/7729873
+  concluiram simulacao e reconstrucao. Houve um `bounding k` e oito
+  `bounding epsilon`. Continua sendo smoke, nao validacao de convergencia
+  ou estabilidade de quatro horas. Detalhes no log D90.
+- **D91, amanhecer 05h--09h interrompido:** a pedido do autor, caso
+  `workspace/D91_amanhecer_05h_09h_tentativa2/`, simulacao 7729979 na
+  particao `cpu` falhou em 737,19241 s; reconstrucao 7729980 permanece
+  pendente com dependencia impossivel. O erro registrado e ausencia do
+  `comms/OpenFOAM.lock`: foi reproduzida uma corrida entre verificar e abrir
+  esse arquivo, compativel com o erro, mas sem traceback nao se prova que
+  foi a origem exata. O callback adaptativo agora abre diretamente e trata
+  apenas ausencia esperada; o callback serial antigo nao foi alterado para
+  preservar hashes dos checkpoints. Os oito ranks tem campos em 288 e 576 s,
+  alem do tempo inicial. Limite de 72 h,
+  oito ranks CFD mais callback; vento sul 0,25 m/s a 10 m, temperaturas
+  iniciais 20 C, `maxCo=0,95`, `deltaT` inicial 0,1 s e limite 0,2 s.
+  `adjustableRunTime` grava 50 tempos de campos a cada 288 s, alem do tempo
+  inicial. A primeira tentativa 7729935 falhou antes do solver por afinidade
+  MPI; sua reconstrucao 7729936 foi cancelada. O supervisor usa
+  `--bind-to none`; smoke 7729960 concluiu 2 s e 11 trocas na fila `cpu`,
+  sem vinculacao exclusiva dos ranks. A rodada longa nao foi concluida e nao
+  ha retomada paralela segura.
+  Limitacoes e comandos em `sessoes/log_sessao_2026-11-27_1132.md`.
+- **D91, diagnostico fisico e alternativa experimental:** em 576 s, a
+  velocidade interna mediana era 3,09 m/s e maxima 24,63 m/s, incompataveis
+  com tratar a rodada como piloto de vento fraco. No comparativo de 30 s,
+  mudar a pressao de saida reduziu a velocidade maxima de 23,56 a 0,97 m/s;
+  com pressao inicial e de saida hidrostaticas, caiu para 0,314 m/s.
+  `execucao/prepara_smoke_adaptativo.py --hidrostatico` prepara essa variante
+  opcional para ar isotermico inicial a 20 C; usa `exprFixedValue`, que existe
+  no v2606 mas e descontinuado. O teste de 900 s 7731769 e sua reconstrucao
+  7731770 terminaram; velocidade maxima 0,325 m/s e Courant maximo 0,122.
+  Isso nao valida a fisica nem a estabilidade de quatro horas. A rodada
+  `workspace/D91_amanhecer_05h_09h_hidrostatica/` foi submetida como 7732180,
+  com reconstrucao 7732181 e pos-processamento 7732182 em cadeia `afterok`.
+  Na submissao a simulacao aguardava prioridade. O pos gera dois MP4 e grafico
+  interno em `resultados_termicos/`, com 50 quadros e escala fixa; nao roda
+  se a simulacao ou a reconstrucao falhar. Os PNGs provisórios de 05h05 ficam em
+  `workspace/D91_validacao_hidrostatica_900s/figuras_300/`: temperaturas das
+  superficies, fluxo solar direto absorvido e historico das temperaturas
+  internas. `geometria/gera_vistas_termicas_paralelas.py CASO TEMPO DESTINO`
+  le os campos de todos os ranks e as trocas Python sem reconstruir o caso.
+  O solar nao inclui a componente difusa e, antes do nascer do sol, e
+  praticamente nulo; os graficos nao validam a fisica. O comando de videos
+  e suas dependencias estao no `README.md`. Detalhes e limitacoes no log D91.
+- **D75 implementada:** por pedido do autor, a casa D nao tem telhado. Possui
+  laje horizontal de 108 m2 em z = 3,0 m diretamente exposta, sem telha,
+  camara de ar ou forro. O patch e `casa_D_laje_cobertura`. A malha oficial E4
+  de 1 m foi regenerada com 98.125 celulas; area da laje na malha = 108,0 m2
+  em 108 faces. Um teste de uma iteracao do `buoyantSimpleFoam` v2606 e o
+  contrato Python passaram. Propriedades da laje permanecem hipoteses sem
+  fonte; o teste nao e resultado fisico.
+- **Independencia de malha, etapas 1--5 executadas em 2026-11-25:** variante de
+  0,5 m gerada e verificada em E0a (792.211 celulas) e E4 (776.947), contra
+  99.925/98.065 em 1 m. Quatro casos `kEpsilon` controlados ate 4000 iteracoes
+  terminaram sem `bounding`. A malha fina custa 24m01s no E0a e 28m41s no E4,
+  cerca de 8 vezes o solver de 1 m. Corrige o erro de area da rua de +13,68 %
+  para +0,01 % e da calcada de -19,85 % para +0,139 %; tambem elimina a
+  oscilacao localizada de `U` do E4 na janela final (maximo 0,00364 m/s, zero
+  celulas acima de 0,01 m/s). **A independencia nao foi demonstrada:** no E4
+  anterior a D75,
+  L2 entre resolucoes de 9,97 % em z=1,5 m e 7,11 % em z=4,5 m, sondas mudam
+  ate 14,44 % em `U` e 32,65 % em `k`, area de recirculacao ate 20 % e pressao
+  media nas paredes ate 9,66 %. Duas resolucoes nao calculam ordem/GCI. A
+  D68 adotou 0,5 m provisoriamente e deixou a terceira malha de 0,25 m para o
+  fechamento final; nenhuma malha de 0,25 m foi criada. Dados em
+  `workspace/teste_independencia_malha/resultado_independencia_malha.json` e
+  controle em `sessoes/log_sessao_2026-11-25_0734.md`.
+  Como D75 mudou a cobertura da casa D, a comparacao E4 de 1,0/0,5 m e as
+  rodadas E4 anteriores sao historicas e devem ser repetidas para a geometria
+  atual. E0a nao foi afetado.
+- **Vistas padrao (D67):** E0a e E4 na malha de 0,5 m tem PNG completo de `|U|` em
+  z = 4,5 m e PNGs LIC ampliados sobre casas/esteiras em z = 1,5 e 4,5 m, todos
+  1200 x 1600 e no estado final de 4000 iteracoes. A inspecao do E4 mostra os
+  pares de recirculacao atras das duas fileiras em 1,5 m e o par a jusante do
+  sobrado C em 4,5 m. LIC e direcao do campo estacionario no plano, nao
+  trajetoria nem LES. Artefatos em
+  `workspace/teste_independencia_malha/<caso>/view/`; controle, MD5 e ressalva
+  do rotulo `t=4000 s` em `sessoes/log_sessao_2026-11-25_0758.md`. O autor
+  promoveu esse conjunto de quatro imagens a padrao para futuras rodadas
+  estacionarias; `view_padrao_rodada.slurm` implementa D67.
+- Documentos (`PLANO.md`, `DECISOES.md`, `FONTES_A_BUSCAR.md`, este arquivo,
+  `README.md`, `CLAUDE.md`, `AGENTS.md`), um script de verificacao
+  (`verificacao/ambiente/`), a geometria da Fase 1 (E0a, E0b, E1 a E4) e a
+  **malha grosseira da Fase 2 dos 6 cenarios** (D49 a D55).
+- **Fase 7 (D64-D65):** quatro sensibilidades E4 executadas/reconstruidas,
+  `y+` calculado nas duas variantes de rugosidade e uma imagem final gerada por
+  caso. Nas sondas, rugosidade baixa muda pouco, rugosidade alta tem efeito
+  localizado e laterais `slip` quase nao diferem de `symmetry`. O SST continua
+  inconclusivo apos um baseline ate 4000 iteracoes e o Teste 1 (perfil vertical
+  inicial de `omega`) ate 2000 e 4000 e o Teste 2 (relaxacao de `omega` de 0,7
+  para 0,3) ate 4000. O Teste 1 eliminou `bounding omega`, mas nao estabilizou
+  as sondas: na ultima janela de 500 iteracoes a deriva maxima foi `U` 11,52 %,
+  `k` 58,18 % e `omega` 11,42 %. O Teste 2, isolado contra o baseline e com os
+  demais MD5 identicos, tambem nao estabilizou: `U` 20,53 %, `k` 55,49 % e
+  `omega` 6,38 % na mesma janela; houve tres eventos iniciais de `bounding
+  omega` e o solver nao declarou convergencia. A reducao de relaxacao, portanto,
+  nao resolve a deriva. **D66:** o autor excluiu SST da campanha como
+  inconclusivo e fechou operacionalmente com `kEpsilon`. As quatro PNGs de diagnostico mostram S0,
+  S2, S4 e S5; novas views recebem os mesmos marcadores sem alterar os videos.
+  O `kEpsilon` foi repetido no mesmo protocolo E4 de 4000 iteracoes: sem
+  `bounding`, deriva maxima nas sondas de 0,0206 % em `U`, 0,00848 % em `k` e
+  0,0131 % em `epsilon`. Entre 3500 e 4000, a diferenca L2 nao ponderada dos
+  campos internos foi 0,0488 % em `U`, 0,0399 % em `k`, 0,0733 % em `epsilon`
+  e 0,0184 % em `p`, muito menor que no SST. Nao e perfeitamente estacionario:
+  44 de 98.065 celulas mudaram mais de 0,01 m/s em `U`, concentradas perto do
+  solo entre y = -18,5 e -14,5 m; o maximo localizado foi 0,218 m/s. O solver
+  nao declarou convergencia porque nao ha `residualControl`; D66 aceita essa
+  oscilacao como limitacao documentada, nao convergencia perfeita. Nao e
+  validacao fisica.
+  Fases 3 e 4 por hipotese (D56, D57); **Fase 5 (contorno) implementada (D58)**;
+  **Fase 6 (inicial) fechada (D59-D61)**: a preparacao aplica perfil
+  logaritmico a `U`, `k` e `epsilon` em todas as celulas. `setExprFields` foi
+  testado nos seis cenarios; a comparacao A/B passou D60 em E0a e E4 e foi
+  aceita pelo autor. Isto nao valida fisicamente o modelo.
+- **Diagnostico transiente SST:** piloto E4 de 0,5 s e caso E4 de 10 s executados
+  com `pimpleFoam` do v2606; o caso E4 de 60 s tambem foi executado. No caso de
+  10 s, `U`, `k`, `p` e `omega` foram gravados a cada 0,25 s; no de 60 s, a cada
+  1 s. Ambos gravam as sondas a cada passo e tem view marcada, video e graficos.
+  O `maxCo` observado foi 0,448 no caso de 10 s e 0,523 no de 60 s (configurado
+  em 0,5; 149 passos do caso longo ultrapassaram ligeiramente o alvo). No caso
+  de 60 s ha cinco eventos iniciais de `bounding omega` e valores extremos de
+  `U` no patch superior dos campos paralelos, ausentes do campo reconstruido.
+  Um teste isolado com `nut` zeroGradient no topo removeu o extremo de `U`,
+  mas nao validou a condicao fisica nem resolveu os demais limites do SST; ver
+  detalhes em `sessoes/log_sessao_2026-11-24_1645.md`. No E0a, as variantes
+  `fixedShearStress` + `nut zeroGradient` e `slip` no topo passaram o D32 de
+  velocidade, mas nao validam o SST; a comparacao e as ressalvas de
+  interpolacao estao em `sessoes/log_sessao_2026-11-24_1721.md`.
+- **Diagnostico transiente kEpsilon:** o E4 foi repetido com `pimpleFoam` nas
+  mesmas condicoes do SST longo: 60 s, escrita a cada 1 s, sondas a cada passo,
+  `maxCo 0.5`, `maxDeltaT 0.1 s` e 8 processos. Jobs 7710729/7710730
+  concluiram com codigo 0; houve 659 passos, pico de Courant 0,5217, nenhum
+  `bounding` e maximo de `|U|` de 3,7988 m/s, sem a anomalia extrema do topo.
+  O comportamento foi melhor que o SST para `k`, dissipacao e pressao, mas 60 s
+  ainda nao deram estacionariedade estatistica: entre 20--40 e 40--60 s, a
+  maior mudanca da media de `|U|` foi 31,03 %, com CV de 23,98 % na ultima
+  janela. O campo em 60 s tambem nao coincide com o estacionario de 4000
+  iteracoes. Controle experimental e tabelas em
+  `sessoes/log_sessao_2026-11-24_1804.md`. Nao e validacao fisica.
+  Por solicitacao do autor, uma nova rodada desde o mesmo estado inicial foi
+  executada ate 300 s, com campos a cada 5 s. Jobs 7710859/7710860 concluiram
+  com codigo 0: 3.059 passos, 60 tempos reconstruidos, nenhum `bounding`, pico
+  de Courant 0,5097 e `|U|` maximo de 3,8015 m/s. Entre 200--250 e 250--300 s,
+  a maior mudanca de media foi 1,7975 % em `|U|`, 0,6382 % em `k` e 0,7421 %
+  em `epsilon`; o maior CV na ultima janela foi 0,5267 %. Em t = 300 s, a
+  diferenca L2 contra o estacionario de 4000 iteracoes caiu para 0,3403 % em
+  `U`, 1,3482 % em `k`, 2,6841 % em `epsilon` e 2,7114 % em `p`. Sao
+  indicadores exploratorios compativeis com acomodacao, nao criterio de
+  convergencia aprovado. Videos em z = 1,5 e 4,5 m foram gerados pelos jobs
+  7710881/7710882. Detalhes em `sessoes/log_sessao_2026-11-24_1831.md`.
+  Um video adicional em z = 1,5 m usa `slice_lic` com `U` e zoom 2,3 sobre as
+  casas e esteiras. O job 7711215 concluiu com codigo 0; a inspecao mostra
+  celulas de recirculacao fechadas a jusante das quatro casas e no corredor
+  entre as fileiras. LIC evidencia a direcao do campo URANS, mas nao e
+  trajetoria de particula nem LES. Configuracao em
+  `execucao/setup_video_U_z1p5_lic_esteiras.py`; detalhes em
+  `sessoes/log_sessao_2026-11-24_1941.md`.
+  O mesmo controle foi reproduzido em z = 4,5 m: job 7712801, codigo 0. Nesse
+  plano, acima das cumeeiras das tres casas terreas e atravessando o sobrado,
+  a inspecao em t = 120 s mostra duas recirculacoes contrarrotativas a jusante
+  do sobrado. Configuracao em `execucao/setup_video_U_z4p5_lic_esteiras.py`;
+  detalhes em `sessoes/log_sessao_2026-11-25_0610.md`.
+
+## Fisica do vento (Fase 3, D56)
+
+- Valores em `fisica/parametros_fisicos.json`, cada um com `decisao`, `estado` e
+  `fonte`. **Hipotese do autor, sem fonte, para nao parar:** vento do sul (180
+  graus, +y), `Uref` 3 m/s a `Zref` 10 m, `d` 0, `rho` 1,2 kg/m3. Do tutorial
+  `atmDownstreamDevelopment`: `kappa` 0,40, `Cmu` 0,09, `nu` 1,5e-5. `z0` 0,01 m
+  provisorio (D31). Nao citar nenhum como dado da A652 em relatorio.
+- `python3 fisica/perfil_vento.py` grava `fisica/perfil_referencia.json` (`u*`
+  0,1737 m/s, `k` 0,1006 m2/s2, `tau/rho` do topo 0,03017 m2/s2, `flowDir` (0 1 0),
+  U e `epsilon` por altura). A formula de `u*` foi conferida contra o `tau` do
+  tutorial; as de U, `k` e `epsilon` **nao** foram conferidas contra o artigo.
+- Aberto: outras direcoes da
+  campanha (Fase 8), serie e altura do anemometro da A652.
+
+## Modelo do vento (Fase 4, D57)
+
+- Fonte unica em `modelo/`. Fluxo: `gera_geometria.py` -> `python3
+  modelo/aplica_modelo.py` (**depois**: o gerador reescreve os dicionarios minimos) ->
+  `gera_malha.py`. `aplica_modelo.py --conferir` nao escreve e sai 1 se defasou.
+  Ele gera `constant/{transportProperties,turbulenceProperties}` de
+  `fisica/parametros_fisicos.json` (`sigmaEps` = 1,1111 calculado, nao digitado) e
+  copia `modelo/system/*`. Sao arquivos derivados, mas **nao** estao no `.gitignore`
+  (conferido com `git check-ignore`): versionar junto com a fonte.
+- `simpleFoam` estacionario SIMPLEC, `kEpsilon`, 2000 iteracoes, tudo do tutorial
+  `atmDownstreamDevelopment` exceto 3 mudancas minhas nos esquemas
+  (`linearUpwind grad(U)` em U, `cellLimited` no gradiente de U, `corrected` com 1
+  correcao nao ortogonal). Sem `residualControl` de proposito: residuos estacionam num
+  piso. Convergencia = deriva das sondas: `python3 modelo/le_sondas.py <caso>`.
+- Teste de fumaca no E0a e no E4 (workspace/smoke_modelo, ignorado, contorno
+  **descartavel**): roda, sem `bounding`; E4 614 s; no E0a o perfil se mantem a 0,5 %
+  entre montante (y = -40 m) e centro. Nao e a Fase 5.
+- **Contornos (D58)**: fonte unica `contorno/gera_contorno.py` (`--conferir` sai 1 se
+  defasou) le `fisica/*.json` e escreve `familias/quarteirao/cenarios/<E>/0.orig/{U,p,k,
+  epsilon,nut,include/ABLConditions}` (versionados; `0/` nao existe, e criado na rodada).
+  `oeste` e `leste` viram `type symmetry` no `Allmesh` (`changeDictionary -constant`,
+  `system/changeDictionaryDict` gerado por `gera_malha.py`); a malha dos 6 foi refeita
+  (mesmas contagens de celulas). Solo: `atmNutkWallFunction` z0 0,01 m; rua, calcada,
+  garagens, paredes e telhados **lisos** (`nutkWallFunction`), hipotese do autor,
+  sensibilidade na Fase 7. Ordem: `gera_geometria.py`, `aplica_modelo.py`,
+  `gera_malha.py` (+ `submete_malha.sh`), `gera_contorno.py`.
+- Verificado (`workspace/teste_fase5/`, ignorado, 300 it nos 6): sem `bounding`;
+  D32 com contorno oficial 1,0017 (10,5 m) e 1,0042 (1,5 m), aceito. y+ no solo e
+  nas superficies lisas de 1.600 a 61.000 (media 3.200 a 9.700): muito acima de 30 a
+  300; entra na sensibilidade da Fase 7. Resultados de vento desses testes **nao**
+  sao resultado. Caixa de nivel 1 chega a entrada (perfil em celulas de 4 m).
+- D66 fecha a escolha operacional do modelo, mas nao cria um criterio universal
+  de convergencia; `endTime` para outras direcoes continua aberto. As quatro
+  variantes da D64 foram preparadas em
+  `workspace/teste_fase7/` por `execucao/preparar_fase7.py`: SST inclui `omega`,
+  equacao e solver; as variantes de rugosidade alteram so `rua_asfalto`; a
+  variante `slip` troca o tipo do patch e os contornos dos campos. D60 vale
+  para a comparacao de inicializacoes da Fase 6; nao e automaticamente criterio
+  de convergencia da Fase 7. As quatro simulacoes, reconstrucoes e os dois jobs
+  de `y+` terminaram com codigo 0. A comparacao indica efeito pequeno de
+  rugosidade baixa, efeito local de rugosidade alta e diferenca desprezivel de
+  `slip`; SST nao estabilizou e precisa de decisao sobre repeticao/exclusao. O
+  Teste 2 com relaxacao de `omega` 0,3 tambem nao estabilizou em 4000 iteracoes;
+  detalhes em `sessoes/log_sessao_2026-11-24_1743.md`. A repeticao controlada
+  do `kEpsilon` em 4000 iteracoes ficou estavel nas sondas e globalmente muito
+  mais estavel que o SST, mas conservou oscilacao localizada em 44 celulas;
+  detalhes em `sessoes/log_sessao_2026-11-24_1755.md`. A comparacao de malha
+  posterior incluiu media e integral escalar de `p` nas paredes A--D; isto nao
+  e forca vetorial. Em 0,5 m, a oscilacao de `U` desapareceu pelos limites
+  medidos, mas a independencia de malha nao fechou.
+
+## Campo inicial do vento (Fase 6, D59)
+
+- `fisica/gera_campo_inicial.py` gera `system/setExprFieldsDict` para `U(z)`,
+  `k` e `epsilon(z)` a partir de `fisica/parametros_fisicos.json` e
+  `fisica/perfil_referencia.json`; aborta com instrucao de regeneracao se este
+  estiver defasado. Mantem `p` e `nut` nos valores-base de `0.orig`.
+- `execucao/preparar_rodada.sh` copia `0.orig` para `0/`, executa
+  `setExprFields` com `keepPatches true` e so depois cria o
+  `decomposeParDict`. `CONDICOES` explicito pula a aplicacao do perfil.
+- Verificado: `setExprFields` escreveu os campos nos seis cenarios. Duas
+  iteracoes seriais de `simpleFoam` terminaram sem `bounding` no E0a e no E4.
+  Isso e teste de leitura/inicializacao, nao evidencia de equivalencia
+  estacionaria.
+- Comparacao A/B E0a (2000 iteracoes, 8 tarefas, escrita a cada 500; sem video):
+  ambas passaram D60. `p` final 8,990e-8 (uniforme) e 1,067e-7 (perfil);
+  deriva maxima nas seis sondas `|U|` na janela final: 0,000000%; diferenca
+  maxima entre iniciais nas sondas finais: 0,00000461%. Jobs 7709253/7709254
+  (uniforme) e 7709255/7709256 (perfil), todos concluidos com exit code 0.
+- Comparacao A/B E4, mesma configuracao: ambas passaram D60. `p` final
+  5,073e-6 (uniforme) e 5,483e-6 (perfil); deriva maxima em 500 iteracoes
+  0,023418% e 0,022891%. Diferenca relativa maxima nas sondas finais 0,100646%
+  (`rua_centro_1p5`); diferenca relativa L2 entre campos reconstruidos:
+  U 0,0347%, p 0,0199%, k 0,1243%, epsilon 0,4650%. Jobs 7709257/7709258
+  (uniforme) e 7709259/7709260 (perfil), todos concluidos com exit code 0.
+- D61: o autor aceitou as diferencas A/B medidas como suficientemente pequenas
+  para a Fase 6. Nao declarar identidade exata nem validade fisica; D61 vale
+  para as inicializacoes testadas nos casos E0a e E4.
+
+## Execucao: fila, reconstrucao e views (`execucao/`)
+
+Cadeia testada de ponta a ponta no E4 (teste de pipeline, **nao e resultado**: contornos
+de hipotese da Fase 4, 2000 iteracoes). **Nenhum job usa `--exclusive`**; reservam so os
+nucleos pedidos (8 + 1 + 4, todos no mesmo no `cpu_short`).
+
+```bash
+execucao/preparar_rodada.sh E4 workspace/teste_pipeline/E4_teste 2000 100 8   # cenario destino endTime writeInterval ntasks
+execucao/submete_rodada.sh [-n] [--sem-video] [--video] [--yplus] <rodada>
+execucao/submete_rodada.sh --so-view <rodada reconstruida>
+execucao/submete_rodada.sh --so-video <rodada reconstruida>
+```
+
+- `preparar_rodada.sh`: copia `system/` e `constant/` do cenario, o `0.orig` do cenario
+  como `0/` (Fase 5; `CONDICOES=<dir com 0/>` o substitui, so para teste) e cria o
+  `decomposeParDict` (scotch).
+- `submete_rodada.sh`: `rodar_rodada.slurm` (decomposePar, `mpirun
+  simpleFoam -parallel`; o `changeDictionary` agora e do `Allmesh`) ->
+  `reconstruir_rodada.slurm` (`reconstructPar -newTimes`, sem `-rm`, `touch
+  case.foam`) -> `view_padrao_rodada.slurm`, cada um com `afterok`. O job de
+  view renderiza so o ultimo tempo e grava quatro PNGs: vistas completas de
+  `|U|` em z = 1,5 e 4,5 m e vistas LIC ampliadas nas casas/esteiras nessas
+  alturas. Video MP4 e opt-in com `--video`; `--so-view` gera as quatro imagens
+  de uma rodada que ja terminou. `VIDEO_CONFIG` customiza apenas `--so-video`.
+- `yplus_rodada.slurm`: `sbatch -D <abs> -J yplus_<E> -o <abs>/log.slurm_yplus.%j.out
+  execucao/yplus_rodada.slurm`; `-D` e `-o` em caminho **absoluto** (relativo falha em
+  0 s sem mensagem). Escreve `log.yPlus` e `<tempo>/yPlus`.
+- NFS: logs recem-escritos por job as vezes demoram a aparecer no login (arquivo
+  "inexistente" que existe segundos depois); reler antes de concluir falha.
+- `setup_video_U_z1p5.py`: |U| no plano z = 1,5 m, vista de cima (`posZ`, `posY`
+  para cima), escala manual 0 a 4 m/s (**hipotese**, nao medida). A view final
+  usa 1200 x 1600 para evitar corte dos rotulos; o caso e a saida vem do ambiente.
+- O antigo `view_rodada.slurm`, mantido para uso manual/legado, chama
+  `marcar_sondas_view.sh` apos renderizar a PNG unica:
+  marca S0 `(0.5,-40,1.5)`, S2 `(0.5,0.5,1.5)`, S4 `(-6.5,0.5,1.5)` e
+  S5 `(5.5,0.5,1.5)`. S1 e S3, em z = 10,5 m, nao aparecem no corte de
+  z = 1,5 m. A sobreposicao e so na PNG; o setup compartilhado com os videos
+  permanece inalterado. A projecao exige tela 1200 x 1600 e o dominio medido
+  x = [-52,52], y = [-76,156].
+- **Teste transiente E4/SST ou kEpsilon:** `execucao/preparar_transiente_sst.py
+  <destino-em-workspace> [--modelo kOmegaSST|kEpsilon] [--fim segundos]
+  [--intervalo-escrita segundos]` copia os campos iniciais, a malha e o modelo
+  estacionario correspondente de `workspace/teste_fase7_sst_diagnostico/`.
+  Os padroes preservam o piloto (0,5 s, escrita 0,1 s). Os casos usam
+  `pimpleFoam`, Euler, `PIMPLE`, `adjustTimeStep yes`, `maxCo 0.5`,
+  `maxDeltaT 0.1 s` e sondas de `U`, `k`, `p` e da variavel dissipativa
+  (`omega` ou `epsilon`) a cada passo.
+  Submeter por `bash execucao/submete_transiente.sh <caso>`; simulacao e
+  reconstrucao sao enfileiradas com `afterok`.
+  - Caso kEpsilon de 60 s:
+    `workspace/teste_transiente_kepsilon/E4_pimpleFoam_60s_write1s`, jobs
+    7710729/7710730, ambos codigo 0; 659 passos, 60 tempos reconstruidos,
+    maxCo 0,5217 e nenhum `bounding`. O maximo de `|U|` foi 3,7988 m/s. Entre
+    20--40 e 40--60 s, a maior mudanca de media foi 31,03 % em `|U|`, 13,63 %
+    em `k` e 17,46 % em `epsilon`; portanto 60 s nao bastaram para
+    estacionariedade estatistica. Graficos e view marcada foram gerados; o job
+    de view 7710754 falhou apenas na etapa de marcacao por falta de ImageMagick
+    no no, corrigida manualmente no login. Detalhes no log de sessao 1804.
+  - Caso kEpsilon de 300 s:
+    `workspace/teste_transiente_kepsilon/E4_pimpleFoam_300s_write5s`, desde o
+    mesmo estado inicial, com escrita a cada 5 s. Jobs 7710859/7710860, ambos
+    codigo 0; 3.059 passos, 60 tempos reconstruidos, maxCo 0,5097 e nenhum
+    `bounding`. Nas janelas 200--250/250--300 s, a mudanca maxima da media de
+    `|U|` foi 1,7975 % e o CV maximo foi 0,5267 %. Jobs de video 7710881/7710882
+    concluiram com codigo 0 e geraram os cortes z = 1,5 e 4,5 m. Detalhes no
+    log de sessao 1831.
+    O video LIC ampliado sobre casas e esteiras foi gerado depois, sem alterar
+    os campos, pelo job 7711215. E H.264, 720 x 1600, 24 fps, 240 quadros e
+    10 s; a textura usa `U` no corte z = 1,5 m. Ver log de sessao 1941.
+    O equivalente em z = 4,5 m foi gerado pelo job 7712801, tambem codigo 0,
+    com os mesmos formato, resolucao, quadros e duracao. Ver log de sessao 0610.
+  - Piloto: `workspace/teste_transiente_sst/E4_pimpleFoam_0p5s`, jobs
+    7709443/7709444, ambos codigo 0; 41 passos, `maxCo = 0.365`.
+  - Caso solicitado: `workspace/teste_transiente_sst/E4_pimpleFoam_10s_write0p25`,
+    fim 10 s e campos a cada 0,25 s. Jobs 7709467/7709468, ambos codigo 0;
+    191 passos, `maxDeltaT` observado 0,0625 s, `maxCo = 0.4483`; 28 s de
+    simulacao e 40 s de reconstrucao. `U`, `k`, `p` e `omega` existem nos 40
+    tempos reconstruidos de 0,25 a 10 s; cada arquivo de sondas tem 191
+    amostras.
+  - Caso de 60 s: `workspace/teste_transiente_sst/E4_pimpleFoam_60s_write1s`,
+    campos a cada 1 s. Jobs 7709490/7709491, ambos codigo 0; 671 passos,
+    `maxDeltaT` observado 0,1 s e maximo de Courant 0,5233. O alvo configurado
+    foi 0,5; 149 passos ficaram acima dele, com pico de 0,5233. Simulacao levou
+    70 s e reconstrucao 57 s. `U`, `k`, `p` e `omega` existem nos 60 tempos
+    reconstruidos de 1 a 60 s; cada arquivo de sondas tem 671 amostras.
+    Houve cinco `bounding omega` entre 0,241564 e 1 s e nenhum `bounding k`
+    no log. `fieldMinMax` registra velocidade de ate 592,66 m/s em t = 57 s
+    no patch `topo` paralelo; em t = 60 s, o maximo nesse patch e 515,26 m/s,
+    enquanto o campo `U` reconstruido tem maximo de 3,80 m/s no topo e no
+    interior. O construtor de `fixedShearStress` do v2606 ignora o `value` do
+    arquivo e extrapola o campo interno ao ler; `reconstructPar` le os campos
+    paralelos assim e escreve esses valores extrapolados no topo. Em 60 s, as
+    377 faces reconstruidas conferem exatamente com as celulas internas
+    adjacentes, nao com os valores paralelos gravados. Nao tratar o fim com
+    codigo 0 como validacao do caso nem usar o topo reconstruido como se fosse
+    o valor gravado pelo solver.
+  - Diagnostico do topo:
+    `workspace/teste_transiente_sst/E4_pimpleFoam_60s_topo_nut_zeroGradient`
+    difere do caso original apenas em `0/nut`, onde `topo` usa `zeroGradient`
+    em vez de `calculated`. Jobs 7710464/7710465 concluiram com codigo 0.
+    O maximo `fieldMinMax` de |U| nos tempos gravados caiu de 592,66 para
+    3,9764 m/s; o teste nao altera a condicao `fixedShearStress` de `U`.
+    Nas quatro sondas z = 1,5 m, a maior diferenca absoluta de |U| nos 671
+    tempos foi 0,0001315 m/s; em t = 60 s, a diferenca L2 relativa dos
+    campos internos foi 0,016 % em `U` e 3,84 % em `nut`. O teste ainda teve
+    cinco eventos iniciais de `bounding omega` e maxCo 0,5233. A escolha de
+    `zeroGradient` e diagnostica, nao foi validada como contorno fisico.
+  - E0a transiente SST (60 s): `execucao/preparar_e0a_topo_sst.py <destino>
+    [--topo fixedShearStress|slip]` parte do `0/` do E0a/perfil da Fase 6 e
+    prepara sondas de perfis em tres posicoes e sete alturas; topo `nut` e
+    `zeroGradient` em ambos. Os casos em `workspace/teste_topo_sst/` diferem
+    apenas no tipo de `U` do topo. Jobs simulacao/reconstrucao 7710639/7710640
+    (tensao fixa) e 7710642/7710643 (slip), todos codigo 0. Nos dois casos
+    ha 60 tempos reconstruidos, quatro `bounding omega` no arranque, nenhum
+    `bounding k` e maxCo 0,345, abaixo de 0,5. Razoes D32 centro/montante em
+    t = 60 s: respectivamente 1,0068/1,0102 em 1,5 m e 1,0020/1,0039 em
+    10,5 m; ambas passam a faixa de 0,95 a 1,05, apenas para `U` e as duas
+    posicoes. `omega` medio a 1,5 m cai 25,8 % de montante para centro no
+    caso de tensao fixa, sem criterio de aceitacao definido. Na amostra a
+    y = 80 m e z = 1,5 m, `cellPoint` difere fortemente de `cell` ja no
+    instante inicial; a primeira celula e mais grossa que no centro e a
+    comparacao a essa altura nao e confiavel. Detalhes e limitacoes no log.
+    `execucao/analisar_perfis_topo_sst.py --saida <pasta> <caso> [<caso>...]`
+    grava CSV e figura em `workspace/teste_topo_sst/analise/`, com media
+    ponderada no tempo de 40 a 60 s. Cada caso tem graficos de sondas e view
+    marcada; a view da tensao fixa precisou de marcacao manual por ausencia de
+    ImageMagick no no de renderizacao, apesar da renderizacao ter terminado.
+    Sao testes de sensibilidade, nao validacao fisica ou independencia de malha.
+  - View `view/view_U_z1p5_final.png` (job 7709469, codigo 0) na mesma camera
+    do video, com marcadores S0, S2, S4 e S5. Video (job 7709470, codigo 0):
+    `video/E4_pimpleFoam_10s_write0p25_U_slice_axisZ_abs1p5_posZ_u_z1p5_transiente.mp4`,
+    H.264, 720 x 1600, 10 s, 240 quadros.
+  - No caso de 60 s, view job 7709497 e video job 7709496, ambos codigo 0.
+    O MP4 e `video/E4_pimpleFoam_60s_write1s_U_slice_axisZ_abs1p5_posZ_u_z1p5_transiente_60s.mp4`,
+    H.264, 720 x 1600, 60 s, 1440 quadros. O video foi renderizado com
+    `MAX_DURATION_S=60`, `VIDEO_SUFFIX=U_z1p5_transiente_60s` e a config
+    `execucao/setup_video_U_z1p5_transiente.py`.
+  - `python3 execucao/graficar_sondas_transiente.py <caso>` gera
+    `postProcessing/sondas/graficos/sondas_transiente.{png,pdf}` com |U|, k,
+    p e omega de S0, S2, S4 e S5, e
+    `pressao_sondas_pos_arranque.{png,pdf}` como detalhe de p para `t >= 0,01 s`.
+    O grafico principal conserva a amostra inicial completa: p tem um pico
+    isolado no primeiro passo (t = 0,0001200192 s), por isso o detalhe separa
+    o restante da serie sem ocultar o dado bruto. No caso de 60 s, os mesmos
+    graficos representam as 671 amostras de cada campo.
+  Dez segundos ainda nao bastam para validar a fisica nem concluir sobre
+  desprendimento periodico de vortices; 60 s tambem nao constitui validacao
+  fisica. A interpretacao dos resultados exige considerar a anomalia do topo,
+  o efeito da reconstrucao e a ultrapassagem de Courant.
+- Views D64: jobs 7709311-7709314 concluiram com codigo 0; uma imagem final
+  verificada em cada variante. A simulacao estacionaria e mostrada em
+  `t = 2000`, nao como transiente.
+- Medido: simulacao 8 nucleos 1 min 56 s (614 s em serie), reconstrucao de 21 tempos
+  25 s, video de 20 tempos 18 a 25 s; MP4 720 x 1600, 4 s, 96 quadros.
+- Armadilhas: com `sbatch -D`, `SLURM_SUBMIT_DIR` e o diretorio de **onde se submeteu**,
+  nao o `-D` (usar `$PWD`); o `rodarVideo.slurm` exige o caso dentro de `REPO_ROOT`
+  (padrao br79-13), por isso o submete exporta `REPO_ROOT` = raiz do v2606. O
+  `srun --exclusive` dentro do `rodarVideo.slurm` e de **passo** dentro da alocacao,
+  nao de no.
+- Limites: o MP4 legado em 720 x 1600 pode cortar o rotulo `t = ...`; a imagem
+  final usa largura maior. A vista de solver estacionario mostra o estado final,
+  nao um transiente.
+
+## Malha (Fase 2)
+
+- Fluxo: `python3 geometria/gera_geometria.py` (STL e `blockMeshDict`) ->
+  `python3 malha/gera_malha.py [E...]` (snappyHexMeshDict, topoSetDict,
+  createPatchDict, `Allmesh` em `cenarios/<E>/system/`) ->
+  `malha/submete_malha.sh [-n] [E...]` (SLURM `cpu_short`, 1 tarefa, ~1 min,
+  roda `./Allmesh`) -> `python3 malha/confere_malha.py` (grava `malha.json`) ->
+  `./malha/gera_vistas_malha_paraview.sh [E...]` (3 cortes por cenario em
+  `malha/figuras/`).
+- Parametros em `malha/parametros_malha.json`. Fundo 8 m, nivel 3 (1 m) nas
+  casas, serie, sem camadas de parede, so o ar.
+- Medido (apos D55): E0a e E0b 99.925 celulas; E1 99.541; E2 99.157; E3 98.449; E4 98.065.
+- `checkMesh` com 1 falha, `Concave cells`: so faces **coplanares** de transicao de
+  nivel do refino (benignas). Desde D55 **nao ha celula reentrante** (cos > 0,01)
+  em nenhum cenario, nem celula de nivel 3 marcada; skewness maxima 0,72 e nao
+  ortogonalidade maxima 25,9 (`malha/analisa_concave.py`). Antes de D55 eram 96
+  reentrantes no E4, junto as casas. Aviso novo `*Edges too small`: 2 pontos de
+  0,00014 m na cumeeira (nao e falha). Efeito na solucao nao avaliado.
+- D55: geometria alinhada a grade de 1 m (recuo lateral 1,0 m, laje 0,2 m, beiral
+  3,0 m, cumeeira 4,35 m; sobrado 6,0 / 7,35 m). Sem simetria lateral do lote
+  (1,0 m a oeste, 2,0 m a leste). Valores meus, sem fonte.
+- Refino de aresta (D54): `gera_malha.py --arestas=explicito:3|4 --destino=DIR`
+  gera variantes fora dos cenarios oficiais. Nao e usado: D55 resolveu sem ele.
+  Padrao em `parametros_malha.json` segue `implicito`.
+  Campo longe das casas identico entre cenarios (grade de 0,5 m).
+- Patches: `rua_asfalto`, `calcada`, `garagem_A..D`, `terreno_grama`,
+  `casa_<X>_paredes`, cobertura (`casa_<X>_telhado` em A/B/C e
+  `casa_D_laje_cobertura` em D), `topo`, `sul`, `norte`, `oeste`, `leste`.
+  Na malha original de 1 m, areas de rua, calcada e garagem tinham erro de ate
+  +-25 % (D52). O refino posterior de 0,5 m em E0a/E4 corrigiu rua e calcada;
+  os cenarios E0b--E3 ainda nao foram gerados nessa resolucao.
+- Armadilhas: `source ../ativar_v2606.sh` sem pipe e **antes** do `set -e` (o
+  `source` devolve status nao nulo); `setToFace` nao existe no v2606; o
+  `createPatch constructFrom patches` duplica faces, por isso o fundo do
+  `blockMesh` ja se chama `terreno_grama`; empate rua/calcada exige folga
+  `1e-3`. Nos cortes do ParaView 6, o primeiro `Render` reenquadra a camera:
+  chamar `Render` antes de fixar `CameraParallelScale`. `log.*` dos cenarios e
+  ignorado pelo Git.
+- Nao gerada: a malha de teste de 2 m.
+
+## Geometria (Fase 1)
+
+- `geometria/parametros.json`: parametros e bloco `casas` (lado, lote, pavimentos
+  de A a D), cada valor com id da decisao e fonte.
+- `geometria/gera_geometria.py` (Python 3.6, so stdlib):
+  `python3 geometria/gera_geometria.py` (sem argumento = os 6 cenarios). Gera em
+  `familias/quarteirao/cenarios/<E>/`: `constant/triSurface/<material>.stl`,
+  `system/{blockMeshDict,controlDict,fvSchemes,fvSolution}`, `case.foam` e
+  `geometria.json` (areas relidas dos STL, caixas, MD5, conferencia de area e de
+  volume por casa).
+- Cenarios: E0a, E0b, E1 (+A), E2 (+A,B), E3 (+A,B,C), E4 (+A,B,C,D). Casas
+  A, B, D terreas; C sobrado (D46, D47). Material por casa:
+  `casa_<X>_{paredes,telhado,piso}` e `garagem_<X>`; normais para fora do volume.
+  Medidas e conferencias em `DECISOES.md`, secao "D46 e D47".
+- Eixos (D43): x leste, y norte, z cima; origem no centro do quarteirao, no solo.
+  Dominio x -52..52, y -76..156, z 0..56 m. Quarteirao x -12..12, y -36..36
+  (D42: rua so nesse trecho de 24 m).
+- E0a: `terreno_grama` 24.128 m2. E0b: `rua_asfalto` 168, `calcada` 120,
+  `terreno_grama` 23.840 m2. Em todos os cenarios solo + pisos das casas =
+  dominio (conferido no gerador).
+- Validado no v2606: `blockMesh` e `checkMesh` OK (13x29x7 = 2639 celulas de 8 m,
+  so contexto para visualizar, nao a malha do estudo); `surfaceCheck` das casas A
+  e C (3 STL concatenados) mostra superficie **fechada**, 1 zona de normal
+  consistente. Nos STL do solo, superficie aberta e esperada.
+- STL e `constant/polyMesh` sao regeneraveis e ignorados pelo Git;
+  `geometria.json` e versionado. Abrir no ParaView os STL ou o `case.foam`
+  (este mostra so a caixa do dominio).
+- Vistas isometricas (**ParaView 6, CPU/OSMesa**, D48):
+  `./geometria/gera_vistas_paraview.sh [E0a E0b E1 E2 E3 E4 casa_A casa_B casa_C
+  casa_D]` (sem argumento gera tudo, ~40 s no no de login; le os STL, roda depois de
+  `gera_geometria.py`) gera em `geometria/figuras/` PNG e PDF de `<E>_dominio_iso`,
+  `<E>_quarteirao_iso` e `casa_<X>_iso` (casa isolada com seu lote; solo de E0b +
+  STL da casa). Camera `view_init(24, -58)` equivalente (azimute 122 em B e D),
+  recorte do solo por `Clip` box, legenda e rotulos em texto 2D projetado, eixos
+  pelo `DataAxesGrid`; as areas da legenda saem dos STL. O PDF e o PNG
+  embrulhado (`convert`), nao vetorial. Versao matplotlib (legado, padrao do
+  br79-13 `mobo/geometria/desenhoEntrada/gera_duto_pescoco_ganso_stl.py`):
+  `python3 geometria/gera_vistas.py ...` -> `geometria/figuras_matplotlib/`.
+- Armadilhas do ParaView: o 5.13.3 do modulo (EGL) segfalta no no de login; usar o
+  `paraview6` com `--opengl-window-backend=OSMesa` e `unset DISPLAY` (o
+  `.sh` faz isso). O `pvpython` sobrepoe `sum`/`min`/`max` do `__main__` por
+  versoes de numpy que quebram com escalares: usar `builtins.sum` etc. O
+  desmonte em OSMesa termina em segfault apos gravar tudo, por isso o script
+  sai com `os._exit`. Texto 2D do ParaView nao desenha glifos fora da fonte
+  padrao: usar `FontFamily='File'` com DejaVu (tem o quadrado cheio da legenda).
+  `SaveScreenshot` nao grava PDF; `ExportView` grava, mas pesado.
+- Armadilhas: `surfaceCheck` deixa `.obj` e `.vtp` em `constant/triSurface/`;
+  apagar depois. `checkMesh` exige `fvSchemes` e `fvSolution` (o gerador cria
+  versoes minimas). No matplotlib 3.0 a ordem entre colecoes 3D vem da
+  profundidade minima e ignora `zorder`: o solo usa a subclasse `Fundo`, que
+  devolve profundidade enorme para ser desenhado primeiro.
+- Limite: o STL das casas e so a casca externa (sem janelas, portas, beiral
+  saliente). A D80 define e visualiza uma proposta de janela em copia da malha
+  E4, mas ainda nao modifica esses STL canonicos.
+
+## Modelo termico interno permanente (D69-D70, D73-D76)
+
+- `termica/parametros_zona.json`: hipoteses explicitas de envoltoria, filmes
+  internos, emissividade, infiltracao (1,0 renovacao/h por D76) e janela. Nenhum valor tem fonte
+  verificada; nao usar o resultado atual como previsao.
+- `termica/condicoes_teste_15h.json`: instante critico hipotetico (15 de
+  janeiro, 15h BRT, ceu claro, vento sul 0,5 m/s, ar externo 30 C por D76) e fluxos externos sinteticos.
+  O arquivo e entrada de verificacao; futuramente sera substituido por medias
+  de patch de conveccao, solar e infravermelho do OpenFOAM.
+- `python3 termica/gera_caso_permanente.py`: gera o contrato das casas em
+  `termica/caso_permanente_15h.json`. Recalcula as areas por orientacao e exige
+  que paredes, telhado e piso fechem contra as areas medidas no
+  `geometria.json` do E4. Em C, divide fachadas e janelas entre terreo e
+  superior e cria a laje intermediaria D74. `--conferir` detecta fontes ou
+  derivado defasados.
+- `python3 termica/modelo_zona.py`: resolve por Newton a temperatura do ar e as
+  duas faces de cada componente. A radiacao interna usa um no de temperatura
+  radiante media cuja soma de trocas e exatamente zero. A entrada e a saida
+  sao JSON para permitir iteracao futura com o CFD.
+- `python3 verificacao/termica/testa_modelo_zona.py`: verifica uma solucao
+  analitica de uma superficie, os limites isotermicos de uma e duas zonas, o
+  fechamento geometrico, os balancos por zona, a radiacao e a conservacao da
+  laje intermediaria.
+- `termica/resultado_permanente_15h.json`: resultado numerico da entrada
+  sintetica. Temperaturas altas desse arquivo sao equilibrio permanente sob
+  hipoteses artificiais, nao resultado do `solarLoad` nem do quarteirao. Na
+  verificacao atual, A/B resultam em 50,910657 C, C em 48,338139 C no terreo e
+  53,702367 C no superior, e D em 64,659442 C; 2.007,81 W fluem do superior
+  para o terreo de C pela laje.
+- Limitacao estrutural do contrato sintetico legado: as janelas nao existem
+  nos STL canonicos e usam area parametrica igual a 15% da area de piso.
+  D82 oferece separadamente um contrato para a malha do piloto com patches
+  medidos, ainda sem integracao aos STL canonicos.
+
+## Piloto externo e acoplamento (D71)
+
+- `termica/prepara_caso_externo.py BASE DESTINO`: copia a malha, separa A/B/D
+  em quatro fachadas e C em oito patches de parede (orientacao por pavimento),
+  mantem duas aguas em A/B/C e a laje exposta em D,
+  escreve `buoyantSimpleFoam` com
+  `kEpsilon`, empuxo e `solarLoad wallCoupled`, inicializa o ABL de 0,5 m/s e
+  configura medias de `qr`, `wallHeatFlux` e `T` por patch.
+- `termica/acopla_externo_interno.py CASO`: converte os fluxos externos para o
+  contrato das zonas, resolve A/B/D e os dois pavimentos de C e, com
+  `--atualizar-contorno`,
+  devolve temperaturas aos patches. A relaxacao padrao e 0,20; usar 1,0 fez o
+  piloto oscilar e nao deve ser o padrao.
+- Convencao: conveccao ar->parede = `-(wallHeatFlux + qr)` e solar absorvido =
+  `-qr`. Onda longa externa: troca cinza com ceu no modelo de zona; radiacao
+  interna: no radiante conservativo D70.
+- `verificacao/termica/testa_acoplamento.py` testa sinais, janela virtual,
+  patches por pavimento e solucao interna com medias sinteticas;
+  `testa_modelo_zona.py` inclui o modo de fluxo CFD direto. Ambos passam.
+- Teste integrado: `workspace/teste_termico_externo/E4_1m_15h_integrado01`,
+  98.065 celulas, 24 patches das casas, 280 iteracoes e 14 trocas. O solver
+  executou sem fatal e sem novos `bounding` depois da partida. O acoplamento
+  relaxado estabilizou a oscilacao inicial, mas nao atingiu delta Tar < 0,1 C;
+  os JSON `resultado_acoplado_15h_integrado01_iter*.json` sao somente
+  verificacao de software, nao previsao. Esse teste e anterior a D75 e nao
+  representa a cobertura atual da casa D.
+- Limitacoes: teste em 1 m, malha com 3.556 celulas concavas ja conhecidas,
+  propriedades e ceu sem fonte, janelas sem patch e `solarLoad` ainda sem
+  validacao experimental. A rodada de resultado deve usar 0,5 m (D68) apenas
+  depois de fechar essas pendencias e um criterio de convergencia.
+- **D72 implementada:** o `externalCoupled` nativo do OpenFOAM v2606 troca
+  `T.out`, `qr.out` e `T.in` por face com o modelo de zona em Python, usando o
+  `OpenFOAM.lock`. O retorno e uma condicao mista equivalente a `fixedValue`
+  relaxada em 0,20. Testes de duas trocas em serial e 8 processos passaram na
+  E4 de 1 m atual; a equivalencia contra D71 nos mesmos campos foi exata nas
+  cinco temperaturas de zona. Nao e resultado convergido nem validacao fisica.
+- **D73, zonas internas:** manter uma zona nas casas terreas A, B e D e dividir
+  o sobrado C em terreo e pavimento superior acoplados. Implementada no nucleo
+  permanente e no contrato manual D71.
+- **D74, base provisoria do sobrado:** corte em z = 3,0 m e 302,4 m3 por zona,
+  derivados da geometria; janelas divididas igualmente entre pavimentos e por
+  orientacao conforme a area bruta de fachada; laje conservativa de 0,20 m com
+  k = 1,75 W/(m K); troca de ar pela escada nula no caso-base; paredes
+  classificadas pelo centro da face e telhado atribuido a zona superior. Os
+  tres ultimos tratamentos fisicos sao hipoteses sem fonte e requerem
+  sensibilidade. A configuracao passou testes unitarios, `checkMesh` e uma
+  iteracao `buoyantSimpleFoam` v2606 na malha oficial de 1 m; nao e resultado
+  fisico nem convergido.
+- **D75, cobertura da casa D:** laje de concreto equivalente de 0,20 m
+  diretamente exposta, sem telhado, camara ou forro. A escolha de D entre as
+  terreas foi feita para alterar somente E4. Geometria, malha de 1 m,
+  `solarLoad` e contrato Python foram atualizados; `k = 1,75 W/(m K)`,
+  absortancia 0,60 e emissividade 0,90 sao hipoteses sem fonte.
+- **D78, piloto transiente:** `termica/prepara_caso_externo.py BASE DESTINO
+  --transiente --duracao-s 3600 --delta-t-s 0.1
+  [--intervalo-sol-s 300]` gera o caso; `execucao/roda_transiente_termico.sh
+  CASO DELTA_T_S` supervisiona os dois processos. O tempo de troca e cada
+  `deltaT`; a posicao solar so muda no intervalo configurado. O teste curto
+  usa `deltaT = 0,1 s` e intervalo solar = `0,1 s`, para exercitar ambos a
+  cada passo. A retomada operacional apos SIGTERM foi exercitada na D86,
+  com as restricoes e a divergencia CFD registradas acima.
+- O teste integrado D78 esta em
+  `workspace/teste_transiente_D78_verificacao_final_20261127`; e um teste de
+  software de 0,2 s na malha de 1 m, nao uma rodada de resultado.
+
+## O que o projeto e
+
+Impacto de quatro casas construidas em etapas (E1 a E4, apos E0a terreno com
+vegetacao e E0b com rua e calcadas; D41) sobre
+vento, radiacao, temperatura e **temperatura interna de cada casa**.
+Plano completo, geometria tipica e portoes por fase: [`PLANO.md`](PLANO.md).
+
+## Decisoes vigentes
+
+- Uma familia; so a geometria muda entre cenarios E0a a E4.
+- Duas fases fisicas: A (vento isotermico) e B (termica com radiacao).
+- Temperatura interna por CFD externo mais balanco de uma zona nas casas A, B
+  e D e duas zonas acopladas por pavimento no sobrado C (D73).
+- Ordem de cada ciclo: geometria, malha, parametros fisicos, modelo, contorno,
+  inicial; a decisao de modelagem e antecipada antes de fechar a malha.
+- Ambiente: OpenFOAM v2606, ativado por `../ativar_v2606.sh`.
+- Ferramenta de malha: `snappyHexMesh` sobre STL como ponto de partida; o autor
+  quer explorar tambem SALOME e `blockMesh`. Decisao final na Fase 2.
+- Malha mais grosseira defensavel: celula de 1 m junto as casas, cerca de 98 mil
+  celulas. Estimativa de mao com premissas em `PLANO.md`, secao 7; ainda nao
+  medida.
+- D68 adota 0,5 m provisoriamente e deixa 0,25 m para o fechamento final.
+- D69 adia a campanha multidirecional e permite um piloto termico metodologico
+  na condicao hipotetica das 15h; D70 implementou a base de zona unica e D73 a
+  supera para o sobrado C, agora implementado com duas zonas acopladas.
+- D76 fixa a verificacao sintetica atual em 30 C externos e 1,0 renovacao/h
+  entre cada zona e o exterior; a troca pela escada de C continua zero.
+
+## Ambiente v2606 verificado
+
+Verificado no disco e por execucao, na sessao que abriu a Fase 0. Ativar com
+`source ../ativar_v2606.sh` **sem pipe** (o pipe roda o `source` num subshell e o
+ambiente se perde).
+
+| Item | Fato |
+|---|---|
+| Versao e build | `v2606`, API 2606, `WM_OPTIONS=linux64GccDPInt32Opt`, MPI do sistema (Open MPI 4.1.5) |
+| Malha | `blockMesh`, `snappyHexMesh`, `surfaceFeatureExtract`, `surfaceCheck`, `topoSet`, `decomposePar`, `reconstructPar`, `checkMesh` presentes |
+| `snappyHexMesh` paralelo | **funciona**: 6 processos, 185.013 celulas, `Mesh OK`, 22 s de parede, 293 MB de pico por processo (tutorial `windAroundBuildings`, em `workspace/`, regeneravel por `verificacao/ambiente/verifica_snappy_paralelo.slurm`) |
+| Vento | `simpleFoam`, `pimpleFoam`; BCs `atmBoundaryLayerInlet{Velocity,K,Epsilon,Omega}` e modelo `kEpsilonLopesdaCosta` em `libatmosphericModels` |
+| Empuxo | `buoyantSimpleFoam`, `buoyantPimpleFoam`, `buoyantBoussinesq{Simple,Pimple}Foam`. **Nao existem** `buoyantFoam` nem `foamRun` |
+| Solido e CHT | `chtMultiRegionFoam`, `chtMultiRegionSimpleFoam` |
+| Radiacao | `solarLoad`, `fvDOM`, `viewFactor`, `P1` em `libradiationModels` |
+| Tutoriais de partida | Lidos, **nao executados** (exceto a malha do `windAroundBuildings`). **Referencia de sintaxe, nao base do projeto**: nenhum tem a nossa fisica. A comparacao tutorial/cubo foi retirada do escopo atual da Fase 7 (D63); ambos ficam registrados para avaliacao futura. Nao ha plano de executar os de radiacao. Notas em `verificacao/ambiente/tutoriais_v2606.md` |
+| Outras ferramentas de malha | nenhum `cfMesh`, `cartesianMesh` ou `foamyHexMesh` |
+
+Fila: a conta padrao do usuario e `none` e **rejeita** submissao
+(`AssocMaxSubmitJobLimit`); todo `sbatch` precisa de `#SBATCH -A ee`. A particao
+`cpu_short` (2 h) atendeu o teste.
+
+Nao verificado: o modelo de turbulencia efetivo de cada solver (so a presenca
+das BCs e do modelo atmosferico), nem a validade fisica do `solarLoad` com
+`buoyantPimpleFoam`. O encadeamento funcional foi testado em D78; os tutoriais
+de radiacao sao o ponto de partida, mas nao foram executados.
+
+## Lacunas declaradas
+
+Nada abaixo foi verificado; sao perguntas ao autor ou checagens a fazer.
+
+- Serie de vento local de A652 (Copacabana): os dados horarios **nao foram
+  obtidos** (shell sem acesso externo; ver `DECISOES.md`, D06 e D07).
+- Geometria tipica (D10 a D13) e disposicao (D15): **hipotese de trabalho do
+  autor, sem referencia verificada**. D14 (refletancia, emissividade) sem valor.
+  Criterios de dominio e malha (D20, D21): sem referencia verificada. As fontes
+  a buscar estao em `FONTES_A_BUSCAR.md`.
+- Rugosidade: tipo decidido (campo de vegetacao baixa), valor `z0 = 0,01 m`
+  **provisorio**, de fonte parcial (D31). Falta uma tabela de classes lida.
+  Decaimento do perfil em dominio vazio (D32): criterio de +-5 % (meu, sem fonte)
+  aceito pelo autor; medido 1,002 e 1,004 no E0a. Reconferir se o contorno mudar.
+- Orientacao do quarteirao em relacao ao mar e aos ventos de Copacabana.
+- Definicao de "conforto" a 1,5 m (D40): D40b (base U/Uref e T do ar; UTCI
+  opcional na Fase 9) **aceita pelo autor**.
+- Tratamento de grama e solo, janelas.
+- O `solarLoad` com `buoyantSimpleFoam` foi verificado funcionalmente em D71;
+  D78 verificou o encadeamento transiente com `buoyantPimpleFoam`, mas falta
+  validacao fisica, estudo de sensibilidade radiativa e propriedades/fontes.
+- **D79, pendente no pipeline da Fase B:** avaliar a radiacao difusa do ceu e
+  do solo, cuja aproximacao atual nao calcula a obstrucao do ceu pela geometria
+  como a visibilidade do sol direto. Medir a contribuicao nas janelas, comparar
+  com tratamento que considere a obstrucao e, se necessario, reflexao difusa
+  entre superficies, e quantificar o efeito sobre a temperatura interna.
+  Decidir o tratamento antes de conclusoes fisicas; nada disso foi executado.
+- **D81, parcialmente implementada:** D83 gera PNG de sol direto e sombra
+  no piloto serial de janelas e conferiu cinco patches em dois horarios.
+  Valor zero em `qprimaryRad_0` sozinho nao prova sombra. Permanecem pendentes
+  a generalizacao para outras configuracoes, paralelo e MP4.
+- Propriedades termicas, coeficientes internos, infiltracao, area/posicao das
+  janelas e temperatura do ceu do piloto D70-D71 sao hipoteses sem fonte. O
+  acoplamento ao OpenFOAM funciona, mas ainda nao convergiu para resultado.
+- Contagem real de celulas: medida (ver "Malha (Fase 2)"). A comparacao de 1,0
+  e 0,5 m foi executada em E0a/E4 e nao demonstrou independencia. Uma serie
+  formal ainda exige a terceira resolucao de 0,25 m e aprovacao previa do custo.
+- Estrutura minima exigida pelo padrao e ainda ausente: `projeto.json`,
+  `schemas/`, `componentes.lock.json`, catalogo inicial, contratos e documentacao
+  LaTeX.
+
+## Pendencias
+
+1. Fase 0: fechar as decisoes em aberto (secao 6 de `PLANO.md`).
+2. Criar `projeto.json`, `schemas/` e `componentes.lock.json` conforme o padrao.
+3. Fase 2: D68 adotou 0,5 m provisoriamente. As metricas ainda mudam; gerar
+   0,25 m e calcular ordem/GCI somente no fechamento final da Fase A.
+4. Fase 7: validacao externa com tutorial/cubo dispensada por D63; os dois
+   casos ficam para avaliacao futura. Os baselines E0a/E4 da Fase 6 foram
+   reutilizados apos conferir malha e arquivos de modelo. As quatro variantes
+   E4 da D64 (7709289-7709298) terminaram com sucesso, incluindo reconstrucoes,
+   `y+` nas variantes de rugosidade e views finais. A comparacao indica efeito
+   pequeno de rugosidade baixa, efeito local de rugosidade alta e diferenca
+   desprezivel de `slip`; SST nao estabilizou nem com o Teste 2 de relaxacao.
+   O `kEpsilon` ficou estavel nas seis sondas e teve diferenca L2 de `U` de
+   0,0488 % na janela final, mas 44 celulas conservaram mudanca acima de
+   0,01 m/s. No transiente kEpsilon, 60 s eliminaram `bounding` e o extremo do
+   topo visto no SST, mas ainda tiveram deriva; a extensao controlada a 300 s
+   reduziu a mudanca maxima de media de `|U|` para 1,7975 % e o CV para
+   0,5267 % nas janelas exploratorias finais. Falta decidir se esses
+   indicadores podem ser aceitos como criterio. D66 fechou operacionalmente
+   com `kEpsilon`, excluiu SST como inconclusivo e aceitou a oscilacao localizada
+   como limitacao, sem transforma-la em validacao. A
+   dispensa do portao externo nao valida fisicamente o modelo. D69 adiou a
+   campanha da Fase 8 e autorizou antes dela apenas um piloto metodologico da
+   Fase B.
+5. Fase B: D83 testou sombras em dois horarios; D86 retoma apos SIGTERM a
+   partir de checkpoint conjunto, mas a continuidade CFD ainda diverge.
+   Faltam criterio e convergencia do acoplamento,
+   fontes de propriedades e meteorologia, sensibilidade radiativa e intervalo
+   representativo. A variante de janelas em 0,5 m permanece no pipeline.
+6. D75 invalidou para a geometria atual os resultados E4 de vento, a
+   comparacao E4 1,0/0,5 m e o piloto integrado antigo. Regenerar a variante
+   E4 de 0,5 m e repetir as rodadas necessarias; E0a--E3 permanecem validos no
+   seu escopo anterior.
+
+## Proxima acao
+
+O piloto com janelas D83 passou controles limitados de sombra. D86 implementou
+checkpoint conjunto e retomou apos SIGTERM, mas a trajetoria CFD ainda diverge.
+O autor pediu registrar a divergencia e seguir adiante; investigar o estado CFD
+remanescente, definir criterio numerico, validar outras falhas e viabilizar
+tracking solar de 300 s permanecem pendencias, sem liberar retomada para
+producao. O ensaio D87 de 10 s terminou e registrou seis avisos de limitacao
+de `epsilon`; eles devem ser considerados antes de ampliar a duracao. O ensaio
+nao alcanca a primeira atualizacao solar de 300 s nem demonstra convergencia.
+A serie sem relaxacao tambem nao demonstrou convergencia CFD. Fontes,
+meteorologia e simulacao longa permanecem pendentes; a malha de janelas em
+0,5 m e a revisao da radiacao difusa D79 estao no pipeline. As temperaturas
+existentes nao sao resultado fisico.
+Regra: toda decisao entra em `DECISOES.md` com a referencia e o estado dela.

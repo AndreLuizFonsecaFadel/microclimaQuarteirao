@@ -1,0 +1,12 @@
+{
+  "descricao": "Janelas provisorias do piloto, sem fonte; usadas na visualizacao e no acoplamento termico opcional.",
+  "cenario": "E4",
+  "largura_m": 2.0,
+  "altura_m": 1.0,
+  "peitoril_por_pavimento_m": 1.0,
+  "inicio_fachada_9m_m": [1.0, 6.0],
+  "inicio_fachada_12m_m": [2.0, 8.0],
+  "tolerancia_selecao_m": 0.01,
+  "erro_relativo_area_maximo": 0.08,
+  "observacao": "Duas janelas por fachada e pavimento; 16 m2 por pavimento de 108 m2, cerca de 14,81%."
+}

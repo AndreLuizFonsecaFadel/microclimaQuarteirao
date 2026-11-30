@@ -1,0 +1,52 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+
+// Fase 4 (D57). Fonte unica: modelo/system/fvSchemes; copiado aos cenarios por
+// modelo/aplica_modelo.py. Base: tutorial atmDownstreamDevelopment (v2606), com
+// as tres diferencas marcadas "meu", sem fonte, a testar na Fase 7.
+
+ddtSchemes
+{
+    default             steadyState;
+}
+
+gradSchemes
+{
+    default             Gauss linear;
+    grad(U)             cellLimited Gauss linear 1;     // meu: malha com skewness ate 0,72
+}
+
+divSchemes
+{
+    default             none;
+    div(phi,U)          bounded Gauss linearUpwind grad(U);     // meu: tutorial usa linear (dominio vazio)
+    turbulence          bounded Gauss limitedLinear 1;
+    div(phi,epsilon)    $turbulence;
+    div(phi,k)          $turbulence;
+    div((nuEff*dev2(T(grad(U)))))    Gauss linear;
+}
+
+laplacianSchemes
+{
+    default             Gauss linear corrected;     // meu: tutorial usa uncorrected (malha ortogonal)
+}
+
+interpolationSchemes
+{
+    default             linear;
+}
+
+snGradSchemes
+{
+    default             corrected;                  // meu: idem
+}
+
+wallDist
+{
+    method              meshWave;
+}

@@ -1,0 +1,47 @@
+{
+  "celulas": 99925,
+  "cenario": "E0a",
+  "gerado_por": "malha/confere_malha.py",
+  "md5_blockMeshDict": "52b26eaf4714493875034fc25dc66820",
+  "patches": {
+    "leste": {
+      "faces": 545,
+      "malha_m2": 12992.0,
+      "stl_m2": null
+    },
+    "norte": {
+      "faces": 91,
+      "malha_m2": 5824.0,
+      "stl_m2": null
+    },
+    "oeste": {
+      "faces": 545,
+      "malha_m2": 12992.0,
+      "stl_m2": null
+    },
+    "sul": {
+      "faces": 325,
+      "malha_m2": 5824.0,
+      "stl_m2": null
+    },
+    "terreno_grama": {
+      "faces": 5774,
+      "malha_m2": 24128.0,
+      "stl_m2": 24128.0,
+      "variacao_pct": 0.0
+    },
+    "topo": {
+      "faces": 377,
+      "malha_m2": 24128.0,
+      "stl_m2": null
+    }
+  },
+  "patches_a_mais": [],
+  "patches_faltando": [],
+  "pontos": 109573,
+  "pontos_fora_da_caixa_nivel3": 38428,
+  "pontos_fora_da_caixa_nivel3_diferentes_do_E0a": 0,
+  "volume_esperado_m3": 1351168.0,
+  "volume_malha_m3": 1351168.0,
+  "volume_variacao_pct": 0.0
+}

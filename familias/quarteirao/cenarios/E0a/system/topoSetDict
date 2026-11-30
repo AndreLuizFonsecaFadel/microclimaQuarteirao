@@ -1,0 +1,14 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      topoSetDict;
+}
+
+// Gerado por malha/gera_malha.py (D49). Separa o patch terreno_grama (fundo do dominio)
+// por material, pelas pegadas retangulares da geometria; o que sobra e grama.
+
+actions
+(
+);

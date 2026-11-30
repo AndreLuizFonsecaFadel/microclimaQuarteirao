@@ -1,0 +1,88 @@
+{
+  "versao": 4,
+  "decisao": "D69, D73, D74, D75, D76 e D78",
+  "aviso": "Modelo permanente e transiente de verificacao. Propriedades e coeficientes sao hipoteses sem fonte e nao constituem dados de projeto. Substituir por valores verificados antes de produzir resultados fisicos.",
+  "aviso_capacidade_termica": "Capacidades volumetricas adicionadas para o piloto transiente, como hipoteses explicitas sem fonte. Nao usar como propriedades validadas.",
+  "zona": {
+    "fracao_janela_area_piso": 0.15,
+    "renovacoes_ar_h": 1.0,
+    "rho_ar_kg_m3": 1.2,
+    "cp_ar_J_kgK": 1005.0,
+    "ganho_interno_convectivo_W": 0.0,
+    "fracao_solar_transmitida_direta_ao_ar": 0.0,
+    "distribuicao_solar_interna": "proporcional_area_opaca"
+  },
+  "sobrado_duas_zonas": {
+    "decisao": "D73 e D74",
+    "estado": "configuracao-base provisoria; propriedades e troca de ar exigem sensibilidade antes de resultado fisico",
+    "corte_pavimentos_z_m": 3.0,
+    "troca_ar_interzonal_kg_s": 0.0,
+    "laje_intermediaria": {
+      "camadas": [
+        {"nome": "laje_concreto_equivalente", "espessura_m": 0.20, "condutividade_W_mK": 1.75, "capacidade_volumetrica_J_m3K": 2000000}
+      ],
+      "h_lado_inferior_W_m2K": 3.0,
+      "h_lado_superior_W_m2K": 2.0,
+      "emissividade_lado_inferior": 0.90,
+      "emissividade_lado_superior": 0.90
+    }
+  },
+  "elementos": {
+    "parede": {
+      "camadas": [
+        {"nome": "reboco_externo", "espessura_m": 0.02, "condutividade_W_mK": 0.72, "capacidade_volumetrica_J_m3K": 1200000},
+        {"nome": "tijolo_ceramico_equivalente", "espessura_m": 0.14, "condutividade_W_mK": 0.40, "capacidade_volumetrica_J_m3K": 1200000},
+        {"nome": "reboco_interno", "espessura_m": 0.02, "condutividade_W_mK": 0.72, "capacidade_volumetrica_J_m3K": 1200000}
+      ],
+      "h_interno_W_m2K": 3.0,
+      "emissividade_interna": 0.90,
+      "emissividade_externa": 0.90,
+      "absortancia_solar_externa": 0.50,
+      "transmitancia_solar": 0.0
+    },
+    "telhado": {
+      "camadas": [
+        {"nome": "telha_equivalente", "espessura_m": 0.015, "condutividade_W_mK": 1.00, "capacidade_volumetrica_J_m3K": 1600000},
+        {"nome": "resistencia_camara_e_forro", "resistencia_m2K_W": 0.30}
+      ],
+      "h_interno_W_m2K": 3.0,
+      "emissividade_interna": 0.90,
+      "emissividade_externa": 0.90,
+      "absortancia_solar_externa": 0.60,
+      "transmitancia_solar": 0.0
+    },
+    "laje_cobertura": {
+      "camadas": [
+        {"nome": "laje_concreto_exposta_equivalente", "espessura_m": 0.20, "condutividade_W_mK": 1.75, "capacidade_volumetrica_J_m3K": 2000000}
+      ],
+      "h_interno_W_m2K": 3.0,
+      "emissividade_interna": 0.90,
+      "emissividade_externa": 0.90,
+      "absortancia_solar_externa": 0.60,
+      "transmitancia_solar": 0.0,
+      "decisao": "D75",
+      "estado": "hipotese sem fonte; laje diretamente exposta, sem telha, camara de ar ou forro"
+    },
+    "piso": {
+      "camadas": [
+        {"nome": "laje_concreto_equivalente", "espessura_m": 0.10, "condutividade_W_mK": 1.75, "capacidade_volumetrica_J_m3K": 2000000},
+        {"nome": "solo_equivalente", "espessura_m": 1.00, "condutividade_W_mK": 1.50, "capacidade_volumetrica_J_m3K": 1300000}
+      ],
+      "h_interno_W_m2K": 2.0,
+      "emissividade_interna": 0.90,
+      "emissividade_externa": 0.90,
+      "absortancia_solar_externa": 0.0,
+      "transmitancia_solar": 0.0
+    },
+    "janela": {
+      "camadas": [
+        {"nome": "vidro_simples_equivalente", "resistencia_m2K_W": 0.175, "espessura_m": 0.003, "capacidade_volumetrica_J_m3K": 2000000}
+      ],
+      "h_interno_W_m2K": 3.0,
+      "emissividade_interna": 0.84,
+      "emissividade_externa": 0.84,
+      "absortancia_solar_externa": 0.10,
+      "transmitancia_solar": 0.75
+    }
+  }
+}
