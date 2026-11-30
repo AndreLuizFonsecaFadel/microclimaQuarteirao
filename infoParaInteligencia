@@ -61,8 +61,9 @@ Arquivo de retomada. Leia `CLAUDE.md` antes deste arquivo.
   `sessoes/log_sessao_2026-11-28_1636.md`.
 - Repositorio Git local na branch `main`, com remoto principal `origin`
   configurado para `AndreLuizFonsecaFadel/microclimaQuarteirao` no GitHub.
-  O espelho ainda nao esta configurado; a publicacao depende de defini-lo
-  conforme o padrao global. Conferir o estado dos commits com `git status`.
+  O push esta configurado para o principal e para o espelho
+  `fadel_petro/microclimaQuarteirao`. Conferir o estado dos commits com
+  `git status` e as referencias nos dois remotos com `git ls-remote`.
 - **Piloto termico permanente (D69-D76):** nucleo implementado em `termica/`
   com uma zona em A, B e D e duas zonas acopladas em C. Resolve faces externa
   e interna da envoltoria, conveccao, conducao em camadas, radiacao interna conservativa,
