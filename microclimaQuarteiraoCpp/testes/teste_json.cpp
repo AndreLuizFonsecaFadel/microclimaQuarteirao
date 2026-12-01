@@ -102,6 +102,42 @@ void testaEstado()
     estado["A"]["terreo_q0"] = z;
     estado["B"];
     CHECK(mqc::jsonEstado(estado, 60.0, 306) == leArquivo("referencia_json_estado.json"));
+
+    // Ida e volta exata: a retomada depende de nao perder nenhum bit
+    const std::string texto = mqc::jsonEstado(estado, 60.0, 306);
+    const mqc::EstadoRetomada lido = mqc::leEstadoJson(texto, estado);
+    CHECK(lido.passos == 306);
+    CHECK(lido.tempoS == 60.0);
+    CHECK(mqc::jsonEstado(lido.estado, lido.tempoS, lido.passos) == texto);
+    const mqc::EstadoZona& zl = lido.estado.at("A").at("terreo_q0");
+    CHECK(zl.tArInternoK == z.tArInternoK);
+    CHECK(*zl.superficies.at("parede_sul").tFaceExternaK == *z.superficies.at("parede_sul").tFaceExternaK);
+    CHECK(!zl.superficies.at("parede_terreo_q0_q1").tFaceExternaK);
+
+    // Estado de outro contrato ou texto malformado e recusado
+    auto recusa = [&](const std::string& t, const mqc::EstadoContrato& modelo)
+    {
+        try
+        {
+            mqc::leEstadoJson(t, modelo);
+        }
+        catch (const std::invalid_argument&)
+        {
+            return true;
+        }
+        return false;
+    };
+    mqc::EstadoContrato maior = estado;
+    maior["A"]["terreo_q0"].superficies["extra"].tFaceInternaK = 1.0;
+    CHECK(recusa(texto, maior));
+    mqc::EstadoContrato semFaceExterna = estado;
+    semFaceExterna["A"]["terreo_q0"].superficies["parede_sul"].tFaceExternaK.reset();
+    CHECK(recusa(texto, semFaceExterna));
+    CHECK(recusa(texto.substr(0, texto.size() / 2), estado));
+    CHECK(recusa(texto + "x", estado));
+    std::string outraVersao = texto;
+    outraVersao.replace(outraVersao.find("\"versao\": 1"), 11, "\"versao\": 2");
+    CHECK(recusa(outraVersao, estado));
 }
 
 void testaRecusas()

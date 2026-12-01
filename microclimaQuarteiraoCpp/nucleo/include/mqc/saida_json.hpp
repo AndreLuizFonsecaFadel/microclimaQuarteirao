@@ -34,4 +34,17 @@ std::string jsonEstado
     const EstadoContrato& estado, double tempoS, int passos
 );
 
+// Retomada: o que o termica_estado.json guarda
+struct EstadoRetomada
+{
+    EstadoContrato estado;
+    double tempoS = 0;
+    int passos = 0;
+};
+
+// Le o texto de jsonEstado (ou do Python). `modelo` e o estado inicial do
+// contrato: casas, zonas e superficies do arquivo tem de ser exatamente as
+// dele, senao lanca std::invalid_argument (estado de outro contrato).
+EstadoRetomada leEstadoJson(const std::string& texto, const EstadoContrato& modelo);
+
 } // namespace mqc

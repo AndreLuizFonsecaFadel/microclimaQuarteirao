@@ -25,11 +25,16 @@ if [ "$TAREFAS" = 8 ]; then
     export LD_LIBRARY_PATH="$RAIZ/workspace/bibliotecas_microclima:${LD_LIBRARY_PATH:-}"
 fi
 cd "$CASO"
-python3 "$RAIZ/execucao/roda_termico_adaptativo.py" "$CASO" --validar
+# 3o argumento "retomar": continua dos processor*/ existentes (so caso C++)
+RETOMAR=()
+if [ "${3:-}" = retomar ]; then RETOMAR=(--retomar); fi
+python3 "$RAIZ/execucao/roda_termico_adaptativo.py" "$CASO" --validar "${RETOMAR[@]}"
 [ "$(foamDictionary -entry numberOfSubdomains -value system/decomposeParDict)" = 8 ] \
     || { echo "ERRO: esperados 8 subdominios" >&2; exit 1; }
-for processador in processor[0-9]*; do
-    [ ! -e "$processador" ] || { echo "ERRO: caso ja decomposto" >&2; exit 1; }
-done
-decomposePar -case "$CASO" > log.decomposePar 2>&1
-python3 -u "$RAIZ/execucao/roda_termico_adaptativo.py" "$CASO"
+if [ "${#RETOMAR[@]}" = 0 ]; then
+    for processador in processor[0-9]*; do
+        [ ! -e "$processador" ] || { echo "ERRO: caso ja decomposto" >&2; exit 1; }
+    done
+    decomposePar -case "$CASO" > log.decomposePar 2>&1
+fi
+python3 -u "$RAIZ/execucao/roda_termico_adaptativo.py" "$CASO" "${RETOMAR[@]}"

@@ -33,6 +33,7 @@
 #include <cstdlib>
 #include <fstream>
 #include <iomanip>
+#include <iterator>
 #include <set>
 #include <stdexcept>
 #include <string>
@@ -60,10 +61,12 @@ class zonasTermicas : public fvMeshFunctionObject
     scalar tempoAnterior_;
     label trocas_;
     bool log_;
+    bool iniciado_;
     std::string pastaTrocas_;
     std::string arquivoEstado_;
 
     void prepara();
+    void retoma(const dictionary& dict);
     void leFaces();
     void aplica(const std::map<std::string, std::vector<double>>& temperaturas);
     void escreve(const std::vector<mqc::ResultadoCasa>& casas, scalar delta);
@@ -84,7 +87,8 @@ public:
         frequencia_(1),
         tempoAnterior_(0),
         trocas_(0),
-        log_(true)
+        log_(true),
+        iniciado_(false)
     {
         read(dict);
     }
@@ -136,7 +140,10 @@ bool zonasTermicas::read(const dictionary& dict)
     try
     {
         contratoTxt_ = mqc::leContratoTexto(arq);
-        estado_ = mqc::inicializa(contratoTxt_.contrato);
+        if (!iniciado_)
+        {
+            estado_ = mqc::inicializa(contratoTxt_.contrato);
+        }
         prepara();
     }
     catch (const std::exception& e)
@@ -147,6 +154,14 @@ bool zonasTermicas::read(const dictionary& dict)
 
     pastaTrocas_ = (time_.globalPath()/"termica_trocas").c_str();
     arquivoEstado_ = (time_.globalPath()/"termica_estado.json").c_str();
+    if (!iniciado_)
+    {
+        iniciado_ = true;
+        if (time_.timeIndex() > 0)
+        {
+            retoma(dict);
+        }
+    }
     if (Pstream::master())
     {
         mkDir(fileName(pastaTrocas_));
@@ -405,6 +420,44 @@ bool zonasTermicas::end()
 {
     escreveEstado();
     return true;
+}
+
+
+// Retomada: restaura o estado das zonas gravado junto do ultimo tempo escrito.
+// O estado e o tempo gravado tem de ser os do tempo de partida do CFD, senao
+// zonas e CFD ficariam em instantes diferentes.
+void zonasTermicas::retoma(const dictionary& dict)
+{
+    try
+    {
+        std::ifstream arq(arquivoEstado_.c_str());
+        if (!arq)
+        {
+            throw std::runtime_error("retomada sem " + arquivoEstado_);
+        }
+        const std::string texto
+        (
+            (std::istreambuf_iterator<char>(arq)), std::istreambuf_iterator<char>()
+        );
+        const mqc::EstadoRetomada lido = mqc::leEstadoJson(texto, estado_);
+        if (std::abs(lido.tempoS - time_.value()) > 1e-3)
+        {
+            throw std::runtime_error
+            (
+                "estado em t = " + std::to_string(lido.tempoS)
+              + " s, CFD retoma de t = " + std::to_string(time_.value()) + " s"
+            );
+        }
+        estado_ = lido.estado;
+        trocas_ = lido.passos;
+        tempoAnterior_ = lido.tempoS;
+    }
+    catch (const std::exception& e)
+    {
+        FatalIOErrorInFunction(dict) << e.what() << exit(FatalIOError);
+    }
+    Info<< type() << ": retomada em t = " << tempoAnterior_
+        << " com " << trocas_ << " trocas anteriores" << endl;
 }
 
 

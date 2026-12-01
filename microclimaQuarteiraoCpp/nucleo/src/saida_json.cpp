@@ -3,6 +3,7 @@
 #include <charconv>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <memory>
 #include <stdexcept>
 #include <utility>
@@ -211,7 +212,288 @@ Json jsonEstadoCasa(const EstadoCasa& casa)
     return jc;
 }
 
+// Leitor do subconjunto que o proprio escritor emite (objetos, listas, numeros,
+// textos ASCII); qualquer outra coisa e erro
+class Leitor
+{
+public:
+    explicit Leitor(const std::string& s) : s_(s) {}
+
+    Json documento()
+    {
+        Json j = valor();
+        espaco();
+        if (i_ != s_.size())
+        {
+            erro("texto apos o documento");
+        }
+        return j;
+    }
+
+private:
+    const std::string& s_;
+    std::size_t i_ = 0;
+
+    [[noreturn]] void erro(const std::string& m) const
+    {
+        throw std::invalid_argument(
+            "JSON invalido na posicao " + std::to_string(i_) + ": " + m);
+    }
+
+    void espaco()
+    {
+        while (i_ < s_.size() && (s_[i_] == ' ' || s_[i_] == '\n'
+            || s_[i_] == '\r' || s_[i_] == '\t'))
+        {
+            ++i_;
+        }
+    }
+
+    void espera(char c)
+    {
+        espaco();
+        if (i_ >= s_.size() || s_[i_] != c)
+        {
+            erro(std::string("esperado '") + c + "'");
+        }
+        ++i_;
+    }
+
+    std::string cadeia()
+    {
+        espera('"');
+        std::string r;
+        while (i_ < s_.size() && s_[i_] != '"')
+        {
+            char c = s_[i_++];
+            if (c == '\\')
+            {
+                if (i_ >= s_.size())
+                {
+                    erro("escape truncado");
+                }
+                const char e = s_[i_++];
+                switch (e)
+                {
+                    case '"': c = '"'; break;
+                    case '\\': c = '\\'; break;
+                    case 'n': c = '\n'; break;
+                    case 'r': c = '\r'; break;
+                    case 't': c = '\t'; break;
+                    default: erro("escape nao suportado");
+                }
+            }
+            r += c;
+        }
+        if (i_ >= s_.size())
+        {
+            erro("texto sem fechamento");
+        }
+        ++i_;
+        return r;
+    }
+
+    Json numero()
+    {
+        const std::size_t ini = i_;
+        bool inteiro = true;
+        while (i_ < s_.size() && std::string("+-0123456789.eE").find(s_[i_]) != std::string::npos)
+        {
+            if (s_[i_] == '.' || s_[i_] == 'e' || s_[i_] == 'E')
+            {
+                inteiro = false;
+            }
+            ++i_;
+        }
+        const std::string token = s_.substr(ini, i_ - ini);
+        if (token.empty())
+        {
+            erro("valor inesperado");
+        }
+        char* fim = nullptr;
+        if (inteiro)
+        {
+            const long v = std::strtol(token.c_str(), &fim, 10);
+            if (*fim != '\0')
+            {
+                erro("numero invalido: " + token);
+            }
+            return Json::inteiroDe(v);
+        }
+        const double v = std::strtod(token.c_str(), &fim);
+        if (*fim != '\0' || !std::isfinite(v))
+        {
+            erro("numero invalido: " + token);
+        }
+        return Json::num(v);
+    }
+
+    Json valor()
+    {
+        espaco();
+        if (i_ >= s_.size())
+        {
+            erro("fim inesperado");
+        }
+        const char c = s_[i_];
+        if (c == '{')
+        {
+            ++i_;
+            Json j = Json::obj();
+            espaco();
+            if (i_ < s_.size() && s_[i_] == '}')
+            {
+                ++i_;
+                return j;
+            }
+            for (;;)
+            {
+                espaco();
+                const std::string chave = cadeia();
+                espera(':');
+                j.com(chave, valor());
+                espaco();
+                if (i_ < s_.size() && s_[i_] == ',')
+                {
+                    ++i_;
+                    continue;
+                }
+                espera('}');
+                return j;
+            }
+        }
+        if (c == '[')
+        {
+            ++i_;
+            Json j = Json::lst();
+            espaco();
+            if (i_ < s_.size() && s_[i_] == ']')
+            {
+                ++i_;
+                return j;
+            }
+            for (;;)
+            {
+                j.lista.push_back(valor());
+                espaco();
+                if (i_ < s_.size() && s_[i_] == ',')
+                {
+                    ++i_;
+                    continue;
+                }
+                espera(']');
+                return j;
+            }
+        }
+        if (c == '"')
+        {
+            return Json::str(cadeia());
+        }
+        return numero();
+    }
+};
+
+const Json& filho(const Json& j, const std::string& chave)
+{
+    if (j.tipo != Json::Tipo::objeto)
+    {
+        throw std::invalid_argument("estado: esperado objeto em '" + chave + "'");
+    }
+    for (const auto& par : j.objeto)
+    {
+        if (par.first == chave)
+        {
+            return par.second;
+        }
+    }
+    throw std::invalid_argument("estado: chave ausente '" + chave + "'");
+}
+
+double comoDouble(const Json& j, const std::string& onde)
+{
+    if (j.tipo == Json::Tipo::numero)
+    {
+        return j.numero;
+    }
+    if (j.tipo == Json::Tipo::inteiro)
+    {
+        return static_cast<double>(j.inteiro);
+    }
+    throw std::invalid_argument("estado: esperado numero em " + onde);
+}
+
+// Mesmo conjunto de chaves nos dois lados, sem repeticao nem sobra
+void confereChaves(const Json& j, std::size_t esperado, const std::string& onde)
+{
+    if (j.tipo != Json::Tipo::objeto || j.objeto.size() != esperado)
+    {
+        throw std::invalid_argument("estado diferente do contrato em " + onde);
+    }
+}
+
 } // namespace
+
+EstadoRetomada leEstadoJson(const std::string& texto, const EstadoContrato& modelo)
+{
+    const Json raiz = Leitor(texto).documento();
+    if (filho(raiz, "versao").tipo != Json::Tipo::inteiro
+        || filho(raiz, "versao").inteiro != 1)
+    {
+        throw std::invalid_argument("estado: versao nao suportada");
+    }
+    const Json& jcasas = filho(filho(raiz, "estado_termico"), "casas");
+    confereChaves(jcasas, modelo.size(), "casas");
+
+    EstadoRetomada r;
+    r.tempoS = comoDouble(filho(raiz, "tempo_s"), "tempo_s");
+    const Json& passos = filho(raiz, "passos");
+    if (passos.tipo != Json::Tipo::inteiro || passos.inteiro < 0)
+    {
+        throw std::invalid_argument("estado: passos invalido");
+    }
+    r.passos = static_cast<int>(passos.inteiro);
+
+    for (const auto& casaModelo : modelo)
+    {
+        const std::string& nomeCasa = casaModelo.first;
+        const Json& jzonas = filho(filho(jcasas, nomeCasa), "zonas");
+        confereChaves(jzonas, casaModelo.second.size(), "zonas de " + nomeCasa);
+        EstadoCasa casa;
+        for (const auto& zonaModelo : casaModelo.second)
+        {
+            const std::string onde = nomeCasa + "/" + zonaModelo.first;
+            const Json& jz = filho(jzonas, zonaModelo.first);
+            const Json& jsup = filho(jz, "superficies");
+            confereChaves(jsup, zonaModelo.second.superficies.size(), "superficies de " + onde);
+            EstadoZona zona;
+            zona.tArInternoK = comoDouble(
+                filho(jz, "temperatura_ar_interno_K"), onde + " T ar");
+            for (const auto& spModelo : zonaModelo.second.superficies)
+            {
+                const Json& js = filho(jsup, spModelo.first);
+                const std::size_t n = (spModelo.second.tFaceExternaK ? 1 : 0)
+                    + (spModelo.second.tFaceInternaK ? 1 : 0);
+                confereChaves(js, n, "superficie " + onde + "/" + spModelo.first);
+                EstadoSuperficie s;
+                const std::string ondeSp = onde + "/" + spModelo.first;
+                if (spModelo.second.tFaceExternaK)
+                {
+                    s.tFaceExternaK = comoDouble(
+                        filho(js, "temperatura_face_externa_K"), ondeSp);
+                }
+                if (spModelo.second.tFaceInternaK)
+                {
+                    s.tFaceInternaK = comoDouble(
+                        filho(js, "temperatura_face_interna_K"), ondeSp);
+                }
+                zona.superficies[spModelo.first] = s;
+            }
+            casa[zonaModelo.first] = std::move(zona);
+        }
+        r.estado[nomeCasa] = std::move(casa);
+    }
+    return r;
+}
 
 std::string formataDouble(double valor)
 {

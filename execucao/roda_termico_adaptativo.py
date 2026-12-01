@@ -59,11 +59,13 @@ def valida_acoplamento_python(caso, control, congelado):
         raise ValueError("publicacao de tempo deve preceder o acoplamento")
 
 
-def valida(caso):
+def valida(caso, retomar=False):
     with open(os.path.join(caso, "system", "controlDict")) as arquivo:
         control = arquivo.read()
     principal = control.split("functions", 1)[0]
     cpp = caso_cpp(caso)
+    if retomar and not cpp:
+        raise ValueError("retomada so existe no acoplamento C++")
     quadrantes = os.path.isfile(os.path.join(caso, "caso_quadrantes.json"))
     congelado = os.path.isfile(os.path.join(caso, "vento_congelado.json"))
     aplicacao = "chtMultiRegionFoam" if congelado else "buoyantPimpleFoam"
@@ -72,7 +74,8 @@ def valida(caso):
             solucao = arquivo.read()
         if not re.search(r"\bfrozenFlow\s+yes\s*;", solucao):
             raise ValueError("caso de vento congelado requer frozenFlow yes")
-    entradas = {"application": aplicacao, "startFrom": "startTime",
+    entradas = {"application": aplicacao,
+                "startFrom": "latestTime" if retomar else "startTime",
                 "startTime": "0", "adjustTimeStep": "yes", "maxCo": "0.95",
                 "writeControl": "runTime" if quadrantes else "adjustableRunTime",
                 "writeFormat": "ascii",
@@ -109,15 +112,35 @@ def valida(caso):
                 or delta > inicial
                 or max_delta < inicial * fator ** max(0, math.ceil(fim / periodo) - 1) - 1e-12):
             raise ValueError("parametros do limitador inconsistentes")
-    if os.path.exists(os.path.join(caso, "termica_estado.json")):
-        raise ValueError("estado anterior presente")
-    if any(t > 0 for t, _ in serial.checkpoint.tempos(caso)):
-        raise ValueError("caso contem tempos anteriores")
+    if retomar:
+        valida_retomada(caso, fim)
+    else:
+        if os.path.exists(os.path.join(caso, "termica_estado.json")):
+            raise ValueError("estado anterior presente")
+        if any(t > 0 for t, _ in serial.checkpoint.tempos(caso)):
+            raise ValueError("caso contem tempos anteriores")
     return fim
 
 
-def executa(caso):
-    fim = valida(caso)
+def valida_retomada(caso, fim):
+    """Estado das zonas e ultimo tempo de cada processor tem de coincidir."""
+    caminho = os.path.join(caso, "termica_estado.json")
+    if not os.path.isfile(caminho):
+        raise ValueError("retomada sem termica_estado.json")
+    with open(caminho) as arquivo:
+        tempo = json.load(arquivo)["tempo_s"]
+    if tempo >= fim:
+        raise ValueError("endTime nao passa do tempo retomado")
+    for i in range(8):
+        pasta = os.path.join(caso, "processor{}".format(i))
+        tempos = serial.checkpoint.tempos(pasta)
+        if not tempos or not math.isclose(tempos[-1][0], tempo, abs_tol=1e-3):
+            raise ValueError("ultimo tempo de %s difere do estado (t = %s s)" % (
+                pasta, tempo))
+
+
+def executa(caso, retomar=False):
+    fim = valida(caso, retomar)
     cpp = caso_cpp(caso)
     os.makedirs(os.path.join(caso, "comms"), exist_ok=True)
     caminho_lock = os.path.join(caso, "comms", "termica_supervisor.lock")
@@ -126,7 +149,8 @@ def executa(caso):
         for i in range(8):
             pasta = os.path.join(caso, "processor{}".format(i))
             if (not os.path.isfile(os.path.join(pasta, "0", "T")) or
-                    any(t > 0 for t, _ in serial.checkpoint.tempos(pasta))):
+                    (not retomar and any(
+                        t > 0 for t, _ in serial.checkpoint.tempos(pasta)))):
                 raise ValueError("decomposicao incompleta ou contaminada: " + pasta)
         aplicacao = ("chtMultiRegionFoam" if os.path.isfile(
             os.path.join(caso, "vento_congelado.json")) else "buoyantPimpleFoam")
@@ -186,15 +210,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("caso")
     parser.add_argument("--validar", action="store_true")
+    parser.add_argument("--retomar", action="store_true",
+                        help="continua do ultimo tempo escrito (so acoplamento C++)")
     args = parser.parse_args()
     caso = os.path.abspath(args.caso)
     for sinal in (signal.SIGINT, signal.SIGTERM):
         signal.signal(sinal, serial.registra_interrupcao)
     try:
         if args.validar:
-            valida(caso)
+            valida(caso, args.retomar)
             return 0
-        return executa(caso)
+        return executa(caso, args.retomar)
     except (OSError, ValueError, RuntimeError) as erro:
         print("ERRO: {}".format(erro), file=sys.stderr)
         return 1
