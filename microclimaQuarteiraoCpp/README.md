@@ -11,9 +11,11 @@ Porte para C++ do acoplamento térmico CFD ↔ zonas de `microclimaQuarteirao`
 | `nucleo/` | C++17 puro, sem OpenFOAM: constantes, geometria, solver de zonas, glue CFD ↔ zonas |
 | `testes/` | executáveis de teste (minirunner próprio, registrados no `ctest`) |
 | `testes/dados/` | referências geradas pelo oráculo Python (ver `infoParaInteligencia`) |
+| `openfoam/zonasTermicas/` | `functionObject` `zonasTermicas` (wmake, `libmicroclimaZonas`); compila o núcleo junto |
+| `execucao/` | converte um caso preparado para o C++ e o submete ao SLURM |
 
-O adaptador OpenFOAM (`functionObject zonasTermicas`) entra em passo posterior
-e só depende do `nucleo/`.
+O adaptador OpenFOAM só depende do `nucleo/`. Rodar um caso convertido:
+`bash execucao/submete_zonas_cpp.sh <caso>` (ver `infoParaInteligencia`).
 
 ## Compilar e testar
 

@@ -34,4 +34,8 @@ execucao/controle_passo/Make/linux*/
 execucao/acoplamento_esparso/lnInclude/
 execucao/acoplamento_esparso/Make/linux*/
 microclimaQuarteiraoCpp/build/
+# O wmake grava os .dep do nucleo (../../nucleo/src) em ./nucleo da propria lib
+microclimaQuarteiraoCpp/openfoam/*/lnInclude/
+microclimaQuarteiraoCpp/openfoam/*/nucleo/
+microclimaQuarteiraoCpp/openfoam/*/Make/linux*/
 verificacao/termica/solar_24h/Make/linux*/

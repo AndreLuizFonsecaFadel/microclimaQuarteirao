@@ -83,7 +83,46 @@ em `../sessoes/`.
   de 293,15 a 298,85 K, fluxo convectivo até 13 W/m². Limite: Newton fez
   sempre 2 iterações (Δt ≤ 0,2 s), então a busca linear só é coberta pela
   referência sintética.
-- Próximo: `functionObject`.
+- Passo 6 feito: `functionObject` `zonasTermicas` (`openfoam/zonasTermicas/`,
+  `libmicroclimaZonas`, wmake) no lugar de `externalCoupled` + Python, tudo em
+  memória. A cada passo, cada rank lê `T`, `qr` e `qprimaryRad_0` do
+  `boundaryField` (a área, T, qdot e htc vêm de `writeData` da BC num
+  `OStringStream` com 17 dígitos), agrega, `Pstream::listReduce(sumOp)`, e todos
+  os ranks resolvem o contrato redundantemente (sem broadcast) e aplicam
+  `refValue`, `refGrad = 0`, `valueFraction = 1`. Só o mestre grava
+  `postProcessing/zonasTermicas/trocas.dat` (`indice tempo delta casa zona
+  T_ar_K`). Falha num rank é decidida em conjunto por `reduce(maxOp)`.
+  Dicionário: `contrato`, `campoQr`, `campoQPrimario`, `relaxacao` (0,2),
+  `calcFrequency` (1), `log`, `digitosAplicados` (0 = desligado; diagnóstico,
+  arredonda a T aplicada como o `%.12g` do Python).
+- Contrato em texto: `nucleo/src/contrato_texto.cpp`, gerado por
+  `../verificacao/termica/gera_contrato_cpp.py` (D93: 4 casas, 103 componentes
+  com CFD, 4 cortes); `constant/zonasTermicas.contrato` do caso é gerado por
+  `execucao/converte_caso_para_cpp.py <caso preparado, nao decomposto>`.
+- Rodar: `bash microclimaQuarteiraoCpp/execucao/submete_zonas_cpp.sh [-n] <caso>`
+  (ranks = `numberOfSubdomains` do `decomposeParDict`; 1 rank roda serial e não
+  reconstrói). Compilar a lib: `export FOAM_USER_LIBBIN=$PWD/workspace/bibliotecas_microclima`;
+  `cd microclimaQuarteiraoCpp/openfoam/zonasTermicas && touch *.C && wmake libso`.
+- Resultado da rodada curta (60 s, 306 trocas, hora 12; casos em `workspace/cpp_zonas_*`):
+  - Zonas C++ × Python: tempo e delta idênticos; `max |dT|` 2,3e-13 K (8
+    ranks), 9,7e-11 K (2) e 1,0e-10 K (1). Tolerância 1e-6 K. O 8 ranks é o
+    mais próximo porque o Python rodou com a mesma decomposição.
+  - Tempo do solver (ClockTime): Python 354 s; C++ 170 s (1 rank), 90 s (2) e
+    43 s (8). O CPU do CFD é igual (27,6 × 27,85 s); some a espera de ~1,1 s por
+    troca do `externalCoupled`. Extrapolar para 24 h é estimativa, não medida.
+  - Campo `T` C++ × Python em t = 10 s: patches `casa_*` ≤ 1,2e-9 K; `topo`
+    0,015 K; interior e `norte` 2,6e-4 K. Controles: duas rodadas C++
+    idênticas dão 0 K (determinístico), e a rodada C++ com
+    `digitosAplicados 12` difere da sem arredondamento exatamente nessa ordem
+    (topo 0,015 K, interior 2,6e-4 K em t = 10; 4,4e-4 e 6e-5 K em t = 60).
+    Conclusão: a divergência é a perturbação de ~3e-10 K nas T aplicadas
+    amplificada pelos contornos abertos e pela turbulência; os `casa_*` ficam
+    no ruído de entrada. Comparador: `../verificacao/termica/compara_campo_T_cpp.py`.
+- Limites: `calcFrequency > 1` não foi validado contra o Python; `trocas.dat` não
+  tem interfaces, iterações de Newton, superfícies nem `termica_estado` (o
+  `pos_termico_adaptativo.slurm` não tem equivalente C++); sem integração com
+  `roda_termico_adaptativo.py`; paridade só na rodada curta; sem retomada nem
+  `controlDictStages`.
 
 ## Comandos
 
@@ -103,8 +142,10 @@ cmake -S . -B build && cmake --build build && ctest --test-dir build
 
 ## Pendências
 
-- Resto da Fase 1 (`functionObject`, 1/2/8 ranks, tempo). O glue já foi
-  comparado com uma rodada real curta (60 s, 306 trocas), não com a de 24 h.
+- Resto da Fase 1: saída equivalente a `troca_NNNN.json` (para o
+  pós-processamento), integração ao pipeline adaptativo e rodada longa (24 h)
+  para medir o ganho. O glue e o `functionObject` foram comparados só com a
+  rodada curta (60 s, 306 trocas).
 - Em aberto de D96, sem resposta: infiltração (D76) como aresta de frestas ou
   parâmetro; posição, dimensões e `Cd` de janelas, portas e escadas; quais casas
   têm escada.

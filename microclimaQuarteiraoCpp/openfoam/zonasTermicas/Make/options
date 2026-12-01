@@ -1,0 +1,15 @@
+/* -ffp-contract=off: mesma aritmetica do CMake do nucleo, para manter a
+   paridade bit a bit com o Python em qualquer arquitetura */
+EXE_INC = \
+    -ffp-contract=off \
+    -I../../nucleo/include \
+    -I$(LIB_SRC)/finiteVolume/lnInclude \
+    -I$(LIB_SRC)/meshTools/lnInclude \
+    -I$(LIB_SRC)/OpenFOAM/lnInclude \
+    -I$(LIB_SRC)/functionObjects/field/lnInclude
+
+LIB_LIBS = \
+    -lfiniteVolume \
+    -lmeshTools \
+    -lfieldFunctionObjects \
+    -lOpenFOAM

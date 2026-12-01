@@ -1,0 +1,430 @@
+// functionObject zonasTermicas: acopla o CFD as zonas termicas das casas sem
+// passar por arquivo. Substitui o externalCoupled + termica/
+// external_coupled_quadrantes.py (oraculo: tag oraculo-python-v1).
+//
+// A cada passo (execute, ao final do passo, como o externalCoupled):
+//   1. cada rank le T, qdot, qr e qPrimario das suas faces e soma por
+//      (patch, quadrante) com mqc::agrega;
+//   2. as somas, as unicas grandezas que cruzam ranks, sao somadas com
+//      Pstream::listReduce, e o resultado e identico em todos os ranks;
+//   3. todos os ranks resolvem as zonas com o mesmo estado e as mesmas somas,
+//      o que dispensa broadcast (o solver custa ms; a mensagem custaria mais
+//      do que a conta);
+//   4. cada rank aplica na sua parte da parede refValue = T, refGrad = 0,
+//      valueFraction = 1, o que o Python escrevia em T.in.
+
+#include "fvMeshFunctionObject.H"
+#include "addToRunTimeSelectionTable.H"
+#include "volFields.H"
+#include "OSspecific.H"
+#include "OStringStream.H"
+#include "IStringStream.H"
+#include "Pstream.H"
+#include "externalCoupledTemperatureMixedFvPatchScalarField.H"
+
+#include "mqc/contrato_texto.hpp"
+#include "mqc/glue.hpp"
+
+#include <cstdio>
+#include <cstdlib>
+#include <fstream>
+#include <iomanip>
+#include <set>
+#include <stdexcept>
+#include <string>
+
+namespace Foam
+{
+namespace functionObjects
+{
+
+class zonasTermicas : public fvMeshFunctionObject
+{
+    // Contrato e estado entre trocas: identicos em todos os ranks
+    mqc::ContratoTexto contratoTxt_;
+    mqc::EstadoContrato estado_;
+
+    // Faces locais por patch: pesos e area geometrica fixos, o resto por troca
+    mqc::Patches patches_;
+    std::map<std::string, label> idPatch_;
+
+    word campoQr_;
+    word campoQPrimario_;
+    scalar relaxacao_;
+    label digitosAplicados_;
+    label frequencia_;
+    scalar tempoAnterior_;
+    label trocas_;
+    bool log_;
+    std::string arquivoSaida_;
+
+    void prepara();
+    void leFaces();
+    void aplica(const std::map<std::string, std::vector<double>>& temperaturas);
+    void escreve(const std::vector<mqc::ResultadoCasa>& casas, scalar delta);
+    void abortaSeAlgumRankFalhou(const std::string& erro) const;
+
+public:
+    TypeName("zonasTermicas");
+
+    zonasTermicas
+    (
+        const word& nome, const Time& tempo, const dictionary& dict
+    )
+    :
+        fvMeshFunctionObject(nome, tempo, dict),
+        relaxacao_(0.2),
+        digitosAplicados_(0),
+        frequencia_(1),
+        tempoAnterior_(0),
+        trocas_(0),
+        log_(true)
+    {
+        read(dict);
+    }
+
+    virtual bool read(const dictionary& dict);
+    virtual bool execute();
+    virtual bool write() { return true; }
+};
+
+defineTypeNameAndDebug(zonasTermicas, 0);
+addToRunTimeSelectionTable(functionObject, zonasTermicas, dictionary);
+
+
+bool zonasTermicas::read(const dictionary& dict)
+{
+    fvMeshFunctionObject::read(dict);
+
+    // Caminho relativo vale a partir do caso (a raiz, tambem em paralelo)
+    fileName contrato = dict.get<fileName>("contrato");
+    if (!contrato.isAbsolute())
+    {
+        contrato = time_.globalPath()/contrato;
+    }
+    campoQr_ = dict.getOrDefault<word>("campoQr", "qr");
+    campoQPrimario_ = dict.getOrDefault<word>("campoQPrimario", "qprimaryRad_0");
+    relaxacao_ = dict.getOrDefault<scalar>("relaxacao", 0.2);
+    digitosAplicados_ = dict.getOrDefault<label>("digitosAplicados", 0);
+    frequencia_ = dict.getOrDefault<label>("calcFrequency", 1);
+    log_ = dict.getOrDefault<bool>("log", true);
+
+    if
+    (
+        relaxacao_ <= 0 || relaxacao_ > 1 || frequencia_ < 1
+     || digitosAplicados_ < 0 || digitosAplicados_ > 17
+    )
+    {
+        FatalIOErrorInFunction(dict)
+            << "relaxacao em (0, 1], calcFrequency >= 1 e "
+            << "digitosAplicados em [0, 17]" << exit(FatalIOError);
+    }
+
+    std::ifstream arq(contrato.c_str());
+    if (!arq)
+    {
+        FatalIOErrorInFunction(dict)
+            << "contrato nao encontrado: " << contrato << exit(FatalIOError);
+    }
+    try
+    {
+        contratoTxt_ = mqc::leContratoTexto(arq);
+        estado_ = mqc::inicializa(contratoTxt_.contrato);
+        prepara();
+    }
+    catch (const std::exception& e)
+    {
+        FatalIOErrorInFunction(dict)
+            << "contrato " << contrato << ": " << e.what() << exit(FatalIOError);
+    }
+
+    const fileName pasta = time_.globalPath()/"postProcessing"/name();
+    arquivoSaida_ = (pasta/"trocas.dat").c_str();
+    if (Pstream::master() && trocas_ == 0)
+    {
+        mkDir(pasta);
+        std::ofstream saida(arquivoSaida_.c_str());
+        saida << "# indice_troca tempo_s delta_t_s casa zona T_ar_K" << std::endl;
+    }
+    return true;
+}
+
+
+void zonasTermicas::prepara()
+{
+    std::set<std::string> patchesCfd;
+    for (const mqc::Casa& casa : contratoTxt_.contrato.casas)
+    {
+        for (const mqc::Zona& z : casa.zonas)
+        {
+            for (const mqc::Componente& p : z.componentes)
+            {
+                if (p.patchCfd)
+                {
+                    patchesCfd.insert(*p.patchCfd);
+                }
+            }
+        }
+    }
+
+    patches_.clear();
+    idPatch_.clear();
+    const polyBoundaryMesh& bm = mesh_.boundaryMesh();
+    const pointField& pontos = mesh_.points();
+
+    for (const std::string& nome : patchesCfd)
+    {
+        // Nome do patch: casa_<casa>_<superficie>
+        const std::size_t a = nome.find('_');
+        const std::size_t b = nome.find('_', a + 1);
+        const std::string casa =
+            (a == std::string::npos) ? "" : nome.substr(a + 1, b - a - 1);
+        const auto corte = contratoTxt_.cortes.find(casa);
+        if (corte == contratoTxt_.cortes.end())
+        {
+            throw std::invalid_argument
+            (
+                "patch " + nome + ": sem 'corte' para a casa '" + casa + "'"
+            );
+        }
+
+        // Patch ausente neste rank (decomposicao) conta como vazio
+        const label id = bm.findPatchID(nome);
+        mqc::PatchCfd& faces = patches_[nome];
+        idPatch_[nome] = id;
+        if (id < 0)
+        {
+            continue;
+        }
+        const polyPatch& pp = bm[id];
+        faces.resize(pp.size());
+        forAll(pp, i)
+        {
+            const face& f = mesh_.faces()[pp.start() + i];
+            mqc::Poligono vertices;
+            for (const label p : f)
+            {
+                vertices.push_back
+                (
+                    {{pontos[p].x(), pontos[p].y(), pontos[p].z()}}
+                );
+            }
+            const mqc::GeometriaFace g = mqc::preparaFace
+            (
+                vertices, corte->second[0], corte->second[1]
+            );
+            faces[i].pesos = g.pesos;
+            faces[i].areaGeometricaM2 = g.areaM2;
+        }
+    }
+}
+
+
+void zonasTermicas::leFaces()
+{
+    const volScalarField& T = mesh_.lookupObject<volScalarField>("T");
+    const volScalarField& qr = mesh_.lookupObject<volScalarField>(campoQr_);
+    const volScalarField& qp =
+        mesh_.lookupObject<volScalarField>(campoQPrimario_);
+
+    for (auto& par : patches_)
+    {
+        const label id = idPatch_.at(par.first);
+        if (id < 0)
+        {
+            continue;
+        }
+        const auto* bc =
+            dynamic_cast<const externalCoupledTemperatureMixedFvPatchScalarField*>
+            (
+                &T.boundaryField()[id]
+            );
+        if (!bc)
+        {
+            throw std::runtime_error
+            (
+                "T no patch " + par.first + " nao e externalCoupledTemperature"
+            );
+        }
+
+        // writeData calcula qdot como o externalCoupled; o texto fica em memoria
+        OStringStream os;
+        os.precision(17);
+        bc->writeData(os);
+        IStringStream is(os.str());
+
+        const scalarField& qrp = qr.boundaryField()[id];
+        const scalarField& qpp = qp.boundaryField()[id];
+        mqc::PatchCfd& faces = par.second;
+        for (std::size_t i = 0; i < faces.size(); ++i)
+        {
+            scalar area, temperatura, qdot, htc;
+            is >> area >> temperatura >> qdot >> htc;
+            faces[i].areaM2 = area;
+            faces[i].temperaturaK = temperatura;
+            faces[i].qdotWm2 = qdot;
+            faces[i].qrWm2 = qrp[i];
+            faces[i].qPrimarioWm2 = qpp[i];
+        }
+    }
+}
+
+
+// Excecao so num rank travaria os outros no reduce seguinte: decide em conjunto
+void zonasTermicas::abortaSeAlgumRankFalhou(const std::string& erro) const
+{
+    label falhou = erro.empty() ? 0 : 1;
+    reduce(falhou, maxOp<label>());
+    if (falhou)
+    {
+        FatalErrorInFunction
+            << "troca " << trocas_ + 1 << ": "
+            << (erro.empty() ? std::string("falha em outro rank") : erro)
+            << exit(FatalError);
+    }
+}
+
+
+void zonasTermicas::aplica
+(
+    const std::map<std::string, std::vector<double>>& temperaturas
+)
+{
+    volScalarField& T = mesh_.lookupObjectRef<volScalarField>("T");
+    for (const auto& par : temperaturas)
+    {
+        const label id = idPatch_.at(par.first);
+        if (id < 0)
+        {
+            continue;
+        }
+        auto& bc = refCast<externalCoupledTemperatureMixedFvPatchScalarField>
+        (
+            T.boundaryFieldRef()[id]
+        );
+        for (std::size_t i = 0; i < par.second.size(); ++i)
+        {
+            double t = par.second[i];
+            if (digitosAplicados_ > 0)
+            {
+                // Diagnostico de paridade: o Python gravava T.in com %.12g
+                char texto[40];
+                std::snprintf(texto, sizeof(texto), "%.*g", digitosAplicados_, t);
+                t = std::strtod(texto, nullptr);
+            }
+            bc.refValue()[i] = t;
+            bc.refGrad()[i] = 0;
+            bc.valueFraction()[i] = 1;
+        }
+    }
+}
+
+
+void zonasTermicas::escreve
+(
+    const std::vector<mqc::ResultadoCasa>& casas, scalar delta
+)
+{
+    if (!Pstream::master())
+    {
+        return;
+    }
+    std::ofstream saida(arquivoSaida_.c_str(), std::ios::app);
+    saida << std::setprecision(17);
+    for (const mqc::ResultadoCasa& casa : casas)
+    {
+        for (const mqc::ResultadoZona& z : casa.zonas)
+        {
+            saida << time_.timeIndex() << ' ' << time_.value() << ' ' << delta
+                  << ' ' << casa.nome << ' ' << z.nome << ' ' << z.tArInternoK
+                  << '\n';
+        }
+    }
+}
+
+
+bool zonasTermicas::execute()
+{
+    if (time_.timeIndex() % frequencia_ != 0)
+    {
+        return true;
+    }
+
+    // delta como o Python: o deltaT do CFD a cada passo; o intervalo entre
+    // trocas quando elas sao esparsas
+    const scalar delta =
+        (frequencia_ == 1) ? time_.deltaTValue() : time_.value() - tempoAnterior_;
+
+    std::string erro;
+    mqc::SomasCfd somas;
+    try
+    {
+        leFaces();
+        somas = mqc::agrega(contratoTxt_.contrato, patches_);
+    }
+    catch (const std::exception& e)
+    {
+        erro = e.what();
+    }
+    abortaSeAlgumRankFalhou(erro);
+
+    // As chaves (uma por componente ligado ao CFD) sao iguais em todos os
+    // ranks, na ordem do std::map: a lista tem o mesmo layout em todos
+    scalarList lista(4*somas.size());
+    label k = 0;
+    for (const auto& par : somas)
+    {
+        lista[k++] = par.second.areaM2;
+        lista[k++] = par.second.areaQdot;
+        lista[k++] = par.second.areaQr;
+        lista[k++] = par.second.areaQPrimario;
+    }
+    Pstream::listReduce(lista, sumOp<scalar>());
+    k = 0;
+    for (auto& par : somas)
+    {
+        par.second.areaM2 = lista[k++];
+        par.second.areaQdot = lista[k++];
+        par.second.areaQr = lista[k++];
+        par.second.areaQPrimario = lista[k++];
+    }
+
+    mqc::SaidaTroca saida;
+    try
+    {
+        saida.casas = mqc::resolveContrato
+        (
+            contratoTxt_.contrato, somas, estado_, delta
+        );
+        saida.temperaturaAplicadaK = mqc::distribui
+        (
+            patches_,
+            mqc::temperaturasExternas(contratoTxt_.contrato, saida.casas),
+            relaxacao_
+        );
+        for (const mqc::ResultadoCasa& casa : saida.casas)
+        {
+            estado_[casa.nome] = mqc::estadoDe(casa);
+        }
+    }
+    catch (const std::exception& e)
+    {
+        erro = e.what();
+    }
+    abortaSeAlgumRankFalhou(erro);
+
+    aplica(saida.temperaturaAplicadaK);
+    escreve(saida.casas, delta);
+    tempoAnterior_ = time_.value();
+    ++trocas_;
+
+    if (log_)
+    {
+        Info<< type() << ": troca " << trocas_ << " t = " << time_.value()
+            << " delta = " << delta << endl;
+    }
+    return true;
+}
+
+} // namespace functionObjects
+} // namespace Foam

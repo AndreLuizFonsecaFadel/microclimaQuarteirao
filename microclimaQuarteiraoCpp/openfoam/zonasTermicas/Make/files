@@ -1,0 +1,10 @@
+zonasTermicas.C
+
+../../nucleo/src/constantes.cpp
+../../nucleo/src/contrato_texto.cpp
+../../nucleo/src/geometria.cpp
+../../nucleo/src/glue.cpp
+../../nucleo/src/linear.cpp
+../../nucleo/src/zonas.cpp
+
+LIB = $(FOAM_USER_LIBBIN)/libmicroclimaZonas
