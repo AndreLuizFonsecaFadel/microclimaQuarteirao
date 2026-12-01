@@ -8,7 +8,7 @@ Porte para C++ do acoplamento térmico CFD ↔ zonas de `microclimaQuarteirao`
 
 | Pasta | Conteúdo |
 |---|---|
-| `nucleo/` | C++17 puro, sem OpenFOAM: constantes, geometria, solver de zonas |
+| `nucleo/` | C++17 puro, sem OpenFOAM: constantes, geometria, solver de zonas, glue CFD ↔ zonas |
 | `testes/` | executáveis de teste (minirunner próprio, registrados no `ctest`) |
 | `testes/dados/` | referências geradas pelo oráculo Python (ver `infoParaInteligencia`) |
 

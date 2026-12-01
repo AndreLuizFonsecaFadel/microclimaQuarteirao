@@ -108,7 +108,7 @@ def f(v):
     return "-" if v is None else "%.17g" % v
 
 
-def linhas_casa(casa):
+def linhas_casa(casa, com_cfd=False):
     out = ["casa %s %s" % (casa["nome"],
                            f(casa.get("troca_ar_interzonal_kg_s", 0.0)))]
     for z in casa["zonas"]:
@@ -131,6 +131,8 @@ def linhas_casa(casa):
                     "absortancia_solar_externa", "h_externo_W_m2K",
                     "fluxo_lw_externo_W_m2", "temperatura_ceu_K",
                     "emissividade_externa"))))
+            if com_cfd and "patch_cfd" in c:
+                out.append("cfd %s" % c["patch_cfd"])
     for lig in casa["acoplamentos_interzonais"]:
         out.append("lig %s %s %s %s" % (
             lig["nome"], lig["zona_a"], lig["zona_b"], " ".join(f(lig.get(k)) for k in (

@@ -22,6 +22,7 @@ struct Componente
     std::string nome;
     std::string tipo;        // "janela" recebe solar transmitido, nao deposita
     std::string orientacao;  // "solo" fica fora da media da T externa
+    std::optional<std::string> patchCfd;   // so o glue le; resolve ignora
     double areaM2 = 0;
     double temperaturaExternaK = 0;
     double resistenciaCondutivaM2KW = 0;

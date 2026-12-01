@@ -5,9 +5,9 @@ em `../sessoes/`.
 
 ## Estado
 
-- Fase 1, passos 1 a 3 feitos: projeto CMake, biblioteca `mqcNucleo`
-  (`constantes`, `geometria`, `linear`, `zonas`), minirunner de testes, 3 testes
-  no `ctest`.
+- Fase 1, passos 1 a 4 feitos: projeto CMake, biblioteca `mqcNucleo`
+  (`constantes`, `geometria`, `linear`, `zonas`, `glue`), minirunner de testes,
+  4 testes no `ctest`.
 - `geometria` porta `../geometria/quadrantes_superficie.py` (`area`, `recorta`,
   `triangula`, `fracoes`, mais `areaTriangulada`). Erros viram
   `std::invalid_argument`.
@@ -35,8 +35,29 @@ em `../sessoes/`.
   entrada achada (varredura de fluxos, estados e parâmetros): o limite inferior
   `tMinimaK` e passo aceito abaixo de 1/8; esses valores só são protegidos por
   `teste_constantes`.
-- Próximo: glue `processa` (agregação por patch/quadrante, relaxação 0,2), depois
-  gravador de entradas e o `functionObject`.
+- Passo 4 feito: `glue` porta `../termica/external_coupled_quadrantes.py`
+  (`processa`, `prepara_pesos`, `inicializa`) em três estágios, para o MPI:
+  `agrega` (local, por (patch, quadrante)), `resolveContrato` (só no mestre) e
+  `distribui` (local, T aplicada por face, relaxação 0,2). `processa` os
+  encadeia em série. Um rank sem faces de um patch contribui com zeros.
+  `Componente::patchCfd` só o glue lê. Entrada inválida (dado não finito, áreas
+  inconsistentes, solar < 0, absortância ≤ 0, componente duplicado, face sem
+  componente, estado sem a casa) lança `std::invalid_argument`.
+- Oráculo: `testes/dados/referencia_glue.txt` (372 KB: 4 casas, 47 patches, 1092
+  faces reais da D93, 3 passos de Δt 1/30/300 s com dados do CFD sintéticos,
+  9 mutações de entrada), gerado por
+  `../verificacao/termica/gera_referencia_glue_cpp.py` (roda o `processa` real
+  do Python; aborta se ele aceitar uma mutação). O `teste_glue` compara zonas
+  (0 K, 0 W) e T aplicada por face (5e-10 K), exige que o C++ recuse as mesmas
+  9 mutações e confere que dividir as faces entre dois "ranks" dá as mesmas
+  somas e as mesmas T aplicadas. Mutações de controle detectadas: solar
+  `2*prim` -> `1*prim`, relaxação ×0,99, peso do quadrante trocado.
+- `testes/leitor_referencia.hpp`: parser e comparador compartilhados por
+  `teste_zonas` e `teste_glue` (tolerâncias 1e-6 K e 1e-4 W).
+- Armadilha de mutação: o relógio do NFS está defasado e o `make` pode não
+  recompilar um arquivo recém-editado; fazer `touch` antes do build e conferir
+  que a compilação ocorreu, senão o "passou" é falso negativo.
+- Próximo: gravador de entradas (modo sombra) e o `functionObject`.
 
 ## Comandos
 
@@ -56,8 +77,9 @@ cmake -S . -B build && cmake --build build && ctest --test-dir build
 
 ## Pendências
 
-- Resto da Fase 1 (glue, `functionObject`, 1/2/8 ranks, tempo); gravador de entradas (modo sombra) para o
-  oráculo de paridade, pois as `troca_*.json` só guardam saídas.
+- Resto da Fase 1 (`functionObject`, 1/2/8 ranks, tempo); gravador de entradas
+  (modo sombra) para o oráculo de paridade, pois as `troca_*.json` só guardam
+  saídas. O glue foi testado com dados sintéticos, não com `T.out` de rodada real.
 - Em aberto de D96, sem resposta: infiltração (D76) como aresta de frestas ou
   parâmetro; posição, dimensões e `Cd` de janelas, portas e escadas; quais casas
   têm escada.
