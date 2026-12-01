@@ -1,0 +1,143 @@
+// Saida JSON: o texto tem de ser igual, byte a byte, ao do json.dumps do
+// Python (referencias geradas por verificacao/termica/gera_referencia_json_cpp.py).
+
+#include "mqc/saida_json.hpp"
+#include "teste_minimo.hpp"
+
+#include <cstdlib>
+#include <fstream>
+#include <iterator>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+
+namespace
+{
+
+const std::string dados = MQC_DIR_DADOS;
+
+std::string leArquivo(const std::string& nome)
+{
+    std::ifstream arq(dados + "/" + nome);
+    CHECK(arq.good());
+    return std::string(std::istreambuf_iterator<char>(arq), {});
+}
+
+mqc::ResultadoSuperficie sup(const std::string& nome, double interna)
+{
+    mqc::ResultadoSuperficie s;
+    s.nome = nome;
+    s.tFaceInternaK = interna;
+    return s;
+}
+
+mqc::ResultadoSuperficie sup(const std::string& nome, double externa, double interna)
+{
+    mqc::ResultadoSuperficie s = sup(nome, interna);
+    s.tFaceExternaK = externa;
+    return s;
+}
+
+mqc::ResultadoZona zona(const std::string& nome, double t, std::vector<mqc::ResultadoSuperficie> s)
+{
+    mqc::ResultadoZona z;
+    z.nome = nome;
+    z.tArInternoK = t;
+    z.superficies = std::move(s);
+    return z;
+}
+
+void testaDoubles()
+{
+    std::istringstream is(leArquivo("referencia_json_doubles.txt"));
+    std::string hex, repr;
+    int n = 0;
+    while (is >> hex >> repr)
+    {
+        const double v = std::strtod(hex.c_str(), nullptr);
+        const std::string obtido = mqc::formataDouble(v);
+        if (obtido != repr)
+        {
+            std::fprintf(stderr, "double %s: obtido %s, esperado %s\n",
+                         hex.c_str(), obtido.c_str(), repr.c_str());
+            CHECK(obtido == repr);
+        }
+        ++n;
+    }
+    CHECK(n >= 4000);
+}
+
+void testaTroca()
+{
+    mqc::ResultadoCasa a;
+    a.nome = "A";
+    a.iteracoesNewton = 2;
+    a.residuoMaximoFinalWm2 = 9.913721526441958e-08;
+    a.zonas.push_back(zona("terreo_q0", 293.15016515641673,
+    {
+        sup("parede_sul", 293.1741938918421, 293.15130469940385),
+        sup("janela_sul", 293.3182051484382, 293.15321613177434),
+        sup("parede_terreo_q0_q1", 293.1512995132466)
+    }));
+    a.zonas.push_back(zona("terreo_q1", 290.0, {sup("parede_terreo_q0_q1", 291.25)}));
+    a.interfaces.push_back({"parede_terreo_q0_q1", "terreo_q0", "terreo_q1", -0.005170412246200382});
+
+    mqc::ResultadoCasa b;
+    b.nome = "B";
+    b.zonas.push_back(zona("unica", 1e-5, {}));
+
+    const std::string obtido = mqc::jsonTroca({a, b}, 0.2, 19.79583999999997, 100);
+    CHECK(obtido == leArquivo("referencia_json_troca.json"));
+}
+
+void testaEstado()
+{
+    mqc::EstadoZona z;
+    z.tArInternoK = 293.15016515641673;
+    z.superficies["parede_sul"].tFaceExternaK = 293.1741938918421;
+    z.superficies["parede_sul"].tFaceInternaK = 293.15130469940385;
+    z.superficies["parede_terreo_q0_q1"].tFaceInternaK = 293.1512995132466;
+    z.superficies["vazia"];
+    mqc::EstadoContrato estado;
+    estado["A"]["terreo_q0"] = z;
+    estado["B"];
+    CHECK(mqc::jsonEstado(estado, 60.0, 306) == leArquivo("referencia_json_estado.json"));
+}
+
+void testaRecusas()
+{
+    bool lancou = false;
+    try
+    {
+        mqc::formataDouble(std::nan(""));
+    }
+    catch (const std::invalid_argument&)
+    {
+        lancou = true;
+    }
+    CHECK(lancou);
+
+    mqc::ResultadoCasa c;
+    c.nome = "nome\xc3\xa7";
+    lancou = false;
+    try
+    {
+        mqc::jsonTroca({c}, 1, 1, 1);
+    }
+    catch (const std::invalid_argument&)
+    {
+        lancou = true;
+    }
+    CHECK(lancou);
+}
+
+} // namespace
+
+int main()
+{
+    testaDoubles();
+    testaTroca();
+    testaEstado();
+    testaRecusas();
+    return mqcTeste::resultado();
+}

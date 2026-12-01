@@ -11,10 +11,17 @@ CASO="${2:?caso ausente}"
 source "$RAIZ/../ativar_v2606.sh"
 set -euo pipefail
 [ "${WM_PROJECT_VERSION:-}" = v2606 ] || { echo "ERRO: v2606 ausente" >&2; exit 1; }
-[ "$SLURM_NTASKS" = 9 ] || { echo "ERRO: esperadas 9 tarefas" >&2; exit 1; }
+TAREFAS=9
+if [ -f "$CASO/constant/zonasTermicas.contrato" ]; then TAREFAS=8; fi   # C++: sem callback Python
+[ "$SLURM_NTASKS" = "$TAREFAS" ] || { echo "ERRO: esperadas $TAREFAS tarefas" >&2; exit 1; }
 if [ -f "$CASO/caso_quadrantes.json" ]; then
     LIB="$RAIZ/workspace/bibliotecas_microclima/libmicroclimaControlePasso.so"
     [ -f "$LIB" ] || { echo "ERRO: biblioteca do limitador ausente: $LIB" >&2; exit 1; }
+    export LD_LIBRARY_PATH="$RAIZ/workspace/bibliotecas_microclima:${LD_LIBRARY_PATH:-}"
+fi
+if [ "$TAREFAS" = 8 ]; then
+    LIB="$RAIZ/workspace/bibliotecas_microclima/libmicroclimaZonas.so"
+    [ -f "$LIB" ] || { echo "ERRO: biblioteca das zonas ausente: $LIB" >&2; exit 1; }
     export LD_LIBRARY_PATH="$RAIZ/workspace/bibliotecas_microclima:${LD_LIBRARY_PATH:-}"
 fi
 cd "$CASO"

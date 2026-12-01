@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Compara as temperaturas de zona do functionObject C++ com as do Python.
 
-C++: <caso_cpp>/postProcessing/zonasTermicas/trocas.dat
-Python: <caso_py>/termica_trocas/troca_NNNN.json (casas -> zonas -> T_ar_K)
+Os dois lados gravam <caso>/termica_trocas/troca_NNNN.json (casas -> zonas ->
+temperatura_ar_interno_K).
 
 As trocas casam pelo indice. Sai com 1 se o tempo, o delta ou alguma
-temperatura divergir mais que a tolerancia, ou se faltar troca de um lado.
+temperatura divergir mais que a tolerancia, se faltar troca de um lado ou se
+a estrutura do JSON (chaves, nomes de casas, zonas e superficies) diferir.
 
 Uso: compara_zonas_cpp.py CASO_CPP CASO_PY [--tol-K 1e-6]
 """
@@ -16,21 +17,18 @@ import os
 import sys
 
 
-def le_cpp(caso):
-    trocas = {}
-    with open(os.path.join(caso, "postProcessing", "zonasTermicas",
-                           "trocas.dat")) as arquivo:
-        for linha in arquivo:
-            if linha.startswith("#") or not linha.strip():
-                continue
-            indice, tempo, delta, casa, zona, t = linha.split()
-            troca = trocas.setdefault(int(indice), {
-                "tempo": float(tempo), "delta": float(delta), "zonas": {}})
-            troca["zonas"][(casa, zona)] = float(t)
-    return trocas
+def esqueleto(no):
+    """Estrutura do JSON sem os valores numericos."""
+    if isinstance(no, dict):
+        return {k: esqueleto(v) for k, v in no.items()}
+    if isinstance(no, list):
+        return [esqueleto(v) for v in no]
+    if isinstance(no, (int, float)) and not isinstance(no, bool):
+        return 0
+    return no
 
 
-def le_py(caso):
+def le_trocas(caso):
     trocas = {}
     for caminho in sorted(glob.glob(os.path.join(caso, "termica_trocas",
                                                  "troca_*.json"))):
@@ -42,7 +40,7 @@ def le_py(caso):
                 zonas[(casa["nome"], zona["nome"])] = zona["temperatura_ar_interno_K"]
         trocas[d["indice_troca"]] = {
             "tempo": d["tempo_transiente_s"], "delta": d["delta_t_s"],
-            "zonas": zonas}
+            "zonas": zonas, "esqueleto": esqueleto(d)}
     return trocas
 
 
@@ -52,7 +50,7 @@ def main():
     parser.add_argument("caso_py")
     parser.add_argument("--tol-K", type=float, default=1e-6)
     args = parser.parse_args()
-    cpp, py = le_cpp(args.caso_cpp), le_py(args.caso_py)
+    cpp, py = le_trocas(args.caso_cpp), le_trocas(args.caso_py)
     ruim = []
     if set(cpp) != set(py):
         ruim.append("trocas diferentes: so C++ %s, so Python %s" % (
@@ -61,6 +59,8 @@ def main():
     pior = None
     for indice in sorted(set(cpp) & set(py)):
         a, b = cpp[indice], py[indice]
+        if a["esqueleto"] != b["esqueleto"]:
+            ruim.append("troca %d: estrutura do JSON diferente" % indice)
         max_tempo = max(max_tempo, abs(a["tempo"] - b["tempo"]))
         max_delta = max(max_delta, abs(a["delta"] - b["delta"]))
         if set(a["zonas"]) != set(b["zonas"]):

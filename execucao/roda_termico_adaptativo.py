@@ -15,26 +15,28 @@ import time
 import roda_transiente_termico as serial
 
 
-def valida(caso):
-    with open(os.path.join(caso, "system", "controlDict")) as arquivo:
-        control = arquivo.read()
-    principal = control.split("functions", 1)[0]
-    quadrantes = os.path.isfile(os.path.join(caso, "caso_quadrantes.json"))
-    congelado = os.path.isfile(os.path.join(caso, "vento_congelado.json"))
-    aplicacao = "chtMultiRegionFoam" if congelado else "buoyantPimpleFoam"
-    if congelado:
-        with open(os.path.join(caso, "system", "fvSolution")) as arquivo:
-            solucao = arquivo.read()
-        if not re.search(r"\bfrozenFlow\s+yes\s*;", solucao):
-            raise ValueError("caso de vento congelado requer frozenFlow yes")
-    entradas = {"application": aplicacao, "startFrom": "startTime",
-                "startTime": "0", "adjustTimeStep": "yes", "maxCo": "0.95",
-                "writeControl": "runTime" if quadrantes else "adjustableRunTime",
-                "writeFormat": "ascii",
-                "writeCompression": "off"}
-    for chave, esperado in entradas.items():
-        if serial.entrada(principal, chave) != esperado:
-            raise ValueError("configuracao adaptativa invalida: " + chave)
+def caso_cpp(caso):
+    """Caso convertido por microclimaQuarteiraoCpp/execucao/converte_caso_para_cpp.py."""
+    return os.path.isfile(os.path.join(caso, "constant", "zonasTermicas.contrato"))
+
+
+def valida_acoplamento_cpp(caso, control):
+    if os.path.isfile(os.path.join(caso, "vento_congelado.json")):
+        raise ValueError("acoplamento C++ nao suporta vento congelado")
+    bloco = re.search(r"zonasTermicas\s*\{(.*?)\n    \}", control, re.S)
+    if not bloco:
+        raise ValueError("bloco zonasTermicas ausente no controlDict")
+    config = bloco.group(1)
+    if (serial.entrada(config, "type") != "zonasTermicas"
+            or "libmicroclimaZonas" not in config
+            or not re.search(r"(?m)^\s*calcFrequency\s+1\s*;", config)):
+        raise ValueError("configuracao do acoplamento C++ invalida")
+    for resto in ("acoplamentoCasas", "tempoCfdAdaptativo"):
+        if resto in control:
+            raise ValueError("caso C++ ainda contem " + resto)
+
+
+def valida_acoplamento_python(caso, control, congelado):
     frequencia = 1
     if congelado:
         with open(os.path.join(caso, "vento_congelado.json")) as arquivo:
@@ -55,6 +57,33 @@ def valida(caso):
         raise ValueError("configuracao de acoplamento esparso inconsistente")
     if control.index("tempoCfdAdaptativo") >= control.index("acoplamentoCasas"):
         raise ValueError("publicacao de tempo deve preceder o acoplamento")
+
+
+def valida(caso):
+    with open(os.path.join(caso, "system", "controlDict")) as arquivo:
+        control = arquivo.read()
+    principal = control.split("functions", 1)[0]
+    cpp = caso_cpp(caso)
+    quadrantes = os.path.isfile(os.path.join(caso, "caso_quadrantes.json"))
+    congelado = os.path.isfile(os.path.join(caso, "vento_congelado.json"))
+    aplicacao = "chtMultiRegionFoam" if congelado else "buoyantPimpleFoam"
+    if congelado:
+        with open(os.path.join(caso, "system", "fvSolution")) as arquivo:
+            solucao = arquivo.read()
+        if not re.search(r"\bfrozenFlow\s+yes\s*;", solucao):
+            raise ValueError("caso de vento congelado requer frozenFlow yes")
+    entradas = {"application": aplicacao, "startFrom": "startTime",
+                "startTime": "0", "adjustTimeStep": "yes", "maxCo": "0.95",
+                "writeControl": "runTime" if quadrantes else "adjustableRunTime",
+                "writeFormat": "ascii",
+                "writeCompression": "off"}
+    for chave, esperado in entradas.items():
+        if serial.entrada(principal, chave) != esperado:
+            raise ValueError("configuracao adaptativa invalida: " + chave)
+    if cpp:
+        valida_acoplamento_cpp(caso, control)
+    else:
+        valida_acoplamento_python(caso, control, congelado)
     fim = float(serial.entrada(principal, "endTime"))
     delta = float(serial.entrada(principal, "deltaT"))
     max_delta = float(serial.entrada(principal, "maxDeltaT"))
@@ -89,6 +118,8 @@ def valida(caso):
 
 def executa(caso):
     fim = valida(caso)
+    cpp = caso_cpp(caso)
+    os.makedirs(os.path.join(caso, "comms"), exist_ok=True)
     caminho_lock = os.path.join(caso, "comms", "termica_supervisor.lock")
     with open(caminho_lock, "a+") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -104,10 +135,12 @@ def executa(caso):
             raise RuntimeError("ative OpenFOAM v2606 e MPI")
         callback = solver_proc = None
         try:
-            callback = subprocess.Popen(
-                [sys.executable, "-u", os.path.join(
-                    serial.RAIZ, "termica", "external_coupled_adaptativo.py"), caso],
-                pass_fds=(lock.fileno(),))
+            if not cpp:
+                callback = subprocess.Popen(
+                    [sys.executable, "-u", os.path.join(
+                        serial.RAIZ, "termica", "external_coupled_adaptativo.py"),
+                     caso],
+                    pass_fds=(lock.fileno(),))
             solver_proc = subprocess.Popen(
                 [mpi, "--bind-to", "none", "-np", "8", solver,
                  "-case", caso, "-parallel"],
@@ -115,7 +148,8 @@ def executa(caso):
             while True:
                 if serial.SINAL_INTERRUPCAO is not None:
                     return 128 + serial.SINAL_INTERRUPCAO
-                a, b = callback.poll(), solver_proc.poll()
+                a = 0 if callback is None else callback.poll()
+                b = solver_proc.poll()
                 if a not in (None, 0):
                     return a
                 if b not in (None, 0):
@@ -135,7 +169,9 @@ def executa(caso):
                     serial.acoplamento.grava_json(
                         os.path.join(caso, "termica_concluida.json"),
                         {"tempo_s": estado["tempo_s"], "passos": estado["passos"],
-                         "processos": 8, "modo": "ensaio_mpi_adaptativo",
+                         "processos": 8,
+                         "modo": ("ensaio_mpi_adaptativo_cpp" if cpp
+                                  else "ensaio_mpi_adaptativo"),
                          "retomada_paralela": "nao_suportada"})
                     return 0
                 time.sleep(0.1)

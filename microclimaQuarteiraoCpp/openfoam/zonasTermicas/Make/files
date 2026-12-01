@@ -5,6 +5,7 @@ zonasTermicas.C
 ../../nucleo/src/geometria.cpp
 ../../nucleo/src/glue.cpp
 ../../nucleo/src/linear.cpp
+../../nucleo/src/saida_json.cpp
 ../../nucleo/src/zonas.cpp
 
 LIB = $(FOAM_USER_LIBBIN)/libmicroclimaZonas

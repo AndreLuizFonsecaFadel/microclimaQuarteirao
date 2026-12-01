@@ -89,9 +89,14 @@ em `../sessoes/`.
   `boundaryField` (a área, T, qdot e htc vêm de `writeData` da BC num
   `OStringStream` com 17 dígitos), agrega, `Pstream::listReduce(sumOp)`, e todos
   os ranks resolvem o contrato redundantemente (sem broadcast) e aplicam
-  `refValue`, `refGrad = 0`, `valueFraction = 1`. Só o mestre grava
-  `postProcessing/zonasTermicas/trocas.dat` (`indice tempo delta casa zona
-  T_ar_K`). Falha num rank é decidida em conjunto por `reduce(maxOp)`.
+  `refValue`, `refGrad = 0`, `valueFraction = 1`. Só o mestre grava, no formato
+  do Python (`nucleo/src/saida_json.cpp`, `ctest` json byte a byte contra
+  `json.dumps`): `termica_trocas/troca_NNNN.json` a cada troca e
+  `termica_estado.json` em `write()` (a cada escrita de campos, via
+  `writeControl writeTime`) e em `end()`; ambos por tmp + `rename`, sem
+  `fsync`. O `trocas.dat` do passo 6 inicial não existe mais (os casos
+  `workspace/cpp_zonas_*` ainda o têm, e o comparador atual não os lê). Falha
+  num rank é decidida em conjunto por `reduce(maxOp)`.
   Dicionário: `contrato`, `campoQr`, `campoQPrimario`, `relaxacao` (0,2),
   `calcFrequency` (1), `log`, `digitosAplicados` (0 = desligado; diagnóstico,
   arredonda a T aplicada como o `%.12g` do Python).
@@ -118,11 +123,24 @@ em `../sessoes/`.
     Conclusão: a divergência é a perturbação de ~3e-10 K nas T aplicadas
     amplificada pelos contornos abertos e pela turbulência; os `casa_*` ficam
     no ruído de entrada. Comparador: `../verificacao/termica/compara_campo_T_cpp.py`.
-- Limites: `calcFrequency > 1` não foi validado contra o Python; `trocas.dat` não
-  tem interfaces, iterações de Newton, superfícies nem `termica_estado` (o
-  `pos_termico_adaptativo.slurm` não tem equivalente C++); sem integração com
-  `roda_termico_adaptativo.py`; paridade só na rodada curta; sem retomada nem
-  `controlDictStages`.
+- JSON e pipeline (passo 7): `troca_NNNN.json` do C++ tem as mesmas chaves do
+  Python (`compara_zonas_cpp.py` confere esqueleto, tempo, delta e T das zonas
+  entre dois `termica_trocas`; 306 trocas: 2,3e-13 K); na troca 1 só o
+  `residuo_maximo_final_W_m2` difere no último dígito, e o `termica_estado`
+  difere até 1,8e-9 K (T de faces). `converte_caso_para_cpp.py` agora também
+  remove o `tempoCfdAdaptativo` e põe `writeControl writeTime`.
+  `execucao/roda_termico_adaptativo.py` detecta o caso C++ por
+  `constant/zonasTermicas.contrato`: valida o bloco `zonasTermicas`, roda só o
+  solver (sem callback, sem `comms`) e grava `termica_concluida.json`
+  (`modo: ensaio_mpi_adaptativo_cpp`). `submete_termico_adaptativo.sh` pede
+  `-n 8` nesses casos e o `.slurm` espera 8 tarefas e a `libmicroclimaZonas`.
+  Fluxo: `prepara_quadrantes_adaptativo.py` →
+  `microclimaQuarteiraoCpp/execucao/converte_caso_para_cpp.py` →
+  `execucao/submete_termico_adaptativo.sh [--tempo D-HH:MM:SS] <caso>`
+  (partição `cpu` se `--tempo`). Vento congelado não é suportado no modo C++.
+- Limites: `calcFrequency > 1` não foi validado contra o Python; o
+  `pos_termico_adaptativo.slurm` não foi testado com C++; paridade só na
+  rodada curta; sem retomada nem `controlDictStages`.
 
 ## Comandos
 

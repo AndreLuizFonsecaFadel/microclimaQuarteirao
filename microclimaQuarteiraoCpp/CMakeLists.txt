@@ -13,6 +13,7 @@ add_library(mqcNucleo STATIC
     nucleo/src/geometria.cpp
     nucleo/src/glue.cpp
     nucleo/src/linear.cpp
+    nucleo/src/saida_json.cpp
     nucleo/src/zonas.cpp
 )
 target_include_directories(mqcNucleo PUBLIC nucleo/include)
@@ -51,3 +52,10 @@ target_link_libraries(teste_glue PRIVATE mqcNucleo)
 target_compile_definitions(teste_glue PRIVATE
     MQC_DIR_DADOS="${CMAKE_CURRENT_SOURCE_DIR}/testes/dados")
 add_test(NAME glue COMMAND teste_glue)
+
+add_executable(teste_json testes/teste_json.cpp)
+target_include_directories(teste_json PRIVATE testes)
+target_link_libraries(teste_json PRIVATE mqcNucleo)
+target_compile_definitions(teste_json PRIVATE
+    MQC_DIR_DADOS="${CMAKE_CURRENT_SOURCE_DIR}/testes/dados")
+add_test(NAME json COMMAND teste_json)

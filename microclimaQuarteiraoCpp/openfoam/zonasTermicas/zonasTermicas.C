@@ -11,7 +11,10 @@
 //      o que dispensa broadcast (o solver custa ms; a mensagem custaria mais
 //      do que a conta);
 //   4. cada rank aplica na sua parte da parede refValue = T, refGrad = 0,
-//      valueFraction = 1, o que o Python escrevia em T.in.
+//      valueFraction = 1, o que o Python escrevia em T.in;
+//   5. o mestre grava termica_trocas/troca_NNNN.json a cada troca e
+//      termica_estado.json a cada escrita de campos e no fim, no formato do
+//      Python (mqc/saida_json.hpp).
 
 #include "fvMeshFunctionObject.H"
 #include "addToRunTimeSelectionTable.H"
@@ -24,6 +27,7 @@
 
 #include "mqc/contrato_texto.hpp"
 #include "mqc/glue.hpp"
+#include "mqc/saida_json.hpp"
 
 #include <cstdio>
 #include <cstdlib>
@@ -56,12 +60,14 @@ class zonasTermicas : public fvMeshFunctionObject
     scalar tempoAnterior_;
     label trocas_;
     bool log_;
-    std::string arquivoSaida_;
+    std::string pastaTrocas_;
+    std::string arquivoEstado_;
 
     void prepara();
     void leFaces();
     void aplica(const std::map<std::string, std::vector<double>>& temperaturas);
     void escreve(const std::vector<mqc::ResultadoCasa>& casas, scalar delta);
+    void escreveEstado() const;
     void abortaSeAlgumRankFalhou(const std::string& erro) const;
 
 public:
@@ -85,7 +91,8 @@ public:
 
     virtual bool read(const dictionary& dict);
     virtual bool execute();
-    virtual bool write() { return true; }
+    virtual bool write();
+    virtual bool end();
 };
 
 defineTypeNameAndDebug(zonasTermicas, 0);
@@ -138,13 +145,11 @@ bool zonasTermicas::read(const dictionary& dict)
             << "contrato " << contrato << ": " << e.what() << exit(FatalIOError);
     }
 
-    const fileName pasta = time_.globalPath()/"postProcessing"/name();
-    arquivoSaida_ = (pasta/"trocas.dat").c_str();
-    if (Pstream::master() && trocas_ == 0)
+    pastaTrocas_ = (time_.globalPath()/"termica_trocas").c_str();
+    arquivoEstado_ = (time_.globalPath()/"termica_estado.json").c_str();
+    if (Pstream::master())
     {
-        mkDir(pasta);
-        std::ofstream saida(arquivoSaida_.c_str());
-        saida << "# indice_troca tempo_s delta_t_s casa zona T_ar_K" << std::endl;
+        mkDir(fileName(pastaTrocas_));
     }
     return true;
 }
@@ -320,6 +325,26 @@ void zonasTermicas::aplica
 }
 
 
+namespace
+{
+
+// Escreve num temporario e renomeia, para o leitor nunca ver arquivo pela
+// metade (o Python tambem faz fsync; aqui nao, por custo em NFS a cada passo)
+void gravaAtomico(const std::string& caminho, const std::string& texto)
+{
+    const std::string temporario = caminho + ".tmp";
+    std::ofstream saida(temporario.c_str());
+    saida << texto;
+    saida.close();
+    if (!saida || std::rename(temporario.c_str(), caminho.c_str()) != 0)
+    {
+        throw std::runtime_error("falha ao gravar " + caminho);
+    }
+}
+
+} // namespace
+
+
 void zonasTermicas::escreve
 (
     const std::vector<mqc::ResultadoCasa>& casas, scalar delta
@@ -329,17 +354,57 @@ void zonasTermicas::escreve
     {
         return;
     }
-    std::ofstream saida(arquivoSaida_.c_str(), std::ios::app);
-    saida << std::setprecision(17);
-    for (const mqc::ResultadoCasa& casa : casas)
+    const label indice = trocas_ + 1;
+    char nome[32];
+    std::snprintf(nome, sizeof(nome), "/troca_%04d.json", int(indice));
+    try
     {
-        for (const mqc::ResultadoZona& z : casa.zonas)
-        {
-            saida << time_.timeIndex() << ' ' << time_.value() << ' ' << delta
-                  << ' ' << casa.nome << ' ' << z.nome << ' ' << z.tArInternoK
-                  << '\n';
-        }
+        gravaAtomico
+        (
+            pastaTrocas_ + nome,
+            mqc::jsonTroca(casas, delta, time_.value(), int(indice))
+        );
     }
+    catch (const std::exception& e)
+    {
+        FatalErrorInFunction << e.what() << exit(FatalError);
+    }
+}
+
+
+// Estado entre trocas, no formato do Python: serve a conferencia de fim de
+// rodada e a uma futura retomada
+void zonasTermicas::escreveEstado() const
+{
+    if (!Pstream::master() || trocas_ == 0)
+    {
+        return;
+    }
+    try
+    {
+        gravaAtomico
+        (
+            arquivoEstado_, mqc::jsonEstado(estado_, tempoAnterior_, int(trocas_))
+        );
+    }
+    catch (const std::exception& e)
+    {
+        FatalErrorInFunction << e.what() << exit(FatalError);
+    }
+}
+
+
+bool zonasTermicas::write()
+{
+    escreveEstado();
+    return true;
+}
+
+
+bool zonasTermicas::end()
+{
+    escreveEstado();
+    return true;
 }
 
 

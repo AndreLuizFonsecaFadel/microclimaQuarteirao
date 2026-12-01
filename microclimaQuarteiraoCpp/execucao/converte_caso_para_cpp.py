@@ -4,7 +4,8 @@
 Parte de um destino ja preparado por execucao/prepara_quadrantes_adaptativo.py
 (ainda nao rodado) e, no proprio destino:
   - troca o functionObject externalCoupled `acoplamentoCasas` pelo
-    `zonasTermicas` (libmicroclimaZonas), na mesma posicao da lista;
+    `zonasTermicas` (libmicroclimaZonas), na mesma posicao da lista, e remove
+    o `tempoCfdAdaptativo`, que so servia ao supervisor Python;
   - escreve constant/zonasTermicas.contrato a partir do caso_quadrantes.json.
 O caso deixa de precisar do supervisor Python e da pasta comms.
 
@@ -24,6 +25,7 @@ BLOCO = """    zonasTermicas
         contrato        "constant/zonasTermicas.contrato";
         calcFrequency   1;
         executeControl  timeStep;
+        writeControl    writeTime;
         log             true;
     }
 """
@@ -62,6 +64,9 @@ def converte(caso):
         raise ValueError("caso ja convertido")
     inicio, fim = acha_bloco(texto, "acoplamentoCasas")
     texto = texto[:inicio] + BLOCO + texto[fim:]
+    # grava comms/tempo_cfd a cada passo so para o supervisor Python
+    inicio, fim = acha_bloco(texto, "tempoCfdAdaptativo")
+    texto = texto[:inicio] + texto[fim:]
     with open(controle, "w") as arquivo:
         arquivo.write(texto)
     subprocess.check_call([

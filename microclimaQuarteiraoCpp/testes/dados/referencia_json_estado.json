@@ -1,0 +1,29 @@
+{
+  "estado_termico": {
+    "casas": {
+      "A": {
+        "zonas": {
+          "terreo_q0": {
+            "superficies": {
+              "parede_sul": {
+                "temperatura_face_externa_K": 293.1741938918421,
+                "temperatura_face_interna_K": 293.15130469940385
+              },
+              "parede_terreo_q0_q1": {
+                "temperatura_face_interna_K": 293.1512995132466
+              },
+              "vazia": {}
+            },
+            "temperatura_ar_interno_K": 293.15016515641673
+          }
+        }
+      },
+      "B": {
+        "zonas": {}
+      }
+    }
+  },
+  "passos": 306,
+  "tempo_s": 60.0,
+  "versao": 1
+}

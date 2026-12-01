@@ -1,0 +1,71 @@
+{
+  "casas": [
+    {
+      "acoplamentos_interzonais": [
+        {
+          "nome": "parede_terreo_q0_q1",
+          "potencia_a_para_b_W": -0.005170412246200382,
+          "zona_a": "terreo_q0",
+          "zona_b": "terreo_q1"
+        }
+      ],
+      "iteracoes_newton": 2,
+      "nome": "A",
+      "residuo_maximo_final_W_m2": 9.913721526441958e-08,
+      "zonas": [
+        {
+          "nome": "terreo_q0",
+          "superficies": [
+            {
+              "nome": "parede_sul",
+              "temperatura_face_externa_K": 293.1741938918421,
+              "temperatura_face_interna_K": 293.15130469940385
+            },
+            {
+              "nome": "janela_sul",
+              "temperatura_face_externa_K": 293.3182051484382,
+              "temperatura_face_interna_K": 293.15321613177434
+            },
+            {
+              "nome": "parede_terreo_q0_q1",
+              "temperatura_face_interna_K": 293.1512995132466
+            }
+          ],
+          "temperatura_ar_interno_C": 20.000165156416756,
+          "temperatura_ar_interno_K": 293.15016515641673
+        },
+        {
+          "nome": "terreo_q1",
+          "superficies": [
+            {
+              "nome": "parede_terreo_q0_q1",
+              "temperatura_face_interna_K": 291.25
+            }
+          ],
+          "temperatura_ar_interno_C": 16.850000000000023,
+          "temperatura_ar_interno_K": 290.0
+        }
+      ]
+    },
+    {
+      "acoplamentos_interzonais": [],
+      "iteracoes_newton": 0,
+      "nome": "B",
+      "residuo_maximo_final_W_m2": 0.0,
+      "zonas": [
+        {
+          "nome": "unica",
+          "superficies": [],
+          "temperatura_ar_interno_C": -273.14999,
+          "temperatura_ar_interno_K": 1e-05
+        }
+      ]
+    }
+  ],
+  "delta_t_s": 0.2,
+  "estado": "piloto experimental; nao e validacao fisica",
+  "indice_troca": 100,
+  "metodologia": "quadrantes CFD por face",
+  "tempo_transiente_s": 19.79583999999997,
+  "versao": 1
+}

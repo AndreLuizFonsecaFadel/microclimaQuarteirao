@@ -38,6 +38,15 @@ if grep -q 'type[[:space:]]*acoplamentoEsparso' "$CASO/system/controlDict" && \
     echo "ERRO: biblioteca do acoplamento esparso ausente; compile antes de submeter" >&2
     exit 1
 fi
+# Caso convertido para o acoplamento C++: 8 tarefas (sem o callback Python)
+CPP=0
+if [ -f "$CASO/constant/zonasTermicas.contrato" ]; then
+    CPP=1
+    [ -f "$RAIZ/workspace/bibliotecas_microclima/libmicroclimaZonas.so" ] || {
+        echo "ERRO: libmicroclimaZonas ausente; compile antes de submeter" >&2
+        exit 1
+    }
+fi
 for processador in "$CASO"/processor[0-9]*; do
     if [ -e "$processador" ]; then
         echo "ERRO: caso ja decomposto: $processador" >&2
@@ -47,6 +56,7 @@ done
 NOME=$(basename "$CASO")
 CMD=(sbatch --parsable -D "$CASO" -J "term_${NOME}" \
     -o "$CASO/log.slurm_termico.%j.out" -e "$CASO/log.slurm_termico.%j.err")
+if [ "$CPP" = 1 ]; then CMD+=(-n 8); fi
 if [ "$LONGO" = 1 ]; then CMD+=(-p cpu -t 3-00:00:00); fi
 if [ -n "$TEMPO" ]; then CMD+=(-p cpu -t "$TEMPO"); fi
 CMD+=("$RAIZ/execucao/rodar_termico_adaptativo.slurm" "$RAIZ" "$CASO")
