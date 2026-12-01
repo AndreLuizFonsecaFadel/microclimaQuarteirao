@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Gera a referencia do solver de zonas que o teste C++ compara com o Python.
+
+Roda o oraculo (termica/multizona_quadrantes.py: resolve) sobre as casas reais
+do contrato da rodada D93, em regime permanente e em cadeias transientes que
+imitam o acoplamento (fluxos do CFD, estado de um passo alimentando o proximo),
+mais variantes e casos de erro. Grava entradas e saidas em texto.
+
+Formato (uma linha por registro, valores com %.17g, "-" = ausente):
+  caso <id> <perm|trans> <dt|-> <tolerancia> <max_iter>
+  casa <nome> <troca_ar_interzonal_kg_s>
+  zona <nome> <volume> <renov_h> <rho> <cp> <ganho_W> <frac_ar> <distribuicao>
+  comp <nome> <tipo> <orientacao> <area> <t_ext> <resist> <h_int> <e_int>
+       <irradiancia> <transmitancia> <cap> <f_conv> <f_solar> <absort>
+       <h_ext> <f_lw> <t_ceu> <e_ext>          (pertence a ultima zona)
+  lig <nome> <zona_a> <zona_b> <area> <resist> <cap> <h_a> <h_b> <e_a> <e_b>
+  est <zona> <t_ar>                           (estado anterior; so em trans)
+  esup <nome> <t_face_ext|-> <t_face_int|->   (pertence a ultima est)
+  res erro | res ok <residuo_max> <iteracoes>
+  rzona <nome> <t_ar>
+  rsup <nome> <t_face_ext|-> <t_face_int>     (pertence a ultima rzona)
+  rlig <nome> <zona_a> <zona_b> <potencia_a_para_b_W>
+  fim
+Uso: python3 gera_referencia_zonas_cpp.py [caso_quadrantes.json]
+"""
+import copy
+import json
+import os
+import random
+import sys
+
+RAIZ = os.path.normpath(os.path.join(os.path.dirname(__file__), "../.."))
+sys.path.insert(0, os.path.join(RAIZ, "termica"))
+import modelo_zona
+import multizona_quadrantes
+
+SAIDA = os.path.join(RAIZ, "microclimaQuarteiraoCpp", "testes", "dados",
+                     "referencia_zonas.txt")
+CONTRATO = os.path.join(RAIZ, "workspace", "D93_quadrantes_24h_preparado",
+                        "caso_quadrantes.json")
+ERROS = (ValueError, KeyError, ZeroDivisionError)
+
+
+def f(v):
+    return "-" if v is None else "%.17g" % v
+
+
+def linhas_casa(casa):
+    out = ["casa %s %s" % (casa["nome"],
+                           f(casa.get("troca_ar_interzonal_kg_s", 0.0)))]
+    for z in casa["zonas"]:
+        cz = z["condicoes_zona"]
+        out.append("zona %s %s %s %s %s %s %s %s" % (
+            z["nome"], f(z["volume_ar_m3"]), f(cz["renovacoes_ar_h"]),
+            f(cz["rho_ar_kg_m3"]), f(cz["cp_ar_J_kgK"]),
+            f(cz["ganho_interno_convectivo_W"]),
+            f(cz["fracao_solar_transmitida_direta_ao_ar"]),
+            cz["distribuicao_solar_interna"]))
+        for c in z["componentes"]:
+            out.append("comp %s %s %s %s" % (
+                c["nome"], c["tipo"], c["orientacao"], " ".join(f(c.get(k)) for k in (
+                    "area_m2", "temperatura_externa_K",
+                    "resistencia_condutiva_m2K_W", "h_interno_W_m2K",
+                    "emissividade_interna", "irradiancia_solar_W_m2",
+                    "transmitancia_solar", "capacidade_areal_J_m2K",
+                    "fluxo_conveccao_externo_para_superficie_W_m2",
+                    "fluxo_solar_absorvido_externo_W_m2",
+                    "absortancia_solar_externa", "h_externo_W_m2K",
+                    "fluxo_lw_externo_W_m2", "temperatura_ceu_K",
+                    "emissividade_externa"))))
+    for lig in casa["acoplamentos_interzonais"]:
+        out.append("lig %s %s %s %s" % (
+            lig["nome"], lig["zona_a"], lig["zona_b"], " ".join(f(lig.get(k)) for k in (
+                "area_m2", "resistencia_condutiva_m2K_W",
+                "capacidade_areal_J_m2K", "h_zona_a_W_m2K", "h_zona_b_W_m2K",
+                "emissividade_zona_a", "emissividade_zona_b"))))
+    return out
+
+
+def linhas_estado(estado):
+    out = []
+    for nome, z in estado["zonas"].items():
+        out.append("est %s %s" % (nome, f(z["temperatura_ar_interno_K"])))
+        for sup, t in z["superficies"].items():
+            out.append("esup %s %s %s" % (
+                sup, f(t.get("temperatura_face_externa_K")),
+                f(t.get("temperatura_face_interna_K"))))
+    return out
+
+
+def caso(out, ident, casa, estado=None, dt=None, tol=1e-6, max_iter=60):
+    """Grava um caso e devolve o resultado do Python (None se deu erro)."""
+    out.append("caso %s %s %s %s %d" % (
+        ident, "trans" if estado is not None else "perm", f(dt), f(tol),
+        max_iter))
+    out.extend(linhas_casa(casa))
+    if estado is not None:
+        out.extend(linhas_estado(estado))
+    try:
+        res = multizona_quadrantes.resolve(
+            copy.deepcopy(casa), estado_anterior=estado, delta_t_s=dt,
+            tolerancia=tol, max_iter=max_iter)
+    except ERROS:
+        out.append("res erro")
+        out.append("fim")
+        return None
+    out.append("res ok %s %d" % (f(res["residuo_maximo_final_W_m2"]),
+                                 res["iteracoes_newton"]))
+    for z in res["zonas"]:
+        out.append("rzona %s %s" % (z["nome"], f(z["temperatura_ar_interno_K"])))
+        for s in z["superficies"]:
+            out.append("rsup %s %s %s" % (
+                s["nome"], f(s.get("temperatura_face_externa_K")),
+                f(s["temperatura_face_interna_K"])))
+    for x in res["acoplamentos_interzonais"]:
+        out.append("rlig %s %s %s %s" % (
+            x["nome"], x["zona_a"], x["zona_b"], f(x["potencia_a_para_b_W"])))
+    out.append("fim")
+    return res
+
+
+def estado_de(res):
+    return modelo_zona.extrai_estado_temico({"casas": [res]})["casas"][
+        res["nome"]]
+
+
+def acopla(casa, rng, t_ceu):
+    """Imita external_coupled_quadrantes.processa: fluxos vindos do CFD."""
+    c2 = copy.deepcopy(casa)
+    for z in c2["zonas"]:
+        for c in z["componentes"]:
+            if "patch_cfd" not in c:
+                continue
+            solar = rng.uniform(0.0, 600.0)
+            qdot = rng.uniform(-150.0, 150.0)
+            alfa = c["absortancia_solar_externa"]
+            irr = max(0.0, solar / alfa) if alfa > 0 else 0.0
+            c["irradiancia_solar_W_m2"] = irr
+            c["fluxo_solar_absorvido_externo_W_m2"] = alfa * irr
+            c["fluxo_conveccao_externo_para_superficie_W_m2"] = -qdot
+            c["temperatura_ceu_K"] = t_ceu
+            c["temperatura_externa_K"] += rng.uniform(-8.0, 12.0)
+    return c2
+
+
+def main():
+    contrato = json.load(open(sys.argv[1] if len(sys.argv) > 1 else CONTRATO))
+    rng = random.Random(20261201)
+    out = []
+    n = 0
+
+    def ident(rotulo):
+        nonlocal n
+        n += 1
+        return "%03d_%s" % (n, rotulo)
+
+    for base in contrato["casas"]:
+        nome = base["nome"]
+        res = caso(out, ident(nome + "_permanente_bruto"), base)
+        estado = estado_de(res)
+        for passo, dt in enumerate((0.05, 1.0, 30.0, 300.0)):
+            entrada = acopla(base, rng, contrato["temperatura_ceu_K"] -
+                             rng.uniform(0, 15))
+            res = caso(out, ident("%s_trans_passo%d" % (nome, passo)),
+                       entrada, estado, dt)
+            estado = estado_de(res)
+        entrada = acopla(base, rng, contrato["temperatura_ceu_K"])
+        caso(out, ident(nome + "_permanente_acoplado"), entrada)
+
+    # Variantes sobre a casa A (4 zonas), com fluxos do CFD: o contrato cru
+    # ja esta em equilibrio (T uniforme) e nao exercita o Newton
+    bruto = next(c for c in contrato["casas"] if c["nome"] == "A")
+    a = acopla(bruto, rng, 280.0)
+    res = caso(out, ident("A_base"), a)
+    estado = estado_de(res)
+
+    quente = copy.deepcopy(a)
+    quente["zonas"][0]["condicoes_zona"]["ganho_interno_convectivo_W"] = 500.0
+    caso(out, ident("A_ganho_interno_trans"), quente, estado, 300.0)
+
+    sem_ar = copy.deepcopy(a)
+    for z in sem_ar["zonas"]:
+        z["condicoes_zona"]["renovacoes_ar_h"] = 0.0
+    caso(out, ident("A_sem_renovacao_trans"), sem_ar, estado, 60.0)
+
+    solar_ar = acopla(a, rng, 280.0)
+    for z in solar_ar["zonas"]:
+        z["condicoes_zona"]["fracao_solar_transmitida_direta_ao_ar"] = 0.3
+        for c in z["componentes"]:
+            if c["tipo"] == "janela":
+                c["irradiancia_solar_W_m2"] = 500.0
+    caso(out, ident("A_solar_direto_ao_ar_trans"), solar_ar, estado, 10.0)
+
+    invertida = copy.deepcopy(quente)
+    for lig in invertida["acoplamentos_interzonais"]:
+        lig["zona_a"], lig["zona_b"] = lig["zona_b"], lig["zona_a"]
+        lig["h_zona_a_W_m2K"], lig["h_zona_b_W_m2K"] = (
+            lig["h_zona_b_W_m2K"], lig["h_zona_a_W_m2K"])
+        lig["emissividade_zona_a"], lig["emissividade_zona_b"] = (
+            lig["emissividade_zona_b"], lig["emissividade_zona_a"])
+    caso(out, ident("A_interfaces_invertidas_trans"), invertida, estado, 300.0)
+
+    caso(out, ident("A_tolerancia_frouxa"), a, None, None, 1e-2)
+
+    # Casos de erro: o Python recusa, o C++ tem de recusar tambem
+    e = copy.deepcopy(a)
+    e["troca_ar_interzonal_kg_s"] = 0.5
+    caso(out, ident("erro_troca_ar"), e)
+
+    e = copy.deepcopy(a)
+    e["zonas"][1]["nome"] = e["zonas"][0]["nome"]
+    caso(out, ident("erro_zona_duplicada"), e)
+
+    e = copy.deepcopy(a)
+    e["acoplamentos_interzonais"][0]["zona_b"] = "nao_existe"
+    caso(out, ident("erro_interface_zona_invalida"), e)
+
+    e = copy.deepcopy(a)
+    e["acoplamentos_interzonais"][0]["zona_b"] = (
+        e["acoplamentos_interzonais"][0]["zona_a"])
+    caso(out, ident("erro_interface_mesma_zona"), e)
+
+    e = copy.deepcopy(a)
+    e["acoplamentos_interzonais"][0]["resistencia_condutiva_m2K_W"] = 0.0
+    caso(out, ident("erro_interface_resistencia"), e)
+
+    e = copy.deepcopy(a)
+    del e["acoplamentos_interzonais"][0]["capacidade_areal_J_m2K"]
+    caso(out, ident("erro_interface_sem_capacidade"), e)
+
+    e = copy.deepcopy(a)
+    for c in e["zonas"][0]["componentes"]:
+        c["orientacao"] = "solo"
+    caso(out, ident("erro_zona_sem_superficie_externa"), e)
+
+    e = copy.deepcopy(a)
+    e["zonas"][0]["condicoes_zona"]["distribuicao_solar_interna"] = "outra"
+    caso(out, ident("erro_distribuicao_solar"), e)
+
+    e = copy.deepcopy(a)
+    e["zonas"][0]["volume_ar_m3"] = 0.0
+    caso(out, ident("erro_volume_nulo"), e)
+
+    e = copy.deepcopy(a)
+    del e["zonas"][0]["componentes"][0]["capacidade_areal_J_m2K"]
+    caso(out, ident("erro_componente_sem_capacidade"), e)
+
+    e = copy.deepcopy(a)
+    e["zonas"][0]["componentes"][1]["nome"] = (
+        e["zonas"][0]["componentes"][0]["nome"])
+    caso(out, ident("erro_superficie_duplicada"), e)
+
+    e = copy.deepcopy(estado)
+    del e["zonas"][a["zonas"][0]["nome"]]
+    caso(out, ident("erro_estado_sem_zona"), a, e, 1.0)
+
+    e = copy.deepcopy(estado)
+    primeira = a["zonas"][0]["componentes"][0]["nome"]
+    del e["zonas"][a["zonas"][0]["nome"]]["superficies"][primeira]
+    caso(out, ident("erro_estado_sem_superficie"), a, e, 1.0)
+
+    caso(out, ident("erro_dt_nulo"), a, estado, 0.0)
+    caso(out, ident("erro_max_iter_curto"), a, None, None, 1e-6, 1)
+
+    os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
+    with open(SAIDA, "w") as arq:
+        arq.write("\n".join(out) + "\n")
+    erros = sum(1 for linha in out if linha == "res erro")
+    print("%d casos (%d de erro), %d linhas em %s" % (n, erros, len(out), SAIDA))
+
+
+if __name__ == "__main__":
+    main()

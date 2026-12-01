@@ -5,8 +5,9 @@ em `../sessoes/`.
 
 ## Estado
 
-- Fase 1, passos 1 e 2 feitos: projeto CMake, biblioteca `mqcNucleo`
-  (`constantes`, `geometria`), minirunner de testes, 2 testes no `ctest`.
+- Fase 1, passos 1 a 3 feitos: projeto CMake, biblioteca `mqcNucleo`
+  (`constantes`, `geometria`, `linear`, `zonas`), minirunner de testes, 3 testes
+  no `ctest`.
 - `geometria` porta `../geometria/quadrantes_superficie.py` (`area`, `recorta`,
   `triangula`, `fracoes`, mais `areaTriangulada`). Erros viram
   `std::invalid_argument`.
@@ -14,7 +15,22 @@ em `../sessoes/`.
   polígonos aleatórios e faces reais da D93), gerado por
   `../verificacao/termica/gera_referencia_geometria_cpp.py`. Tolerância 1e-12.
   Regenerar só se o Python de geometria mudar, e então rever o porte.
-- Próximo: passo 3 (zonas, de `../termica/multizona_quadrantes.py`).
+- `zonas` porta `../termica/multizona_quadrantes.resolve` (Newton com Jacobiano
+  por diferença finita, busca linear, Euler implícito). `resolve(casa, anterior*,
+  deltaTS, tol, maxIter)`; entrada inválida lança `std::invalid_argument`, falha
+  numérica `std::runtime_error`. Compila com `-ffp-contract=off` para evitar FMA.
+- Oráculo: `testes/dados/referencia_zonas.txt` (45 casos, 424 KB: casas A–D reais
+  da D93 em regime permanente e em cadeias transientes de 4 passos com Δt de
+  0,05 a 300 s, variantes e 15 casos de erro), gerado por
+  `../verificacao/termica/gera_referencia_zonas_cpp.py`. Os campos do CFD das
+  casas são sintéticos (semente fixa), pois o contrato cru já está em equilíbrio.
+- Resultado: diferença máxima 0 K e 0 W (bit a bit) e mesmas iterações de Newton
+  nos 30 casos ok; os 15 de erro lançam nos dois lados. Tolerância do teste:
+  1e-6 K e 1e-4 W. Mutação de controle em `rext` reprovou 11 verificações. A
+  busca linear é pouco exercitada: trocar o passo 0,5 por 0,4 mudou só 2e-10 K,
+  abaixo da tolerância.
+- Próximo: glue `processa` (agregação por patch/quadrante, relaxação 0,2), depois
+  gravador de entradas e o `functionObject`.
 
 ## Comandos
 
@@ -34,7 +50,7 @@ cmake -S . -B build && cmake --build build && ctest --test-dir build
 
 ## Pendências
 
-- Passos 2 e 3 da Fase 1; depois gravador de entradas (modo sombra) para o
+- Resto da Fase 1 (glue, `functionObject`, 1/2/8 ranks, tempo); gravador de entradas (modo sombra) para o
   oráculo de paridade, pois as `troca_*.json` só guardam saídas.
 - Em aberto de D96, sem resposta: infiltração (D76) como aresta de frestas ou
   parâmetro; posição, dimensões e `Cd` de janelas, portas e escadas; quais casas

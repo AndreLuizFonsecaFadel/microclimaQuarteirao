@@ -5,11 +5,13 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_compile_options(-Wall -Wextra -Wpedantic)
+add_compile_options(-Wall -Wextra -Wpedantic -ffp-contract=off)
 
 add_library(mqcNucleo STATIC
     nucleo/src/constantes.cpp
     nucleo/src/geometria.cpp
+    nucleo/src/linear.cpp
+    nucleo/src/zonas.cpp
 )
 target_include_directories(mqcNucleo PUBLIC nucleo/include)
 
@@ -26,3 +28,10 @@ target_link_libraries(teste_geometria PRIVATE mqcNucleo)
 target_compile_definitions(teste_geometria PRIVATE
     MQC_DIR_DADOS="${CMAKE_CURRENT_SOURCE_DIR}/testes/dados")
 add_test(NAME geometria COMMAND teste_geometria)
+
+add_executable(teste_zonas testes/teste_zonas.cpp)
+target_include_directories(teste_zonas PRIVATE testes)
+target_link_libraries(teste_zonas PRIVATE mqcNucleo)
+target_compile_definitions(teste_zonas PRIVATE
+    MQC_DIR_DADOS="${CMAKE_CURRENT_SOURCE_DIR}/testes/dados")
+add_test(NAME zonas COMMAND teste_zonas)
