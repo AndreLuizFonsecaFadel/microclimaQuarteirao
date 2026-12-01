@@ -10,6 +10,7 @@ Porte para C++ do acoplamento térmico CFD ↔ zonas de `microclimaQuarteirao`
 |---|---|
 | `nucleo/` | C++17 puro, sem OpenFOAM: constantes, geometria, solver de zonas |
 | `testes/` | executáveis de teste (minirunner próprio, registrados no `ctest`) |
+| `testes/dados/` | referências geradas pelo oráculo Python (ver `infoParaInteligencia`) |
 
 O adaptador OpenFOAM (`functionObject zonasTermicas`) entra em passo posterior
 e só depende do `nucleo/`.

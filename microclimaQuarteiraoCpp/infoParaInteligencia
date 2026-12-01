@@ -5,11 +5,16 @@ em `../sessoes/`.
 
 ## Estado
 
-- Fase 1, passo 1 (esqueleto) feito: projeto CMake, biblioteca `mqcNucleo`
-  (só `constantes`), minirunner de testes, 1 teste (`constantes`).
-- Nada de física portada ainda. Próximo: passo 2 (geometria, de
-  `../geometria/quadrantes_superficie.py`), depois passo 3 (zonas, de
-  `../termica/multizona_quadrantes.py`).
+- Fase 1, passos 1 e 2 feitos: projeto CMake, biblioteca `mqcNucleo`
+  (`constantes`, `geometria`), minirunner de testes, 2 testes no `ctest`.
+- `geometria` porta `../geometria/quadrantes_superficie.py` (`area`, `recorta`,
+  `triangula`, `fracoes`, mais `areaTriangulada`). Erros viram
+  `std::invalid_argument`.
+- Oráculo: `testes/dados/referencia_geometria.txt` (332 casos: sintéticos, 40
+  polígonos aleatórios e faces reais da D93), gerado por
+  `../verificacao/termica/gera_referencia_geometria_cpp.py`. Tolerância 1e-12.
+  Regenerar só se o Python de geometria mudar, e então rever o porte.
+- Próximo: passo 3 (zonas, de `../termica/multizona_quadrantes.py`).
 
 ## Comandos
 

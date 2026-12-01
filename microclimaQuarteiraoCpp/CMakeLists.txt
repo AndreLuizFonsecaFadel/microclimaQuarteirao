@@ -9,6 +9,7 @@ add_compile_options(-Wall -Wextra -Wpedantic)
 
 add_library(mqcNucleo STATIC
     nucleo/src/constantes.cpp
+    nucleo/src/geometria.cpp
 )
 target_include_directories(mqcNucleo PUBLIC nucleo/include)
 
@@ -18,3 +19,10 @@ add_executable(teste_constantes testes/teste_constantes.cpp)
 target_include_directories(teste_constantes PRIVATE testes)
 target_link_libraries(teste_constantes PRIVATE mqcNucleo)
 add_test(NAME constantes COMMAND teste_constantes)
+
+add_executable(teste_geometria testes/teste_geometria.cpp)
+target_include_directories(teste_geometria PRIVATE testes)
+target_link_libraries(teste_geometria PRIVATE mqcNucleo)
+target_compile_definitions(teste_geometria PRIVATE
+    MQC_DIR_DADOS="${CMAKE_CURRENT_SOURCE_DIR}/testes/dados")
+add_test(NAME geometria COMMAND teste_geometria)
