@@ -127,7 +127,8 @@ por casa; opcionalmente temperatura radiante media e UTCI no pos-processamento.
    fixa).
 6. Janelas: proposta visual D80 avaliada favoravelmente; piloto D82 usa
    fronteiras fechadas. Posicoes e dimensoes continuam hipoteses sem fonte;
-   ventilacao por janelas abertas permanece em aberto.
+   ventilacao por janelas abertas permanece em aberto; D96 planeja, em fases e
+   primeiro sem efeito no CFD, vazao por janelas, portas e escadas.
 7. Modelos de turbulencia, de radiacao solar e solvers disponiveis no v2606.
 8. Ferramenta de malha. Ponto de partida adotado: `snappyHexMesh` sobre STL,
    com a verificacao de execucao em paralelo na Fase 0. O autor decidiu

@@ -68,6 +68,7 @@ Estados da referencia:
 | D89 | **Testar amanhecer com vento de 0,25 m/s e passo de 0,5 s** | pedido do autor, 2026-11-27. Smoke paralelo com alvo de 10 s falhou durante o passo de 4 s; detalhes em `sessoes/log_sessao_2026-11-27_1120.md`. |
 | D90 | **Testar passo adaptativo com maxCo de 0,95** | pedido do autor, 2026-11-27. Com limite de 0,5 s o smoke falhou; com limite de 0,2 s concluiu 10 s com avisos de turbulencia. Acoplamento usa tempo CFD efetivo, sem retomada paralela. Detalhes em `sessoes/log_sessao_2026-11-27_1123.md`. |
 | D91 | **Submeter amanhecer paralelo com 50 gravacoes de campos** | pedido do autor, 2026-11-27. Rodada 05h--09h com parametros do smoke D90; primeira tentativa falhou por afinidade MPI, nova tentativa submetida apos smoke na fila `cpu`. Detalhes em `sessoes/log_sessao_2026-11-27_1132.md`. |
+| D96 | **Portar o acoplamento termico para C++ em `microclimaQuarteiraoCpp/` (subpasta deste repositorio), em cinco fases: paridade com o Python e medida de tempo; vazao analitica por janelas; por portas entre quadrantes; por escadas entre pavimentos; decisao sobre o impacto no CFD** | pedido do autor, 2026-12-01. Medida que motiva: 99 % do relogio da rodada D93 de 24 h e espera do `externalCoupled`. Ver secao "D96" |
 | D60 | **Criterio numerico de estabilidade para a comparacao de inicializacoes: deriva de cada sonda de `|U|` < 0,1 % em 500 iteracoes e residuo inicial de `p` < 1e-4** | sugestao minha, sem fonte; **aceita pelo autor** em 2026-11-24. Aplica-se ao teste da Fase 6, nao declara validacao fisica. Ver secao "D60" |
 | D59 | **Inicial do vento (Fase 6): inicializar `U(z)`, `k` e `epsilon(z)` com o perfil de equilibrio da Fase 3 em todas as celulas; manter `p = 0`, `nut = 0` e os contornos de `0.orig`** | pedido do autor, 2026-11-24 ("Implemente 2", perfil atmosferico em todo o dominio). `execucao/preparar_rodada.sh` aplica `setExprFields` antes da decomposicao; `CONDICOES` explicito pula a inicializacao. O perfil e a hipotese D56; formulas usuais em `fisica/perfil_vento.py`, nao conferidas contra o artigo. Validacao de uso e comparacao A/B aceitas para a Fase 6 em D61. Ver secao "D59" |
 | D58 | **Contornos (Fase 5): entrada `sul` com perfil atmosferico (`atmBoundaryLayerInletVelocity/K/Epsilon`), saida `norte` `inletOutlet` com `p` fixo, topo com `fixedShearStress`, `oeste` e `leste` `symmetry` (tipo trocado no `Allmesh`), solo `atmNutkWallFunction` com `z0` = 0,01 m, e rua, calcada, garagem, paredes e telhados LISOS (`nutkWallFunction`)** | autor, 2026-11-24: aceitou a faixa de +-5 % de D32 e mandou tratar a rugosidade das superficies urbanas como lisa agora e medir a sensibilidade (z0 = 0,001 e 0,05 m na rua) na Fase 7. **Tipos de contorno lidos no tutorial `atmDownstreamDevelopment`; rugosidade lisa das superficies urbanas e o resto dos valores sao hipotese minha, sem fonte.** Fonte unica em `contorno/gera_contorno.py`. Ver secao "D58" |
@@ -1294,6 +1295,51 @@ modificacoes para manter a camada limite neutra. Isso afeta diretamente o
 estudo: a camada limite que entra pode nao ser a que chega as casas. Sera
 tratado na Fase 3 e verificado na Fase 7 com o tutorial `atmDownstreamDevelopment`
 (**D32, medida no E0a em D57 e D58; criterio aceito pelo autor**). Citado do README do tutorial; o artigo nao foi lido.
+
+## D96 — acoplamento termico nativo em C++ e ventilacao por fases
+
+**Motivo medido** (rodada `workspace/D93_quadrantes_24h_preparado/`, job
+7738668): 147.393 trocas, 162.724 s de relogio contra 12.744 s de CPU do rank 0;
+intervalo entre trocas de 1,09 a 1,11 s do inicio ao fim. `waitInterval` do
+`externalCoupled` e inteiro em segundos (`externalCoupled.H`, linha 147), entao
+o piso de 1 s por troca nao se configura. O modelo de zonas custa cerca de 1 ms
+por resolucao em Python. Saida de auditoria: 6,8 GB de JSON.
+
+**Decisao do autor (2026-12-01):** subpasta `microclimaQuarteiraoCpp/` deste
+repositorio, nao repositorio independente. Nota: `ORGANIZACAO_PROJETOS.md`,
+secao 9.1, so pede repositorio proprio com dois ou mais consumidores; ha um.
+
+**Estrutura:** nucleo em C++ puro, sem OpenFOAM, testavel sozinho; adaptador
+fino que e o `functionObject` (leitura dos patches, `reduce`, escrita de `T`).
+Contrato de entrada: dicionario `constant/zonasTermicas`, gerado pelo Python a
+partir de `caso_quadrantes.json`. As fases 2 a 4 acrescentam secoes; secao
+ausente significa fechado e deixa o resultado da fase 1 inalterado.
+
+| Fase | Entrega | Portao |
+|---|---|---|
+| 1 | modelo de quadrantes em C++, no lugar do callback Python | paridade e medida de tempo (passo a passo em `microclimaQuarteiraoCpp/`) |
+| 2 | vazao analitica por janelas; so troca de massa e entalpia na zona, sem fonte nem sumidouro no CFD | analiticos; `Sum(m) = 0`; com `Cd*A = 0` igual a fase 1 |
+| 3 | vazao analitica por portas entre quadrantes (escoamento bidirecional) | idem; duas zonas com porta |
+| 4 | vazao analitica por escadas entre pavimentos (abertura horizontal) | idem |
+| 5 | discutir se as vazoes viram fonte e sumidouro no CFD | decisao do autor, depois das fases 1 a 4 |
+
+As fases 2 a 4 usam uma unica rede de nos de pressao (zonas e exterior), com
+conservacao de massa em cada no; so a lei de vazao de cada aresta muda.
+Na fase 2 a pressao e a temperatura externas podem ser lidas do CFD sem
+perturba-lo, ou vir de Cp analitico; escolha pendente. Mesmo sem fonte no CFD,
+o ar que entra altera a entalpia da zona e, por ela, as temperaturas de face
+devolvidas ao CFD.
+
+**Correcao de uma afirmacao anterior:** as `troca_*.json` guardam so saidas;
+as entradas por face (`T.out`, `qr.out`, `qprimaryRad_0.out`) sao sobrescritas.
+O oraculo de paridade exige gravar entradas ou rodar o modo sombra.
+
+**Em aberto:** (a) a infiltracao de 1,0 renovacao/h (D76) vira aresta de frestas
+ou continua parametro; (b) posicao, dimensoes, `Cd` e fracao de abertura de
+janelas, portas e escadas sao hipoteses do autor, **sem fonte** (candidatas em
+`FONTES_A_BUSCAR.md`: ASHRAE Fundamentals cap. 16, CONTAM, NBR 15575, NBR
+16401, nenhuma lida); (c) quais casas tem escada; (d) nome padrao de
+maiusculas entre `microclimaQuarteirao` e o nome do autor.
 
 ## Valores propostos ate agora, sem fonte
 
