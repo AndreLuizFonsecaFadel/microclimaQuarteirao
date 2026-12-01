@@ -4,6 +4,7 @@
 // (verificacao/termica/gera_referencia_zonas_cpp.py documenta o formato de
 // linha). Compartilhado por teste_zonas e teste_glue.
 
+#include "mqc/contrato_texto.hpp"
 #include "mqc/zonas.hpp"
 #include "teste_minimo.hpp"
 
@@ -59,67 +60,14 @@ struct EsperadoCasa
     std::vector<EsperadoLig> ligs;
 };
 
-// casa / zona / comp / cfd / lig. Devolve false se a linha for de outro tipo.
+// casa / zona / comp / cfd / lig: o parser e o do nucleo, o mesmo que le o
+// contrato em producao. Devolve false se a linha for de outro tipo.
 inline bool leLinhaCasa
 (
     const std::string& k, std::istringstream& in, std::vector<mqc::Casa>& casas
 )
 {
-    if (k == "casa")
-    {
-        casas.emplace_back();
-        in >> casas.back().nome >> casas.back().trocaArInterzonalKgS;
-    }
-    else if (k == "zona")
-    {
-        mqc::Zona z;
-        in >> z.nome >> z.volumeArM3 >> z.condicoes.renovacoesArH
-           >> z.condicoes.rhoArKgM3 >> z.condicoes.cpArJKgK
-           >> z.condicoes.ganhoInternoConvectivoW
-           >> z.condicoes.fracaoSolarTransmitidaDiretaAoAr
-           >> z.condicoes.distribuicaoSolarInterna;
-        casas.back().zonas.push_back(z);
-    }
-    else if (k == "comp")
-    {
-        mqc::Componente p;
-        std::string cap, fconv, fsol, abs, hext, flw, ceu, eext;
-        in >> p.nome >> p.tipo >> p.orientacao >> p.areaM2
-           >> p.temperaturaExternaK >> p.resistenciaCondutivaM2KW
-           >> p.hInternoWm2K >> p.emissividadeInterna
-           >> p.irradianciaSolarWm2 >> p.transmitanciaSolar
-           >> cap >> fconv >> fsol >> abs >> hext >> flw >> ceu >> eext;
-        p.capacidadeArealJm2K = opt(cap);
-        p.fluxoConveccaoExternoParaSuperficieWm2 = opt(fconv);
-        p.fluxoSolarAbsorvidoExternoWm2 = opt(fsol);
-        p.absortanciaSolarExterna = opt(abs);
-        p.hExternoWm2K = opt(hext);
-        p.fluxoLwExternoWm2 = opt(flw).value_or(0.0);
-        p.temperaturaCeuK = opt(ceu);
-        p.emissividadeExterna = opt(eext).value_or(0.9);
-        casas.back().zonas.back().componentes.push_back(p);
-    }
-    else if (k == "cfd")
-    {
-        std::string patch;
-        in >> patch;
-        casas.back().zonas.back().componentes.back().patchCfd = patch;
-    }
-    else if (k == "lig")
-    {
-        mqc::Ligacao l;
-        std::string cap;
-        in >> l.nome >> l.zonaA >> l.zonaB >> l.areaM2
-           >> l.resistenciaCondutivaM2KW >> cap >> l.hZonaAWm2K
-           >> l.hZonaBWm2K >> l.emissividadeZonaA >> l.emissividadeZonaB;
-        l.capacidadeArealJm2K = opt(cap);
-        casas.back().ligacoes.push_back(l);
-    }
-    else
-    {
-        return false;
-    }
-    return true;
+    return mqc::leLinhaCasa(k, in, casas);
 }
 
 // est / esup. `ez` aponta para a ultima zona do estado.

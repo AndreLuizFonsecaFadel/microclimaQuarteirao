@@ -9,6 +9,7 @@ add_compile_options(-Wall -Wextra -Wpedantic -ffp-contract=off)
 
 add_library(mqcNucleo STATIC
     nucleo/src/constantes.cpp
+    nucleo/src/contrato_texto.cpp
     nucleo/src/geometria.cpp
     nucleo/src/glue.cpp
     nucleo/src/linear.cpp
@@ -36,6 +37,13 @@ target_link_libraries(teste_zonas PRIVATE mqcNucleo)
 target_compile_definitions(teste_zonas PRIVATE
     MQC_DIR_DADOS="${CMAKE_CURRENT_SOURCE_DIR}/testes/dados")
 add_test(NAME zonas COMMAND teste_zonas)
+
+add_executable(teste_contrato testes/teste_contrato.cpp)
+target_include_directories(teste_contrato PRIVATE testes)
+target_link_libraries(teste_contrato PRIVATE mqcNucleo)
+target_compile_definitions(teste_contrato PRIVATE
+    MQC_DIR_DADOS="${CMAKE_CURRENT_SOURCE_DIR}/testes/dados")
+add_test(NAME contrato COMMAND teste_contrato)
 
 add_executable(teste_glue testes/teste_glue.cpp)
 target_include_directories(teste_glue PRIVATE testes)
