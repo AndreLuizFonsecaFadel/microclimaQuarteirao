@@ -57,7 +57,18 @@ em `../sessoes/`.
 - Armadilha de mutação: o relógio do NFS está defasado e o `make` pode não
   recompilar um arquivo recém-editado; fazer `touch` antes do build e conferir
   que a compilação ocorreu, senão o "passou" é falso negativo.
-- Próximo: gravador de entradas (modo sombra) e o `functionObject`.
+- Passo 5 feito: gravador de entradas. `termica/external_coupled_quadrantes.py`
+  grava, só com `MQC_GRAVA_ENTRADAS=<pasta>` exportada, `geometria/` (uma vez) e
+  por troca `NNNN/{T.out,qr.out,qprimaryRad_0.out,T.in,troca.json}`. Sem a
+  variável o `processa` não muda (conferido). Conversor:
+  `../verificacao/termica/converte_gravacao_glue_cpp.py <gravacao>
+  <caso_quadrantes.json> <saida.txt>` gera uma referência no mesmo formato, com
+  as respostas reais do Python (não recalculadas) e as 9 mutações reexecutadas.
+  `build/teste_glue <saida.txt>` a lê; sem argumento usa a sintética. Teste do
+  encanamento sem rodada real: `../verificacao/termica/testa_gravacao_glue_cpp.py`.
+  Ainda não houve rodada real gravada: para tê-la, exportar a variável antes do
+  `external_coupled_adaptativo.py` (rodada nova, retomada não é suportada).
+- Próximo: `functionObject`.
 
 ## Comandos
 
@@ -77,9 +88,9 @@ cmake -S . -B build && cmake --build build && ctest --test-dir build
 
 ## Pendências
 
-- Resto da Fase 1 (`functionObject`, 1/2/8 ranks, tempo); gravador de entradas
-  (modo sombra) para o oráculo de paridade, pois as `troca_*.json` só guardam
-  saídas. O glue foi testado com dados sintéticos, não com `T.out` de rodada real.
+- Resto da Fase 1 (`functionObject`, 1/2/8 ranks, tempo); rodar uma rodada curta
+  com `MQC_GRAVA_ENTRADAS` para comparar o glue com `T.out` real. Até lá o glue
+  só foi testado com dados sintéticos.
 - Em aberto de D96, sem resposta: infiltração (D76) como aresta de frestas ou
   parâmetro; posição, dimensões e `Cd` de janelas, portas e escadas; quais casas
   têm escada.

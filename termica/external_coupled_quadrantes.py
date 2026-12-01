@@ -4,6 +4,7 @@ import copy
 import math
 import os
 import re
+import shutil
 import sys
 
 import external_coupled_python as ext
@@ -93,8 +94,31 @@ def inicializa(contrato):
     return modelo_zona.extrai_estado_temico(resultado)
 
 
+VARIAVEL_GRAVACAO = "MQC_GRAVA_ENTRADAS"
+ENTRADAS_CFD = ("T.out", "qr.out", "qprimaryRad_0.out")
+
+
+def grava_entrada(diretorio, destino, indice):
+    """Copia o que o CFD escreveu nesta troca, para reproduzir no C++.
+
+    So age com MQC_GRAVA_ENTRADAS=<pasta>; sem ela o processa nao muda."""
+    pasta = os.path.join(destino, "{:04d}".format(indice))
+    os.makedirs(pasta, exist_ok=True)
+    geometria = os.path.join(destino, "geometria")
+    if not os.path.isdir(geometria):
+        os.makedirs(geometria)
+        for nome in ("patchFaces", "patchPoints"):
+            shutil.copyfile(os.path.join(diretorio, nome),
+                            os.path.join(geometria, nome))
+    for nome in ENTRADAS_CFD:
+        shutil.copyfile(os.path.join(diretorio, nome), os.path.join(pasta, nome))
+
+
 def processa(diretorio, blocos, pesos, areas_geometricas, contrato, estado,
              delta, tempo, indice, diretorio_resultados, relaxacao=0.2):
+    destino = os.environ.get(VARIAVEL_GRAVACAO)
+    if destino:
+        grava_entrada(diretorio, destino, indice)
     por_t = ext.separa_por_patch(
         blocos, ext.le_linhas_numericas(os.path.join(diretorio, "T.out"), 4))
     por_qr = ext.separa_por_patch(
@@ -183,4 +207,10 @@ def processa(diretorio, blocos, pesos, areas_geometricas, contrato, estado,
     ext.grava_json(os.path.join(
         diretorio_resultados, "troca_{:04d}.json".format(indice)), resultado)
     ext.grava_atomico(os.path.join(diretorio, "T.in"), "\n".join(linhas) + "\n")
+    if destino:
+        pasta = os.path.join(destino, "{:04d}".format(indice))
+        shutil.copyfile(os.path.join(diretorio, "T.in"), os.path.join(pasta, "T.in"))
+        shutil.copyfile(os.path.join(diretorio_resultados,
+                                     "troca_{:04d}.json".format(indice)),
+                        os.path.join(pasta, "troca.json"))
     return resultado

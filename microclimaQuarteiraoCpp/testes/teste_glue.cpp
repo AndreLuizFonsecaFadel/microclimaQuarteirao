@@ -402,15 +402,26 @@ void testaGeometriaEQuadrante()
 
 } // namespace
 
-int main()
+// Sem argumento usa a referencia sintetica versionada; com um caminho, usa uma
+// referencia feita de rodada real (converte_gravacao_glue_cpp.py), sem as
+// assercoes de forma da sintetica.
+int main(int argc, char** argv)
 {
     testaGeometriaEQuadrante();
 
-    const Referencia r =
-        leReferencia(std::string(MQC_DIR_DADOS) + "/referencia_glue.txt");
-    CHECK(r.contrato.casas.size() == 4);
-    CHECK(r.ordemPatches.size() == 47);
-    CHECK(r.passos.size() == 3);
+    const bool sintetica = argc < 2;
+    const std::string caminho = sintetica
+        ? std::string(MQC_DIR_DADOS) + "/referencia_glue.txt"
+        : std::string(argv[1]);
+    const Referencia r = leReferencia(caminho);
+    CHECK(!r.contrato.casas.empty());
+    CHECK(!r.passos.empty());
+    if (sintetica)
+    {
+        CHECK(r.contrato.casas.size() == 4);
+        CHECK(r.ordemPatches.size() == 47);
+        CHECK(r.passos.size() == 3);
+    }
 
     ref::Diferencas dif;
     testaCadeia(r, dif);

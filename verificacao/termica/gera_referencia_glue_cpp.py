@@ -152,6 +152,61 @@ MUTACOES = ("dado_nao_finito", "area_da_face_inconsistente",
             "patch_inexistente", "estado_sem_casa")
 
 
+def emite_cabecalho(contrato, blocos, pesos, areas, n_passos):
+    out = ["glue %s %d" % (zonas.f(contrato["temperatura_ceu_K"]), n_passos)]
+    for casa in contrato["casas"]:
+        out.extend(zonas.linhas_casa(casa, com_cfd=True))
+    for patch, n in blocos:
+        out.append("patch %s %d" % (patch, n))
+        for i in range(n):
+            out.append("face %s %s" % (zonas.f(areas[patch][i]),
+                                       " ".join(zonas.f(w) for w in pesos[patch][i])))
+    return out
+
+
+def emite_passo(blocos, delta, dados, res, aplicadas, formato_dado="%.9g"):
+    out = ["passo %s" % zonas.f(delta)]
+    for patch, _ in blocos:
+        for linha in dados[patch]:
+            out.append("dado %s" % " ".join(formato_dado % v for v in linha))
+    for casa in res["casas"]:
+        out.append("rcasa %s" % casa["nome"])
+        for z in casa["zonas"]:
+            out.append("rzona %s %s" % (
+                z["nome"], zonas.f(z["temperatura_ar_interno_K"])))
+            for s in z["superficies"]:
+                out.append("rsup %s %s %s" % (
+                    s["nome"], zonas.f(s.get("temperatura_face_externa_K")),
+                    zonas.f(s["temperatura_face_interna_K"])))
+        for x in casa["acoplamentos_interzonais"]:
+            out.append("rlig %s %s %s %s" % (
+                x["nome"], x["zona_a"], x["zona_b"],
+                zonas.f(x["potencia_a_para_b_W"])))
+    out.extend("taplic %.12g" % v for v in aplicadas)
+    out.append("fimpasso")
+    return out
+
+
+def emite_mutacoes(blocos, pesos, areas, contrato, dados0, delta0, verbose=True):
+    """O Python tem de recusar todas, sobre os dados e o estado do 1o passo
+    (os mesmos que o teste C++ usa)."""
+    out = []
+    estado0 = glue.inicializa(contrato)
+    for nome in MUTACOES:
+        c2, e2 = copy.deepcopy(contrato), copy.deepcopy(estado0)
+        d2 = {p: list(v) for p, v in dados0.items()}
+        aplica_mutacao(nome, c2, e2, d2)
+        try:
+            roda(blocos, pesos, areas, c2, e2, delta0, d2)
+        except ERROS as erro:
+            if verbose:
+                print("  %-34s -> %s" % (nome, str(erro)[:70]))
+            out.append("mutacao " + nome)
+        else:
+            raise SystemExit("o Python aceitou a mutacao " + nome)
+    return out
+
+
 def main():
     contrato = json.load(open(os.path.join(
         RAIZ, "workspace", "D93_quadrantes_24h_preparado",
@@ -161,15 +216,7 @@ def main():
     pesos, areas = glue.prepara_pesos(COMMS, blocos)
     rng = random.Random(20261202)
 
-    out = ["glue %s %d" % (zonas.f(contrato["temperatura_ceu_K"]), len(DELTAS))]
-    for casa in contrato["casas"]:
-        out.extend(zonas.linhas_casa(casa, com_cfd=True))
-    for patch, n in blocos:
-        out.append("patch %s %d" % (patch, n))
-        for i in range(n):
-            out.append("face %s %s" % (zonas.f(areas[patch][i]),
-                                       " ".join(zonas.f(w) for w in pesos[patch][i])))
-
+    out = emite_cabecalho(contrato, blocos, pesos, areas, len(DELTAS))
     estado = glue.inicializa(contrato)
     anteriores = None
     iteracoes = []
@@ -179,47 +226,15 @@ def main():
         if dados0 is None:
             dados0 = dados
         res, aplicadas = roda(blocos, pesos, areas, contrato, estado, delta, dados)
-        out.append("passo %s" % zonas.f(delta))
-        for patch, _ in blocos:
-            for a, t, q, qr, p in dados[patch]:
-                out.append("dado %s" % " ".join("%.9g" % v for v in (a, t, q, qr, p)))
-        for casa in res["casas"]:
-            out.append("rcasa %s" % casa["nome"])
-            for z in casa["zonas"]:
-                out.append("rzona %s %s" % (
-                    z["nome"], zonas.f(z["temperatura_ar_interno_K"])))
-                for s in z["superficies"]:
-                    out.append("rsup %s %s %s" % (
-                        s["nome"], zonas.f(s.get("temperatura_face_externa_K")),
-                        zonas.f(s["temperatura_face_interna_K"])))
-            for x in casa["acoplamentos_interzonais"]:
-                out.append("rlig %s %s %s %s" % (
-                    x["nome"], x["zona_a"], x["zona_b"],
-                    zonas.f(x["potencia_a_para_b_W"])))
+        out.extend(emite_passo(blocos, delta, dados, res, aplicadas))
         iteracoes.append(max(c["iteracoes_newton"] for c in res["casas"]))
-        for v in aplicadas:
-            out.append("taplic %.12g" % v)
-        out.append("fimpasso")
         estado = modelo_zona.extrai_estado_temico(res)
         anteriores, k = {}, 0
         for patch, n in blocos:
             anteriores[patch] = aplicadas[k:k + n]
             k += n
 
-    # Mutacoes: o Python tem de recusar todas, sobre os dados e o estado do
-    # primeiro passo (os mesmos que o teste C++ usa)
-    estado0 = glue.inicializa(contrato)
-    for nome in MUTACOES:
-        c2, e2 = copy.deepcopy(contrato), copy.deepcopy(estado0)
-        d2 = {p: list(v) for p, v in dados0.items()}
-        aplica_mutacao(nome, c2, e2, d2)
-        try:
-            roda(blocos, pesos, areas, c2, e2, DELTAS[0], d2)
-        except ERROS as erro:
-            print("  %-34s -> %s" % (nome, str(erro)[:70]))
-            out.append("mutacao " + nome)
-        else:
-            raise SystemExit("o Python aceitou a mutacao " + nome)
+    out.extend(emite_mutacoes(blocos, pesos, areas, contrato, dados0, DELTAS[0]))
     out.append("fim")
 
     with open(SAIDA, "w") as arq:
