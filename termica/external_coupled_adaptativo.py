@@ -35,6 +35,11 @@ def executa(caso):
         raise ValueError("estado anterior presente; retomada nao suportada")
     with open(entrada) as arquivo:
         contrato = json.load(arquivo)
+    manifesto = os.path.join(caso, "vento_congelado.json")
+    frequencia = 1
+    if os.path.isfile(manifesto):
+        with open(manifesto) as arquivo:
+            frequencia = json.load(arquivo).get("intervalo_trocas_passos", 1)
     if not contrato.get("janelas_reais"):
         raise ValueError("requer janelas reais")
     ceu = contrato["temperatura_ceu_K"]
@@ -47,6 +52,7 @@ def executa(caso):
     blocos = None
     pesos = None
     areas_geometricas = None
+    indice_cfd_anterior = 0
     inicio = time.time()
     while True:
         status = status_lock(lock)
@@ -65,8 +71,14 @@ def executa(caso):
                 blocos = ext.le_blocos_geometria(os.path.join(dados, "patchFaces"))
                 if usa_quadrantes:
                     pesos, areas_geometricas = quadrantes.prepara_pesos(dados, blocos)
-            indice, tempo, delta = tempo_adaptativo.le_passo(
-                os.path.join(comms, "tempo_cfd"), estado["passos"], estado["tempo_s"])
+            if frequencia == 1:
+                indice_cfd, tempo, delta = tempo_adaptativo.le_passo(
+                    os.path.join(comms, "tempo_cfd"), indice_cfd_anterior, estado["tempo_s"])
+            else:
+                indice_cfd, tempo, delta = tempo_adaptativo.le_troca_esparsa(
+                    os.path.join(comms, "tempo_cfd"), indice_cfd_anterior,
+                    estado["tempo_s"], frequencia)
+            indice = estado["passos"] + 1
             if usa_quadrantes:
                 resultado = quadrantes.processa(
                     dados, blocos, pesos, areas_geometricas, contrato,
@@ -79,6 +91,7 @@ def executa(caso):
                     delta, tempo)
             estado = {"versao": 1, "tempo_s": tempo, "passos": indice,
                       "estado_termico": modelo_zona.extrai_estado_temico(resultado)}
+            indice_cfd_anterior = indice_cfd
             ext.grava_json(estado_path, estado)
             ext.grava_atomico(lock, "status=openfoam\n")
             print("troca {} tempo={:.15g} deltaT={:.15g}".format(

@@ -31,4 +31,6 @@ __pycache__/
 # Compilacao local das ferramentas OpenFOAM
 execucao/controle_passo/lnInclude/
 execucao/controle_passo/Make/linux*/
+execucao/acoplamento_esparso/lnInclude/
+execucao/acoplamento_esparso/Make/linux*/
 verificacao/termica/solar_24h/Make/linux*/

@@ -61,6 +61,23 @@ def main():
             else:
                 if not valido:
                     raise AssertionError("aceitou tempo invalido: " + texto)
+        for texto, indice, anterior, valido, esperado in (
+                ("1 0.1 0.1", 0, 0.0, True, 0.1),
+                ("101 20.1 0.2", 1, 0.1, True, 20.0),
+                ("151 30.1 0.2", 101, 20.1, True, 10.0),
+                ("202 40.1 0.2", 101, 20.1, False, None),
+                ("101 20.1 30", 1, 0.1, False, None)):
+            with open(caminho, "w") as arquivo:
+                arquivo.write(texto)
+            try:
+                _, _, delta = tempo_adaptativo.le_troca_esparsa(
+                    caminho, indice, anterior, 100)
+            except ValueError:
+                if valido:
+                    raise
+            else:
+                if not valido or not math.isclose(delta, esperado):
+                    raise AssertionError("delta esparso incorreto: " + texto)
         destino = os.path.join(pasta, "caso")
         def prepara_base(base, caso):
             os.makedirs(os.path.join(caso, "system"))

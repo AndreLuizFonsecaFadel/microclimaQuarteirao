@@ -1,11 +1,62 @@
 # infoParaInteligencia — microclimaQuarteirao
 
-Atualizado em: 2026-11-30
+Atualizado em: 2026-12-01
 
 Arquivo de retomada. Leia `CLAUDE.md` antes deste arquivo.
 
 ## Estado atual
 
+- **Diagnostico de vento congelado:** `execucao/prepara_vento_congelado.py`
+  prepara `chtMultiRegionFoam` com `frozenFlow` a partir do D93; o supervisor
+  adaptativo aceita esse modo e `--comparar` enfileira a comparacao apos
+  reconstrucao. Uso e limites: `README.md`, secao Diagnostico com vento
+  congelado. O vento escolhido e o de t=36000 s, com T inicial de 20 C.
+  Smokes MPI de 1 s e de 8 s com sol as 15h concluidos e reconstruidos
+  (jobs 7755534/7755535 e 7755553/7755554). No de 8 s: 44 trocas, 20
+  zonas, residuo maximo 9,63e-7 W/m2 e Co maximo 0,348914. U, p, phi, k
+  e epsilon internos iguais ao inicio; nut varia ate 5e-15, alphat e
+  recalculado na inicializacao. O campo phi escolhido tem
+  max(abs(div(phi))) = 4,23e-4 kg/(m3 s); a densidade do solver e congelada
+  a partir da pressao escolhida e da T inicial, e nao e a do instante do
+  vento. O autor escolheu usar o fluxo sem correcao apenas como diagnostico.
+  O caso `workspace/D94_vento_congelado_24h/` foi cancelado pelo autor:
+  jobs 7755567/7755568/7755569. O substituto
+  `workspace/D95_vento_cem_24h/` usa troca a cada 100 passos CFD e tambem
+  nas gravacoes e no fim, com intervalo termico acumulado; jobs 7755613
+  (simulacao), 7755614 (reconstrucao afterok), 7755615 (comparacao
+  afterok). Smokes de 60 s noturno e solar passaram com 302 passos e cinco
+  trocas, incluindo as gravacoes e a troca final. Fluxos sao amostrados na
+  troca, nao integrados no intervalo; sensibilidade a frequencia de trocas,
+  resultado de 24 h e balanco global estao pendentes. A comparacao nao isola
+  apenas o efeito do empuxo e nao valida a fisica.
+- **Limpeza do workspace:** 45 casos de teste D84--D86, D88--D90 e o
+  primeiro smoke D93 foram removidos seletivamente. A lista exata esta em
+  `workspace/arquivo_testes_20261201/casos_removidos.txt`; logs, arquivos
+  iniciais, configuracoes, malhas, trocas e outros artefatos nao temporais
+  desses casos estao em `workspace/arquivo_testes_20261201/evidencias.tar.gz`,
+  conferido contra as origens antes da remocao. Campos CFD em tempos
+  posteriores a zero e diretorios `processor*/` nao foram arquivados.
+  Algumas referencias historicas abaixo e em `sessoes/` apontam para casos
+  agora removidos; os caminhos no arquivo compacto preservam a origem das
+  evidencias. Foram mantidos casos representativos das series D84, D85 e D86,
+  os testes bem-sucedidos D88 e D90, os smokes D93 desalinhado e solar,
+  e as rodadas de 4 h e 24 h. O arquivo compacto esta no mesmo filesystem e
+  nao substitui backup independente.
+- **Testes de vento com saidas reduzidas:** em cinco casos antigos SST e
+  kEpsilon foram removidos tempos intermediarios, tanto reconstruidos quanto
+  nos oito `processor*/`, preservando `0`, malha, dicionarios, logs, sondas,
+  videos, imagens e os mesmos tempos selecionados na raiz e nos ranks. Na
+  rodada SST de 10 s restam 0, 2,5, 5, 7,5 e 10 s; nas tres rodadas de
+  60 s restam 0, 10, 20, 30, 40, 50 e 60 s; na kEpsilon de 300 s restam
+  0, 50, 100, 150, 200, 250 e 300 s. A lista exata de diretorios removidos
+  esta em `workspace/arquivo_testes_20261201_vento/tempos_removidos.txt`.
+  As quantidades de tempos descritas nas secoes historicas abaixo referem-se
+  ao que foi produzido originalmente, nao ao que ainda esta disponivel.
+  Os dois casos E4 de 60 s usados para diagnosticar a anomalia do topo SST
+  permanecem completos. Os videos existentes foram mantidos, mas nao podem
+  ser regenerados com a resolucao original a partir das saidas reduzidas.
+  A D91 de 4 h permanece intacta: seu pos-processador le as trocas diretamente;
+  compacta-las exigiria restauracao antes de usa-lo.
 - **Piloto de 24 h com aposentos, integrado e testado em smoke:**
   dividir cada pavimento em quatro zonas iguais (20 zonas no total), com
   paredes internas, sem troca de ar por portas e propriedades provisoriamente
@@ -47,11 +98,20 @@ Arquivo de retomada. Leia `CLAUDE.md` antes deste arquivo.
   Nao ha retomada paralela validada. O caso de 24 h em
   `workspace/D93_quadrantes_24h_preparado/` foi submetido no job 7738668,
   com teto inicial 0,2 s, periodo 1.800 s e teto final 17,639497 s,
-  300 gravacoes em intervalos de 288 s mais o instante inicial. A reconstrucao
-  7738669 depende do sucesso da simulacao; o pos-processamento 7738672 depende
-  do sucesso da reconstrucao e deve gerar dois videos de 300 quadros e o
-  grafico em `workspace/D93_quadrantes_24h_preparado/resultados_24h/`.
-  Consultar o SLURM para o estado corrente; a submissao nao garante conclusao.
+  300 gravacoes em intervalos de 288 s mais o instante inicial. A simulacao
+  7738668 concluiu, assim como a reconstrucao 7738669 e o pos-processamento
+  7738672. Os dois videos de 300 quadros e o grafico estao em
+  `workspace/D93_quadrantes_24h_preparado/resultados_24h/`. O gerador agora
+  identifica as casas pela posicao na malha e os aposentos por quadrante e
+  pavimento, e desenha uma rosa dos ventos no solo de cada vista. Os
+  resultados nesse diretorio foram regenerados com essas identificacoes.
+  As superficies agora usam escala espacial igual nos tres eixos, rosa de
+  oito pontas e vento de entrada. `resultados_24h/` tambem contem
+  `vento_temperatura_z1p5.mp4` e `vento_temperatura_z4p5.mp4`: cores de
+  modulo de velocidade e temperatura, linhas de corrente horizontais e rosa.
+  Os cortes usam campos reconstruidos, grade de 0,5 m e escalas comuns:
+  velocidade 0--0,8 m/s e temperatura 19,7--23,3 C. Linhas de corrente
+  instantaneas nao sao trajetorias nem validacao fisica.
   Os 48 intervalos da programacao de 24 h nao foram
   percorridos em teste MPI; previsao de
   duracao, estabilidade longa, convergencia e propriedades fisicas seguem
@@ -997,6 +1057,18 @@ Nada abaixo foi verificado; sao perguntas ao autor ou checagens a fazer.
    comparacao E4 1,0/0,5 m e o piloto integrado antigo. Regenerar a variante
    E4 de 0,5 m e repetir as rodadas necessarias; E0a--E3 permanecem validos no
    seu escopo anterior.
+7. Acoplamento termico nativo (avaliado, nao implementado): na rodada D93 de
+   24 h, 99 % dos 162.724 s de relogio foram espera do `externalCoupled`
+   (`waitInterval` inteiro, piso de 1 s por troca; 147.393 trocas) contra
+   12.744 s de CPU. A proposta e um `functionObject` em biblioteca de usuario
+   que porte o modelo de quadrantes e troque dados por `reduce`, sem arquivos.
+   **Decidido em D96** (`DECISOES.md`): subpasta `microclimaQuarteiraoCpp/`,
+   cinco fases (1 paridade e tempo; 2 vazao por janelas; 3 por portas entre
+   quadrantes; 4 por escadas; 5 discutir efeito no CFD). O modo janelas do
+   codigo (zona unica por casa) nao e o alvo. Hoje as janelas sao paredes
+   (`type wall`) e nao ha troca de ar entre zonas (README, linhas 141 e 184).
+   Em aberto: infiltracao, dados de aberturas e escadas, nome. Avaliacao e
+   medidas: `sessoes/log_sessao_2026-12-01_0742.md`. Nada implementado ainda.
 
 ## Proxima acao
 

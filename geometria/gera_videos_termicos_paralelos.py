@@ -33,6 +33,7 @@ def executa(caso, destino, intervalo, quadros):
         raise ValueError("destino ja existe: " + destino)
     with open(os.path.join(caso, "caso_janelas.json")) as arquivo:
         instante = json.load(arquivo)["instante"]
+    vento = vistas.vento_referencia(caso)
     inicio = datetime.datetime.strptime(
         instante["data"] + " " + instante["hora_local"], "%Y-%m-%d %H:%M:%S")
     minimo, maximo, solar = float("inf"), float("-inf"), 0.0
@@ -58,13 +59,13 @@ def executa(caso, destino, intervalo, quadros):
                     "%d/%m/%Y %H:%M:%S")
                 vistas.desenha(faces, grandeza, horario,
                                os.path.join(pasta, "quadro_{:03d}.png".format(indice)),
-                               escalas[grandeza])
+                               escalas[grandeza], vento)
                 print("{} {}/{}".format(grandeza, indice, quadros), flush=True)
             codifica(pasta, os.path.join(destino, grandeza + ".mp4"), quadros)
     fim = intervalo * quadros
     horario = (inicio + datetime.timedelta(seconds=fim)).strftime("%d/%m/%Y %H:%M:%S")
     vistas.desenha_temperaturas_internas(
-        caso, fim, horario, os.path.join(destino, "temperaturas_internas.png"))
+        caso, fim, horario, os.path.join(destino, "temperaturas_internas.png"), faces)
     print("Videos e grafico gerados em " + destino)
 
 

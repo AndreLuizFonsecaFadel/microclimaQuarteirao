@@ -175,6 +175,50 @@ referencia apos meia-noite; a diferenca de irradiancia foi desprezivel nas
 condicoes particulares deste ciclo. Isso nao valida outros horarios ou dias.
 Veja limites e evidencias em [`infoParaInteligencia`](infoParaInteligencia).
 
+### Diagnostico com vento congelado
+
+O preparador usa o campo da referencia em `t=36000 s` (15h) por padrao,
+mas inicia as temperaturas as 05h. `chtMultiRegionFoam`, com `frozenFlow`,
+resolve energia e radiacao. `--intervalo-trocas 100` troca dados com os 20
+aposentos a cada 100 passos CFD e adicionalmente em cada gravacao e ao fim;
+sem a opcao troca a cada passo. Nao resolve a ventilacao pelas janelas.
+Exige o ambiente v2606, a biblioteca `libmicroclimaControlePasso` compilada
+como no piloto acima e, para trocas esparsas:
+
+```bash
+export FOAM_USER_LIBBIN="$PWD/workspace/bibliotecas_microclima"
+wmake libso execucao/acoplamento_esparso
+python3 execucao/prepara_vento_congelado.py \
+  workspace/D93_quadrantes_24h_preparado workspace/vento_congelado_24h \
+  --intervalo-trocas 100
+bash execucao/submete_termico_adaptativo.sh -n --comparar --longo \
+  workspace/vento_congelado_24h
+bash execucao/submete_termico_adaptativo.sh --comparar --longo \
+  workspace/vento_congelado_24h
+```
+
+O destino deve ser novo. `--tempo-vento` escolhe outro instante gravado;
+`--duracao` e `--intervalo` servem a testes curtos. A opcao `--comparar`
+enfileira, apos a reconstrucao bem-sucedida, uma comparacao de 24 h a cada
+288 s, em `comparacao_vento_congelado.json`. Confere os insumos comuns e os
+hashes dos campos escolhidos, compara as 20 zonas e o campo externo de T.
+O caso paralelo nao tem retomada validada.
+
+No modo esparso, o balanco dos aposentos usa o tempo acumulado entre trocas
+e os fluxos externos amostrados na troca, nao a media dos fluxos nesse
+intervalo. A precisao depende da frequencia: comparar com intervalos menores
+antes de confiar no resultado.
+
+**Somente diagnostico:** o `phi` original nao foi projetado para fluxo
+conservativo. No instante escolhido, `max(abs(div(phi)))` e
+4,23e-4 kg/(m3 s). O solver inicializa e congela sua densidade a partir da
+pressao escolhida e da temperatura inicial; essa densidade nao coincide com
+a do instante de origem. `alphat` tambem e recalculado na inicializacao,
+apesar de `nut` ficar fixo. A rodada pode exibir erro de continuidade e
+energia, e sua diferenca para a referencia nao mede apenas o efeito do
+empuxo. Nao usar a comparacao como validacao fisica ou conclusao quantitativa
+sem avaliar essas limitacoes.
+
 Para pos-processar os 50 tempos de 288 s, apos conclusao da rodada:
 
 ```bash
@@ -184,9 +228,31 @@ python3 geometria/gera_videos_termicos_paralelos.py CASO DESTINO
 O destino nao pode existir. O script le os oito `processor*/`, gera dois
 MP4 de 50 quadros a 2 quadros/s e um PNG com as temperaturas internas. As
 escalas dos videos sao fixas ao longo da rodada; o solar e o fluxo direto
-absorvido, sem parcela difusa. O script exige todas as gravacoes e a troca
+absorvido, sem parcela difusa. Cada vista inclui uma rosa de oito pontas no
+plano do solo, com leste em +x e norte em +y, e indica a direcao e velocidade
+de referencia da entrada em `0/U`. As dimensoes usam a mesma escala nos
+tres eixos. Nas curvas de quadrantes,
+`NE-T/SE`, por exemplo, identifica a casa no nordeste do quarteirao, o
+terreo e o aposento sudeste; `S` indica pavimento superior. As posicoes das
+casas sao medidas nas superficies da rodada; os quadrantes seguem o recorte
+do contrato (`q0=SO`, `q1=NO`, `q2=SE`, `q3=NE`). O script exige todas as gravacoes e a troca
 termica final. Em fila, `execucao/pos_termico_adaptativo.slurm` aceita raiz,
 caso e destino e pode ser submetido com `afterok` da reconstrucao.
 Para o piloto de 24 h com 300 gravacoes, usar
 `python3 geometria/gera_videos_termicos_paralelos.py CASO DESTINO --intervalo 288 --quadros 300`;
 no job de pos-processamento, passar `288 300` apos raiz, caso e destino.
+
+Para gerar videos do vento e da temperatura do ar nos cortes z=1,5 m e
+z=4,5 m, apos a reconstrucao:
+
+```bash
+bash execucao/pos_vento_termico.slurm RAIZ CASO DESTINO 288 300
+```
+
+O destino nao pode existir. O comando usa ParaView 6/OSMesa, amostra `U` e
+`T` da malha em uma grade horizontal de 0,5 m e produz um MP4 por altura,
+com escala fixa comum aos tempos e as alturas. As linhas com setas sao
+linhas de corrente instantaneas do vetor horizontal, nao trajetorias nem
+prova de turbulencia resolvida. Cinza indica pontos sem ar amostrado; a
+velocidade em cores e o modulo tridimensional de `U`. A rosa dos ventos e
+o vento de referencia da entrada aparecem em cada vista.

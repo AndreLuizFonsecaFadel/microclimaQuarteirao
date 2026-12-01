@@ -4,6 +4,8 @@ set -euo pipefail
 
 SIMULAR=0
 if [ "${1:-}" = "-n" ]; then SIMULAR=1; shift; fi
+COMPARAR=0
+if [ "${1:-}" = "--comparar" ]; then COMPARAR=1; shift; fi
 LONGO=0
 if [ "${1:-}" = "--longo" ]; then LONGO=1; shift; fi
 TEMPO=""
@@ -16,15 +18,24 @@ if [ "${1:-}" = "--tempo" ]; then
     shift 2
 fi
 if [ "$#" -ne 1 ]; then
-    echo "uso: bash execucao/submete_termico_adaptativo.sh [-n] [--longo | --tempo TEMPO] CASO" >&2
+    echo "uso: bash execucao/submete_termico_adaptativo.sh [-n] [--comparar] [--longo | --tempo TEMPO] CASO" >&2
     exit 2
 fi
 RAIZ=$(cd "$(dirname "$0")/.." && pwd)
 CASO=$(cd "$1" && pwd)
+if [ "$COMPARAR" = 1 ] && [ ! -f "$CASO/vento_congelado.json" ]; then
+    echo "ERRO: --comparar requer caso de vento congelado" >&2
+    exit 1
+fi
 python3 "$RAIZ/execucao/roda_termico_adaptativo.py" "$CASO" --validar
 if [ -f "$CASO/caso_quadrantes.json" ] && \
         [ ! -f "$RAIZ/workspace/bibliotecas_microclima/libmicroclimaControlePasso.so" ]; then
     echo "ERRO: biblioteca do limitador ausente; compile antes de submeter" >&2
+    exit 1
+fi
+if grep -q 'type[[:space:]]*acoplamentoEsparso' "$CASO/system/controlDict" && \
+        [ ! -f "$RAIZ/workspace/bibliotecas_microclima/libmicroclimaAcoplamentoEsparso.so" ]; then
+    echo "ERRO: biblioteca do acoplamento esparso ausente; compile antes de submeter" >&2
     exit 1
 fi
 for processador in "$CASO"/processor[0-9]*; do
@@ -42,6 +53,9 @@ CMD+=("$RAIZ/execucao/rodar_termico_adaptativo.slurm" "$RAIZ" "$CASO")
 if [ "$SIMULAR" = 1 ]; then
     printf '%q ' "${CMD[@]}"
     printf '\nReconstrucao: afterok do job de simulacao\n'
+    if [ "$COMPARAR" = 1 ]; then
+        printf 'Comparacao: afterok do job de reconstrucao\n'
+    fi
     exit 0
 fi
 JOB_SIM=$("${CMD[@]}")
@@ -53,3 +67,13 @@ if ! JOB_REC=$(sbatch --parsable -D "$CASO" -J "rec_${NOME}" \
     exit 1
 fi
 echo "reconstrucao=$JOB_REC"
+if [ "$COMPARAR" = 1 ]; then
+    if ! JOB_CMP=$(sbatch --parsable -D "$CASO" -J "cmp_${NOME}" \
+        -o "$CASO/log.slurm_compara.%j.out" -e "$CASO/log.slurm_compara.%j.err" \
+        --dependency="afterok:$JOB_REC" "$RAIZ/execucao/compara_vento_congelado.slurm" \
+        "$RAIZ" "$CASO"); then
+        echo "ERRO: reconstrucao $JOB_REC submetida, mas comparacao nao foi enfileirada" >&2
+        exit 1
+    fi
+    echo "comparacao=$JOB_CMP"
+fi

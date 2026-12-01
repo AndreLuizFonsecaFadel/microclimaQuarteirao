@@ -20,6 +20,80 @@ RAIZ = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(RAIZ, "malha"))
 import confere_malha
 import gera_vistas_sol_sombra
+import rosa_dos_ventos
+
+
+QUADRANTES = ("SO", "NO", "SE", "NE")
+
+
+def identifica_casas(superficies):
+    limites = {}
+    for nome, vertices, _, _ in superficies:
+        partes = nome.split("_")
+        if len(partes) < 3 or partes[0] != "casa":
+            raise ValueError("patch de casa invalido: " + nome)
+        coordenadas = limites.setdefault(partes[1], [[], []])
+        for ponto in vertices:
+            for eixo in (0, 1):
+                coordenadas[eixo].append(ponto[eixo])
+    casas = {}
+    for nome, coordenadas in limites.items():
+        x, y = [(min(valores) + max(valores)) / 2.0 for valores in coordenadas]
+        if abs(x) < 1e-8 or abs(y) < 1e-8:
+            raise ValueError("posicao cardinal ambigua para casa " + nome)
+        casas[nome] = ("N" if y > 0 else "S") + ("E" if x > 0 else "O")
+    if len(set(casas.values())) != len(casas):
+        raise ValueError("mais de uma casa no mesmo quadrante do quarteirao")
+    return casas
+
+
+def rotulo_zona(nome, casas):
+    m = re.fullmatch(r"(\S+) (terreo|superior)_q([0-3])", nome)
+    if not m:
+        raise ValueError("zona de quadrante desconhecida: " + nome)
+    casa, pavimento, quadrante = m.groups()
+    if casa not in casas:
+        raise ValueError("casa ausente na geometria: " + casa)
+    return "{}-{}/{}".format(casas[casa], "T" if pavimento == "terreo" else "S",
+                             QUADRANTES[int(quadrante)])
+
+
+def desenha_rosa(eixo, centro, raio):
+    x, y = centro
+    z = 0.05
+    vertices = [(px, py, z) for px, py in rosa_dos_ventos.vertices_rosa(x, y, raio)]
+    eixo.add_collection3d(Poly3DCollection(
+        [vertices], facecolors=[(1, 1, 1, 0.7)],
+        edgecolors=[(0.15, 0.15, 0.15, 0.7)], linewidths=1))
+    for dx, dy, letra in rosa_dos_ventos.CARDINAIS:
+        eixo.text(x + dx * raio * 1.25, y + dy * raio * 1.25, z,
+                  letra, color="0.15", alpha=0.8, fontsize=11,
+                  ha="center", va="center", fontweight="bold")
+
+
+def vento_referencia(caso):
+    with open(os.path.join(caso, "0", "U")) as arquivo:
+        texto = arquivo.read()
+    bloco = re.search(r"(?m)^\s*sul\s*\{([^{}]*)\}", texto)
+    if not bloco or not re.search(r"\btype\s+atmBoundaryLayerInletVelocity\s*;", bloco.group(1)):
+        raise ValueError("entrada atmosferica sul ausente em 0/U")
+    corpo = bloco.group(1)
+
+    def entrada(chave):
+        m = re.search(r"\b" + chave + r"\s+(?:constant\s+)?([^;]+);", corpo)
+        if not m:
+            raise ValueError(chave + " ausente na entrada sul")
+        return m.group(1).strip()
+
+    direcao = entrada("flowDir").strip("()").split()
+    if len(direcao) != 3 or tuple(float(v) for v in direcao) != (0.0, 1.0, 0.0):
+        raise ValueError("direcao de entrada diferente de sul para norte")
+    velocidade, altura = float(entrada("Uref")), float(entrada("Zref"))
+    if not (math.isfinite(velocidade) and velocidade > 0 and
+            math.isfinite(altura) and altura > 0):
+        raise ValueError("vento de referencia invalido")
+    return "Vento de entrada: sul → norte | Uref = {:g} m/s a {:g} m".format(
+        velocidade, altura)
 
 
 def le_superficies(caso, tempo):
@@ -65,7 +139,7 @@ def le_superficies(caso, tempo):
     return superficies
 
 
-def desenha(superficies, grandeza, horario, destino, escala_fixa=None):
+def desenha(superficies, grandeza, horario, destino, escala_fixa=None, vento=None):
     indice = 2 if grandeza == "temperatura" else 3
     valores = [face[indice] for face in superficies]
     minimo, maximo = min(valores), max(valores)
@@ -104,14 +178,26 @@ def desenha(superficies, grandeza, horario, destino, escala_fixa=None):
                         for f in superficies],
             linewidths=0.25)
         eixo.add_collection3d(colecao)
-        eixo.set_xlim(min(limites[0]) - 1, max(limites[0]) + 1)
-        eixo.set_ylim(min(limites[1]) - 1, max(limites[1]) + 1)
-        eixo.set_zlim(0, max(12, max(limites[2]) + 1))
+        margem = 10
+        centro_x = (min(limites[0]) + max(limites[0])) / 2.0
+        centro_y = (min(limites[1]) + max(limites[1])) / 2.0
+        alcance = max(max(limites[0]) - min(limites[0]),
+                      max(limites[1]) - min(limites[1])) + 2 * margem
+        eixo.set_xlim(centro_x - alcance / 2, centro_x + alcance / 2)
+        eixo.set_ylim(centro_y - alcance / 2, centro_y + alcance / 2)
+        eixo.set_zlim(-0.35 * alcance, 0.65 * alcance)
+        if hasattr(eixo, "set_box_aspect"):
+            eixo.set_box_aspect((1, 1, 1))
         eixo.view_init(elev=25, azim=angulo)
-        eixo.dist = 8
+        eixo.dist = 5.5
+        centro = ((max(limites[0]) + 5, min(limites[1]) - 5) if angulo == -58
+                  else (min(limites[0]) - 5, max(limites[1]) + 5))
+        desenha_rosa(eixo, centro, 3.5)
         eixo.set_axis_off()
     figura.suptitle("{} — {} BRT".format(titulo, horario), fontsize=18)
     figura.text(0.5, 0.89, detalhe, ha="center", fontsize=12)
+    if vento:
+        figura.text(0.5, 0.85, vento, ha="center", fontsize=11)
     figura.text(0.5, 0.035, "Teste experimental; nao e previsao fisica validada",
                 ha="center", fontsize=11)
     escala = ScalarMappable(norm=norma, cmap=cmap)
@@ -122,7 +208,7 @@ def desenha(superficies, grandeza, horario, destino, escala_fixa=None):
     plt.close(figura)
 
 
-def desenha_temperaturas_internas(caso, fim, horario, destino):
+def desenha_temperaturas_internas(caso, fim, horario, destino, superficies=None):
     pasta = os.path.join(caso, "termica_trocas")
     arquivos = []
     for nome in os.listdir(pasta):
@@ -161,6 +247,12 @@ def desenha_temperaturas_internas(caso, fim, horario, destino):
     if not math.isclose(tempos[-1] * 60, fim, rel_tol=0.0, abs_tol=1e-6):
         raise ValueError("troca termica final ausente para {} s".format(fim))
     if len(series) > 5:
+        tem_quadrantes = all(re.fullmatch(r"\S+ (terreo|superior)_q[0-3]", nome)
+                             for nome in series)
+        if tem_quadrantes:
+            if superficies is None:
+                superficies = le_superficies(caso, "{:g}".format(fim))
+            casas = identifica_casas(superficies)
         grupos = {}
         for nome, valores in sorted(series.items()):
             grupo = nome.rsplit("_q", 1)[0]
@@ -169,14 +261,21 @@ def desenha_temperaturas_internas(caso, fim, horario, destino):
                                      sharex=True, squeeze=False)
         for eixo, (grupo, curvas) in zip(eixos[:, 0], sorted(grupos.items())):
             for nome, valores in curvas:
-                eixo.plot(tempos, valores, label=nome.rsplit("_", 1)[-1])
+                rotulo = rotulo_zona(nome, casas) if tem_quadrantes else nome.rsplit("_", 1)[-1]
+                eixo.plot(tempos, valores, label=rotulo)
+            if tem_quadrantes:
+                casa, pavimento = grupo.split(" ")
+                grupo = "Casa {} ({})\n{}".format(casa, casas[casa], pavimento)
             eixo.set_ylabel(grupo + "\n°C")
             eixo.grid(True, alpha=0.3)
             eixo.legend(ncol=4, loc="best")
         eixos[-1, 0].set_xlabel("Tempo de simulacao (min)")
+        explicacao = ("\nNE/NO/SE/SO: posicao da casa / quadrante do aposento; "
+                      "T: terreo, S: superior" if tem_quadrantes else "")
         figura.suptitle("Temperaturas internas ate {} BRT\n"
-                       "Escalas verticais independentes; teste experimental".format(horario))
-        figura.tight_layout(rect=(0, 0, 1, 0.96))
+                       "Escalas verticais independentes; teste experimental{}".format(
+                           horario, explicacao))
+        figura.tight_layout(rect=(0, 0, 1, 0.94 if tem_quadrantes else 0.96))
     else:
         figura, eixo = plt.subplots(figsize=(12, 6))
         for nome, valores in sorted(series.items()):
@@ -208,10 +307,11 @@ def main():
         instante["data"] + " " + instante["hora_local"], "%Y-%m-%d %H:%M:%S")
     horario = (inicio + datetime.timedelta(seconds=tempo)).strftime("%d/%m/%Y %H:%M:%S")
     superficies = le_superficies(args.caso, args.tempo)
+    vento = vento_referencia(args.caso)
     os.makedirs(args.destino, exist_ok=True)
     for grandeza in ("temperatura", "solar"):
         caminho = os.path.join(args.destino, "{}_{}.png".format(grandeza, args.tempo))
-        desenha(superficies, grandeza, horario, caminho)
+        desenha(superficies, grandeza, horario, caminho, vento=vento)
         print("gerado: " + caminho)
     caminho = os.path.join(args.destino, "temperaturas_internas_{}.png".format(args.tempo))
     desenha_temperaturas_internas(args.caso, tempo, horario, caminho)

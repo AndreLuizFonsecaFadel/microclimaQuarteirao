@@ -20,7 +20,14 @@ def valida(caso):
         control = arquivo.read()
     principal = control.split("functions", 1)[0]
     quadrantes = os.path.isfile(os.path.join(caso, "caso_quadrantes.json"))
-    entradas = {"application": "buoyantPimpleFoam", "startFrom": "startTime",
+    congelado = os.path.isfile(os.path.join(caso, "vento_congelado.json"))
+    aplicacao = "chtMultiRegionFoam" if congelado else "buoyantPimpleFoam"
+    if congelado:
+        with open(os.path.join(caso, "system", "fvSolution")) as arquivo:
+            solucao = arquivo.read()
+        if not re.search(r"\bfrozenFlow\s+yes\s*;", solucao):
+            raise ValueError("caso de vento congelado requer frozenFlow yes")
+    entradas = {"application": aplicacao, "startFrom": "startTime",
                 "startTime": "0", "adjustTimeStep": "yes", "maxCo": "0.95",
                 "writeControl": "runTime" if quadrantes else "adjustableRunTime",
                 "writeFormat": "ascii",
@@ -28,8 +35,24 @@ def valida(caso):
     for chave, esperado in entradas.items():
         if serial.entrada(principal, chave) != esperado:
             raise ValueError("configuracao adaptativa invalida: " + chave)
-    if not re.search(r"(?m)^\s*calcFrequency\s+1\s*;", control):
-        raise ValueError("requer acoplamento a cada passo")
+    frequencia = 1
+    if congelado:
+        with open(os.path.join(caso, "vento_congelado.json")) as arquivo:
+            frequencia = json.load(arquivo).get("intervalo_trocas_passos", 1)
+    if not isinstance(frequencia, int) or frequencia < 1:
+        raise ValueError("intervalo de trocas invalido")
+    bloco_acoplamento = re.search(
+        r"acoplamentoCasas\s*\{(.*?)\n    \}", control, re.S)
+    if not bloco_acoplamento:
+        raise ValueError("configuracao do acoplamento ausente")
+    config_acoplamento = bloco_acoplamento.group(1)
+    if frequencia == 1:
+        if not re.search(r"(?m)^\s*calcFrequency\s+1\s*;", config_acoplamento):
+            raise ValueError("requer acoplamento a cada passo")
+    elif (serial.entrada(config_acoplamento, "type") != "acoplamentoEsparso" or
+          int(serial.entrada(config_acoplamento, "intervaloPassos")) != frequencia or
+          "libmicroclimaAcoplamentoEsparso" not in config_acoplamento):
+        raise ValueError("configuracao de acoplamento esparso inconsistente")
     if control.index("tempoCfdAdaptativo") >= control.index("acoplamentoCasas"):
         raise ValueError("publicacao de tempo deve preceder o acoplamento")
     fim = float(serial.entrada(principal, "endTime"))
@@ -74,7 +97,9 @@ def executa(caso):
             if (not os.path.isfile(os.path.join(pasta, "0", "T")) or
                     any(t > 0 for t, _ in serial.checkpoint.tempos(pasta))):
                 raise ValueError("decomposicao incompleta ou contaminada: " + pasta)
-        mpi, solver = shutil.which("mpirun"), shutil.which("buoyantPimpleFoam")
+        aplicacao = ("chtMultiRegionFoam" if os.path.isfile(
+            os.path.join(caso, "vento_congelado.json")) else "buoyantPimpleFoam")
+        mpi, solver = shutil.which("mpirun"), shutil.which(aplicacao)
         if not mpi or not solver:
             raise RuntimeError("ative OpenFOAM v2606 e MPI")
         callback = solver_proc = None
