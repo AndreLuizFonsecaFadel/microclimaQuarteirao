@@ -33,4 +33,5 @@ execucao/controle_passo/lnInclude/
 execucao/controle_passo/Make/linux*/
 execucao/acoplamento_esparso/lnInclude/
 execucao/acoplamento_esparso/Make/linux*/
+microclimaQuarteiraoCpp/build/
 verificacao/termica/solar_24h/Make/linux*/

@@ -1,0 +1,38 @@
+# infoParaInteligencia — microclimaQuarteiraoCpp
+
+Estado atual. Decisão de origem: D96 em `../DECISOES.md`. Narrativa das sessões
+em `../sessoes/`.
+
+## Estado
+
+- Fase 1, passo 1 (esqueleto) feito: projeto CMake, biblioteca `mqcNucleo`
+  (só `constantes`), minirunner de testes, 1 teste (`constantes`).
+- Nada de física portada ainda. Próximo: passo 2 (geometria, de
+  `../geometria/quadrantes_superficie.py`), depois passo 3 (zonas, de
+  `../termica/multizona_quadrantes.py`).
+
+## Comandos
+
+```bash
+source ../../ativar_v2606.sh
+cmake -S . -B build && cmake --build build && ctest --test-dir build
+```
+
+## Contratos
+
+- O núcleo não inclui nada do OpenFOAM. O adaptador é que converte campos em
+  vetores simples.
+- Constantes em `nucleo/include/mqc/constantes.hpp` replicam o Python. Mudar uma
+  exige mudar a outra, ou a paridade (|ΔT| ≤ ~1e-6 K) deixa de valer.
+- O alvo do porte é `multizona_quadrantes.resolve` (N zonas). `resolve_casa_multizona`
+  (2 zonas, modo janelas) não entra.
+
+## Pendências
+
+- Passos 2 e 3 da Fase 1; depois gravador de entradas (modo sombra) para o
+  oráculo de paridade, pois as `troca_*.json` só guardam saídas.
+- Em aberto de D96, sem resposta: infiltração (D76) como aresta de frestas ou
+  parâmetro; posição, dimensões e `Cd` de janelas, portas e escadas; quais casas
+  têm escada.
+- Fase 3: conferir que porta aberta e laje com `h` interno não contam a mesma
+  troca duas vezes.
