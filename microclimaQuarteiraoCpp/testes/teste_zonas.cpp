@@ -332,7 +332,7 @@ int main()
 
     const std::vector<Caso> casos =
         leCasos(std::string(MQC_DIR_DADOS) + "/referencia_zonas.txt");
-    CHECK(casos.size() > 40);
+    CHECK(casos.size() > 55);
 
     Diferencas dif;
     int ok = 0, erro = 0;
@@ -341,8 +341,8 @@ int main()
         comparaCaso(c, dif);
         (c.erro ? erro : ok)++;
     }
-    CHECK(ok >= 25);
-    CHECK(erro >= 10);
+    CHECK(ok >= 39);
+    CHECK(erro >= 18);
     std::printf
     (
         "%d casos ok, %d de erro; maior |dT| = %.3g K, maior |dP| = %.3g W\n",

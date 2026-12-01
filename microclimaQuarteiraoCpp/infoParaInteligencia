@@ -19,16 +19,22 @@ em `../sessoes/`.
   por diferença finita, busca linear, Euler implícito). `resolve(casa, anterior*,
   deltaTS, tol, maxIter)`; entrada inválida lança `std::invalid_argument`, falha
   numérica `std::runtime_error`. Compila com `-ffp-contract=off` para evitar FMA.
-- Oráculo: `testes/dados/referencia_zonas.txt` (45 casos, 424 KB: casas A–D reais
+- Oráculo: `testes/dados/referencia_zonas.txt` (57 casos, 554 KB: casas A–D reais
   da D93 em regime permanente e em cadeias transientes de 4 passos com Δt de
-  0,05 a 300 s, variantes e 15 casos de erro), gerado por
+  0,05 a 300 s, variantes, 9 casos de busca linear e 18 de erro), gerado por
   `../verificacao/termica/gera_referencia_zonas_cpp.py`. Os campos do CFD das
   casas são sintéticos (semente fixa), pois o contrato cru já está em equilíbrio.
 - Resultado: diferença máxima 0 K e 0 W (bit a bit) e mesmas iterações de Newton
-  nos 30 casos ok; os 15 de erro lançam nos dois lados. Tolerância do teste:
-  1e-6 K e 1e-4 W. Mutação de controle em `rext` reprovou 11 verificações. A
-  busca linear é pouco exercitada: trocar o passo 0,5 por 0,4 mudou só 2e-10 K,
-  abaixo da tolerância.
+  nos 39 casos ok; os 18 de erro lançam nos dois lados. Tolerância do teste:
+  1e-6 K e 1e-4 W.
+- Busca linear: 9 casos convergem com 1 a 4 recuos (fluxo uniforme de 500 a
+  4000 W/m² e 3 sorteios de parâmetros físicos) e 3 esgotam o passo (erro). O
+  gerador conta os recuos no Python e aborta se um desses casos não recuar. A
+  mutação 0,5 -> 0,4 é detectada (5 falhas, pela contagem de iterações).
+  Mutações de `tMaximaK` (500 -> 400) também. Não exercitados por nenhuma
+  entrada achada (varredura de fluxos, estados e parâmetros): o limite inferior
+  `tMinimaK` e passo aceito abaixo de 1/8; esses valores só são protegidos por
+  `teste_constantes`.
 - Próximo: glue `processa` (agregação por patch/quadrante, relaxação 0,2), depois
   gravador de entradas e o `functionObject`.
 

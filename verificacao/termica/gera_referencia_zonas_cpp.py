@@ -28,6 +28,7 @@ import json
 import os
 import random
 import sys
+import types
 
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(__file__), "../.."))
 sys.path.insert(0, os.path.join(RAIZ, "termica"))
@@ -39,6 +40,68 @@ SAIDA = os.path.join(RAIZ, "microclimaQuarteiraoCpp", "testes", "dados",
 CONTRATO = os.path.join(RAIZ, "workspace", "D93_quadrantes_24h_preparado",
                         "caso_quadrantes.json")
 ERROS = (ValueError, KeyError, ZeroDivisionError)
+
+
+def _resolve_contador():
+    """Copia do oraculo que registra cada recuo da busca linear."""
+    fonte = open(os.path.join(RAIZ, "termica", "multizona_quadrantes.py")).read()
+    alvo = "            passo *= 0.5\n"
+    assert fonte.count(alvo) == 1
+    fonte = fonte.replace(alvo, alvo + "            RECUOS.append(passo)\n")
+    mod = types.ModuleType("multizona_contador")
+    mod.RECUOS = []
+    exec(compile(fonte, "multizona_contador", "exec"), mod.__dict__)
+    return mod
+
+
+CONTADOR = _resolve_contador()
+RECUOS_POR_CASO = {}
+
+
+def recuos(casa, estado, dt):
+    """Quantas vezes a busca linear dividiu o passo ao resolver o caso."""
+    del CONTADOR.RECUOS[:]
+    try:
+        CONTADOR.resolve(copy.deepcopy(casa), estado_anterior=estado,
+                         delta_t_s=dt)
+    except ERROS:
+        pass
+    return len(CONTADOR.RECUOS)
+
+
+def perturba(casa, semente):
+    """Casa com parametros fisicos sorteados em +-2 ordens de grandeza."""
+    r = random.Random(semente)
+    c = copy.deepcopy(casa)
+
+    def fator():
+        return 10 ** r.uniform(-2, 2)
+
+    for z in c["zonas"]:
+        for k in z["componentes"]:
+            k["resistencia_condutiva_m2K_W"] *= fator()
+            k["h_interno_W_m2K"] *= fator()
+            if r.random() < 0.5:
+                k["capacidade_areal_J_m2K"] *= fator()
+            k["temperatura_externa_K"] = r.uniform(200, 330)
+            if "patch_cfd" in k:
+                k["fluxo_conveccao_externo_para_superficie_W_m2"] = (
+                    r.uniform(-1500, 1500))
+                k["fluxo_solar_absorvido_externo_W_m2"] = r.uniform(0, 1500)
+                k["temperatura_ceu_K"] = r.uniform(200, 300)
+    for lig in c["acoplamentos_interzonais"]:
+        lig["resistencia_condutiva_m2K_W"] *= fator()
+    return c
+
+
+def com_fluxo(casa, q):
+    """Fluxo convectivo uniforme q (W/m2) nas superficies ligadas ao CFD."""
+    c2 = copy.deepcopy(casa)
+    for z in c2["zonas"]:
+        for c in z["componentes"]:
+            if "patch_cfd" in c:
+                c["fluxo_conveccao_externo_para_superficie_W_m2"] = q
+    return c2
 
 
 def f(v):
@@ -88,8 +151,19 @@ def linhas_estado(estado):
     return out
 
 
-def caso(out, ident, casa, estado=None, dt=None, tol=1e-6, max_iter=60):
-    """Grava um caso e devolve o resultado do Python (None se deu erro)."""
+def caso(out, ident, casa, estado=None, dt=None, tol=1e-6, max_iter=60,
+         recuos_min=None):
+    """Grava um caso e devolve o resultado do Python (None se deu erro).
+
+    recuos_min: o caso existe para exercitar a busca linear; aborta o gerador
+    se ela recuar menos que isso (caso que nao testa o que diz testar).
+    """
+    if recuos_min is not None:
+        n = recuos(casa, estado, dt)
+        if n < recuos_min:
+            raise SystemExit("%s: %d recuos, esperado >= %d"
+                             % (ident, n, recuos_min))
+        RECUOS_POR_CASO[ident] = n
     out.append("caso %s %s %s %s %d" % (
         ident, "trans" if estado is not None else "perm", f(dt), f(tol),
         max_iter))
@@ -202,6 +276,44 @@ def main():
 
     caso(out, ident("A_tolerancia_frouxa"), a, None, None, 1e-2)
 
+    # Busca linear: fluxos fortes fazem o passo inteiro de Newton piorar o
+    # residuo ou sair de 180-500 K, e o passo e dividido por 2. O gerador
+    # confere que o recuo de fato ocorreu (recuos_min).
+    for q, rec in ((500.0, 1), (2000.0, 3)):
+        caso(out, ident("A_busca_linear_q%d" % q), com_fluxo(a, q),
+             recuos_min=rec)
+    for outra in contrato["casas"]:
+        if outra["nome"] != "A":
+            caso(out, ident("%s_busca_linear_q1800" % outra["nome"]),
+                 com_fluxo(acopla(outra, rng, 280.0), 1800.0), recuos_min=1)
+    caso(out, ident("A_busca_linear_trans"), com_fluxo(a, 4000.0), estado,
+         300.0, recuos_min=1)
+    # Parametros sorteados: as primeiras sementes cujo Newton converge depois
+    # de >= 4 recuos (o fluxo uniforme acima so chega a 1/4 do passo)
+    base_pert = acopla(bruto, random.Random(7), 280.0)
+    achadas = 0
+    for semente in range(1000, 1400):
+        c = perturba(base_pert, semente)
+        try:
+            multizona_quadrantes.resolve(copy.deepcopy(c))
+        except ERROS:
+            continue
+        if recuos(c, None, None) >= 4:
+            caso(out, ident("A_busca_linear_param%d" % semente), c,
+                 recuos_min=4)
+            achadas += 1
+            if achadas == 3:
+                break
+    if achadas < 3:
+        raise SystemExit("so %d casos de recuo profundo" % achadas)
+    # Esgotamento: 1/1024 sem reduzir o residuo e erro nos dois lados
+    caso(out, ident("erro_busca_linear_esgotada_q2800"), com_fluxo(a, 2800.0),
+         recuos_min=10)
+    caso(out, ident("erro_busca_linear_esgotada_q-800"), com_fluxo(a, -800.0),
+         recuos_min=10)
+    caso(out, ident("erro_busca_linear_esgotada_trans"), com_fluxo(a, 5000.0),
+         estado, 300.0, recuos_min=10)
+
     # Casos de erro: o Python recusa, o C++ tem de recusar tambem
     e = copy.deepcopy(a)
     e["troca_ar_interzonal_kg_s"] = 0.5
@@ -266,6 +378,9 @@ def main():
     with open(SAIDA, "w") as arq:
         arq.write("\n".join(out) + "\n")
     erros = sum(1 for linha in out if linha == "res erro")
+    print("recuos da busca linear por caso: %s"
+          % ", ".join("%s=%d" % (k.split("_", 1)[0], v)
+                      for k, v in sorted(RECUOS_POR_CASO.items())))
     print("%d casos (%d de erro), %d linhas em %s" % (n, erros, len(out), SAIDA))
 
 
