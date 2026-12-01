@@ -18,7 +18,8 @@ O adaptador OpenFOAM só depende do `nucleo/`. Rodar um caso convertido:
 `bash execucao/submete_zonas_cpp.sh <caso>`, ou pelo pipeline adaptativo
 (`../execucao/submete_termico_adaptativo.sh`, que reconhece o caso C++). O C++
 grava `termica_trocas/troca_NNNN.json` e `termica_estado.json` como o Python.
-Ver `infoParaInteligencia`.
+Uma rodada concluída continua com `execucao/prepara_retomada_cpp.py` e
+`../execucao/submete_termico_adaptativo.sh --retomar`. Ver `infoParaInteligencia`.
 
 ## Compilar e testar
 

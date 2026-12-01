@@ -138,9 +138,28 @@ em `../sessoes/`.
   `microclimaQuarteiraoCpp/execucao/converte_caso_para_cpp.py` →
   `execucao/submete_termico_adaptativo.sh [--tempo D-HH:MM:SS] <caso>`
   (partição `cpu` se `--tempo`). Vento congelado não é suportado no modo C++.
-- Limites: `calcFrequency > 1` não foi validado contra o Python; o
-  `pos_termico_adaptativo.slurm` não foi testado com C++; paridade só na
-  rodada curta; sem retomada nem `controlDictStages`.
+- Retomada: o `functionObject` lê `termica_estado.json` na primeira `read()`
+  quando `timeIndex > 0` (`leEstadoJson`, recusa versão, chaves ou texto
+  inválidos) e restaura estado, contador de trocas e tempo; recusa se o tempo do
+  arquivo diferir do `latestTime`. Fluxo:
+  `microclimaQuarteiraoCpp/execucao/prepara_retomada_cpp.py CASO --ate S`
+  (`startFrom latestTime`, `endTime`, `maxDeltaT` pela fórmula do limitador,
+  renomeia `termica_concluida.json`; exige t múltiplo de `writeInterval`) e
+  `execucao/submete_termico_adaptativo.sh --retomar --tempo D-HH:MM:SS CASO`
+  (sem `decomposePar`; reconstrução afterok). A numeração das trocas continua.
+  Não é bit a bit: 60 → 120 s contra contínuo 0 → 120 s deu 0 K até a troca
+  306, 2,3e-10 K na 307 e 1,8e-5 K na 612 (`workspace/cpp_retoma_teste`,
+  `cpp_continuo_120`). Causa não investigada (hipótese: estado interno do
+  solver não restaurado exatamente).
+- Rodada de 24 h (`workspace/E01_cpp_quadrantes_18h`, 05:00 a 05:00, 18 h +
+  retomada até 24 h): 147.405 trocas; ClockTime 11.962 s + 1.393 s = 13.355 s
+  (3,7 h) contra 162.724 s (45,2 h) do Python na D93: **12,2× mais rápido**.
+  Zonas × D93 amostradas a cada 288 s
+  (`../verificacao/termica/compara_zonas_por_tempo.py`): `max |dT|` 7,0e-3 K
+  (t = 34.848 s, terreo_q2 da casa A), média 1,1e-4 K. Os passos adaptativos
+  divergem (147.405 × 147.393 trocas), por isso a comparação é por tempo.
+- Limites: `calcFrequency > 1` não foi validado contra o Python; paridade longa
+  só contra uma rodada Python (D93); sem `controlDictStages`.
 
 ## Comandos
 
@@ -160,10 +179,9 @@ cmake -S . -B build && cmake --build build && ctest --test-dir build
 
 ## Pendências
 
-- Resto da Fase 1: saída equivalente a `troca_NNNN.json` (para o
-  pós-processamento), integração ao pipeline adaptativo e rodada longa (24 h)
-  para medir o ganho. O glue e o `functionObject` foram comparados só com a
-  rodada curta (60 s, 306 trocas).
+- Fase 1 concluída. Falta explicar a divergência de até 7e-3 K das zonas contra
+  a D93 em 24 h (a rodada curta dava 2e-13 K) e a não-exatidão da retomada.
+  Sem segunda rodada Python de 24 h não se separa ruído de erro do porte.
 - Em aberto de D96, sem resposta: infiltração (D76) como aresta de frestas ou
   parâmetro; posição, dimensões e `Cd` de janelas, portas e escadas; quais casas
   têm escada.
