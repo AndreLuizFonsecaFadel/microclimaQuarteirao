@@ -38,6 +38,10 @@ def main():
                     " flowDir (0 1 0); Uref 0.25; Zref 10;\n }\n}\n")
         assert vistas.vento_referencia(caso) == (
             "Vento de entrada: sul → norte | Uref = 0.25 m/s a 10 m")
+        with open(os.path.join(caso, "vento_congelado.json"), "w") as f:
+            json.dump({"tempo_vento_s": 36000}, f)
+        assert vistas.vento_referencia(caso).endswith(
+            "campo fixo da referencia em t = 36000 s")
         trocas = os.path.join(caso, "termica_trocas")
         os.makedirs(trocas)
         grafico = os.path.join(caso, "interno.png")

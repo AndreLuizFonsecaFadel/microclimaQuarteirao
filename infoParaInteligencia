@@ -1,6 +1,6 @@
 # infoParaInteligencia — microclimaQuarteirao
 
-Atualizado em: 2026-12-01
+Atualizado em: 2026-12-02
 
 Arquivo de retomada. Leia `CLAUDE.md` antes deste arquivo.
 
@@ -26,8 +26,19 @@ Arquivo de retomada. Leia `CLAUDE.md` antes deste arquivo.
   (simulacao), 7755614 (reconstrucao afterok), 7755615 (comparacao
   afterok). Smokes de 60 s noturno e solar passaram com 302 passos e cinco
   trocas, incluindo as gravacoes e a troca final. Fluxos sao amostrados na
-  troca, nao integrados no intervalo; sensibilidade a frequencia de trocas,
-  resultado de 24 h e balanco global estao pendentes. A comparacao nao isola
+  troca, nao integrados no intervalo; sensibilidade a frequencia de trocas
+  e balanco global estao pendentes. A simulacao, reconstrucao e comparacao
+  concluiram. O JSON tem 300 instantes, 20 zonas e 6.000 amostras internas;
+  maior diferenca absoluta interna 0,843579 K em C/superior_q0. Graficos
+  regeneraveis por `verificacao/termica/graficos_vento_congelado.py` estao
+  em `workspace/D95_vento_cem_24h/resultados_comparativos/`. Os jobs
+  7756096 (superficies) e 7756097 (planos) concluiram com sucesso. Em
+  `workspace/D95_vento_cem_24h/resultados_superficies/` estao `solar.mp4`,
+  `temperatura.mp4` e `temperaturas_internas.png`; em
+  `workspace/D95_vento_cem_24h/resultados_planos/`, os videos
+  `vento_temperatura_z1p5.mp4` e `vento_temperatura_z4p5.mp4`. Os quatro
+  videos tem 300 quadros, conferidos com ffprobe. As escalas sao calculadas
+  por rodada. A comparacao nao isola
   apenas o efeito do empuxo e nao valida a fisica.
 - **Limpeza do workspace:** 45 casos de teste D84--D86, D88--D90 e o
   primeiro smoke D93 foram removidos seletivamente. A lista exata esta em

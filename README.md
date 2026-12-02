@@ -219,6 +219,17 @@ energia, e sua diferenca para a referencia nao mede apenas o efeito do
 empuxo. Nao usar a comparacao como validacao fisica ou conclusao quantitativa
 sem avaliar essas limitacoes.
 
+Para desenhar os 20 aposentos e as diferencas do ar externo a partir do JSON:
+
+```bash
+python3 verificacao/termica/graficos_vento_congelado.py \
+  CASO/comparacao_vento_congelado.json DESTINO_NOVO
+```
+
+O sinal e vento congelado menos referencia; a serie externa mostra maximo
+absoluto e RMS por celula, sem ponderacao por volume, nao temperaturas nas
+janelas. As escalas verticais dos aposentos sao independentes.
+
 Para pos-processar os 50 tempos de 288 s, apos conclusao da rodada:
 
 ```bash
@@ -241,6 +252,9 @@ caso e destino e pode ser submetido com `afterok` da reconstrucao.
 Para o piloto de 24 h com 300 gravacoes, usar
 `python3 geometria/gera_videos_termicos_paralelos.py CASO DESTINO --intervalo 288 --quadros 300`;
 no job de pos-processamento, passar `288 300` apos raiz, caso e destino.
+Para casos com manifesto de vento congelado, as vistas identificam o instante
+da referencia usado para fixar o vento. As escalas dos videos sao calculadas
+por rodada: cores iguais em videos diferentes nao implicam valores iguais.
 
 Para gerar videos do vento e da temperatura do ar nos cortes z=1,5 m e
 z=4,5 m, apos a reconstrucao:

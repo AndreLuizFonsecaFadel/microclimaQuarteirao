@@ -92,8 +92,16 @@ def vento_referencia(caso):
     if not (math.isfinite(velocidade) and velocidade > 0 and
             math.isfinite(altura) and altura > 0):
         raise ValueError("vento de referencia invalido")
-    return "Vento de entrada: sul → norte | Uref = {:g} m/s a {:g} m".format(
+    texto = "Vento de entrada: sul → norte | Uref = {:g} m/s a {:g} m".format(
         velocidade, altura)
+    manifesto = os.path.join(caso, "vento_congelado.json")
+    if os.path.isfile(manifesto):
+        with open(manifesto) as arquivo:
+            tempo = json.load(arquivo)["tempo_vento_s"]
+        if not math.isfinite(tempo) or tempo < 0:
+            raise ValueError("tempo de vento congelado invalido")
+        texto += " | campo fixo da referencia em t = {:g} s".format(tempo)
+    return texto
 
 
 def le_superficies(caso, tempo):
