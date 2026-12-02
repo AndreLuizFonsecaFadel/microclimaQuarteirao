@@ -98,7 +98,9 @@ em `../sessoes/`.
   `workspace/cpp_zonas_*` ainda o têm, e o comparador atual não os lê). Falha
   num rank é decidida em conjunto por `reduce(maxOp)`.
   Dicionário: `contrato`, `campoQr`, `campoQPrimario`, `relaxacao` (0,2),
-  `calcFrequency` (1), `log`, `digitosAplicados` (0 = desligado; diagnóstico,
+  `intervaloPassos` (1; troca no primeiro passo, a cada N passos, em cada
+  `writeTime` e em `endTime`, como o `acoplamentoEsparso` do Python; `calcFrequency`
+  ≠ 1 é recusado), `log`, `digitosAplicados` (0 = desligado; diagnóstico,
   arredonda a T aplicada como o `%.12g` do Python).
 - Contrato em texto: `nucleo/src/contrato_texto.cpp`, gerado por
   `../verificacao/termica/gera_contrato_cpp.py` (D93: 4 casas, 103 componentes
@@ -137,7 +139,15 @@ em `../sessoes/`.
   Fluxo: `prepara_quadrantes_adaptativo.py` →
   `microclimaQuarteiraoCpp/execucao/converte_caso_para_cpp.py` →
   `execucao/submete_termico_adaptativo.sh [--tempo D-HH:MM:SS] <caso>`
-  (partição `cpu` se `--tempo`). Vento congelado não é suportado no modo C++.
+  (partição `cpu` se `--tempo`).
+- Vento congelado: `execucao/prepara_vento_congelado.py REF DESTINO
+  --intervalo-trocas N` aceita referência C++ (força `startFrom startTime`; com
+  N > 1 e contrato presente ajusta `intervaloPassos` do `zonasTermicas`). Roda no
+  `chtMultiRegionFoam` e `submete_termico_adaptativo.sh --comparar` vale igual.
+  Para o mesmo vento de uma rodada Python (D95): preparar da D93 e passar por
+  `converte_caso_para_cpp.py`, **que escreve `intervaloPassos 1`; ajustar o
+  bloco para N à mão**. O supervisor exige que `intervaloPassos` coincida com
+  `intervalo_trocas_passos` do `vento_congelado.json`.
 - Retomada: o `functionObject` lê `termica_estado.json` na primeira `read()`
   quando `timeIndex > 0` (`leEstadoJson`, recusa versão, chaves ou texto
   inválidos) e restaura estado, contador de trocas e tempo; recusa se o tempo do
@@ -158,8 +168,17 @@ em `../sessoes/`.
   (`../verificacao/termica/compara_zonas_por_tempo.py`): `max |dT|` 7,0e-3 K
   (t = 34.848 s, terreo_q2 da casa A), média 1,1e-4 K. Os passos adaptativos
   divergem (147.405 × 147.393 trocas), por isso a comparação é por tempo.
-- Limites: `calcFrequency > 1` não foi validado contra o Python; paridade longa
-  só contra uma rodada Python (D93); sem `controlDictStages`.
+- Vento congelado em C++, 24 h, troca a cada 100 passos (2.063 trocas):
+  `workspace/E03_cpp_vento_cem_d93_24h` (vento da D93 em t = 36000 s, o mesmo da
+  D95) reproduz a D95 em `max |dT|` 1,2e-11 K: **o `intervaloPassos` está
+  validado contra o Python em 24 h**. ClockTime 1.516 s contra 4.212 s da D95.
+  `workspace/E02_cpp_vento_cem_24h` (vento da E01) leva 1.361 s e difere da D95
+  em até 0,40 K, e da E01 em até 0,91 K; a diferença vem do vento: o `U` em
+  t = 36000 s difere entre D93 e E01 (`max |dU|` 0,64 m/s, rms 0,047 m/s).
+  É diagnóstico, não validação física (phi não conservativo, densidade e
+  `alphat` recalculados). Gráficos de todas as rodadas de 24 h:
+  `../verificacao/termica/graficos_comparativos_24h.py DESTINO`.
+- Limites: paridade longa só contra a D93 e a D95; sem `controlDictStages`.
 
 ## Comandos
 

@@ -19,7 +19,9 @@ O adaptador OpenFOAM só depende do `nucleo/`. Rodar um caso convertido:
 (`../execucao/submete_termico_adaptativo.sh`, que reconhece o caso C++). O C++
 grava `termica_trocas/troca_NNNN.json` e `termica_estado.json` como o Python.
 Uma rodada concluída continua com `execucao/prepara_retomada_cpp.py` e
-`../execucao/submete_termico_adaptativo.sh --retomar`. Ver `infoParaInteligencia`.
+`../execucao/submete_termico_adaptativo.sh --retomar`. Vento congelado:
+`../execucao/prepara_vento_congelado.py` e `--comparar`; o `intervaloPassos` do
+bloco `zonasTermicas` define a troca esparsa. Ver `infoParaInteligencia`.
 
 ## Compilar e testar
 

@@ -23,7 +23,7 @@ BLOCO = """    zonasTermicas
         type            zonasTermicas;
         libs            ( libmicroclimaZonas );
         contrato        "constant/zonasTermicas.contrato";
-        calcFrequency   1;
+        intervaloPassos 1;
         executeControl  timeStep;
         writeControl    writeTime;
         log             true;

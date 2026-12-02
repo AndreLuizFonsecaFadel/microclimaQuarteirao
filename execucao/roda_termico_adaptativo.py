@@ -21,16 +21,22 @@ def caso_cpp(caso):
 
 
 def valida_acoplamento_cpp(caso, control):
-    if os.path.isfile(os.path.join(caso, "vento_congelado.json")):
-        raise ValueError("acoplamento C++ nao suporta vento congelado")
+    frequencia = 1
+    manifesto = os.path.join(caso, "vento_congelado.json")
+    if os.path.isfile(manifesto):
+        with open(manifesto) as arquivo:
+            frequencia = json.load(arquivo).get("intervalo_trocas_passos", 1)
     bloco = re.search(r"zonasTermicas\s*\{(.*?)\n    \}", control, re.S)
     if not bloco:
         raise ValueError("bloco zonasTermicas ausente no controlDict")
     config = bloco.group(1)
     if (serial.entrada(config, "type") != "zonasTermicas"
             or "libmicroclimaZonas" not in config
-            or not re.search(r"(?m)^\s*calcFrequency\s+1\s*;", config)):
+            or re.search(r"(?m)^\s*calcFrequency\s+(?!\s*1\s*;)", config)):
         raise ValueError("configuracao do acoplamento C++ invalida")
+    achado = re.search(r"(?m)^\s*intervaloPassos\s+(\d+)\s*;", config)
+    if int(achado.group(1) if achado else 1) != frequencia:
+        raise ValueError("intervaloPassos diferente do intervalo de trocas do caso")
     for resto in ("acoplamentoCasas", "tempoCfdAdaptativo"):
         if resto in control:
             raise ValueError("caso C++ ainda contem " + resto)

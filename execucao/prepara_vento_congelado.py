@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Prepara uma copia do piloto D93 para chtMultiRegionFoam com vento fixo."""
+"""Prepara uma copia de um piloto de 24 h (Python ou C++) para
+chtMultiRegionFoam com vento fixo."""
 import argparse
 import hashlib
 import json
@@ -85,6 +86,7 @@ def prepara(referencia, destino, tempo_vento, duracao, intervalo, intervalo_troc
     ajusta(destino, "system/fvSolution", "PIMPLE/frozenFlow", "yes")
     for chave, valor in (
             ("application", "chtMultiRegionFoam"),
+            ("startFrom", "startTime"),
             ("libs", "(OpenFOAM fieldFunctionObjects atmosphericModels)"),
             ("endTime", format(duracao, ".15g")),
             ("writeInterval", format(intervalo, ".15g")),
@@ -92,11 +94,15 @@ def prepara(referencia, destino, tempo_vento, duracao, intervalo, intervalo_troc
              format(intervalo, ".15g"))):
         ajusta(destino, "system/controlDict", chave, valor)
     if intervalo_trocas > 1:
-        for chave, valor in (
+        if os.path.isfile(os.path.join(destino, "constant", "zonasTermicas.contrato")):
+            alteracoes = (("functions/zonasTermicas/intervaloPassos", intervalo_trocas),)
+        else:
+            alteracoes = (
                 ("functions/acoplamentoCasas/type", "acoplamentoEsparso"),
                 ("functions/acoplamentoCasas/libs",
                  "(fieldFunctionObjects libmicroclimaAcoplamentoEsparso)"),
-                ("functions/acoplamentoCasas/intervaloPassos", intervalo_trocas)):
+                ("functions/acoplamentoCasas/intervaloPassos", intervalo_trocas))
+        for chave, valor in alteracoes:
             ajusta(destino, "system/controlDict", chave, valor)
     manifesto = {
         "versao": 1,

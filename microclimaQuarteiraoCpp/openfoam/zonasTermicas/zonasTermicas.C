@@ -2,7 +2,8 @@
 // passar por arquivo. Substitui o externalCoupled + termica/
 // external_coupled_quadrantes.py (oraculo: tag oraculo-python-v1).
 //
-// A cada passo (execute, ao final do passo, como o externalCoupled):
+// A cada passo, ou a cada intervaloPassos (execute, ao final do passo, como o
+// externalCoupled):
 //   1. cada rank le T, qdot, qr e qPrimario das suas faces e soma por
 //      (patch, quadrante) com mqc::agrega;
 //   2. as somas, as unicas grandezas que cruzam ranks, sao somadas com
@@ -57,7 +58,8 @@ class zonasTermicas : public fvMeshFunctionObject
     word campoQPrimario_;
     scalar relaxacao_;
     label digitosAplicados_;
-    label frequencia_;
+    label intervalo_;
+    label anterior_;
     scalar tempoAnterior_;
     label trocas_;
     bool log_;
@@ -84,7 +86,8 @@ public:
         fvMeshFunctionObject(nome, tempo, dict),
         relaxacao_(0.2),
         digitosAplicados_(0),
-        frequencia_(1),
+        intervalo_(1),
+        anterior_(-1),
         tempoAnterior_(0),
         trocas_(0),
         log_(true),
@@ -117,17 +120,23 @@ bool zonasTermicas::read(const dictionary& dict)
     campoQPrimario_ = dict.getOrDefault<word>("campoQPrimario", "qprimaryRad_0");
     relaxacao_ = dict.getOrDefault<scalar>("relaxacao", 0.2);
     digitosAplicados_ = dict.getOrDefault<label>("digitosAplicados", 0);
-    frequencia_ = dict.getOrDefault<label>("calcFrequency", 1);
+    intervalo_ = dict.getOrDefault<label>("intervaloPassos", 1);
+    if (dict.getOrDefault<label>("calcFrequency", 1) != 1)
+    {
+        FatalIOErrorInFunction(dict)
+            << "calcFrequency nao e usado: troca esparsa e intervaloPassos"
+            << exit(FatalIOError);
+    }
     log_ = dict.getOrDefault<bool>("log", true);
 
     if
     (
-        relaxacao_ <= 0 || relaxacao_ > 1 || frequencia_ < 1
+        relaxacao_ <= 0 || relaxacao_ > 1 || intervalo_ < 1
      || digitosAplicados_ < 0 || digitosAplicados_ > 17
     )
     {
         FatalIOErrorInFunction(dict)
-            << "relaxacao em (0, 1], calcFrequency >= 1 e "
+            << "relaxacao em (0, 1], intervaloPassos >= 1 e "
             << "digitosAplicados em [0, 17]" << exit(FatalIOError);
     }
 
@@ -463,7 +472,15 @@ void zonasTermicas::retoma(const dictionary& dict)
 
 bool zonasTermicas::execute()
 {
-    if (time_.timeIndex() % frequencia_ != 0)
+    // Mesma regra do acoplamentoEsparso do Python: primeiro passo, a cada
+    // intervaloPassos, nas gravacoes e no ultimo passo
+    if
+    (
+        anterior_ >= 0
+     && time_.timeIndex() - anterior_ < intervalo_
+     && !time_.writeTime()
+     && time_.value() < time_.endTime().value()
+    )
     {
         return true;
     }
@@ -471,7 +488,7 @@ bool zonasTermicas::execute()
     // delta como o Python: o deltaT do CFD a cada passo; o intervalo entre
     // trocas quando elas sao esparsas
     const scalar delta =
-        (frequencia_ == 1) ? time_.deltaTValue() : time_.value() - tempoAnterior_;
+        (intervalo_ == 1) ? time_.deltaTValue() : time_.value() - tempoAnterior_;
 
     std::string erro;
     mqc::SomasCfd somas;
@@ -534,6 +551,7 @@ bool zonasTermicas::execute()
     aplica(saida.temperaturaAplicadaK);
     escreve(saida.casas, delta);
     tempoAnterior_ = time_.value();
+    anterior_ = time_.timeIndex();
     ++trocas_;
 
     if (log_)
