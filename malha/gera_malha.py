@@ -82,10 +82,12 @@ def superficies_meshing(casas, janelas):
     return superficies
 
 
-def escreve_snappy(caminho, cenario, casas, pm, dim, arestas, janelas=()):
+def escreve_snappy(caminho, cenario, casas, pm, dim, arestas, janelas=(),
+                   superficies_explicitas=None):
     nivel = pm["nivel_superficie_casa"]["valor"]
     caixas = caixas_de_refino(pm, dim)
-    superficies = superficies_meshing(casas, janelas)
+    superficies = (list(superficies_explicitas) if superficies_explicitas is not None
+                    else superficies_meshing(casas, janelas))
     com_casas = bool(superficies)
     explicito = arestas["modo"] == "explicito" and com_casas
     feicoes = "".join("        {{ file \"{}.eMesh\"; level {}; }}\n".format(s, arestas["nivel"])

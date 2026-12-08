@@ -1,0 +1,1183 @@
+{
+  "contrato_id": "rede:d93-salome-tetra",
+  "entidades": [
+    {
+      "id": "entidade:a/terreo/janela/janela-leste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_A_janela_leste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_janela_leste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:a/terreo/nordeste",
+        "zona:a/terreo/sudeste"
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/janela/janela-norte",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_A_janela_norte",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_janela_norte"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:a/terreo/nordeste",
+        "zona:a/terreo/noroeste"
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/janela/janela-oeste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_A_janela_oeste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_janela_oeste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:a/terreo/noroeste",
+        "zona:a/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/janela/janela-sul",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 3.999999999999999,
+          "grupo_fisico_salome": "casa_A_janela_sul",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_janela_sul"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:a/terreo/sudeste",
+        "zona:a/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/parede/parede-leste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 32.00000000000002,
+          "grupo_fisico_salome": "casa_A_parede_leste",
+          "numero_faces": 182,
+          "patch_openfoam": "casa_A_parede_leste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:a/terreo/nordeste",
+        "zona:a/terreo/sudeste"
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/parede/parede-norte",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 29.07500000000129,
+          "grupo_fisico_salome": "casa_A_parede_norte",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_A_parede_norte"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:a/terreo/nordeste",
+        "zona:a/terreo/noroeste"
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/parede/parede-oeste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 32.00000000000002,
+          "grupo_fisico_salome": "casa_A_parede_oeste",
+          "numero_faces": 180,
+          "patch_openfoam": "casa_A_parede_oeste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:a/terreo/noroeste",
+        "zona:a/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/parede/parede-sul",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 29.074999999324522,
+          "grupo_fisico_salome": "casa_A_parede_sul",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_A_parede_sul"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:a/terreo/sudeste",
+        "zona:a/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/piso/piso-solo",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "piso",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:a/terreo/nordeste",
+        "zona:a/terreo/noroeste",
+        "zona:a/terreo/sudeste",
+        "zona:a/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/telhado/telhado-leste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "telhado",
+      "vinculos_malha": [
+        {
+          "area_m2": 56.37765514811699,
+          "grupo_fisico_salome": "casa_A_telhado_leste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_A_telhado_leste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:a/terreo/nordeste",
+        "zona:a/terreo/noroeste",
+        "zona:a/terreo/sudeste",
+        "zona:a/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/telhado/telhado-oeste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "telhado",
+      "vinculos_malha": [
+        {
+          "area_m2": 56.37765514811697,
+          "grupo_fisico_salome": "casa_A_telhado_oeste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_A_telhado_oeste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:a/terreo/noroeste",
+        "zona:a/terreo/sudeste",
+        "zona:a/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/janela/janela-leste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_B_janela_leste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_janela_leste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:b/terreo/nordeste",
+        "zona:b/terreo/sudeste"
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/janela/janela-norte",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_B_janela_norte",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_janela_norte"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:b/terreo/nordeste",
+        "zona:b/terreo/noroeste"
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/janela/janela-oeste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_B_janela_oeste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_janela_oeste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:b/terreo/noroeste",
+        "zona:b/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/janela/janela-sul",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_B_janela_sul",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_janela_sul"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:b/terreo/sudeste",
+        "zona:b/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/parede/parede-leste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 32.000000000000014,
+          "grupo_fisico_salome": "casa_B_parede_leste",
+          "numero_faces": 182,
+          "patch_openfoam": "casa_B_parede_leste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:b/terreo/nordeste",
+        "zona:b/terreo/sudeste"
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/parede/parede-norte",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 29.075000000001282,
+          "grupo_fisico_salome": "casa_B_parede_norte",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_B_parede_norte"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:b/terreo/nordeste",
+        "zona:b/terreo/noroeste"
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/parede/parede-oeste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 32.00000000000002,
+          "grupo_fisico_salome": "casa_B_parede_oeste",
+          "numero_faces": 180,
+          "patch_openfoam": "casa_B_parede_oeste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:b/terreo/noroeste",
+        "zona:b/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/parede/parede-sul",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 29.074999999324493,
+          "grupo_fisico_salome": "casa_B_parede_sul",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_B_parede_sul"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:b/terreo/sudeste",
+        "zona:b/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/piso/piso-solo",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "piso",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:b/terreo/nordeste",
+        "zona:b/terreo/noroeste",
+        "zona:b/terreo/sudeste",
+        "zona:b/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/telhado/telhado-leste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "telhado",
+      "vinculos_malha": [
+        {
+          "area_m2": 56.37765514811697,
+          "grupo_fisico_salome": "casa_B_telhado_leste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_B_telhado_leste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:b/terreo/nordeste",
+        "zona:b/terreo/sudeste"
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/telhado/telhado-oeste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "telhado",
+      "vinculos_malha": [
+        {
+          "area_m2": 56.377655148116965,
+          "grupo_fisico_salome": "casa_B_telhado_oeste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_B_telhado_oeste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:b/terreo/noroeste",
+        "zona:b/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:c/superior/janela/janela-leste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_leste_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_leste_superior"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/superior/nordeste",
+        "zona:c/superior/sudeste"
+      ]
+    },
+    {
+      "id": "entidade:c/superior/janela/janela-norte",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_norte_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_norte_superior"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/superior/nordeste",
+        "zona:c/superior/noroeste"
+      ]
+    },
+    {
+      "id": "entidade:c/superior/janela/janela-oeste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 3.9999999999999996,
+          "grupo_fisico_salome": "casa_C_janela_oeste_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_oeste_superior"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/superior/noroeste",
+        "zona:c/superior/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:c/superior/janela/janela-sul",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_C_janela_sul_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_sul_superior"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/superior/sudeste",
+        "zona:c/superior/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:c/superior/parede/parede-leste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 31.999999999999986,
+          "grupo_fisico_salome": "casa_C_parede_leste_superior",
+          "numero_faces": 183,
+          "patch_openfoam": "casa_C_parede_leste_superior"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/superior/nordeste",
+        "zona:c/superior/sudeste"
+      ]
+    },
+    {
+      "id": "entidade:c/superior/parede/parede-norte",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 29.07500000000127,
+          "grupo_fisico_salome": "casa_C_parede_norte_superior",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_C_parede_norte_superior"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/superior/nordeste",
+        "zona:c/superior/noroeste"
+      ]
+    },
+    {
+      "id": "entidade:c/superior/parede/parede-oeste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 32.000000000000014,
+          "grupo_fisico_salome": "casa_C_parede_oeste_superior",
+          "numero_faces": 179,
+          "patch_openfoam": "casa_C_parede_oeste_superior"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/superior/noroeste",
+        "zona:c/superior/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:c/superior/parede/parede-sul",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 29.074999999999978,
+          "grupo_fisico_salome": "casa_C_parede_sul_superior",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_C_parede_sul_superior"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/superior/sudeste",
+        "zona:c/superior/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:c/superior/telhado/telhado-leste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "telhado",
+      "vinculos_malha": [
+        {
+          "area_m2": 56.37765514811697,
+          "grupo_fisico_salome": "casa_C_telhado_leste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_C_telhado_leste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/superior/nordeste",
+        "zona:c/superior/noroeste",
+        "zona:c/superior/sudeste",
+        "zona:c/superior/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:c/superior/telhado/telhado-oeste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "telhado",
+      "vinculos_malha": [
+        {
+          "area_m2": 56.37765514811698,
+          "grupo_fisico_salome": "casa_C_telhado_oeste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_C_telhado_oeste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/superior/nordeste",
+        "zona:c/superior/noroeste",
+        "zona:c/superior/sudeste",
+        "zona:c/superior/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/janela/janela-leste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_leste_terreo",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_leste_terreo"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/terreo/nordeste",
+        "zona:c/terreo/sudeste"
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/janela/janela-norte",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_norte_terreo",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_norte_terreo"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/terreo/nordeste",
+        "zona:c/terreo/noroeste"
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/janela/janela-oeste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 3.9999999999999996,
+          "grupo_fisico_salome": "casa_C_janela_oeste_terreo",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_oeste_terreo"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/terreo/noroeste",
+        "zona:c/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/janela/janela-sul",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_sul_terreo",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_sul_terreo"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/terreo/sudeste",
+        "zona:c/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/parede/parede-leste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 32.0,
+          "grupo_fisico_salome": "casa_C_parede_leste_terreo",
+          "numero_faces": 183,
+          "patch_openfoam": "casa_C_parede_leste_terreo"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/terreo/nordeste",
+        "zona:c/terreo/sudeste"
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/parede/parede-norte",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 22.999999999999996,
+          "grupo_fisico_salome": "casa_C_parede_norte_terreo",
+          "numero_faces": 136,
+          "patch_openfoam": "casa_C_parede_norte_terreo"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/terreo/nordeste",
+        "zona:c/terreo/noroeste"
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/parede/parede-oeste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 32.0,
+          "grupo_fisico_salome": "casa_C_parede_oeste_terreo",
+          "numero_faces": 179,
+          "patch_openfoam": "casa_C_parede_oeste_terreo"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/terreo/noroeste",
+        "zona:c/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/parede/parede-sul",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 23.0,
+          "grupo_fisico_salome": "casa_C_parede_sul_terreo",
+          "numero_faces": 136,
+          "patch_openfoam": "casa_C_parede_sul_terreo"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:c/terreo/sudeste",
+        "zona:c/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/piso/piso-solo",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "piso",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:c/terreo/nordeste",
+        "zona:c/terreo/noroeste",
+        "zona:c/terreo/sudeste",
+        "zona:c/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/janela/janela-leste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_D_janela_leste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_D_janela_leste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:d/terreo/nordeste",
+        "zona:d/terreo/sudeste"
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/janela/janela-norte",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_D_janela_norte",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_D_janela_norte"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:d/terreo/nordeste",
+        "zona:d/terreo/noroeste"
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/janela/janela-oeste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_D_janela_oeste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_D_janela_oeste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:d/terreo/noroeste",
+        "zona:d/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/janela/janela-sul",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [
+        {
+          "area_m2": 3.9999999999999996,
+          "grupo_fisico_salome": "casa_D_janela_sul",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_D_janela_sul"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:d/terreo/sudeste",
+        "zona:d/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/laje-cobertura/laje-cobertura",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "laje_cobertura",
+      "vinculos_malha": [
+        {
+          "area_m2": 107.99999999999997,
+          "grupo_fisico_salome": "casa_D_laje_cobertura",
+          "numero_faces": 422,
+          "patch_openfoam": "casa_D_laje_cobertura"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:d/terreo/nordeste",
+        "zona:d/terreo/noroeste",
+        "zona:d/terreo/sudeste",
+        "zona:d/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/parede/parede-leste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 32.000000000000014,
+          "grupo_fisico_salome": "casa_D_parede_leste",
+          "numero_faces": 182,
+          "patch_openfoam": "casa_D_parede_leste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:d/terreo/nordeste",
+        "zona:d/terreo/sudeste"
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/parede/parede-norte",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 22.999999999999996,
+          "grupo_fisico_salome": "casa_D_parede_norte",
+          "numero_faces": 138,
+          "patch_openfoam": "casa_D_parede_norte"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:d/terreo/nordeste",
+        "zona:d/terreo/noroeste"
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/parede/parede-oeste",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 31.999999999999993,
+          "grupo_fisico_salome": "casa_D_parede_oeste",
+          "numero_faces": 180,
+          "patch_openfoam": "casa_D_parede_oeste"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:d/terreo/noroeste",
+        "zona:d/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/parede/parede-sul",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [
+        {
+          "area_m2": 22.999999999999996,
+          "grupo_fisico_salome": "casa_D_parede_sul",
+          "numero_faces": 138,
+          "patch_openfoam": "casa_D_parede_sul"
+        }
+      ],
+      "zonas_conectadas": [
+        "zona:d/terreo/sudeste",
+        "zona:d/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/piso/piso-solo",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "piso",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:d/terreo/nordeste",
+        "zona:d/terreo/noroeste",
+        "zona:d/terreo/sudeste",
+        "zona:d/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "interface:a/parede-terreo-q0-q1",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:a/terreo/noroeste",
+        "zona:a/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "interface:a/parede-terreo-q0-q2",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:a/terreo/sudeste",
+        "zona:a/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "interface:a/parede-terreo-q1-q3",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:a/terreo/nordeste",
+        "zona:a/terreo/noroeste"
+      ]
+    },
+    {
+      "id": "interface:a/parede-terreo-q2-q3",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:a/terreo/nordeste",
+        "zona:a/terreo/sudeste"
+      ]
+    },
+    {
+      "id": "interface:b/parede-terreo-q0-q1",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:b/terreo/noroeste",
+        "zona:b/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "interface:b/parede-terreo-q0-q2",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:b/terreo/sudeste",
+        "zona:b/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "interface:b/parede-terreo-q1-q3",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:b/terreo/nordeste",
+        "zona:b/terreo/noroeste"
+      ]
+    },
+    {
+      "id": "interface:b/parede-terreo-q2-q3",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:b/terreo/nordeste",
+        "zona:b/terreo/sudeste"
+      ]
+    },
+    {
+      "id": "interface:c/laje-intermediaria-q0",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:c/superior/sudoeste",
+        "zona:c/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "interface:c/laje-intermediaria-q1",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:c/superior/noroeste",
+        "zona:c/terreo/noroeste"
+      ]
+    },
+    {
+      "id": "interface:c/laje-intermediaria-q2",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:c/superior/sudeste",
+        "zona:c/terreo/sudeste"
+      ]
+    },
+    {
+      "id": "interface:c/laje-intermediaria-q3",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:c/superior/nordeste",
+        "zona:c/terreo/nordeste"
+      ]
+    },
+    {
+      "id": "interface:c/parede-superior-q0-q1",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:c/superior/noroeste",
+        "zona:c/superior/sudoeste"
+      ]
+    },
+    {
+      "id": "interface:c/parede-superior-q0-q2",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:c/superior/sudeste",
+        "zona:c/superior/sudoeste"
+      ]
+    },
+    {
+      "id": "interface:c/parede-superior-q1-q3",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:c/superior/nordeste",
+        "zona:c/superior/noroeste"
+      ]
+    },
+    {
+      "id": "interface:c/parede-superior-q2-q3",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:c/superior/nordeste",
+        "zona:c/superior/sudeste"
+      ]
+    },
+    {
+      "id": "interface:c/parede-terreo-q0-q1",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:c/terreo/noroeste",
+        "zona:c/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "interface:c/parede-terreo-q0-q2",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:c/terreo/sudeste",
+        "zona:c/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "interface:c/parede-terreo-q1-q3",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:c/terreo/nordeste",
+        "zona:c/terreo/noroeste"
+      ]
+    },
+    {
+      "id": "interface:c/parede-terreo-q2-q3",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:c/terreo/nordeste",
+        "zona:c/terreo/sudeste"
+      ]
+    },
+    {
+      "id": "interface:d/parede-terreo-q0-q1",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:d/terreo/noroeste",
+        "zona:d/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "interface:d/parede-terreo-q0-q2",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:d/terreo/sudeste",
+        "zona:d/terreo/sudoeste"
+      ]
+    },
+    {
+      "id": "interface:d/parede-terreo-q1-q3",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:d/terreo/nordeste",
+        "zona:d/terreo/noroeste"
+      ]
+    },
+    {
+      "id": "interface:d/parede-terreo-q2-q3",
+      "papel_termico": "interface_interna",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "interface",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:d/terreo/nordeste",
+        "zona:d/terreo/sudeste"
+      ]
+    }
+  ],
+  "hashes_polyMesh": {
+    "boundary": "86689ac5fa2a97e1872f86ee9ca3c5780c25e64a6a473edaeb8e97a574cec84a",
+    "faces": "73f9b762b1ac92ee7aa6960515603cc0aa47d3df996db077731afd79974c18f9",
+    "points": "d8ebd7c3b10aa490993c8f49ed5e894f75dbf438f2eb8731c1183dc3831a5ad3"
+  },
+  "origem_malha": "SALOME-OpenFOAM",
+  "versao": "inventario-semantico-0.1"
+}

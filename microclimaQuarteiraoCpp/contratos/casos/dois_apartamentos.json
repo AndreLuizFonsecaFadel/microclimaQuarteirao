@@ -1,0 +1,106 @@
+{
+  "apartamentos": [
+    {
+      "edificio_id": "edificio:teste",
+      "id": "apartamento:teste/esquerdo"
+    },
+    {
+      "edificio_id": "edificio:teste",
+      "id": "apartamento:teste/direito"
+    }
+  ],
+  "camadas": {
+    "entradas": [
+      "edificios",
+      "apartamentos",
+      "pisos",
+      "subdivisoes",
+      "zonas",
+      "entidades"
+    ],
+    "estado": [
+      "temperatura_zona",
+      "pressao_zona"
+    ],
+    "grandezas_derivadas": [
+      "inventario_semantico_malha"
+    ],
+    "resultados": [
+      "balanco_energia_zona",
+      "vazao_aresta"
+    ]
+  },
+  "edificios": [
+    {
+      "id": "edificio:teste"
+    }
+  ],
+  "entidades": [
+    {
+      "id": "entidade:teste/esquerdo/terreo/parede/externa-sala",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:teste/esquerdo/terreo/sala"
+      ]
+    },
+    {
+      "id": "entidade:teste/esquerdo/terreo/janela/externa-sala",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:teste/esquerdo/terreo/sala"
+      ]
+    },
+    {
+      "id": "entidade:teste/direito/terreo/parede/externa-sala",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "nenhum",
+      "tipo": "parede",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:teste/direito/terreo/sala"
+      ]
+    },
+    {
+      "id": "entidade:teste/direito/terreo/janela/externa-sala",
+      "papel_termico": "envoltoria_externa",
+      "papel_ventilatorio": "exterior",
+      "tipo": "janela",
+      "vinculos_malha": [],
+      "zonas_conectadas": [
+        "zona:teste/direito/terreo/sala"
+      ]
+    }
+  ],
+  "id": "rede:dois_apartamentos",
+  "origem_malha": "sem_malha",
+  "pisos": [
+    {
+      "apartamento_id": "apartamento:teste/esquerdo",
+      "id": "piso:teste/esquerdo/terreo"
+    },
+    {
+      "apartamento_id": "apartamento:teste/direito",
+      "id": "piso:teste/direito/terreo"
+    }
+  ],
+  "subdivisoes": [],
+  "versao": "rede-multizona-0.1",
+  "zonas": [
+    {
+      "id": "zona:teste/esquerdo/terreo/sala",
+      "piso_id": "piso:teste/esquerdo/terreo",
+      "volume_ar_m3": 30.0
+    },
+    {
+      "id": "zona:teste/direito/terreo/sala",
+      "piso_id": "piso:teste/direito/terreo",
+      "volume_ar_m3": 30.0
+    }
+  ]
+}

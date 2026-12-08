@@ -23,6 +23,12 @@ Uma rodada concluída continua com `execucao/prepara_retomada_cpp.py` e
 `../execucao/prepara_vento_congelado.py` e `--comparar`; o `intervaloPassos` do
 bloco `zonasTermicas` define a troca esparsa. Ver `infoParaInteligencia`.
 
+O planejamento da rede configurável de ventilação e do acoplamento progressivo
+com o CFD está em
+[`PLANO_VENTILACAO_MULTIZONA.md`](PLANO_VENTILACAO_MULTIZONA.md). Essa é a
+fonte do plano; decisões tomadas durante a implementação devem ser registradas
+primeiro em `../DECISOES.md` e depois refletidas no `infoParaInteligencia`.
+
 ## Compilar e testar
 
 ```bash

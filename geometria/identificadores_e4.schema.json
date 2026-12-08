@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "identificadores_e4.schema.json",
+  "title": "Manifesto de identificadores semanticos multizona",
+  "type": "object",
+  "required": ["versao", "edificios"],
+  "properties": {
+    "versao": {"const": 1},
+    "edificios": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/edificio"}},
+    "ligacoes": {"type": "array", "items": {"$ref": "#/$defs/ligacao"}}
+  },
+  "$defs": {
+    "token": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "zona": {"type": "object", "required": ["id"], "properties": {"id": {"$ref": "#/$defs/token"}}},
+    "nivel": {"type": "object", "required": ["id", "zonas"], "properties": {"id": {"$ref": "#/$defs/token"}, "zonas": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/zona"}}}},
+    "edificio": {"type": "object", "required": ["id", "niveis"], "properties": {"id": {"$ref": "#/$defs/token"}, "niveis": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/nivel"}}}},
+    "ligacao": {"type": "object", "required": ["id", "origem", "destino"], "properties": {"id": {"$ref": "#/$defs/token"}, "origem": {"type": "string"}, "destino": {"type": "string"}}}
+  }
+}

@@ -1,0 +1,3255 @@
+{
+  "divergencias": [
+    {
+      "area_a_m2": 4.0,
+      "area_b_m2": 3.9591662867180477,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.04083371328195229,
+      "id": "entidade:a/terreo/janela/janela-leste",
+      "vinculos_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_A_janela_leste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_janela_leste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 3.9591662867180477,
+          "grupo_fisico_salome": "casa_A_janela_leste",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_A_janela_leste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.000000000000001,
+      "area_b_m2": 4.27451845192633,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.27451845192632884,
+      "id": "entidade:a/terreo/janela/janela-norte",
+      "vinculos_a": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_A_janela_norte",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_janela_norte"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 4.27451845192633,
+          "grupo_fisico_salome": "casa_A_janela_norte",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_A_janela_norte"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.000000000000001,
+      "area_b_m2": 3.9590455651419507,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.04095443485805017,
+      "id": "entidade:a/terreo/janela/janela-oeste",
+      "vinculos_a": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_A_janela_oeste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_janela_oeste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 3.9590455651419507,
+          "grupo_fisico_salome": "casa_A_janela_oeste",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_A_janela_oeste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 3.999999999999999,
+      "area_b_m2": 4.271405134651575,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.2714051346515758,
+      "id": "entidade:a/terreo/janela/janela-sul",
+      "vinculos_a": [
+        {
+          "area_m2": 3.999999999999999,
+          "grupo_fisico_salome": "casa_A_janela_sul",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_janela_sul"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 4.271405134651575,
+          "grupo_fisico_salome": "casa_A_janela_sul",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_A_janela_sul"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 32.00000000000002,
+      "area_b_m2": 32.040833713281955,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.04083371328193408,
+      "id": "entidade:a/terreo/parede/parede-leste",
+      "vinculos_a": [
+        {
+          "area_m2": 32.00000000000002,
+          "grupo_fisico_salome": "casa_A_parede_leste",
+          "numero_faces": 182,
+          "patch_openfoam": "casa_A_parede_leste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 32.040833713281955,
+          "grupo_fisico_salome": "casa_A_parede_leste",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_A_parede_leste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 29.07500000000129,
+      "area_b_m2": 28.800481183278247,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.2745188167230417,
+      "id": "entidade:a/terreo/parede/parede-norte",
+      "vinculos_a": [
+        {
+          "area_m2": 29.07500000000129,
+          "grupo_fisico_salome": "casa_A_parede_norte",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_A_parede_norte"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 28.800481183278247,
+          "grupo_fisico_salome": "casa_A_parede_norte",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_parede_norte"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 32.00000000000002,
+      "area_b_m2": 32.040954434858044,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.04095443485802264,
+      "id": "entidade:a/terreo/parede/parede-oeste",
+      "vinculos_a": [
+        {
+          "area_m2": 32.00000000000002,
+          "grupo_fisico_salome": "casa_A_parede_oeste",
+          "numero_faces": 180,
+          "patch_openfoam": "casa_A_parede_oeste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 32.040954434858044,
+          "grupo_fisico_salome": "casa_A_parede_oeste",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_A_parede_oeste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 29.074999999324522,
+      "area_b_m2": 28.803588389965824,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.27141160935869735,
+      "id": "entidade:a/terreo/parede/parede-sul",
+      "vinculos_a": [
+        {
+          "area_m2": 29.074999999324522,
+          "grupo_fisico_salome": "casa_A_parede_sul",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_A_parede_sul"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 28.803588389965824,
+          "grupo_fisico_salome": "casa_A_parede_sul",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_parede_sul"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 56.37765514811699,
+      "area_b_m2": 56.377663662171706,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 8.514054712804864e-06,
+      "id": "entidade:a/terreo/telhado/telhado-leste",
+      "vinculos_a": [
+        {
+          "area_m2": 56.37765514811699,
+          "grupo_fisico_salome": "casa_A_telhado_leste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_A_telhado_leste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 56.377663662171706,
+          "grupo_fisico_salome": "casa_A_telhado_leste",
+          "numero_faces": 56,
+          "patch_openfoam": "casa_A_telhado_leste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 56.37765514811697,
+      "area_b_m2": 56.37618945409556,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.0014656940214123892,
+      "id": "entidade:a/terreo/telhado/telhado-oeste",
+      "vinculos_a": [
+        {
+          "area_m2": 56.37765514811697,
+          "grupo_fisico_salome": "casa_A_telhado_oeste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_A_telhado_oeste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 56.37618945409556,
+          "grupo_fisico_salome": "casa_A_telhado_oeste",
+          "numero_faces": 52,
+          "patch_openfoam": "casa_A_telhado_oeste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.000000000000001,
+      "area_b_m2": 3.9590087542214007,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.04099124577860014,
+      "id": "entidade:b/terreo/janela/janela-leste",
+      "vinculos_a": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_B_janela_leste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_janela_leste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 3.9590087542214007,
+          "grupo_fisico_salome": "casa_B_janela_leste",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_B_janela_leste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.000000000000001,
+      "area_b_m2": 4.271438659761801,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.2714386597617997,
+      "id": "entidade:b/terreo/janela/janela-norte",
+      "vinculos_a": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_B_janela_norte",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_janela_norte"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 4.271438659761801,
+          "grupo_fisico_salome": "casa_B_janela_norte",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_B_janela_norte"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.0,
+      "area_b_m2": 3.9592564860018022,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.040743513998197756,
+      "id": "entidade:b/terreo/janela/janela-oeste",
+      "vinculos_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_B_janela_oeste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_janela_oeste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 3.9592564860018022,
+          "grupo_fisico_salome": "casa_B_janela_oeste",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_B_janela_oeste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.0,
+      "area_b_m2": 4.274676893456865,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.2746768934568653,
+      "id": "entidade:b/terreo/janela/janela-sul",
+      "vinculos_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_B_janela_sul",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_janela_sul"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 4.274676893456865,
+          "grupo_fisico_salome": "casa_B_janela_sul",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_B_janela_sul"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 32.000000000000014,
+      "area_b_m2": 32.0409912457786,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.04099124577858504,
+      "id": "entidade:b/terreo/parede/parede-leste",
+      "vinculos_a": [
+        {
+          "area_m2": 32.000000000000014,
+          "grupo_fisico_salome": "casa_B_parede_leste",
+          "numero_faces": 182,
+          "patch_openfoam": "casa_B_parede_leste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 32.0409912457786,
+          "grupo_fisico_salome": "casa_B_parede_leste",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_B_parede_leste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 29.075000000001282,
+      "area_b_m2": 28.803560975442778,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.27143902455850366,
+      "id": "entidade:b/terreo/parede/parede-norte",
+      "vinculos_a": [
+        {
+          "area_m2": 29.075000000001282,
+          "grupo_fisico_salome": "casa_B_parede_norte",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_B_parede_norte"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 28.803560975442778,
+          "grupo_fisico_salome": "casa_B_parede_norte",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_parede_norte"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 32.00000000000002,
+      "area_b_m2": 32.040743513998194,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.04074351399817289,
+      "id": "entidade:b/terreo/parede/parede-oeste",
+      "vinculos_a": [
+        {
+          "area_m2": 32.00000000000002,
+          "grupo_fisico_salome": "casa_B_parede_oeste",
+          "numero_faces": 180,
+          "patch_openfoam": "casa_B_parede_oeste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 32.040743513998194,
+          "grupo_fisico_salome": "casa_B_parede_oeste",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_B_parede_oeste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 29.074999999324493,
+      "area_b_m2": 28.800317364967725,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.2746826343567683,
+      "id": "entidade:b/terreo/parede/parede-sul",
+      "vinculos_a": [
+        {
+          "area_m2": 29.074999999324493,
+          "grupo_fisico_salome": "casa_B_parede_sul",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_B_parede_sul"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 28.800317364967725,
+          "grupo_fisico_salome": "casa_B_parede_sul",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_parede_sul"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 56.37765514811697,
+      "area_b_m2": 56.34444980834246,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.033205339774511344,
+      "id": "entidade:b/terreo/telhado/telhado-leste",
+      "vinculos_a": [
+        {
+          "area_m2": 56.37765514811697,
+          "grupo_fisico_salome": "casa_B_telhado_leste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_B_telhado_leste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 56.34444980834246,
+          "grupo_fisico_salome": "casa_B_telhado_leste",
+          "numero_faces": 49,
+          "patch_openfoam": "casa_B_telhado_leste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 56.377655148116965,
+      "area_b_m2": 56.411681599070334,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.03402645095336965,
+      "id": "entidade:b/terreo/telhado/telhado-oeste",
+      "vinculos_a": [
+        {
+          "area_m2": 56.377655148116965,
+          "grupo_fisico_salome": "casa_B_telhado_oeste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_B_telhado_oeste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 56.411681599070334,
+          "grupo_fisico_salome": "casa_B_telhado_oeste",
+          "numero_faces": 59,
+          "patch_openfoam": "casa_B_telhado_oeste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.0,
+      "area_b_m2": 3.9567590588636006,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.043240941136399424,
+      "id": "entidade:c/superior/janela/janela-leste",
+      "vinculos_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_leste_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_leste_superior"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 3.9567590588636006,
+          "grupo_fisico_salome": "casa_C_janela_leste_superior",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_leste_superior"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.0,
+      "area_b_m2": 4.2587019869655105,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.2587019869655105,
+      "id": "entidade:c/superior/janela/janela-norte",
+      "vinculos_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_norte_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_norte_superior"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 4.2587019869655105,
+          "grupo_fisico_salome": "casa_C_janela_norte_superior",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_norte_superior"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 3.9999999999999996,
+      "area_b_m2": 3.9563409959908507,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.043659004009148905,
+      "id": "entidade:c/superior/janela/janela-oeste",
+      "vinculos_a": [
+        {
+          "area_m2": 3.9999999999999996,
+          "grupo_fisico_salome": "casa_C_janela_oeste_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_oeste_superior"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 3.9563409959908507,
+          "grupo_fisico_salome": "casa_C_janela_oeste_superior",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_oeste_superior"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.000000000000001,
+      "area_b_m2": 4.256849908284648,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.2568499082846474,
+      "id": "entidade:c/superior/janela/janela-sul",
+      "vinculos_a": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_C_janela_sul_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_sul_superior"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 4.256849908284648,
+          "grupo_fisico_salome": "casa_C_janela_sul_superior",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_sul_superior"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 31.999999999999986,
+      "area_b_m2": 31.744871244082354,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.2551287559176316,
+      "id": "entidade:c/superior/parede/parede-leste",
+      "vinculos_a": [
+        {
+          "area_m2": 31.999999999999986,
+          "grupo_fisico_salome": "casa_C_parede_leste_superior",
+          "numero_faces": 183,
+          "patch_openfoam": "casa_C_parede_leste_superior"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 31.744871244082354,
+          "grupo_fisico_salome": "casa_C_parede_leste_superior",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_C_parede_leste_superior"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 29.07500000000127,
+      "area_b_m2": 28.506102134844184,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.5688978651570871,
+      "id": "entidade:c/superior/parede/parede-norte",
+      "vinculos_a": [
+        {
+          "area_m2": 29.07500000000127,
+          "grupo_fisico_salome": "casa_C_parede_norte_superior",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_C_parede_norte_superior"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 28.506102134844184,
+          "grupo_fisico_salome": "casa_C_parede_norte_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_parede_norte_superior"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 32.000000000000014,
+      "area_b_m2": 31.744136376963553,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.25586362303646126,
+      "id": "entidade:c/superior/parede/parede-oeste",
+      "vinculos_a": [
+        {
+          "area_m2": 32.000000000000014,
+          "grupo_fisico_salome": "casa_C_parede_oeste_superior",
+          "numero_faces": 179,
+          "patch_openfoam": "casa_C_parede_oeste_superior"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 31.744136376963553,
+          "grupo_fisico_salome": "casa_C_parede_oeste_superior",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_C_parede_oeste_superior"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 29.074999999999978,
+      "area_b_m2": 28.504667640627623,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.5703323593723546,
+      "id": "entidade:c/superior/parede/parede-sul",
+      "vinculos_a": [
+        {
+          "area_m2": 29.074999999999978,
+          "grupo_fisico_salome": "casa_C_parede_sul_superior",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_C_parede_sul_superior"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 28.504667640627623,
+          "grupo_fisico_salome": "casa_C_parede_sul_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_parede_sul_superior"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 56.37765514811697,
+      "area_b_m2": 56.37793443852363,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.000279290406659527,
+      "id": "entidade:c/superior/telhado/telhado-leste",
+      "vinculos_a": [
+        {
+          "area_m2": 56.37765514811697,
+          "grupo_fisico_salome": "casa_C_telhado_leste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_C_telhado_leste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 56.37793443852363,
+          "grupo_fisico_salome": "casa_C_telhado_leste",
+          "numero_faces": 59,
+          "patch_openfoam": "casa_C_telhado_leste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 56.37765514811698,
+      "area_b_m2": 56.37595346010582,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.0017016880111597743,
+      "id": "entidade:c/superior/telhado/telhado-oeste",
+      "vinculos_a": [
+        {
+          "area_m2": 56.37765514811698,
+          "grupo_fisico_salome": "casa_C_telhado_oeste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_C_telhado_oeste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 56.37595346010582,
+          "grupo_fisico_salome": "casa_C_telhado_oeste",
+          "numero_faces": 49,
+          "patch_openfoam": "casa_C_telhado_oeste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.0,
+      "area_b_m2": 4.0770647344886,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.07706473448859974,
+      "id": "entidade:c/terreo/janela/janela-leste",
+      "vinculos_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_leste_terreo",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_leste_terreo"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 4.0770647344886,
+          "grupo_fisico_salome": "casa_C_janela_leste_terreo",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_leste_terreo"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.0,
+      "area_b_m2": 4.01096888049848,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.010968880498480438,
+      "id": "entidade:c/terreo/janela/janela-norte",
+      "vinculos_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_norte_terreo",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_norte_terreo"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 4.01096888049848,
+          "grupo_fisico_salome": "casa_C_janela_norte_terreo",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_norte_terreo"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 3.9999999999999996,
+      "area_b_m2": 4.076986153420551,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.07698615342055115,
+      "id": "entidade:c/terreo/janela/janela-oeste",
+      "vinculos_a": [
+        {
+          "area_m2": 3.9999999999999996,
+          "grupo_fisico_salome": "casa_C_janela_oeste_terreo",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_oeste_terreo"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 4.076986153420551,
+          "grupo_fisico_salome": "casa_C_janela_oeste_terreo",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_oeste_terreo"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.0,
+      "area_b_m2": 4.009214458875194,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.009214458875193898,
+      "id": "entidade:c/terreo/janela/janela-sul",
+      "vinculos_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_sul_terreo",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_sul_terreo"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 4.009214458875194,
+          "grupo_fisico_salome": "casa_C_janela_sul_terreo",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_sul_terreo"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 32.0,
+      "area_b_m2": 32.22130496256546,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.22130496256546195,
+      "id": "entidade:c/terreo/parede/parede-leste",
+      "vinculos_a": [
+        {
+          "area_m2": 32.0,
+          "grupo_fisico_salome": "casa_C_parede_leste_terreo",
+          "numero_faces": 183,
+          "patch_openfoam": "casa_C_parede_leste_terreo"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 32.22130496256546,
+          "grupo_fisico_salome": "casa_C_parede_leste_terreo",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_C_parede_leste_terreo"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 22.999999999999996,
+      "area_b_m2": 23.29922652315171,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.29922652315171305,
+      "id": "entidade:c/terreo/parede/parede-norte",
+      "vinculos_a": [
+        {
+          "area_m2": 22.999999999999996,
+          "grupo_fisico_salome": "casa_C_parede_norte_terreo",
+          "numero_faces": 136,
+          "patch_openfoam": "casa_C_parede_norte_terreo"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 23.29922652315171,
+          "grupo_fisico_salome": "casa_C_parede_norte_terreo",
+          "numero_faces": 23,
+          "patch_openfoam": "casa_C_parede_norte_terreo"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 32.0,
+      "area_b_m2": 32.22253647362505,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.22253647362504836,
+      "id": "entidade:c/terreo/parede/parede-oeste",
+      "vinculos_a": [
+        {
+          "area_m2": 32.0,
+          "grupo_fisico_salome": "casa_C_parede_oeste_terreo",
+          "numero_faces": 179,
+          "patch_openfoam": "casa_C_parede_oeste_terreo"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 32.22253647362505,
+          "grupo_fisico_salome": "casa_C_parede_oeste_terreo",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_C_parede_oeste_terreo"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 23.0,
+      "area_b_m2": 23.301304545199706,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.30130454519970584,
+      "id": "entidade:c/terreo/parede/parede-sul",
+      "vinculos_a": [
+        {
+          "area_m2": 23.0,
+          "grupo_fisico_salome": "casa_C_parede_sul_terreo",
+          "numero_faces": 136,
+          "patch_openfoam": "casa_C_parede_sul_terreo"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 23.301304545199706,
+          "grupo_fisico_salome": "casa_C_parede_sul_terreo",
+          "numero_faces": 23,
+          "patch_openfoam": "casa_C_parede_sul_terreo"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.0,
+      "area_b_m2": 3.9340235143082,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.06597648569180015,
+      "id": "entidade:d/terreo/janela/janela-leste",
+      "vinculos_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_D_janela_leste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_D_janela_leste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 3.9340235143082,
+          "grupo_fisico_salome": "casa_D_janela_leste",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_D_janela_leste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.000000000000001,
+      "area_b_m2": 3.8495386152327704,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.15046138476723048,
+      "id": "entidade:d/terreo/janela/janela-norte",
+      "vinculos_a": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_D_janela_norte",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_D_janela_norte"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 3.8495386152327704,
+          "grupo_fisico_salome": "casa_D_janela_norte",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_D_janela_norte"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 4.0,
+      "area_b_m2": 3.940352917909099,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.05964708209090119,
+      "id": "entidade:d/terreo/janela/janela-oeste",
+      "vinculos_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_D_janela_oeste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_D_janela_oeste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 3.940352917909099,
+          "grupo_fisico_salome": "casa_D_janela_oeste",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_D_janela_oeste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 3.9999999999999996,
+      "area_b_m2": 3.8432765756015197,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": -0.15672342439847986,
+      "id": "entidade:d/terreo/janela/janela-sul",
+      "vinculos_a": [
+        {
+          "area_m2": 3.9999999999999996,
+          "grupo_fisico_salome": "casa_D_janela_sul",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_D_janela_sul"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 3.8432765756015197,
+          "grupo_fisico_salome": "casa_D_janela_sul",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_D_janela_sul"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 107.99999999999997,
+      "area_b_m2": 107.99999999999999,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 1.4210854715202004e-14,
+      "id": "entidade:d/terreo/laje-cobertura/laje-cobertura",
+      "vinculos_a": [
+        {
+          "area_m2": 107.99999999999997,
+          "grupo_fisico_salome": "casa_D_laje_cobertura",
+          "numero_faces": 422,
+          "patch_openfoam": "casa_D_laje_cobertura"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 107.99999999999999,
+          "grupo_fisico_salome": "casa_D_laje_cobertura",
+          "numero_faces": 108,
+          "patch_openfoam": "casa_D_laje_cobertura"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 32.000000000000014,
+      "area_b_m2": 32.0659764856918,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.0659764856917846,
+      "id": "entidade:d/terreo/parede/parede-leste",
+      "vinculos_a": [
+        {
+          "area_m2": 32.000000000000014,
+          "grupo_fisico_salome": "casa_D_parede_leste",
+          "numero_faces": 182,
+          "patch_openfoam": "casa_D_parede_leste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 32.0659764856918,
+          "grupo_fisico_salome": "casa_D_parede_leste",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_D_parede_leste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 22.999999999999996,
+      "area_b_m2": 23.150461384767233,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.1504613847672367,
+      "id": "entidade:d/terreo/parede/parede-norte",
+      "vinculos_a": [
+        {
+          "area_m2": 22.999999999999996,
+          "grupo_fisico_salome": "casa_D_parede_norte",
+          "numero_faces": 138,
+          "patch_openfoam": "casa_D_parede_norte"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 23.150461384767233,
+          "grupo_fisico_salome": "casa_D_parede_norte",
+          "numero_faces": 23,
+          "patch_openfoam": "casa_D_parede_norte"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 31.999999999999993,
+      "area_b_m2": 32.059647082090905,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.05964708209091185,
+      "id": "entidade:d/terreo/parede/parede-oeste",
+      "vinculos_a": [
+        {
+          "area_m2": 31.999999999999993,
+          "grupo_fisico_salome": "casa_D_parede_oeste",
+          "numero_faces": 180,
+          "patch_openfoam": "casa_D_parede_oeste"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 32.059647082090905,
+          "grupo_fisico_salome": "casa_D_parede_oeste",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_D_parede_oeste"
+        }
+      ]
+    },
+    {
+      "area_a_m2": 22.999999999999996,
+      "area_b_m2": 23.156723424398482,
+      "campos": [
+        "area_m2"
+      ],
+      "diferenca_area_m2": 0.15672342439848563,
+      "id": "entidade:d/terreo/parede/parede-sul",
+      "vinculos_a": [
+        {
+          "area_m2": 22.999999999999996,
+          "grupo_fisico_salome": "casa_D_parede_sul",
+          "numero_faces": 138,
+          "patch_openfoam": "casa_D_parede_sul"
+        }
+      ],
+      "vinculos_b": [
+        {
+          "area_m2": 23.156723424398482,
+          "grupo_fisico_salome": "casa_D_parede_sul",
+          "numero_faces": 23,
+          "patch_openfoam": "casa_D_parede_sul"
+        }
+      ]
+    }
+  ],
+  "entidades_correspondentes": [
+    "entidade:a/terreo/janela/janela-leste",
+    "entidade:a/terreo/janela/janela-norte",
+    "entidade:a/terreo/janela/janela-oeste",
+    "entidade:a/terreo/janela/janela-sul",
+    "entidade:a/terreo/parede/parede-leste",
+    "entidade:a/terreo/parede/parede-norte",
+    "entidade:a/terreo/parede/parede-oeste",
+    "entidade:a/terreo/parede/parede-sul",
+    "entidade:a/terreo/piso/piso-solo",
+    "entidade:a/terreo/telhado/telhado-leste",
+    "entidade:a/terreo/telhado/telhado-oeste",
+    "entidade:b/terreo/janela/janela-leste",
+    "entidade:b/terreo/janela/janela-norte",
+    "entidade:b/terreo/janela/janela-oeste",
+    "entidade:b/terreo/janela/janela-sul",
+    "entidade:b/terreo/parede/parede-leste",
+    "entidade:b/terreo/parede/parede-norte",
+    "entidade:b/terreo/parede/parede-oeste",
+    "entidade:b/terreo/parede/parede-sul",
+    "entidade:b/terreo/piso/piso-solo",
+    "entidade:b/terreo/telhado/telhado-leste",
+    "entidade:b/terreo/telhado/telhado-oeste",
+    "entidade:c/superior/janela/janela-leste",
+    "entidade:c/superior/janela/janela-norte",
+    "entidade:c/superior/janela/janela-oeste",
+    "entidade:c/superior/janela/janela-sul",
+    "entidade:c/superior/parede/parede-leste",
+    "entidade:c/superior/parede/parede-norte",
+    "entidade:c/superior/parede/parede-oeste",
+    "entidade:c/superior/parede/parede-sul",
+    "entidade:c/superior/telhado/telhado-leste",
+    "entidade:c/superior/telhado/telhado-oeste",
+    "entidade:c/terreo/janela/janela-leste",
+    "entidade:c/terreo/janela/janela-norte",
+    "entidade:c/terreo/janela/janela-oeste",
+    "entidade:c/terreo/janela/janela-sul",
+    "entidade:c/terreo/parede/parede-leste",
+    "entidade:c/terreo/parede/parede-norte",
+    "entidade:c/terreo/parede/parede-oeste",
+    "entidade:c/terreo/parede/parede-sul",
+    "entidade:c/terreo/piso/piso-solo",
+    "entidade:d/terreo/janela/janela-leste",
+    "entidade:d/terreo/janela/janela-norte",
+    "entidade:d/terreo/janela/janela-oeste",
+    "entidade:d/terreo/janela/janela-sul",
+    "entidade:d/terreo/laje-cobertura/laje-cobertura",
+    "entidade:d/terreo/parede/parede-leste",
+    "entidade:d/terreo/parede/parede-norte",
+    "entidade:d/terreo/parede/parede-oeste",
+    "entidade:d/terreo/parede/parede-sul",
+    "entidade:d/terreo/piso/piso-solo",
+    "interface:a/parede-terreo-q0-q1",
+    "interface:a/parede-terreo-q0-q2",
+    "interface:a/parede-terreo-q1-q3",
+    "interface:a/parede-terreo-q2-q3",
+    "interface:b/parede-terreo-q0-q1",
+    "interface:b/parede-terreo-q0-q2",
+    "interface:b/parede-terreo-q1-q3",
+    "interface:b/parede-terreo-q2-q3",
+    "interface:c/laje-intermediaria-q0",
+    "interface:c/laje-intermediaria-q1",
+    "interface:c/laje-intermediaria-q2",
+    "interface:c/laje-intermediaria-q3",
+    "interface:c/parede-superior-q0-q1",
+    "interface:c/parede-superior-q0-q2",
+    "interface:c/parede-superior-q1-q3",
+    "interface:c/parede-superior-q2-q3",
+    "interface:c/parede-terreo-q0-q1",
+    "interface:c/parede-terreo-q0-q2",
+    "interface:c/parede-terreo-q1-q3",
+    "interface:c/parede-terreo-q2-q3",
+    "interface:d/parede-terreo-q0-q1",
+    "interface:d/parede-terreo-q0-q2",
+    "interface:d/parede-terreo-q1-q3",
+    "interface:d/parede-terreo-q2-q3"
+  ],
+  "estrutura_equivalente": true,
+  "mapeamentos_patch": [
+    {
+      "id": "entidade:a/terreo/janela/janela-leste",
+      "medidas_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_A_janela_leste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_janela_leste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 3.9591662867180477,
+          "grupo_fisico_salome": "casa_A_janela_leste",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_A_janela_leste"
+        }
+      ],
+      "patches_a": [
+        "casa_A_janela_leste"
+      ],
+      "patches_b": [
+        "casa_A_janela_leste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_A_janela_leste",
+          "patch_openfoam": "casa_A_janela_leste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_A_janela_leste",
+          "patch_openfoam": "casa_A_janela_leste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/janela/janela-norte",
+      "medidas_a": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_A_janela_norte",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_janela_norte"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 4.27451845192633,
+          "grupo_fisico_salome": "casa_A_janela_norte",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_A_janela_norte"
+        }
+      ],
+      "patches_a": [
+        "casa_A_janela_norte"
+      ],
+      "patches_b": [
+        "casa_A_janela_norte"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_A_janela_norte",
+          "patch_openfoam": "casa_A_janela_norte"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_A_janela_norte",
+          "patch_openfoam": "casa_A_janela_norte"
+        }
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/janela/janela-oeste",
+      "medidas_a": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_A_janela_oeste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_janela_oeste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 3.9590455651419507,
+          "grupo_fisico_salome": "casa_A_janela_oeste",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_A_janela_oeste"
+        }
+      ],
+      "patches_a": [
+        "casa_A_janela_oeste"
+      ],
+      "patches_b": [
+        "casa_A_janela_oeste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_A_janela_oeste",
+          "patch_openfoam": "casa_A_janela_oeste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_A_janela_oeste",
+          "patch_openfoam": "casa_A_janela_oeste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/janela/janela-sul",
+      "medidas_a": [
+        {
+          "area_m2": 3.999999999999999,
+          "grupo_fisico_salome": "casa_A_janela_sul",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_janela_sul"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 4.271405134651575,
+          "grupo_fisico_salome": "casa_A_janela_sul",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_A_janela_sul"
+        }
+      ],
+      "patches_a": [
+        "casa_A_janela_sul"
+      ],
+      "patches_b": [
+        "casa_A_janela_sul"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_A_janela_sul",
+          "patch_openfoam": "casa_A_janela_sul"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_A_janela_sul",
+          "patch_openfoam": "casa_A_janela_sul"
+        }
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/parede/parede-leste",
+      "medidas_a": [
+        {
+          "area_m2": 32.00000000000002,
+          "grupo_fisico_salome": "casa_A_parede_leste",
+          "numero_faces": 182,
+          "patch_openfoam": "casa_A_parede_leste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 32.040833713281955,
+          "grupo_fisico_salome": "casa_A_parede_leste",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_A_parede_leste"
+        }
+      ],
+      "patches_a": [
+        "casa_A_parede_leste"
+      ],
+      "patches_b": [
+        "casa_A_parede_leste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_A_parede_leste",
+          "patch_openfoam": "casa_A_parede_leste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_A_parede_leste",
+          "patch_openfoam": "casa_A_parede_leste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/parede/parede-norte",
+      "medidas_a": [
+        {
+          "area_m2": 29.07500000000129,
+          "grupo_fisico_salome": "casa_A_parede_norte",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_A_parede_norte"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 28.800481183278247,
+          "grupo_fisico_salome": "casa_A_parede_norte",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_parede_norte"
+        }
+      ],
+      "patches_a": [
+        "casa_A_parede_norte"
+      ],
+      "patches_b": [
+        "casa_A_parede_norte"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_A_parede_norte",
+          "patch_openfoam": "casa_A_parede_norte"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_A_parede_norte",
+          "patch_openfoam": "casa_A_parede_norte"
+        }
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/parede/parede-oeste",
+      "medidas_a": [
+        {
+          "area_m2": 32.00000000000002,
+          "grupo_fisico_salome": "casa_A_parede_oeste",
+          "numero_faces": 180,
+          "patch_openfoam": "casa_A_parede_oeste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 32.040954434858044,
+          "grupo_fisico_salome": "casa_A_parede_oeste",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_A_parede_oeste"
+        }
+      ],
+      "patches_a": [
+        "casa_A_parede_oeste"
+      ],
+      "patches_b": [
+        "casa_A_parede_oeste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_A_parede_oeste",
+          "patch_openfoam": "casa_A_parede_oeste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_A_parede_oeste",
+          "patch_openfoam": "casa_A_parede_oeste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/parede/parede-sul",
+      "medidas_a": [
+        {
+          "area_m2": 29.074999999324522,
+          "grupo_fisico_salome": "casa_A_parede_sul",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_A_parede_sul"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 28.803588389965824,
+          "grupo_fisico_salome": "casa_A_parede_sul",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_A_parede_sul"
+        }
+      ],
+      "patches_a": [
+        "casa_A_parede_sul"
+      ],
+      "patches_b": [
+        "casa_A_parede_sul"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_A_parede_sul",
+          "patch_openfoam": "casa_A_parede_sul"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_A_parede_sul",
+          "patch_openfoam": "casa_A_parede_sul"
+        }
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/piso/piso-solo",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "entidade:a/terreo/telhado/telhado-leste",
+      "medidas_a": [
+        {
+          "area_m2": 56.37765514811699,
+          "grupo_fisico_salome": "casa_A_telhado_leste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_A_telhado_leste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 56.377663662171706,
+          "grupo_fisico_salome": "casa_A_telhado_leste",
+          "numero_faces": 56,
+          "patch_openfoam": "casa_A_telhado_leste"
+        }
+      ],
+      "patches_a": [
+        "casa_A_telhado_leste"
+      ],
+      "patches_b": [
+        "casa_A_telhado_leste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_A_telhado_leste",
+          "patch_openfoam": "casa_A_telhado_leste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_A_telhado_leste",
+          "patch_openfoam": "casa_A_telhado_leste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:a/terreo/telhado/telhado-oeste",
+      "medidas_a": [
+        {
+          "area_m2": 56.37765514811697,
+          "grupo_fisico_salome": "casa_A_telhado_oeste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_A_telhado_oeste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 56.37618945409556,
+          "grupo_fisico_salome": "casa_A_telhado_oeste",
+          "numero_faces": 52,
+          "patch_openfoam": "casa_A_telhado_oeste"
+        }
+      ],
+      "patches_a": [
+        "casa_A_telhado_oeste"
+      ],
+      "patches_b": [
+        "casa_A_telhado_oeste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_A_telhado_oeste",
+          "patch_openfoam": "casa_A_telhado_oeste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_A_telhado_oeste",
+          "patch_openfoam": "casa_A_telhado_oeste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/janela/janela-leste",
+      "medidas_a": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_B_janela_leste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_janela_leste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 3.9590087542214007,
+          "grupo_fisico_salome": "casa_B_janela_leste",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_B_janela_leste"
+        }
+      ],
+      "patches_a": [
+        "casa_B_janela_leste"
+      ],
+      "patches_b": [
+        "casa_B_janela_leste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_B_janela_leste",
+          "patch_openfoam": "casa_B_janela_leste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_B_janela_leste",
+          "patch_openfoam": "casa_B_janela_leste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/janela/janela-norte",
+      "medidas_a": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_B_janela_norte",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_janela_norte"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 4.271438659761801,
+          "grupo_fisico_salome": "casa_B_janela_norte",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_B_janela_norte"
+        }
+      ],
+      "patches_a": [
+        "casa_B_janela_norte"
+      ],
+      "patches_b": [
+        "casa_B_janela_norte"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_B_janela_norte",
+          "patch_openfoam": "casa_B_janela_norte"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_B_janela_norte",
+          "patch_openfoam": "casa_B_janela_norte"
+        }
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/janela/janela-oeste",
+      "medidas_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_B_janela_oeste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_janela_oeste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 3.9592564860018022,
+          "grupo_fisico_salome": "casa_B_janela_oeste",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_B_janela_oeste"
+        }
+      ],
+      "patches_a": [
+        "casa_B_janela_oeste"
+      ],
+      "patches_b": [
+        "casa_B_janela_oeste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_B_janela_oeste",
+          "patch_openfoam": "casa_B_janela_oeste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_B_janela_oeste",
+          "patch_openfoam": "casa_B_janela_oeste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/janela/janela-sul",
+      "medidas_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_B_janela_sul",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_janela_sul"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 4.274676893456865,
+          "grupo_fisico_salome": "casa_B_janela_sul",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_B_janela_sul"
+        }
+      ],
+      "patches_a": [
+        "casa_B_janela_sul"
+      ],
+      "patches_b": [
+        "casa_B_janela_sul"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_B_janela_sul",
+          "patch_openfoam": "casa_B_janela_sul"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_B_janela_sul",
+          "patch_openfoam": "casa_B_janela_sul"
+        }
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/parede/parede-leste",
+      "medidas_a": [
+        {
+          "area_m2": 32.000000000000014,
+          "grupo_fisico_salome": "casa_B_parede_leste",
+          "numero_faces": 182,
+          "patch_openfoam": "casa_B_parede_leste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 32.0409912457786,
+          "grupo_fisico_salome": "casa_B_parede_leste",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_B_parede_leste"
+        }
+      ],
+      "patches_a": [
+        "casa_B_parede_leste"
+      ],
+      "patches_b": [
+        "casa_B_parede_leste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_B_parede_leste",
+          "patch_openfoam": "casa_B_parede_leste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_B_parede_leste",
+          "patch_openfoam": "casa_B_parede_leste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/parede/parede-norte",
+      "medidas_a": [
+        {
+          "area_m2": 29.075000000001282,
+          "grupo_fisico_salome": "casa_B_parede_norte",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_B_parede_norte"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 28.803560975442778,
+          "grupo_fisico_salome": "casa_B_parede_norte",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_parede_norte"
+        }
+      ],
+      "patches_a": [
+        "casa_B_parede_norte"
+      ],
+      "patches_b": [
+        "casa_B_parede_norte"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_B_parede_norte",
+          "patch_openfoam": "casa_B_parede_norte"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_B_parede_norte",
+          "patch_openfoam": "casa_B_parede_norte"
+        }
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/parede/parede-oeste",
+      "medidas_a": [
+        {
+          "area_m2": 32.00000000000002,
+          "grupo_fisico_salome": "casa_B_parede_oeste",
+          "numero_faces": 180,
+          "patch_openfoam": "casa_B_parede_oeste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 32.040743513998194,
+          "grupo_fisico_salome": "casa_B_parede_oeste",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_B_parede_oeste"
+        }
+      ],
+      "patches_a": [
+        "casa_B_parede_oeste"
+      ],
+      "patches_b": [
+        "casa_B_parede_oeste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_B_parede_oeste",
+          "patch_openfoam": "casa_B_parede_oeste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_B_parede_oeste",
+          "patch_openfoam": "casa_B_parede_oeste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/parede/parede-sul",
+      "medidas_a": [
+        {
+          "area_m2": 29.074999999324493,
+          "grupo_fisico_salome": "casa_B_parede_sul",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_B_parede_sul"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 28.800317364967725,
+          "grupo_fisico_salome": "casa_B_parede_sul",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_B_parede_sul"
+        }
+      ],
+      "patches_a": [
+        "casa_B_parede_sul"
+      ],
+      "patches_b": [
+        "casa_B_parede_sul"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_B_parede_sul",
+          "patch_openfoam": "casa_B_parede_sul"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_B_parede_sul",
+          "patch_openfoam": "casa_B_parede_sul"
+        }
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/piso/piso-solo",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "entidade:b/terreo/telhado/telhado-leste",
+      "medidas_a": [
+        {
+          "area_m2": 56.37765514811697,
+          "grupo_fisico_salome": "casa_B_telhado_leste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_B_telhado_leste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 56.34444980834246,
+          "grupo_fisico_salome": "casa_B_telhado_leste",
+          "numero_faces": 49,
+          "patch_openfoam": "casa_B_telhado_leste"
+        }
+      ],
+      "patches_a": [
+        "casa_B_telhado_leste"
+      ],
+      "patches_b": [
+        "casa_B_telhado_leste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_B_telhado_leste",
+          "patch_openfoam": "casa_B_telhado_leste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_B_telhado_leste",
+          "patch_openfoam": "casa_B_telhado_leste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:b/terreo/telhado/telhado-oeste",
+      "medidas_a": [
+        {
+          "area_m2": 56.377655148116965,
+          "grupo_fisico_salome": "casa_B_telhado_oeste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_B_telhado_oeste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 56.411681599070334,
+          "grupo_fisico_salome": "casa_B_telhado_oeste",
+          "numero_faces": 59,
+          "patch_openfoam": "casa_B_telhado_oeste"
+        }
+      ],
+      "patches_a": [
+        "casa_B_telhado_oeste"
+      ],
+      "patches_b": [
+        "casa_B_telhado_oeste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_B_telhado_oeste",
+          "patch_openfoam": "casa_B_telhado_oeste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_B_telhado_oeste",
+          "patch_openfoam": "casa_B_telhado_oeste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/superior/janela/janela-leste",
+      "medidas_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_leste_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_leste_superior"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 3.9567590588636006,
+          "grupo_fisico_salome": "casa_C_janela_leste_superior",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_leste_superior"
+        }
+      ],
+      "patches_a": [
+        "casa_C_janela_leste_superior"
+      ],
+      "patches_b": [
+        "casa_C_janela_leste_superior"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_leste_superior",
+          "patch_openfoam": "casa_C_janela_leste_superior"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_leste_superior",
+          "patch_openfoam": "casa_C_janela_leste_superior"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/superior/janela/janela-norte",
+      "medidas_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_norte_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_norte_superior"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 4.2587019869655105,
+          "grupo_fisico_salome": "casa_C_janela_norte_superior",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_norte_superior"
+        }
+      ],
+      "patches_a": [
+        "casa_C_janela_norte_superior"
+      ],
+      "patches_b": [
+        "casa_C_janela_norte_superior"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_norte_superior",
+          "patch_openfoam": "casa_C_janela_norte_superior"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_norte_superior",
+          "patch_openfoam": "casa_C_janela_norte_superior"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/superior/janela/janela-oeste",
+      "medidas_a": [
+        {
+          "area_m2": 3.9999999999999996,
+          "grupo_fisico_salome": "casa_C_janela_oeste_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_oeste_superior"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 3.9563409959908507,
+          "grupo_fisico_salome": "casa_C_janela_oeste_superior",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_oeste_superior"
+        }
+      ],
+      "patches_a": [
+        "casa_C_janela_oeste_superior"
+      ],
+      "patches_b": [
+        "casa_C_janela_oeste_superior"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_oeste_superior",
+          "patch_openfoam": "casa_C_janela_oeste_superior"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_oeste_superior",
+          "patch_openfoam": "casa_C_janela_oeste_superior"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/superior/janela/janela-sul",
+      "medidas_a": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_C_janela_sul_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_sul_superior"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 4.256849908284648,
+          "grupo_fisico_salome": "casa_C_janela_sul_superior",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_sul_superior"
+        }
+      ],
+      "patches_a": [
+        "casa_C_janela_sul_superior"
+      ],
+      "patches_b": [
+        "casa_C_janela_sul_superior"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_sul_superior",
+          "patch_openfoam": "casa_C_janela_sul_superior"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_sul_superior",
+          "patch_openfoam": "casa_C_janela_sul_superior"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/superior/parede/parede-leste",
+      "medidas_a": [
+        {
+          "area_m2": 31.999999999999986,
+          "grupo_fisico_salome": "casa_C_parede_leste_superior",
+          "numero_faces": 183,
+          "patch_openfoam": "casa_C_parede_leste_superior"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 31.744871244082354,
+          "grupo_fisico_salome": "casa_C_parede_leste_superior",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_C_parede_leste_superior"
+        }
+      ],
+      "patches_a": [
+        "casa_C_parede_leste_superior"
+      ],
+      "patches_b": [
+        "casa_C_parede_leste_superior"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_leste_superior",
+          "patch_openfoam": "casa_C_parede_leste_superior"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_leste_superior",
+          "patch_openfoam": "casa_C_parede_leste_superior"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/superior/parede/parede-norte",
+      "medidas_a": [
+        {
+          "area_m2": 29.07500000000127,
+          "grupo_fisico_salome": "casa_C_parede_norte_superior",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_C_parede_norte_superior"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 28.506102134844184,
+          "grupo_fisico_salome": "casa_C_parede_norte_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_parede_norte_superior"
+        }
+      ],
+      "patches_a": [
+        "casa_C_parede_norte_superior"
+      ],
+      "patches_b": [
+        "casa_C_parede_norte_superior"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_norte_superior",
+          "patch_openfoam": "casa_C_parede_norte_superior"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_norte_superior",
+          "patch_openfoam": "casa_C_parede_norte_superior"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/superior/parede/parede-oeste",
+      "medidas_a": [
+        {
+          "area_m2": 32.000000000000014,
+          "grupo_fisico_salome": "casa_C_parede_oeste_superior",
+          "numero_faces": 179,
+          "patch_openfoam": "casa_C_parede_oeste_superior"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 31.744136376963553,
+          "grupo_fisico_salome": "casa_C_parede_oeste_superior",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_C_parede_oeste_superior"
+        }
+      ],
+      "patches_a": [
+        "casa_C_parede_oeste_superior"
+      ],
+      "patches_b": [
+        "casa_C_parede_oeste_superior"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_oeste_superior",
+          "patch_openfoam": "casa_C_parede_oeste_superior"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_oeste_superior",
+          "patch_openfoam": "casa_C_parede_oeste_superior"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/superior/parede/parede-sul",
+      "medidas_a": [
+        {
+          "area_m2": 29.074999999999978,
+          "grupo_fisico_salome": "casa_C_parede_sul_superior",
+          "numero_faces": 176,
+          "patch_openfoam": "casa_C_parede_sul_superior"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 28.504667640627623,
+          "grupo_fisico_salome": "casa_C_parede_sul_superior",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_parede_sul_superior"
+        }
+      ],
+      "patches_a": [
+        "casa_C_parede_sul_superior"
+      ],
+      "patches_b": [
+        "casa_C_parede_sul_superior"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_sul_superior",
+          "patch_openfoam": "casa_C_parede_sul_superior"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_sul_superior",
+          "patch_openfoam": "casa_C_parede_sul_superior"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/superior/telhado/telhado-leste",
+      "medidas_a": [
+        {
+          "area_m2": 56.37765514811697,
+          "grupo_fisico_salome": "casa_C_telhado_leste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_C_telhado_leste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 56.37793443852363,
+          "grupo_fisico_salome": "casa_C_telhado_leste",
+          "numero_faces": 59,
+          "patch_openfoam": "casa_C_telhado_leste"
+        }
+      ],
+      "patches_a": [
+        "casa_C_telhado_leste"
+      ],
+      "patches_b": [
+        "casa_C_telhado_leste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_telhado_leste",
+          "patch_openfoam": "casa_C_telhado_leste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_telhado_leste",
+          "patch_openfoam": "casa_C_telhado_leste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/superior/telhado/telhado-oeste",
+      "medidas_a": [
+        {
+          "area_m2": 56.37765514811698,
+          "grupo_fisico_salome": "casa_C_telhado_oeste",
+          "numero_faces": 220,
+          "patch_openfoam": "casa_C_telhado_oeste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 56.37595346010582,
+          "grupo_fisico_salome": "casa_C_telhado_oeste",
+          "numero_faces": 49,
+          "patch_openfoam": "casa_C_telhado_oeste"
+        }
+      ],
+      "patches_a": [
+        "casa_C_telhado_oeste"
+      ],
+      "patches_b": [
+        "casa_C_telhado_oeste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_telhado_oeste",
+          "patch_openfoam": "casa_C_telhado_oeste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_telhado_oeste",
+          "patch_openfoam": "casa_C_telhado_oeste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/janela/janela-leste",
+      "medidas_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_leste_terreo",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_leste_terreo"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 4.0770647344886,
+          "grupo_fisico_salome": "casa_C_janela_leste_terreo",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_leste_terreo"
+        }
+      ],
+      "patches_a": [
+        "casa_C_janela_leste_terreo"
+      ],
+      "patches_b": [
+        "casa_C_janela_leste_terreo"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_leste_terreo",
+          "patch_openfoam": "casa_C_janela_leste_terreo"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_leste_terreo",
+          "patch_openfoam": "casa_C_janela_leste_terreo"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/janela/janela-norte",
+      "medidas_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_norte_terreo",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_norte_terreo"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 4.01096888049848,
+          "grupo_fisico_salome": "casa_C_janela_norte_terreo",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_norte_terreo"
+        }
+      ],
+      "patches_a": [
+        "casa_C_janela_norte_terreo"
+      ],
+      "patches_b": [
+        "casa_C_janela_norte_terreo"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_norte_terreo",
+          "patch_openfoam": "casa_C_janela_norte_terreo"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_norte_terreo",
+          "patch_openfoam": "casa_C_janela_norte_terreo"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/janela/janela-oeste",
+      "medidas_a": [
+        {
+          "area_m2": 3.9999999999999996,
+          "grupo_fisico_salome": "casa_C_janela_oeste_terreo",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_oeste_terreo"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 4.076986153420551,
+          "grupo_fisico_salome": "casa_C_janela_oeste_terreo",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_oeste_terreo"
+        }
+      ],
+      "patches_a": [
+        "casa_C_janela_oeste_terreo"
+      ],
+      "patches_b": [
+        "casa_C_janela_oeste_terreo"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_oeste_terreo",
+          "patch_openfoam": "casa_C_janela_oeste_terreo"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_oeste_terreo",
+          "patch_openfoam": "casa_C_janela_oeste_terreo"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/janela/janela-sul",
+      "medidas_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_C_janela_sul_terreo",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_C_janela_sul_terreo"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 4.009214458875194,
+          "grupo_fisico_salome": "casa_C_janela_sul_terreo",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_C_janela_sul_terreo"
+        }
+      ],
+      "patches_a": [
+        "casa_C_janela_sul_terreo"
+      ],
+      "patches_b": [
+        "casa_C_janela_sul_terreo"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_sul_terreo",
+          "patch_openfoam": "casa_C_janela_sul_terreo"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_janela_sul_terreo",
+          "patch_openfoam": "casa_C_janela_sul_terreo"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/parede/parede-leste",
+      "medidas_a": [
+        {
+          "area_m2": 32.0,
+          "grupo_fisico_salome": "casa_C_parede_leste_terreo",
+          "numero_faces": 183,
+          "patch_openfoam": "casa_C_parede_leste_terreo"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 32.22130496256546,
+          "grupo_fisico_salome": "casa_C_parede_leste_terreo",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_C_parede_leste_terreo"
+        }
+      ],
+      "patches_a": [
+        "casa_C_parede_leste_terreo"
+      ],
+      "patches_b": [
+        "casa_C_parede_leste_terreo"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_leste_terreo",
+          "patch_openfoam": "casa_C_parede_leste_terreo"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_leste_terreo",
+          "patch_openfoam": "casa_C_parede_leste_terreo"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/parede/parede-norte",
+      "medidas_a": [
+        {
+          "area_m2": 22.999999999999996,
+          "grupo_fisico_salome": "casa_C_parede_norte_terreo",
+          "numero_faces": 136,
+          "patch_openfoam": "casa_C_parede_norte_terreo"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 23.29922652315171,
+          "grupo_fisico_salome": "casa_C_parede_norte_terreo",
+          "numero_faces": 23,
+          "patch_openfoam": "casa_C_parede_norte_terreo"
+        }
+      ],
+      "patches_a": [
+        "casa_C_parede_norte_terreo"
+      ],
+      "patches_b": [
+        "casa_C_parede_norte_terreo"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_norte_terreo",
+          "patch_openfoam": "casa_C_parede_norte_terreo"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_norte_terreo",
+          "patch_openfoam": "casa_C_parede_norte_terreo"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/parede/parede-oeste",
+      "medidas_a": [
+        {
+          "area_m2": 32.0,
+          "grupo_fisico_salome": "casa_C_parede_oeste_terreo",
+          "numero_faces": 179,
+          "patch_openfoam": "casa_C_parede_oeste_terreo"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 32.22253647362505,
+          "grupo_fisico_salome": "casa_C_parede_oeste_terreo",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_C_parede_oeste_terreo"
+        }
+      ],
+      "patches_a": [
+        "casa_C_parede_oeste_terreo"
+      ],
+      "patches_b": [
+        "casa_C_parede_oeste_terreo"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_oeste_terreo",
+          "patch_openfoam": "casa_C_parede_oeste_terreo"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_oeste_terreo",
+          "patch_openfoam": "casa_C_parede_oeste_terreo"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/parede/parede-sul",
+      "medidas_a": [
+        {
+          "area_m2": 23.0,
+          "grupo_fisico_salome": "casa_C_parede_sul_terreo",
+          "numero_faces": 136,
+          "patch_openfoam": "casa_C_parede_sul_terreo"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 23.301304545199706,
+          "grupo_fisico_salome": "casa_C_parede_sul_terreo",
+          "numero_faces": 23,
+          "patch_openfoam": "casa_C_parede_sul_terreo"
+        }
+      ],
+      "patches_a": [
+        "casa_C_parede_sul_terreo"
+      ],
+      "patches_b": [
+        "casa_C_parede_sul_terreo"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_sul_terreo",
+          "patch_openfoam": "casa_C_parede_sul_terreo"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_C_parede_sul_terreo",
+          "patch_openfoam": "casa_C_parede_sul_terreo"
+        }
+      ]
+    },
+    {
+      "id": "entidade:c/terreo/piso/piso-solo",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "entidade:d/terreo/janela/janela-leste",
+      "medidas_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_D_janela_leste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_D_janela_leste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 3.9340235143082,
+          "grupo_fisico_salome": "casa_D_janela_leste",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_D_janela_leste"
+        }
+      ],
+      "patches_a": [
+        "casa_D_janela_leste"
+      ],
+      "patches_b": [
+        "casa_D_janela_leste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_D_janela_leste",
+          "patch_openfoam": "casa_D_janela_leste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_D_janela_leste",
+          "patch_openfoam": "casa_D_janela_leste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/janela/janela-norte",
+      "medidas_a": [
+        {
+          "area_m2": 4.000000000000001,
+          "grupo_fisico_salome": "casa_D_janela_norte",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_D_janela_norte"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 3.8495386152327704,
+          "grupo_fisico_salome": "casa_D_janela_norte",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_D_janela_norte"
+        }
+      ],
+      "patches_a": [
+        "casa_D_janela_norte"
+      ],
+      "patches_b": [
+        "casa_D_janela_norte"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_D_janela_norte",
+          "patch_openfoam": "casa_D_janela_norte"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_D_janela_norte",
+          "patch_openfoam": "casa_D_janela_norte"
+        }
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/janela/janela-oeste",
+      "medidas_a": [
+        {
+          "area_m2": 4.0,
+          "grupo_fisico_salome": "casa_D_janela_oeste",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_D_janela_oeste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 3.940352917909099,
+          "grupo_fisico_salome": "casa_D_janela_oeste",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_D_janela_oeste"
+        }
+      ],
+      "patches_a": [
+        "casa_D_janela_oeste"
+      ],
+      "patches_b": [
+        "casa_D_janela_oeste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_D_janela_oeste",
+          "patch_openfoam": "casa_D_janela_oeste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_D_janela_oeste",
+          "patch_openfoam": "casa_D_janela_oeste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/janela/janela-sul",
+      "medidas_a": [
+        {
+          "area_m2": 3.9999999999999996,
+          "grupo_fisico_salome": "casa_D_janela_sul",
+          "numero_faces": 28,
+          "patch_openfoam": "casa_D_janela_sul"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 3.8432765756015197,
+          "grupo_fisico_salome": "casa_D_janela_sul",
+          "numero_faces": 4,
+          "patch_openfoam": "casa_D_janela_sul"
+        }
+      ],
+      "patches_a": [
+        "casa_D_janela_sul"
+      ],
+      "patches_b": [
+        "casa_D_janela_sul"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_D_janela_sul",
+          "patch_openfoam": "casa_D_janela_sul"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_D_janela_sul",
+          "patch_openfoam": "casa_D_janela_sul"
+        }
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/laje-cobertura/laje-cobertura",
+      "medidas_a": [
+        {
+          "area_m2": 107.99999999999997,
+          "grupo_fisico_salome": "casa_D_laje_cobertura",
+          "numero_faces": 422,
+          "patch_openfoam": "casa_D_laje_cobertura"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 107.99999999999999,
+          "grupo_fisico_salome": "casa_D_laje_cobertura",
+          "numero_faces": 108,
+          "patch_openfoam": "casa_D_laje_cobertura"
+        }
+      ],
+      "patches_a": [
+        "casa_D_laje_cobertura"
+      ],
+      "patches_b": [
+        "casa_D_laje_cobertura"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_D_laje_cobertura",
+          "patch_openfoam": "casa_D_laje_cobertura"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_D_laje_cobertura",
+          "patch_openfoam": "casa_D_laje_cobertura"
+        }
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/parede/parede-leste",
+      "medidas_a": [
+        {
+          "area_m2": 32.000000000000014,
+          "grupo_fisico_salome": "casa_D_parede_leste",
+          "numero_faces": 182,
+          "patch_openfoam": "casa_D_parede_leste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 32.0659764856918,
+          "grupo_fisico_salome": "casa_D_parede_leste",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_D_parede_leste"
+        }
+      ],
+      "patches_a": [
+        "casa_D_parede_leste"
+      ],
+      "patches_b": [
+        "casa_D_parede_leste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_D_parede_leste",
+          "patch_openfoam": "casa_D_parede_leste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_D_parede_leste",
+          "patch_openfoam": "casa_D_parede_leste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/parede/parede-norte",
+      "medidas_a": [
+        {
+          "area_m2": 22.999999999999996,
+          "grupo_fisico_salome": "casa_D_parede_norte",
+          "numero_faces": 138,
+          "patch_openfoam": "casa_D_parede_norte"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 23.150461384767233,
+          "grupo_fisico_salome": "casa_D_parede_norte",
+          "numero_faces": 23,
+          "patch_openfoam": "casa_D_parede_norte"
+        }
+      ],
+      "patches_a": [
+        "casa_D_parede_norte"
+      ],
+      "patches_b": [
+        "casa_D_parede_norte"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_D_parede_norte",
+          "patch_openfoam": "casa_D_parede_norte"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_D_parede_norte",
+          "patch_openfoam": "casa_D_parede_norte"
+        }
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/parede/parede-oeste",
+      "medidas_a": [
+        {
+          "area_m2": 31.999999999999993,
+          "grupo_fisico_salome": "casa_D_parede_oeste",
+          "numero_faces": 180,
+          "patch_openfoam": "casa_D_parede_oeste"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 32.059647082090905,
+          "grupo_fisico_salome": "casa_D_parede_oeste",
+          "numero_faces": 32,
+          "patch_openfoam": "casa_D_parede_oeste"
+        }
+      ],
+      "patches_a": [
+        "casa_D_parede_oeste"
+      ],
+      "patches_b": [
+        "casa_D_parede_oeste"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_D_parede_oeste",
+          "patch_openfoam": "casa_D_parede_oeste"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_D_parede_oeste",
+          "patch_openfoam": "casa_D_parede_oeste"
+        }
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/parede/parede-sul",
+      "medidas_a": [
+        {
+          "area_m2": 22.999999999999996,
+          "grupo_fisico_salome": "casa_D_parede_sul",
+          "numero_faces": 138,
+          "patch_openfoam": "casa_D_parede_sul"
+        }
+      ],
+      "medidas_b": [
+        {
+          "area_m2": 23.156723424398482,
+          "grupo_fisico_salome": "casa_D_parede_sul",
+          "numero_faces": 23,
+          "patch_openfoam": "casa_D_parede_sul"
+        }
+      ],
+      "patches_a": [
+        "casa_D_parede_sul"
+      ],
+      "patches_b": [
+        "casa_D_parede_sul"
+      ],
+      "proveniencia_a": [
+        {
+          "grupo_fisico_salome": "casa_D_parede_sul",
+          "patch_openfoam": "casa_D_parede_sul"
+        }
+      ],
+      "proveniencia_b": [
+        {
+          "grupo_fisico_salome": "casa_D_parede_sul",
+          "patch_openfoam": "casa_D_parede_sul"
+        }
+      ]
+    },
+    {
+      "id": "entidade:d/terreo/piso/piso-solo",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:a/parede-terreo-q0-q1",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:a/parede-terreo-q0-q2",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:a/parede-terreo-q1-q3",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:a/parede-terreo-q2-q3",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:b/parede-terreo-q0-q1",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:b/parede-terreo-q0-q2",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:b/parede-terreo-q1-q3",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:b/parede-terreo-q2-q3",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:c/laje-intermediaria-q0",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:c/laje-intermediaria-q1",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:c/laje-intermediaria-q2",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:c/laje-intermediaria-q3",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:c/parede-superior-q0-q1",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:c/parede-superior-q0-q2",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:c/parede-superior-q1-q3",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:c/parede-superior-q2-q3",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:c/parede-terreo-q0-q1",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:c/parede-terreo-q0-q2",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:c/parede-terreo-q1-q3",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:c/parede-terreo-q2-q3",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:d/parede-terreo-q0-q1",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:d/parede-terreo-q0-q2",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:d/parede-terreo-q1-q3",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    },
+    {
+      "id": "interface:d/parede-terreo-q2-q3",
+      "medidas_a": [],
+      "medidas_b": [],
+      "patches_a": [],
+      "patches_b": [],
+      "proveniencia_a": [],
+      "proveniencia_b": []
+    }
+  ],
+  "origem_a": "SALOME-OpenFOAM",
+  "origem_b": "SALOME-OpenFOAM",
+  "somente_a": [],
+  "somente_b": [],
+  "versao": "comparacao-inventario-0.1"
+}

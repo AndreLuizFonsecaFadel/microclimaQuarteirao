@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contrato semantico de rede multizona",
+  "type": "object",
+  "required": ["versao", "id", "origem_malha", "camadas", "zonas", "entidades"],
+  "properties": {
+    "versao": {"const": "rede-multizona-0.1"},
+    "id": {"type": "string", "minLength": 1},
+    "origem_malha": {"enum": ["snappyHexMesh", "SALOME-OpenFOAM", "sem_malha"]},
+    "camadas": {
+      "type": "object",
+      "required": ["entradas", "grandezas_derivadas", "estado", "resultados"],
+      "properties": {
+        "entradas": {"type": "array", "items": {"type": "string"}},
+        "grandezas_derivadas": {"type": "array", "items": {"type": "string"}},
+        "estado": {"type": "array", "items": {"type": "string"}},
+        "resultados": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false,
+      "description": "Catalogo de responsabilidade: entradas configuradas, medidas/derivadas da malha, estado interno e resultados. Valores fisicos futuros nao pertencem a Fase 0."
+    },
+    "edificios": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+    "apartamentos": {"type": "array", "items": {"$ref": "#/$defs/apartamento"}},
+    "pisos": {"type": "array", "items": {"$ref": "#/$defs/piso"}},
+    "subdivisoes": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+    "zonas": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/zona"}},
+    "fontes_geometricas": {
+      "type": "object",
+      "description": "Ponteiros relativos para a fonte parametrica e a semantica CAD; medidas continuam no inventario derivado.",
+      "additionalProperties": {"type": "string", "minLength": 1}
+    },
+    "entidades": {"type": "array", "items": {"$ref": "#/$defs/entidade"}}
+  },
+  "additionalProperties": false,
+  "description": "A identidade e o id da entidade; grupos SALOME e patches OpenFOAM sao apenas vinculos de malha. A validacao semantica detalhada e feita por valida_rede_multizona.py, sem dependencia externa. Areas e conectividade medidas pertencem ao inventario derivado, nunca a indices de malha.",
+  "$defs": {
+    "id": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {"id": {"type": "string", "minLength": 1}},
+      "additionalProperties": true
+    },
+    "apartamento": {
+      "allOf": [
+        {"$ref": "#/$defs/id"},
+        {"required": ["edificio_id"], "properties": {"edificio_id": {"type": "string", "minLength": 1}}}
+      ]
+    },
+    "piso": {
+      "allOf": [
+        {"$ref": "#/$defs/id"},
+        {"required": ["apartamento_id"], "properties": {"apartamento_id": {"type": "string", "minLength": 1}}}
+      ]
+    },
+    "zona": {
+      "allOf": [
+        {"$ref": "#/$defs/id"},
+        {"required": ["piso_id", "volume_ar_m3"], "properties": {"piso_id": {"type": "string", "minLength": 1}, "volume_ar_m3": {"type": "number", "exclusiveMinimum": 0}}}
+      ]
+    },
+    "entidade": {
+      "type": "object",
+      "required": ["id", "tipo", "papel_termico", "papel_ventilatorio", "zonas_conectadas"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "tipo": {"enum": ["parede", "laje", "laje_cobertura", "piso", "telhado", "janela", "porta", "escada", "interface", "terreno", "rua", "calcada", "garagem", "fronteira_dominio"]},
+        "papel_termico": {"enum": ["envoltoria_externa", "interface_interna", "dominio_externo"]},
+        "papel_ventilatorio": {"enum": ["nenhum", "exterior", "interzonal", "vertical"]},
+        "zonas_conectadas": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "dimensoes_nominais_m": {"type": "object", "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
+        "posicao_referencia_m": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+        "vinculos_malha": {"type": "array", "items": {"$ref": "#/$defs/vinculo_malha"}}
+      },
+      "additionalProperties": false
+    },
+    "vinculo_malha": {
+      "type": "object",
+      "required": ["patch_openfoam"],
+      "properties": {
+        "grupo_fisico_salome": {"type": "string", "minLength": 1},
+        "patch_openfoam": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }
+  }
+}

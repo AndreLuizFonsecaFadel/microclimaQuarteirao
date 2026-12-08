@@ -1,0 +1,8220 @@
+{
+ "brep": {
+  "arquivo": "e4_casas_cad.brep",
+  "n_faces": 216,
+  "n_solidos": 29,
+  "sha256": "b7922d23bf56f9a2e8b1c2c25299c84bcc1aad1668706d8ef88a73a827b58f1a",
+  "valido_CheckShape": true
+ },
+ "cobertura_de_faces": {
+  "faces_com_grupo_entidade_ou_aux": 216,
+  "faces_em_mais_de_um_grupo": 0,
+  "faces_por_numero_de_solidos_vizinhos": {
+   "1": 29,
+   "2": 187
+  },
+  "faces_sem_grupo": 0,
+  "faces_total": 216,
+  "sem_grupo": []
+ },
+ "entidades": [
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      -2.0,
+      -2.0,
+      13.0,
+      15.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -2.0,
+      14.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      -2.0,
+      -2.0,
+      19.0,
+      21.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -2.0,
+      20.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_A_janela_leste",
+   "id": "entidade:a/terreo/janela/janela-leste",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      -10.0,
+      -8.0,
+      23.0,
+      23.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -9.0,
+      23.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      -5.0,
+      -3.0,
+      23.0,
+      23.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -4.0,
+      23.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_A_janela_norte",
+   "id": "entidade:a/terreo/janela/janela-norte",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      -11.0,
+      -11.0,
+      13.0,
+      15.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -11.0,
+      14.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      -11.0,
+      -11.0,
+      19.0,
+      21.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -11.0,
+      20.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_A_janela_oeste",
+   "id": "entidade:a/terreo/janela/janela-oeste",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      -10.0,
+      -8.0,
+      11.0,
+      11.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -9.0,
+      11.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      -5.0,
+      -3.0,
+      11.0,
+      11.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -4.0,
+      11.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_A_janela_sul",
+   "id": "entidade:a/terreo/janela/janela-sul",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 10.92,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.92,
+     "bbox": [
+      -6.5,
+      -2.0,
+      17.0,
+      17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -4.25,
+      17.0,
+      1.453846154
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__a__terreo__parede-interna__leste",
+   "id": "entidade:a/terreo/parede-interna/leste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 15.12,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 15.12,
+     "bbox": [
+      -6.5,
+      -6.5,
+      17.0,
+      23.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -6.5,
+      20.0,
+      1.438888889
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__a__terreo__parede-interna__norte",
+   "id": "entidade:a/terreo/parede-interna/norte",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 10.92,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.92,
+     "bbox": [
+      -11.0,
+      -6.5,
+      17.0,
+      17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -8.75,
+      17.0,
+      1.453846154
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__a__terreo__parede-interna__oeste",
+   "id": "entidade:a/terreo/parede-interna/oeste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 15.12,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 15.12,
+     "bbox": [
+      -6.5,
+      -6.5,
+      11.0,
+      17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -6.5,
+      14.0,
+      1.438888889
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__a__terreo__parede-interna__sul",
+   "id": "entidade:a/terreo/parede-interna/sul",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 32.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 14.8,
+     "bbox": [
+      -2.0,
+      -2.0,
+      11.0,
+      17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -2.0,
+      14.0,
+      1.386486486
+     ]
+    },
+    {
+     "area": 2.4,
+     "bbox": [
+      -2.0,
+      -2.0,
+      11.0,
+      23.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      -2.0,
+      17.0,
+      2.9
+     ]
+    },
+    {
+     "area": 14.8,
+     "bbox": [
+      -2.0,
+      -2.0,
+      17.0,
+      23.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -2.0,
+      20.0,
+      1.386486486
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_A_parede_leste",
+   "id": "entidade:a/terreo/parede/parede-leste",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:A",
+    "fluido",
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 29.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.6,
+     "bbox": [
+      -11.0,
+      -6.5,
+      23.0,
+      23.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -8.702830189,
+      23.0,
+      1.381132075
+     ]
+    },
+    {
+     "area": 7.8,
+     "bbox": [
+      -11.0,
+      -2.0,
+      23.0,
+      23.0,
+      2.8,
+      4.2
+     ],
+     "cdg": [
+      -6.5,
+      23.0,
+      3.315384615
+     ]
+    },
+    {
+     "area": 10.6,
+     "bbox": [
+      -6.5,
+      -2.0,
+      23.0,
+      23.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -4.297169811,
+      23.0,
+      1.381132075
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_A_parede_norte",
+   "id": "entidade:a/terreo/parede/parede-norte",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:A",
+    "fluido",
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 32.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 14.8,
+     "bbox": [
+      -11.0,
+      -11.0,
+      11.0,
+      17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -11.0,
+      14.0,
+      1.386486486
+     ]
+    },
+    {
+     "area": 2.4,
+     "bbox": [
+      -11.0,
+      -11.0,
+      11.0,
+      23.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      -11.0,
+      17.0,
+      2.9
+     ]
+    },
+    {
+     "area": 14.8,
+     "bbox": [
+      -11.0,
+      -11.0,
+      17.0,
+      23.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -11.0,
+      20.0,
+      1.386486486
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_A_parede_oeste",
+   "id": "entidade:a/terreo/parede/parede-oeste",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:A",
+    "fluido",
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 29.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.6,
+     "bbox": [
+      -11.0,
+      -6.5,
+      11.0,
+      11.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -8.702830189,
+      11.0,
+      1.381132075
+     ]
+    },
+    {
+     "area": 7.8,
+     "bbox": [
+      -11.0,
+      -2.0,
+      11.0,
+      11.0,
+      2.8,
+      4.2
+     ],
+     "cdg": [
+      -6.5,
+      11.0,
+      3.315384615
+     ]
+    },
+    {
+     "area": 10.6,
+     "bbox": [
+      -6.5,
+      -2.0,
+      11.0,
+      11.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -4.297169811,
+      11.0,
+      1.381132075
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_A_parede_sul",
+   "id": "entidade:a/terreo/parede/parede-sul",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:A",
+    "fluido",
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 108.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      -11.0,
+      -6.5,
+      11.0,
+      17.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      -8.75,
+      14.0,
+      0.0
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      -11.0,
+      -6.5,
+      17.0,
+      23.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      -8.75,
+      20.0,
+      0.0
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      -6.5,
+      -2.0,
+      11.0,
+      17.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      -4.25,
+      14.0,
+      0.0
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      -6.5,
+      -2.0,
+      17.0,
+      23.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      -4.25,
+      20.0,
+      0.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__a__terreo__piso__piso-solo",
+   "id": "entidade:a/terreo/piso/piso-solo",
+   "n_faces": 4,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "piso",
+   "tipo": "piso",
+   "volumes_de_origem": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      -4.65,
+      -3.85,
+      17.0,
+      17.0,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      -4.25,
+      17.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__a__terreo__porta__leste",
+   "id": "entidade:a/terreo/porta/leste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      -6.5,
+      -6.5,
+      19.6,
+      20.4,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      -6.5,
+      20.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__a__terreo__porta__norte",
+   "id": "entidade:a/terreo/porta/norte",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      -9.15,
+      -8.35,
+      17.0,
+      17.0,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      -8.75,
+      17.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__a__terreo__porta__oeste",
+   "id": "entidade:a/terreo/porta/oeste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      -6.5,
+      -6.5,
+      13.6,
+      14.4,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      -6.5,
+      14.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__a__terreo__porta__sul",
+   "id": "entidade:a/terreo/porta/sul",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 12.0,
+   "area_por_zona_m2": {
+    "zona:a/terreo/nordeste": {
+     "area_projetada_m2": 3.0,
+     "area_superficie_m2": 3.0
+    },
+    "zona:a/terreo/noroeste": {
+     "area_projetada_m2": 3.0,
+     "area_superficie_m2": 3.0
+    },
+    "zona:a/terreo/sudeste": {
+     "area_projetada_m2": 3.0,
+     "area_superficie_m2": 3.0
+    },
+    "zona:a/terreo/sudoeste": {
+     "area_projetada_m2": 3.0,
+     "area_superficie_m2": 3.0
+    }
+   },
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 12.0,
+     "bbox": [
+      -7.0,
+      -6.0,
+      11.0,
+      23.0,
+      4.2,
+      4.2
+     ],
+     "cdg": [
+      -6.5,
+      17.0,
+      4.2
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_A_telhado_cumeeira",
+   "id": "entidade:a/terreo/telhado/cumeeira",
+   "metodo_area_por_zona": "projecao XY de faces planas retangulares; area real distribuida proporcionalmente a area projetada",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "telhado",
+   "tipo": "telhado",
+   "volumes_de_origem": [
+    "cobertura:A",
+    "fluido"
+   ],
+   "zonas_cobertas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 50.113471,
+   "area_por_zona_m2": {
+    "zona:a/terreo/nordeste": {
+     "area_projetada_m2": 24.0,
+     "area_superficie_m2": 25.056735621
+    },
+    "zona:a/terreo/sudeste": {
+     "area_projetada_m2": 24.0,
+     "area_superficie_m2": 25.056735621
+    }
+   },
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 50.113471243,
+     "bbox": [
+      -6.0,
+      -2.0,
+      11.0,
+      23.0,
+      3.0,
+      4.2
+     ],
+     "cdg": [
+      -4.0,
+      17.0,
+      3.6
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_A_telhado_leste",
+   "id": "entidade:a/terreo/telhado/telhado-leste",
+   "metodo_area_por_zona": "projecao XY de faces planas retangulares; area real distribuida proporcionalmente a area projetada",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "telhado",
+   "tipo": "telhado",
+   "volumes_de_origem": [
+    "cobertura:A",
+    "fluido"
+   ],
+   "zonas_cobertas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 50.113471,
+   "area_por_zona_m2": {
+    "zona:a/terreo/noroeste": {
+     "area_projetada_m2": 24.0,
+     "area_superficie_m2": 25.056735621
+    },
+    "zona:a/terreo/sudoeste": {
+     "area_projetada_m2": 24.0,
+     "area_superficie_m2": 25.056735621
+    }
+   },
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 50.113471243,
+     "bbox": [
+      -11.0,
+      -7.0,
+      11.0,
+      23.0,
+      3.0,
+      4.2
+     ],
+     "cdg": [
+      -9.0,
+      17.0,
+      3.6
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_A_telhado_oeste",
+   "id": "entidade:a/terreo/telhado/telhado-oeste",
+   "metodo_area_por_zona": "projecao XY de faces planas retangulares; area real distribuida proporcionalmente a area projetada",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "telhado",
+   "tipo": "telhado",
+   "volumes_de_origem": [
+    "cobertura:A",
+    "fluido"
+   ],
+   "zonas_cobertas": [
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      -2.0,
+      -2.0,
+      -21.0,
+      -19.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -2.0,
+      -20.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      -2.0,
+      -2.0,
+      -15.0,
+      -13.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -2.0,
+      -14.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_B_janela_leste",
+   "id": "entidade:b/terreo/janela/janela-leste",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      -10.0,
+      -8.0,
+      -11.0,
+      -11.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -9.0,
+      -11.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      -5.0,
+      -3.0,
+      -11.0,
+      -11.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -4.0,
+      -11.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_B_janela_norte",
+   "id": "entidade:b/terreo/janela/janela-norte",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      -11.0,
+      -11.0,
+      -21.0,
+      -19.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -11.0,
+      -20.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      -11.0,
+      -11.0,
+      -15.0,
+      -13.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -11.0,
+      -14.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_B_janela_oeste",
+   "id": "entidade:b/terreo/janela/janela-oeste",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      -10.0,
+      -8.0,
+      -23.0,
+      -23.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -9.0,
+      -23.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      -5.0,
+      -3.0,
+      -23.0,
+      -23.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      -4.0,
+      -23.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_B_janela_sul",
+   "id": "entidade:b/terreo/janela/janela-sul",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 10.92,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.92,
+     "bbox": [
+      -6.5,
+      -2.0,
+      -17.0,
+      -17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -4.25,
+      -17.0,
+      1.453846154
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__b__terreo__parede-interna__leste",
+   "id": "entidade:b/terreo/parede-interna/leste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 15.12,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 15.12,
+     "bbox": [
+      -6.5,
+      -6.5,
+      -17.0,
+      -11.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -6.5,
+      -14.0,
+      1.438888889
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__b__terreo__parede-interna__norte",
+   "id": "entidade:b/terreo/parede-interna/norte",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 10.92,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.92,
+     "bbox": [
+      -11.0,
+      -6.5,
+      -17.0,
+      -17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -8.75,
+      -17.0,
+      1.453846154
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__b__terreo__parede-interna__oeste",
+   "id": "entidade:b/terreo/parede-interna/oeste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 15.12,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 15.12,
+     "bbox": [
+      -6.5,
+      -6.5,
+      -23.0,
+      -17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -6.5,
+      -20.0,
+      1.438888889
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__b__terreo__parede-interna__sul",
+   "id": "entidade:b/terreo/parede-interna/sul",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 32.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 14.8,
+     "bbox": [
+      -2.0,
+      -2.0,
+      -23.0,
+      -17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -2.0,
+      -20.0,
+      1.386486486
+     ]
+    },
+    {
+     "area": 2.4,
+     "bbox": [
+      -2.0,
+      -2.0,
+      -23.0,
+      -11.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      -2.0,
+      -17.0,
+      2.9
+     ]
+    },
+    {
+     "area": 14.8,
+     "bbox": [
+      -2.0,
+      -2.0,
+      -17.0,
+      -11.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -2.0,
+      -14.0,
+      1.386486486
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_B_parede_leste",
+   "id": "entidade:b/terreo/parede/parede-leste",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:B",
+    "fluido",
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 29.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.6,
+     "bbox": [
+      -11.0,
+      -6.5,
+      -11.0,
+      -11.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -8.702830189,
+      -11.0,
+      1.381132075
+     ]
+    },
+    {
+     "area": 7.8,
+     "bbox": [
+      -11.0,
+      -2.0,
+      -11.0,
+      -11.0,
+      2.8,
+      4.2
+     ],
+     "cdg": [
+      -6.5,
+      -11.0,
+      3.315384615
+     ]
+    },
+    {
+     "area": 10.6,
+     "bbox": [
+      -6.5,
+      -2.0,
+      -11.0,
+      -11.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -4.297169811,
+      -11.0,
+      1.381132075
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_B_parede_norte",
+   "id": "entidade:b/terreo/parede/parede-norte",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:B",
+    "fluido",
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 32.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 14.8,
+     "bbox": [
+      -11.0,
+      -11.0,
+      -23.0,
+      -17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -11.0,
+      -20.0,
+      1.386486486
+     ]
+    },
+    {
+     "area": 2.4,
+     "bbox": [
+      -11.0,
+      -11.0,
+      -23.0,
+      -11.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      -11.0,
+      -17.0,
+      2.9
+     ]
+    },
+    {
+     "area": 14.8,
+     "bbox": [
+      -11.0,
+      -11.0,
+      -17.0,
+      -11.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -11.0,
+      -14.0,
+      1.386486486
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_B_parede_oeste",
+   "id": "entidade:b/terreo/parede/parede-oeste",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:B",
+    "fluido",
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 29.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.6,
+     "bbox": [
+      -11.0,
+      -6.5,
+      -23.0,
+      -23.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -8.702830189,
+      -23.0,
+      1.381132075
+     ]
+    },
+    {
+     "area": 7.8,
+     "bbox": [
+      -11.0,
+      -2.0,
+      -23.0,
+      -23.0,
+      2.8,
+      4.2
+     ],
+     "cdg": [
+      -6.5,
+      -23.0,
+      3.315384615
+     ]
+    },
+    {
+     "area": 10.6,
+     "bbox": [
+      -6.5,
+      -2.0,
+      -23.0,
+      -23.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      -4.297169811,
+      -23.0,
+      1.381132075
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_B_parede_sul",
+   "id": "entidade:b/terreo/parede/parede-sul",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:B",
+    "fluido",
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 108.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      -11.0,
+      -6.5,
+      -23.0,
+      -17.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      -8.75,
+      -20.0,
+      0.0
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      -11.0,
+      -6.5,
+      -17.0,
+      -11.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      -8.75,
+      -14.0,
+      0.0
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      -6.5,
+      -2.0,
+      -23.0,
+      -17.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      -4.25,
+      -20.0,
+      0.0
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      -6.5,
+      -2.0,
+      -17.0,
+      -11.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      -4.25,
+      -14.0,
+      0.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__b__terreo__piso__piso-solo",
+   "id": "entidade:b/terreo/piso/piso-solo",
+   "n_faces": 4,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "piso",
+   "tipo": "piso",
+   "volumes_de_origem": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      -4.65,
+      -3.85,
+      -17.0,
+      -17.0,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      -4.25,
+      -17.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__b__terreo__porta__leste",
+   "id": "entidade:b/terreo/porta/leste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      -6.5,
+      -6.5,
+      -14.4,
+      -13.6,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      -6.5,
+      -14.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__b__terreo__porta__norte",
+   "id": "entidade:b/terreo/porta/norte",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      -9.15,
+      -8.35,
+      -17.0,
+      -17.0,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      -8.75,
+      -17.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__b__terreo__porta__oeste",
+   "id": "entidade:b/terreo/porta/oeste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      -6.5,
+      -6.5,
+      -20.4,
+      -19.6,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      -6.5,
+      -20.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__b__terreo__porta__sul",
+   "id": "entidade:b/terreo/porta/sul",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 12.0,
+   "area_por_zona_m2": {
+    "zona:b/terreo/nordeste": {
+     "area_projetada_m2": 3.0,
+     "area_superficie_m2": 3.0
+    },
+    "zona:b/terreo/noroeste": {
+     "area_projetada_m2": 3.0,
+     "area_superficie_m2": 3.0
+    },
+    "zona:b/terreo/sudeste": {
+     "area_projetada_m2": 3.0,
+     "area_superficie_m2": 3.0
+    },
+    "zona:b/terreo/sudoeste": {
+     "area_projetada_m2": 3.0,
+     "area_superficie_m2": 3.0
+    }
+   },
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 12.0,
+     "bbox": [
+      -7.0,
+      -6.0,
+      -23.0,
+      -11.0,
+      4.2,
+      4.2
+     ],
+     "cdg": [
+      -6.5,
+      -17.0,
+      4.2
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_B_telhado_cumeeira",
+   "id": "entidade:b/terreo/telhado/cumeeira",
+   "metodo_area_por_zona": "projecao XY de faces planas retangulares; area real distribuida proporcionalmente a area projetada",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "telhado",
+   "tipo": "telhado",
+   "volumes_de_origem": [
+    "cobertura:B",
+    "fluido"
+   ],
+   "zonas_cobertas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 50.113471,
+   "area_por_zona_m2": {
+    "zona:b/terreo/nordeste": {
+     "area_projetada_m2": 24.0,
+     "area_superficie_m2": 25.056735621
+    },
+    "zona:b/terreo/sudeste": {
+     "area_projetada_m2": 24.0,
+     "area_superficie_m2": 25.056735621
+    }
+   },
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 50.113471243,
+     "bbox": [
+      -6.0,
+      -2.0,
+      -23.0,
+      -11.0,
+      3.0,
+      4.2
+     ],
+     "cdg": [
+      -4.0,
+      -17.0,
+      3.6
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_B_telhado_leste",
+   "id": "entidade:b/terreo/telhado/telhado-leste",
+   "metodo_area_por_zona": "projecao XY de faces planas retangulares; area real distribuida proporcionalmente a area projetada",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "telhado",
+   "tipo": "telhado",
+   "volumes_de_origem": [
+    "cobertura:B",
+    "fluido"
+   ],
+   "zonas_cobertas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 50.113471,
+   "area_por_zona_m2": {
+    "zona:b/terreo/noroeste": {
+     "area_projetada_m2": 24.0,
+     "area_superficie_m2": 25.056735621
+    },
+    "zona:b/terreo/sudoeste": {
+     "area_projetada_m2": 24.0,
+     "area_superficie_m2": 25.056735621
+    }
+   },
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 50.113471243,
+     "bbox": [
+      -11.0,
+      -7.0,
+      -23.0,
+      -11.0,
+      3.0,
+      4.2
+     ],
+     "cdg": [
+      -9.0,
+      -17.0,
+      3.6
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_B_telhado_oeste",
+   "id": "entidade:b/terreo/telhado/telhado-oeste",
+   "metodo_area_por_zona": "projecao XY de faces planas retangulares; area real distribuida proporcionalmente a area projetada",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "telhado",
+   "tipo": "telhado",
+   "volumes_de_origem": [
+    "cobertura:B",
+    "fluido"
+   ],
+   "zonas_cobertas": [
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      10.0,
+      10.0,
+      13.0,
+      15.0,
+      4.0,
+      5.0
+     ],
+     "cdg": [
+      10.0,
+      14.0,
+      4.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      10.0,
+      10.0,
+      19.0,
+      21.0,
+      4.0,
+      5.0
+     ],
+     "cdg": [
+      10.0,
+      20.0,
+      4.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_janela_leste_superior",
+   "id": "entidade:c/superior/janela/janela-leste",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      2.0,
+      4.0,
+      23.0,
+      23.0,
+      4.0,
+      5.0
+     ],
+     "cdg": [
+      3.0,
+      23.0,
+      4.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      7.0,
+      9.0,
+      23.0,
+      23.0,
+      4.0,
+      5.0
+     ],
+     "cdg": [
+      8.0,
+      23.0,
+      4.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_janela_norte_superior",
+   "id": "entidade:c/superior/janela/janela-norte",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      1.0,
+      1.0,
+      13.0,
+      15.0,
+      4.0,
+      5.0
+     ],
+     "cdg": [
+      1.0,
+      14.0,
+      4.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      1.0,
+      1.0,
+      19.0,
+      21.0,
+      4.0,
+      5.0
+     ],
+     "cdg": [
+      1.0,
+      20.0,
+      4.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_janela_oeste_superior",
+   "id": "entidade:c/superior/janela/janela-oeste",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      2.0,
+      4.0,
+      11.0,
+      11.0,
+      4.0,
+      5.0
+     ],
+     "cdg": [
+      3.0,
+      11.0,
+      4.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      7.0,
+      9.0,
+      11.0,
+      11.0,
+      4.0,
+      5.0
+     ],
+     "cdg": [
+      8.0,
+      11.0,
+      4.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_janela_sul_superior",
+   "id": "entidade:c/superior/janela/janela-sul",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 10.92,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.92,
+     "bbox": [
+      5.5,
+      10.0,
+      17.0,
+      17.0,
+      3.0,
+      5.8
+     ],
+     "cdg": [
+      7.75,
+      17.0,
+      4.453846154
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__superior__parede-interna__leste",
+   "id": "entidade:c/superior/parede-interna/leste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ]
+  },
+  {
+   "area_m2": 15.12,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 15.12,
+     "bbox": [
+      5.5,
+      5.5,
+      17.0,
+      23.0,
+      3.0,
+      5.8
+     ],
+     "cdg": [
+      5.5,
+      20.0,
+      4.438888889
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__superior__parede-interna__norte",
+   "id": "entidade:c/superior/parede-interna/norte",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste"
+   ]
+  },
+  {
+   "area_m2": 10.92,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.92,
+     "bbox": [
+      1.0,
+      5.5,
+      17.0,
+      17.0,
+      3.0,
+      5.8
+     ],
+     "cdg": [
+      3.25,
+      17.0,
+      4.453846154
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__superior__parede-interna__oeste",
+   "id": "entidade:c/superior/parede-interna/oeste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 15.12,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 15.12,
+     "bbox": [
+      5.5,
+      5.5,
+      11.0,
+      17.0,
+      3.0,
+      5.8
+     ],
+     "cdg": [
+      5.5,
+      14.0,
+      4.438888889
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__superior__parede-interna__sul",
+   "id": "entidade:c/superior/parede-interna/sul",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 32.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 14.8,
+     "bbox": [
+      10.0,
+      10.0,
+      11.0,
+      17.0,
+      3.0,
+      5.8
+     ],
+     "cdg": [
+      10.0,
+      14.0,
+      4.386486486
+     ]
+    },
+    {
+     "area": 2.4,
+     "bbox": [
+      10.0,
+      10.0,
+      11.0,
+      23.0,
+      5.8,
+      6.0
+     ],
+     "cdg": [
+      10.0,
+      17.0,
+      5.9
+     ]
+    },
+    {
+     "area": 14.8,
+     "bbox": [
+      10.0,
+      10.0,
+      17.0,
+      23.0,
+      3.0,
+      5.8
+     ],
+     "cdg": [
+      10.0,
+      20.0,
+      4.386486486
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_parede_leste_superior",
+   "id": "entidade:c/superior/parede/parede-leste",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:C",
+    "fluido",
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 29.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.6,
+     "bbox": [
+      1.0,
+      5.5,
+      23.0,
+      23.0,
+      3.0,
+      5.8
+     ],
+     "cdg": [
+      3.297169811,
+      23.0,
+      4.381132075
+     ]
+    },
+    {
+     "area": 7.8,
+     "bbox": [
+      1.0,
+      10.0,
+      23.0,
+      23.0,
+      5.8,
+      7.2
+     ],
+     "cdg": [
+      5.5,
+      23.0,
+      6.315384615
+     ]
+    },
+    {
+     "area": 10.6,
+     "bbox": [
+      5.5,
+      10.0,
+      23.0,
+      23.0,
+      3.0,
+      5.8
+     ],
+     "cdg": [
+      7.702830189,
+      23.0,
+      4.381132075
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_parede_norte_superior",
+   "id": "entidade:c/superior/parede/parede-norte",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:C",
+    "fluido",
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 32.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 14.8,
+     "bbox": [
+      1.0,
+      1.0,
+      11.0,
+      17.0,
+      3.0,
+      5.8
+     ],
+     "cdg": [
+      1.0,
+      14.0,
+      4.386486486
+     ]
+    },
+    {
+     "area": 2.4,
+     "bbox": [
+      1.0,
+      1.0,
+      11.0,
+      23.0,
+      5.8,
+      6.0
+     ],
+     "cdg": [
+      1.0,
+      17.0,
+      5.9
+     ]
+    },
+    {
+     "area": 14.8,
+     "bbox": [
+      1.0,
+      1.0,
+      17.0,
+      23.0,
+      3.0,
+      5.8
+     ],
+     "cdg": [
+      1.0,
+      20.0,
+      4.386486486
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_parede_oeste_superior",
+   "id": "entidade:c/superior/parede/parede-oeste",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:C",
+    "fluido",
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 29.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.6,
+     "bbox": [
+      1.0,
+      5.5,
+      11.0,
+      11.0,
+      3.0,
+      5.8
+     ],
+     "cdg": [
+      3.297169811,
+      11.0,
+      4.381132075
+     ]
+    },
+    {
+     "area": 7.8,
+     "bbox": [
+      1.0,
+      10.0,
+      11.0,
+      11.0,
+      5.8,
+      7.2
+     ],
+     "cdg": [
+      5.5,
+      11.0,
+      6.315384615
+     ]
+    },
+    {
+     "area": 10.6,
+     "bbox": [
+      5.5,
+      10.0,
+      11.0,
+      11.0,
+      3.0,
+      5.8
+     ],
+     "cdg": [
+      7.702830189,
+      11.0,
+      4.381132075
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_parede_sul_superior",
+   "id": "entidade:c/superior/parede/parede-sul",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:C",
+    "fluido",
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      7.35,
+      8.15,
+      17.0,
+      17.0,
+      3.0,
+      5.1
+     ],
+     "cdg": [
+      7.75,
+      17.0,
+      4.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__superior__porta__leste",
+   "id": "entidade:c/superior/porta/leste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      5.5,
+      5.5,
+      19.6,
+      20.4,
+      3.0,
+      5.1
+     ],
+     "cdg": [
+      5.5,
+      20.0,
+      4.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__superior__porta__norte",
+   "id": "entidade:c/superior/porta/norte",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      2.85,
+      3.65,
+      17.0,
+      17.0,
+      3.0,
+      5.1
+     ],
+     "cdg": [
+      3.25,
+      17.0,
+      4.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__superior__porta__oeste",
+   "id": "entidade:c/superior/porta/oeste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      5.5,
+      5.5,
+      13.6,
+      14.4,
+      3.0,
+      5.1
+     ],
+     "cdg": [
+      5.5,
+      14.0,
+      4.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__superior__porta__sul",
+   "id": "entidade:c/superior/porta/sul",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 12.0,
+   "area_por_zona_m2": {
+    "zona:c/superior/nordeste": {
+     "area_projetada_m2": 3.0,
+     "area_superficie_m2": 3.0
+    },
+    "zona:c/superior/noroeste": {
+     "area_projetada_m2": 3.0,
+     "area_superficie_m2": 3.0
+    },
+    "zona:c/superior/sudeste": {
+     "area_projetada_m2": 3.0,
+     "area_superficie_m2": 3.0
+    },
+    "zona:c/superior/sudoeste": {
+     "area_projetada_m2": 3.0,
+     "area_superficie_m2": 3.0
+    }
+   },
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 12.0,
+     "bbox": [
+      5.0,
+      6.0,
+      11.0,
+      23.0,
+      7.2,
+      7.2
+     ],
+     "cdg": [
+      5.5,
+      17.0,
+      7.2
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_telhado_cumeeira",
+   "id": "entidade:c/superior/telhado/cumeeira",
+   "metodo_area_por_zona": "projecao XY de faces planas retangulares; area real distribuida proporcionalmente a area projetada",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "telhado",
+   "tipo": "telhado",
+   "volumes_de_origem": [
+    "cobertura:C",
+    "fluido"
+   ],
+   "zonas_cobertas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 50.113471,
+   "area_por_zona_m2": {
+    "zona:c/superior/nordeste": {
+     "area_projetada_m2": 24.0,
+     "area_superficie_m2": 25.056735621
+    },
+    "zona:c/superior/sudeste": {
+     "area_projetada_m2": 24.0,
+     "area_superficie_m2": 25.056735621
+    }
+   },
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 50.113471243,
+     "bbox": [
+      6.0,
+      10.0,
+      11.0,
+      23.0,
+      6.0,
+      7.2
+     ],
+     "cdg": [
+      8.0,
+      17.0,
+      6.6
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_telhado_leste",
+   "id": "entidade:c/superior/telhado/telhado-leste",
+   "metodo_area_por_zona": "projecao XY de faces planas retangulares; area real distribuida proporcionalmente a area projetada",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "telhado",
+   "tipo": "telhado",
+   "volumes_de_origem": [
+    "cobertura:C",
+    "fluido"
+   ],
+   "zonas_cobertas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 50.113471,
+   "area_por_zona_m2": {
+    "zona:c/superior/noroeste": {
+     "area_projetada_m2": 24.0,
+     "area_superficie_m2": 25.056735621
+    },
+    "zona:c/superior/sudoeste": {
+     "area_projetada_m2": 24.0,
+     "area_superficie_m2": 25.056735621
+    }
+   },
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 50.113471243,
+     "bbox": [
+      1.0,
+      5.0,
+      11.0,
+      23.0,
+      6.0,
+      7.2
+     ],
+     "cdg": [
+      3.0,
+      17.0,
+      6.6
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_telhado_oeste",
+   "id": "entidade:c/superior/telhado/telhado-oeste",
+   "metodo_area_por_zona": "projecao XY de faces planas retangulares; area real distribuida proporcionalmente a area projetada",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "telhado",
+   "tipo": "telhado",
+   "volumes_de_origem": [
+    "cobertura:C",
+    "fluido"
+   ],
+   "zonas_cobertas": [
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 4.0,
+     "bbox": [
+      1.5,
+      2.5,
+      11.5,
+      15.5,
+      3.0,
+      3.0
+     ],
+     "cdg": [
+      2.0,
+      13.5,
+      3.0
+     ]
+    }
+   ],
+   "geometria_representada": "abertura_horizontal",
+   "grupo_fisico_salome": "ent__c__terreo-superior__escada__principal",
+   "id": "entidade:c/terreo-superior/escada/principal",
+   "limitacao_geometrica": "o grupo representa o vao medido na laje, nao os degraus, lances ou o corpo da escada",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "escada",
+   "tipo": "escada",
+   "volumes_de_origem": [
+    "zona:c/superior/sudoeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/sudoeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/sudoeste",
+    "zona:c/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "area_por_lado_m2": {
+    "inferior": 27.0,
+    "superior": 27.0
+   },
+   "area_soma_faces_m2": 54.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      5.5,
+      10.0,
+      17.0,
+      23.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      7.75,
+      20.0,
+      2.8
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      5.5,
+      10.0,
+      17.0,
+      23.0,
+      3.0,
+      3.0
+     ],
+     "cdg": [
+      7.75,
+      20.0,
+      3.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__terreo-superior__laje__nordeste",
+   "id": "entidade:c/terreo-superior/laje/nordeste",
+   "n_faces": 2,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "laje",
+   "tipo": "laje",
+   "volumes_de_origem": [
+    "entidade:c/terreo-superior/laje/nordeste",
+    "zona:c/superior/nordeste",
+    "zona:c/terreo/nordeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/terreo/nordeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/terreo/nordeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "area_por_lado_m2": {
+    "inferior": 27.0,
+    "superior": 27.0
+   },
+   "area_soma_faces_m2": 54.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      1.0,
+      5.5,
+      17.0,
+      23.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      3.25,
+      20.0,
+      2.8
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      1.0,
+      5.5,
+      17.0,
+      23.0,
+      3.0,
+      3.0
+     ],
+     "cdg": [
+      3.25,
+      20.0,
+      3.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__terreo-superior__laje__noroeste",
+   "id": "entidade:c/terreo-superior/laje/noroeste",
+   "n_faces": 2,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "laje",
+   "tipo": "laje",
+   "volumes_de_origem": [
+    "entidade:c/terreo-superior/laje/noroeste",
+    "zona:c/superior/noroeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/noroeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/noroeste",
+    "zona:c/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "area_por_lado_m2": {
+    "inferior": 27.0,
+    "superior": 27.0
+   },
+   "area_soma_faces_m2": 54.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      5.5,
+      10.0,
+      11.0,
+      17.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      7.75,
+      14.0,
+      2.8
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      5.5,
+      10.0,
+      11.0,
+      17.0,
+      3.0,
+      3.0
+     ],
+     "cdg": [
+      7.75,
+      14.0,
+      3.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__terreo-superior__laje__sudeste",
+   "id": "entidade:c/terreo-superior/laje/sudeste",
+   "n_faces": 2,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "laje",
+   "tipo": "laje",
+   "volumes_de_origem": [
+    "entidade:c/terreo-superior/laje/sudeste",
+    "zona:c/superior/sudeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/sudeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/sudeste",
+    "zona:c/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 23.0,
+   "area_por_lado_m2": {
+    "inferior": 23.0,
+    "superior": 23.0
+   },
+   "area_soma_faces_m2": 46.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 23.0,
+     "bbox": [
+      1.0,
+      5.5,
+      11.0,
+      17.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      3.467391304,
+      14.086956522,
+      2.8
+     ]
+    },
+    {
+     "area": 23.0,
+     "bbox": [
+      1.0,
+      5.5,
+      11.0,
+      17.0,
+      3.0,
+      3.0
+     ],
+     "cdg": [
+      3.467391304,
+      14.086956522,
+      3.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__terreo-superior__laje__sudoeste",
+   "id": "entidade:c/terreo-superior/laje/sudoeste",
+   "n_faces": 2,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "laje",
+   "tipo": "laje",
+   "volumes_de_origem": [
+    "entidade:c/terreo-superior/laje/sudoeste",
+    "zona:c/superior/sudoeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/sudoeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/sudoeste",
+    "zona:c/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      10.0,
+      10.0,
+      13.0,
+      15.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      10.0,
+      14.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      10.0,
+      10.0,
+      19.0,
+      21.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      10.0,
+      20.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_janela_leste_terreo",
+   "id": "entidade:c/terreo/janela/janela-leste",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      2.0,
+      4.0,
+      23.0,
+      23.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      3.0,
+      23.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      7.0,
+      9.0,
+      23.0,
+      23.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      8.0,
+      23.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_janela_norte_terreo",
+   "id": "entidade:c/terreo/janela/janela-norte",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      1.0,
+      1.0,
+      13.0,
+      15.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      1.0,
+      14.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      1.0,
+      1.0,
+      19.0,
+      21.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      1.0,
+      20.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_janela_oeste_terreo",
+   "id": "entidade:c/terreo/janela/janela-oeste",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      2.0,
+      4.0,
+      11.0,
+      11.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      3.0,
+      11.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      7.0,
+      9.0,
+      11.0,
+      11.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      8.0,
+      11.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_janela_sul_terreo",
+   "id": "entidade:c/terreo/janela/janela-sul",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 10.92,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.92,
+     "bbox": [
+      5.5,
+      10.0,
+      17.0,
+      17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      7.75,
+      17.0,
+      1.453846154
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__terreo__parede-interna__leste",
+   "id": "entidade:c/terreo/parede-interna/leste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 15.12,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 15.12,
+     "bbox": [
+      5.5,
+      5.5,
+      17.0,
+      23.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      5.5,
+      20.0,
+      1.438888889
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__terreo__parede-interna__norte",
+   "id": "entidade:c/terreo/parede-interna/norte",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 10.92,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.92,
+     "bbox": [
+      1.0,
+      5.5,
+      17.0,
+      17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      3.25,
+      17.0,
+      1.453846154
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__terreo__parede-interna__oeste",
+   "id": "entidade:c/terreo/parede-interna/oeste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 15.12,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 15.12,
+     "bbox": [
+      5.5,
+      5.5,
+      11.0,
+      17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      5.5,
+      14.0,
+      1.438888889
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__terreo__parede-interna__sul",
+   "id": "entidade:c/terreo/parede-interna/sul",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 32.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 14.8,
+     "bbox": [
+      10.0,
+      10.0,
+      11.0,
+      17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      10.0,
+      14.0,
+      1.386486486
+     ]
+    },
+    {
+     "area": 1.2,
+     "bbox": [
+      10.0,
+      10.0,
+      11.0,
+      17.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      10.0,
+      14.0,
+      2.9
+     ]
+    },
+    {
+     "area": 14.8,
+     "bbox": [
+      10.0,
+      10.0,
+      17.0,
+      23.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      10.0,
+      20.0,
+      1.386486486
+     ]
+    },
+    {
+     "area": 1.2,
+     "bbox": [
+      10.0,
+      10.0,
+      17.0,
+      23.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      10.0,
+      20.0,
+      2.9
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_parede_leste_terreo",
+   "id": "entidade:c/terreo/parede/parede-leste",
+   "n_faces": 4,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "entidade:c/terreo-superior/laje/nordeste",
+    "entidade:c/terreo-superior/laje/sudeste",
+    "fluido",
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 23.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 0.9,
+     "bbox": [
+      1.0,
+      5.5,
+      23.0,
+      23.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      3.25,
+      23.0,
+      2.9
+     ]
+    },
+    {
+     "area": 10.6,
+     "bbox": [
+      1.0,
+      5.5,
+      23.0,
+      23.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      3.297169811,
+      23.0,
+      1.381132075
+     ]
+    },
+    {
+     "area": 10.6,
+     "bbox": [
+      5.5,
+      10.0,
+      23.0,
+      23.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      7.702830189,
+      23.0,
+      1.381132075
+     ]
+    },
+    {
+     "area": 0.9,
+     "bbox": [
+      5.5,
+      10.0,
+      23.0,
+      23.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      7.75,
+      23.0,
+      2.9
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_parede_norte_terreo",
+   "id": "entidade:c/terreo/parede/parede-norte",
+   "n_faces": 4,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "entidade:c/terreo-superior/laje/nordeste",
+    "entidade:c/terreo-superior/laje/noroeste",
+    "fluido",
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 32.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 14.8,
+     "bbox": [
+      1.0,
+      1.0,
+      11.0,
+      17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      1.0,
+      14.0,
+      1.386486486
+     ]
+    },
+    {
+     "area": 1.2,
+     "bbox": [
+      1.0,
+      1.0,
+      11.0,
+      17.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      1.0,
+      14.0,
+      2.9
+     ]
+    },
+    {
+     "area": 14.8,
+     "bbox": [
+      1.0,
+      1.0,
+      17.0,
+      23.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      1.0,
+      20.0,
+      1.386486486
+     ]
+    },
+    {
+     "area": 1.2,
+     "bbox": [
+      1.0,
+      1.0,
+      17.0,
+      23.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      1.0,
+      20.0,
+      2.9
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_parede_oeste_terreo",
+   "id": "entidade:c/terreo/parede/parede-oeste",
+   "n_faces": 4,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "entidade:c/terreo-superior/laje/noroeste",
+    "entidade:c/terreo-superior/laje/sudoeste",
+    "fluido",
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 23.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 0.9,
+     "bbox": [
+      1.0,
+      5.5,
+      11.0,
+      11.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      3.25,
+      11.0,
+      2.9
+     ]
+    },
+    {
+     "area": 10.6,
+     "bbox": [
+      1.0,
+      5.5,
+      11.0,
+      11.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      3.297169811,
+      11.0,
+      1.381132075
+     ]
+    },
+    {
+     "area": 10.6,
+     "bbox": [
+      5.5,
+      10.0,
+      11.0,
+      11.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      7.702830189,
+      11.0,
+      1.381132075
+     ]
+    },
+    {
+     "area": 0.9,
+     "bbox": [
+      5.5,
+      10.0,
+      11.0,
+      11.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      7.75,
+      11.0,
+      2.9
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_C_parede_sul_terreo",
+   "id": "entidade:c/terreo/parede/parede-sul",
+   "n_faces": 4,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "entidade:c/terreo-superior/laje/sudeste",
+    "entidade:c/terreo-superior/laje/sudoeste",
+    "fluido",
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 108.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      1.0,
+      5.5,
+      11.0,
+      17.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      3.25,
+      14.0,
+      0.0
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      1.0,
+      5.5,
+      17.0,
+      23.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      3.25,
+      20.0,
+      0.0
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      5.5,
+      10.0,
+      11.0,
+      17.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      7.75,
+      14.0,
+      0.0
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      5.5,
+      10.0,
+      17.0,
+      23.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      7.75,
+      20.0,
+      0.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__terreo__piso__piso-solo",
+   "id": "entidade:c/terreo/piso/piso-solo",
+   "n_faces": 4,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "piso",
+   "tipo": "piso",
+   "volumes_de_origem": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      7.35,
+      8.15,
+      17.0,
+      17.0,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      7.75,
+      17.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__terreo__porta__leste",
+   "id": "entidade:c/terreo/porta/leste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      5.5,
+      5.5,
+      19.6,
+      20.4,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      5.5,
+      20.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__terreo__porta__norte",
+   "id": "entidade:c/terreo/porta/norte",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      2.85,
+      3.65,
+      17.0,
+      17.0,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      3.25,
+      17.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__terreo__porta__oeste",
+   "id": "entidade:c/terreo/porta/oeste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      5.5,
+      5.5,
+      13.6,
+      14.4,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      5.5,
+      14.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__c__terreo__porta__sul",
+   "id": "entidade:c/terreo/porta/sul",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      10.0,
+      10.0,
+      -21.0,
+      -19.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      10.0,
+      -20.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      10.0,
+      10.0,
+      -15.0,
+      -13.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      10.0,
+      -14.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_D_janela_leste",
+   "id": "entidade:d/terreo/janela/janela-leste",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      2.0,
+      4.0,
+      -11.0,
+      -11.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      3.0,
+      -11.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      7.0,
+      9.0,
+      -11.0,
+      -11.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      8.0,
+      -11.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_D_janela_norte",
+   "id": "entidade:d/terreo/janela/janela-norte",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      1.0,
+      1.0,
+      -21.0,
+      -19.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      1.0,
+      -20.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      1.0,
+      1.0,
+      -15.0,
+      -13.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      1.0,
+      -14.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_D_janela_oeste",
+   "id": "entidade:d/terreo/janela/janela-oeste",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 4.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 2.0,
+     "bbox": [
+      2.0,
+      4.0,
+      -23.0,
+      -23.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      3.0,
+      -23.0,
+      1.5
+     ]
+    },
+    {
+     "area": 2.0,
+     "bbox": [
+      7.0,
+      9.0,
+      -23.0,
+      -23.0,
+      1.0,
+      2.0
+     ],
+     "cdg": [
+      8.0,
+      -23.0,
+      1.5
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_D_janela_sul",
+   "id": "entidade:d/terreo/janela/janela-sul",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "exterior",
+   "subtipo": "janela",
+   "tipo": "janela",
+   "volumes_de_origem": [
+    "fluido",
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 108.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 108.0,
+     "bbox": [
+      1.0,
+      10.0,
+      -23.0,
+      -11.0,
+      3.0,
+      3.0
+     ],
+     "cdg": [
+      5.5,
+      -17.0,
+      3.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_D_laje_cobertura",
+   "id": "entidade:d/terreo/laje-cobertura/laje-cobertura",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "laje_cobertura",
+   "tipo": "laje_cobertura",
+   "volumes_de_origem": [
+    "cobertura:D",
+    "fluido"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 10.92,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.92,
+     "bbox": [
+      5.5,
+      10.0,
+      -17.0,
+      -17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      7.75,
+      -17.0,
+      1.453846154
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__d__terreo__parede-interna__leste",
+   "id": "entidade:d/terreo/parede-interna/leste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 15.12,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 15.12,
+     "bbox": [
+      5.5,
+      5.5,
+      -17.0,
+      -11.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      5.5,
+      -14.0,
+      1.438888889
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__d__terreo__parede-interna__norte",
+   "id": "entidade:d/terreo/parede-interna/norte",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 10.92,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.92,
+     "bbox": [
+      1.0,
+      5.5,
+      -17.0,
+      -17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      3.25,
+      -17.0,
+      1.453846154
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__d__terreo__parede-interna__oeste",
+   "id": "entidade:d/terreo/parede-interna/oeste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 15.12,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 15.12,
+     "bbox": [
+      5.5,
+      5.5,
+      -23.0,
+      -17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      5.5,
+      -20.0,
+      1.438888889
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__d__terreo__parede-interna__sul",
+   "id": "entidade:d/terreo/parede-interna/sul",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_interna",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 32.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 14.8,
+     "bbox": [
+      10.0,
+      10.0,
+      -23.0,
+      -17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      10.0,
+      -20.0,
+      1.386486486
+     ]
+    },
+    {
+     "area": 2.4,
+     "bbox": [
+      10.0,
+      10.0,
+      -23.0,
+      -11.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      10.0,
+      -17.0,
+      2.9
+     ]
+    },
+    {
+     "area": 14.8,
+     "bbox": [
+      10.0,
+      10.0,
+      -17.0,
+      -11.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      10.0,
+      -14.0,
+      1.386486486
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_D_parede_leste",
+   "id": "entidade:d/terreo/parede/parede-leste",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:D",
+    "fluido",
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 23.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.6,
+     "bbox": [
+      1.0,
+      5.5,
+      -11.0,
+      -11.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      3.297169811,
+      -11.0,
+      1.381132075
+     ]
+    },
+    {
+     "area": 1.8,
+     "bbox": [
+      1.0,
+      10.0,
+      -11.0,
+      -11.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      5.5,
+      -11.0,
+      2.9
+     ]
+    },
+    {
+     "area": 10.6,
+     "bbox": [
+      5.5,
+      10.0,
+      -11.0,
+      -11.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      7.702830189,
+      -11.0,
+      1.381132075
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_D_parede_norte",
+   "id": "entidade:d/terreo/parede/parede-norte",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:D",
+    "fluido",
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 32.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 14.8,
+     "bbox": [
+      1.0,
+      1.0,
+      -23.0,
+      -17.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      1.0,
+      -20.0,
+      1.386486486
+     ]
+    },
+    {
+     "area": 2.4,
+     "bbox": [
+      1.0,
+      1.0,
+      -23.0,
+      -11.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      1.0,
+      -17.0,
+      2.9
+     ]
+    },
+    {
+     "area": 14.8,
+     "bbox": [
+      1.0,
+      1.0,
+      -17.0,
+      -11.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      1.0,
+      -14.0,
+      1.386486486
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_D_parede_oeste",
+   "id": "entidade:d/terreo/parede/parede-oeste",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:D",
+    "fluido",
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 23.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 10.6,
+     "bbox": [
+      1.0,
+      5.5,
+      -23.0,
+      -23.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      3.297169811,
+      -23.0,
+      1.381132075
+     ]
+    },
+    {
+     "area": 1.8,
+     "bbox": [
+      1.0,
+      10.0,
+      -23.0,
+      -23.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      5.5,
+      -23.0,
+      2.9
+     ]
+    },
+    {
+     "area": 10.6,
+     "bbox": [
+      5.5,
+      10.0,
+      -23.0,
+      -23.0,
+      0.0,
+      2.8
+     ],
+     "cdg": [
+      7.702830189,
+      -23.0,
+      1.381132075
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "casa_D_parede_sul",
+   "id": "entidade:d/terreo/parede/parede-sul",
+   "n_faces": 3,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "parede_externa",
+   "tipo": "parede",
+   "volumes_de_origem": [
+    "cobertura:D",
+    "fluido",
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 108.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      1.0,
+      5.5,
+      -23.0,
+      -17.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      3.25,
+      -20.0,
+      0.0
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      1.0,
+      5.5,
+      -17.0,
+      -11.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      3.25,
+      -14.0,
+      0.0
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      5.5,
+      10.0,
+      -23.0,
+      -17.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      7.75,
+      -20.0,
+      0.0
+     ]
+    },
+    {
+     "area": 27.0,
+     "bbox": [
+      5.5,
+      10.0,
+      -17.0,
+      -11.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      7.75,
+      -14.0,
+      0.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__d__terreo__piso__piso-solo",
+   "id": "entidade:d/terreo/piso/piso-solo",
+   "n_faces": 4,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "envoltoria_externa",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "piso",
+   "tipo": "piso",
+   "volumes_de_origem": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      7.35,
+      8.15,
+      -17.0,
+      -17.0,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      7.75,
+      -17.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__d__terreo__porta__leste",
+   "id": "entidade:d/terreo/porta/leste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      5.5,
+      5.5,
+      -14.4,
+      -13.6,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      5.5,
+      -14.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__d__terreo__porta__norte",
+   "id": "entidade:d/terreo/porta/norte",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      2.85,
+      3.65,
+      -17.0,
+      -17.0,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      3.25,
+      -17.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__d__terreo__porta__oeste",
+   "id": "entidade:d/terreo/porta/oeste",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 1.68,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 1.68,
+     "bbox": [
+      5.5,
+      5.5,
+      -20.4,
+      -19.6,
+      0.0,
+      2.1
+     ],
+     "cdg": [
+      5.5,
+      -20.0,
+      1.05
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "ent__d__terreo__porta__sul",
+   "id": "entidade:d/terreo/porta/sul",
+   "n_faces": 1,
+   "origem_nome_grupo": "id-estavel-normalizado",
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "porta",
+   "tipo": "porta",
+   "volumes_de_origem": [
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 120.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 60.0,
+     "bbox": [
+      -12.0,
+      12.0,
+      -6.0,
+      -3.5,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      -0.0,
+      -4.75,
+      0.0
+     ]
+    },
+    {
+     "area": 60.0,
+     "bbox": [
+      -12.0,
+      12.0,
+      3.5,
+      6.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      -0.0,
+      4.75,
+      0.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "calcada",
+   "id": "entidade:dominio/calcada",
+   "n_faces": 2,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "dominio_externo",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "calcada",
+   "tipo": "calcada",
+   "volumes_de_origem": [
+    "fluido"
+   ],
+   "zonas_conectadas": [],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": 12992.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 12992.0,
+     "bbox": [
+      52.0,
+      52.0,
+      -76.0,
+      156.0,
+      0.0,
+      56.0
+     ],
+     "cdg": [
+      52.0,
+      40.0,
+      28.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "leste",
+   "id": "entidade:dominio/fronteira-leste",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "dominio_externo",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "fronteira_dominio",
+   "tipo": "fronteira_dominio",
+   "volumes_de_origem": [
+    "fluido"
+   ],
+   "zonas_conectadas": [],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": 5824.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 5824.0,
+     "bbox": [
+      -52.0,
+      52.0,
+      156.0,
+      156.0,
+      0.0,
+      56.0
+     ],
+     "cdg": [
+      -0.0,
+      156.0,
+      28.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "norte",
+   "id": "entidade:dominio/fronteira-norte",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "dominio_externo",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "fronteira_dominio",
+   "tipo": "fronteira_dominio",
+   "volumes_de_origem": [
+    "fluido"
+   ],
+   "zonas_conectadas": [],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": 12992.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 12992.0,
+     "bbox": [
+      -52.0,
+      -52.0,
+      -76.0,
+      156.0,
+      0.0,
+      56.0
+     ],
+     "cdg": [
+      -52.0,
+      40.0,
+      28.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "oeste",
+   "id": "entidade:dominio/fronteira-oeste",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "dominio_externo",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "fronteira_dominio",
+   "tipo": "fronteira_dominio",
+   "volumes_de_origem": [
+    "fluido"
+   ],
+   "zonas_conectadas": [],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": 5824.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 5824.0,
+     "bbox": [
+      -52.0,
+      52.0,
+      -76.0,
+      -76.0,
+      0.0,
+      56.0
+     ],
+     "cdg": [
+      -0.0,
+      -76.0,
+      28.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "sul",
+   "id": "entidade:dominio/fronteira-sul",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "dominio_externo",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "fronteira_dominio",
+   "tipo": "fronteira_dominio",
+   "volumes_de_origem": [
+    "fluido"
+   ],
+   "zonas_conectadas": [],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": 24128.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 24128.0,
+     "bbox": [
+      -52.0,
+      52.0,
+      -76.0,
+      156.0,
+      56.0,
+      56.0
+     ],
+     "cdg": [
+      0.0,
+      40.0,
+      56.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "topo",
+   "id": "entidade:dominio/fronteira-topo",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "dominio_externo",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "fronteira_dominio",
+   "tipo": "fronteira_dominio",
+   "volumes_de_origem": [
+    "fluido"
+   ],
+   "zonas_conectadas": [],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": 15.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 15.0,
+     "bbox": [
+      -11.0,
+      -8.0,
+      6.0,
+      11.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      -9.5,
+      8.5,
+      0.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "garagem_A",
+   "id": "entidade:dominio/garagem-a",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "dominio_externo",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "garagem",
+   "tipo": "garagem",
+   "volumes_de_origem": [
+    "fluido"
+   ],
+   "zonas_conectadas": [],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": 15.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 15.0,
+     "bbox": [
+      -11.0,
+      -8.0,
+      -11.0,
+      -6.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      -9.5,
+      -8.5,
+      0.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "garagem_B",
+   "id": "entidade:dominio/garagem-b",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "dominio_externo",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "garagem",
+   "tipo": "garagem",
+   "volumes_de_origem": [
+    "fluido"
+   ],
+   "zonas_conectadas": [],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": 15.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 15.0,
+     "bbox": [
+      1.0,
+      4.0,
+      6.0,
+      11.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      2.5,
+      8.5,
+      0.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "garagem_C",
+   "id": "entidade:dominio/garagem-c",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "dominio_externo",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "garagem",
+   "tipo": "garagem",
+   "volumes_de_origem": [
+    "fluido"
+   ],
+   "zonas_conectadas": [],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": 15.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 15.0,
+     "bbox": [
+      1.0,
+      4.0,
+      -11.0,
+      -6.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      2.5,
+      -8.5,
+      0.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "garagem_D",
+   "id": "entidade:dominio/garagem-d",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "dominio_externo",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "garagem",
+   "tipo": "garagem",
+   "volumes_de_origem": [
+    "fluido"
+   ],
+   "zonas_conectadas": [],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": 168.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 168.0,
+     "bbox": [
+      -12.0,
+      12.0,
+      -3.5,
+      3.5,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      -0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "rua_asfalto",
+   "id": "entidade:dominio/rua-asfalto",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "dominio_externo",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "rua",
+   "tipo": "rua",
+   "volumes_de_origem": [
+    "fluido"
+   ],
+   "zonas_conectadas": [],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": 23348.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 23348.0,
+     "bbox": [
+      -52.0,
+      52.0,
+      -76.0,
+      156.0,
+      0.0,
+      0.0
+     ],
+     "cdg": [
+      0.018245674,
+      41.336302895,
+      0.0
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "terreno_grama",
+   "id": "entidade:dominio/terreno-grama",
+   "n_faces": 1,
+   "origem_nome_grupo": "convencao-D93",
+   "papel_termico": "dominio_externo",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "terreno",
+   "tipo": "terreno",
+   "volumes_de_origem": [
+    "fluido"
+   ],
+   "zonas_conectadas": [],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:a/parede-terreo-q0-q1",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:a/parede-terreo-q0-q2",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:a/parede-terreo-q1-q3",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:a/parede-terreo-q2-q3",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:b/parede-terreo-q0-q1",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:b/parede-terreo-q0-q2",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:b/parede-terreo-q1-q3",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:b/parede-terreo-q2-q3",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:c/laje-intermediaria-q0",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:c/superior/sudoeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/sudoeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:c/laje-intermediaria-q1",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:c/superior/noroeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/noroeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:c/laje-intermediaria-q2",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:c/superior/sudeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/sudeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:c/laje-intermediaria-q3",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:c/superior/nordeste",
+    "zona:c/terreo/nordeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/terreo/nordeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:c/parede-superior-q0-q1",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:c/parede-superior-q0-q2",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:c/parede-superior-q1-q3",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:c/parede-superior-q2-q3",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:c/parede-terreo-q0-q1",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:c/parede-terreo-q0-q2",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:c/parede-terreo-q1-q3",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:c/parede-terreo-q2-q3",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:d/parede-terreo-q0-q1",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:d/parede-terreo-q0-q2",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:d/parede-terreo-q1-q3",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste"
+   ],
+   "zonas_via_corpo": []
+  },
+  {
+   "area_m2": null,
+   "conectividade_estado": "relacao_declarada_no_manifesto; sem face CAD propria",
+   "estado": "relacao_logica_sem_superficie_unica",
+   "faces": [],
+   "grupo_fisico_salome": null,
+   "id": "interface:d/parede-terreo-q2-q3",
+   "motivo_pendente": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios",
+   "n_faces": 0,
+   "origem_nome_grupo": null,
+   "papel_termico": "interface_interna",
+   "papel_ventilatorio": "nenhum",
+   "subtipo": "interface",
+   "tipo": "interface",
+   "volumes_de_origem": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/sudeste"
+   ],
+   "zonas_via_corpo": []
+  }
+ ],
+ "fonte": {
+  "arquitetura": "geometria/arquitetura_e4.json",
+  "arquitetura_sha256": "507d4125fa1c136dc48ea661932c0fc56c2dd9944d09e199216997e2fe3c0f20",
+  "cumeeira_plana_m": 1.0,
+  "janelas_sha256": "0b41da908600faf44fc5fe210309a46b337205cf981d8939c54e8a3d08b1c02b",
+  "manifesto": "geometria/manifestos/E4_salome_cumeeira1m.json",
+  "manifesto_sha256": "5e8a89bd8a17246e9f17e756b189d72bc3520d6cca1da669c1317d740ceebd7d",
+  "parametros_sha256": "717b1d4f524f45db5d06c7b5867232b198dc42c215acc18d091a85f9d350ba39"
+ },
+ "formato": "inventario-estrutural-cad-e4-0.2",
+ "grupos_auxiliares": [
+  {
+   "area_m2": 4.2,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 0.9,
+     "bbox": [
+      1.0,
+      5.5,
+      17.0,
+      17.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      3.25,
+      17.0,
+      2.9
+     ]
+    },
+    {
+     "area": 1.2,
+     "bbox": [
+      5.5,
+      5.5,
+      11.0,
+      17.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      5.5,
+      14.0,
+      2.9
+     ]
+    },
+    {
+     "area": 1.2,
+     "bbox": [
+      5.5,
+      5.5,
+      17.0,
+      23.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      5.5,
+      20.0,
+      2.9
+     ]
+    },
+    {
+     "area": 0.9,
+     "bbox": [
+      5.5,
+      10.0,
+      17.0,
+      17.0,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      7.75,
+      17.0,
+      2.9
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__laje_laje__c",
+   "id": null,
+   "motivo": "face lateral entre lajes vizinhas, sem entidade no manifesto",
+   "n_faces": 4,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "entidade:c/terreo-superior/laje/nordeste",
+    "entidade:c/terreo-superior/laje/noroeste",
+    "entidade:c/terreo-superior/laje/sudeste",
+    "entidade:c/terreo-superior/laje/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste",
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste",
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      -6.5,
+      -2.0,
+      17.0,
+      23.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      -4.25,
+      20.0,
+      2.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__a__terreo__nordeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:A",
+    "zona:a/terreo/nordeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/nordeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/nordeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      -11.0,
+      -6.5,
+      17.0,
+      23.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      -8.75,
+      20.0,
+      2.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__a__terreo__noroeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:A",
+    "zona:a/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      -6.5,
+      -2.0,
+      11.0,
+      17.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      -4.25,
+      14.0,
+      2.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__a__terreo__sudeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:A",
+    "zona:a/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      -11.0,
+      -6.5,
+      11.0,
+      17.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      -8.75,
+      14.0,
+      2.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__a__terreo__sudoeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:A",
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:a/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:a/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      -6.5,
+      -2.0,
+      -17.0,
+      -11.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      -4.25,
+      -14.0,
+      2.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__b__terreo__nordeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:B",
+    "zona:b/terreo/nordeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/nordeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/nordeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      -11.0,
+      -6.5,
+      -17.0,
+      -11.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      -8.75,
+      -14.0,
+      2.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__b__terreo__noroeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:B",
+    "zona:b/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      -6.5,
+      -2.0,
+      -23.0,
+      -17.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      -4.25,
+      -20.0,
+      2.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__b__terreo__sudeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:B",
+    "zona:b/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      -11.0,
+      -6.5,
+      -23.0,
+      -17.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      -8.75,
+      -20.0,
+      2.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__b__terreo__sudoeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:B",
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:b/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:b/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      5.5,
+      10.0,
+      17.0,
+      23.0,
+      5.8,
+      5.8
+     ],
+     "cdg": [
+      7.75,
+      20.0,
+      5.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__c__superior__nordeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:C",
+    "zona:c/superior/nordeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/nordeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/nordeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      1.0,
+      5.5,
+      17.0,
+      23.0,
+      5.8,
+      5.8
+     ],
+     "cdg": [
+      3.25,
+      20.0,
+      5.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__c__superior__noroeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:C",
+    "zona:c/superior/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/noroeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      5.5,
+      10.0,
+      11.0,
+      17.0,
+      5.8,
+      5.8
+     ],
+     "cdg": [
+      7.75,
+      14.0,
+      5.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__c__superior__sudeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:C",
+    "zona:c/superior/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/sudeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      1.0,
+      5.5,
+      11.0,
+      17.0,
+      5.8,
+      5.8
+     ],
+     "cdg": [
+      3.25,
+      14.0,
+      5.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__c__superior__sudoeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:C",
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/superior/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/superior/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      5.5,
+      10.0,
+      -17.0,
+      -11.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      7.75,
+      -14.0,
+      2.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__d__terreo__nordeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:D",
+    "zona:d/terreo/nordeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/nordeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/nordeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      1.0,
+      5.5,
+      -17.0,
+      -11.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      3.25,
+      -14.0,
+      2.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__d__terreo__noroeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:D",
+    "zona:d/terreo/noroeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/noroeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/noroeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      5.5,
+      10.0,
+      -23.0,
+      -17.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      7.75,
+      -20.0,
+      2.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__d__terreo__sudeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:D",
+    "zona:d/terreo/sudeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/sudeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/sudeste"
+   ]
+  },
+  {
+   "area_m2": 27.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 27.0,
+     "bbox": [
+      1.0,
+      5.5,
+      -23.0,
+      -17.0,
+      2.8,
+      2.8
+     ],
+     "cdg": [
+      3.25,
+      -20.0,
+      2.8
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__teto__zona__d__terreo__sudoeste",
+   "id": null,
+   "motivo": "teto da zona contra o corpo da cobertura, sem entidade no manifesto",
+   "n_faces": 1,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "cobertura:D",
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:d/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:d/terreo/sudoeste"
+   ]
+  },
+  {
+   "area_m2": 2.0,
+   "estado": "materializado",
+   "faces": [
+    {
+     "area": 0.8,
+     "bbox": [
+      1.5,
+      1.5,
+      11.5,
+      15.5,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      1.5,
+      13.5,
+      2.9
+     ]
+    },
+    {
+     "area": 0.2,
+     "bbox": [
+      1.5,
+      2.5,
+      11.5,
+      11.5,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      2.0,
+      11.5,
+      2.9
+     ]
+    },
+    {
+     "area": 0.2,
+     "bbox": [
+      1.5,
+      2.5,
+      15.5,
+      15.5,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      2.0,
+      15.5,
+      2.9
+     ]
+    },
+    {
+     "area": 0.8,
+     "bbox": [
+      2.5,
+      2.5,
+      11.5,
+      15.5,
+      2.8,
+      3.0
+     ],
+     "cdg": [
+      2.5,
+      13.5,
+      2.9
+     ]
+    }
+   ],
+   "grupo_fisico_salome": "aux__vao_escada__zona__c__terreo__sudoeste",
+   "id": null,
+   "motivo": "faces laterais do vao de escada na laje, sem entidade no manifesto",
+   "n_faces": 4,
+   "origem_nome_grupo": "auxiliar",
+   "volumes_de_origem": [
+    "entidade:c/terreo-superior/laje/sudoeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_conectadas": [
+    "zona:c/terreo/sudoeste"
+   ],
+   "zonas_via_corpo": [
+    "zona:c/terreo/sudoeste"
+   ]
+  }
+ ],
+ "n_grupos_face": 129,
+ "n_grupos_solido": 29,
+ "script": {
+  "arquivo": "geometria/cad_salome_e4/gera_cad_e4_salome.py",
+  "sha256": "602fd1217060d77c7a856684f52c45a0e55487f162cab71f4c22a2be1e0c6e47"
+ },
+ "soma_volumes_solidos_m3": 1351168.0,
+ "volume_dominio_m3": 1351168.0,
+ "volumes": [
+  {
+   "bbox": [
+    -11.0,
+    -2.0,
+    11.0,
+    23.0,
+    2.8,
+    4.2
+   ],
+   "cdg": [
+    -6.5,
+    17.0,
+    3.315384615
+   ],
+   "grupo_fisico_salome": "vol__cobertura__A",
+   "n_faces": 11,
+   "rotulo": "cobertura:A",
+   "tipo_volume": "solido",
+   "volume_m3": 93.6,
+   "volume_nominal_m3": null
+  },
+  {
+   "bbox": [
+    -11.0,
+    -2.0,
+    -23.0,
+    -11.0,
+    2.8,
+    4.2
+   ],
+   "cdg": [
+    -6.5,
+    -17.0,
+    3.315384615
+   ],
+   "grupo_fisico_salome": "vol__cobertura__B",
+   "n_faces": 11,
+   "rotulo": "cobertura:B",
+   "tipo_volume": "solido",
+   "volume_m3": 93.6,
+   "volume_nominal_m3": null
+  },
+  {
+   "bbox": [
+    1.0,
+    10.0,
+    11.0,
+    23.0,
+    5.8,
+    7.2
+   ],
+   "cdg": [
+    5.5,
+    17.0,
+    6.315384615
+   ],
+   "grupo_fisico_salome": "vol__cobertura__C",
+   "n_faces": 11,
+   "rotulo": "cobertura:C",
+   "tipo_volume": "solido",
+   "volume_m3": 93.6,
+   "volume_nominal_m3": null
+  },
+  {
+   "bbox": [
+    1.0,
+    10.0,
+    -23.0,
+    -11.0,
+    2.8,
+    3.0
+   ],
+   "cdg": [
+    5.5,
+    -17.0,
+    2.9
+   ],
+   "grupo_fisico_salome": "vol__cobertura__D",
+   "n_faces": 9,
+   "rotulo": "cobertura:D",
+   "tipo_volume": "solido",
+   "volume_m3": 21.6,
+   "volume_nominal_m3": null
+  },
+  {
+   "bbox": [
+    5.5,
+    10.0,
+    17.0,
+    23.0,
+    2.8,
+    3.0
+   ],
+   "cdg": [
+    7.75,
+    20.0,
+    2.9
+   ],
+   "grupo_fisico_salome": "vol__entidade__c__terreo-superior__laje__nordeste",
+   "n_faces": 6,
+   "rotulo": "entidade:c/terreo-superior/laje/nordeste",
+   "tipo_volume": "solido",
+   "volume_m3": 5.4,
+   "volume_nominal_m3": null
+  },
+  {
+   "bbox": [
+    1.0,
+    5.5,
+    17.0,
+    23.0,
+    2.8,
+    3.0
+   ],
+   "cdg": [
+    3.25,
+    20.0,
+    2.9
+   ],
+   "grupo_fisico_salome": "vol__entidade__c__terreo-superior__laje__noroeste",
+   "n_faces": 6,
+   "rotulo": "entidade:c/terreo-superior/laje/noroeste",
+   "tipo_volume": "solido",
+   "volume_m3": 5.4,
+   "volume_nominal_m3": null
+  },
+  {
+   "bbox": [
+    5.5,
+    10.0,
+    11.0,
+    17.0,
+    2.8,
+    3.0
+   ],
+   "cdg": [
+    7.75,
+    14.0,
+    2.9
+   ],
+   "grupo_fisico_salome": "vol__entidade__c__terreo-superior__laje__sudeste",
+   "n_faces": 6,
+   "rotulo": "entidade:c/terreo-superior/laje/sudeste",
+   "tipo_volume": "solido",
+   "volume_m3": 5.4,
+   "volume_nominal_m3": null
+  },
+  {
+   "bbox": [
+    1.0,
+    5.5,
+    11.0,
+    17.0,
+    2.8,
+    3.0
+   ],
+   "cdg": [
+    3.467391304,
+    14.086956522,
+    2.9
+   ],
+   "grupo_fisico_salome": "vol__entidade__c__terreo-superior__laje__sudoeste",
+   "n_faces": 10,
+   "rotulo": "entidade:c/terreo-superior/laje/sudoeste",
+   "tipo_volume": "solido",
+   "volume_m3": 4.6,
+   "volume_nominal_m3": null
+  },
+  {
+   "bbox": [
+    -52.0,
+    52.0,
+    -76.0,
+    156.0,
+    0.0,
+    56.0
+   ],
+   "cdg": [
+    -0.000440218,
+    40.049437796,
+    28.034866853
+   ],
+   "grupo_fisico_salome": "vol__fluido",
+   "n_faces": 127,
+   "rotulo": "fluido",
+   "tipo_volume": "ar",
+   "volume_m3": 1349332.0,
+   "volume_nominal_m3": null
+  },
+  {
+   "bbox": [
+    -6.5,
+    -2.0,
+    17.0,
+    23.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    -4.25,
+    20.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__a__terreo__nordeste",
+   "n_faces": 10,
+   "rotulo": "zona:a/terreo/nordeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    -11.0,
+    -6.5,
+    17.0,
+    23.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    -8.75,
+    20.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__a__terreo__noroeste",
+   "n_faces": 10,
+   "rotulo": "zona:a/terreo/noroeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    -6.5,
+    -2.0,
+    11.0,
+    17.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    -4.25,
+    14.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__a__terreo__sudeste",
+   "n_faces": 10,
+   "rotulo": "zona:a/terreo/sudeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    -11.0,
+    -6.5,
+    11.0,
+    17.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    -8.75,
+    14.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__a__terreo__sudoeste",
+   "n_faces": 10,
+   "rotulo": "zona:a/terreo/sudoeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    -6.5,
+    -2.0,
+    -17.0,
+    -11.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    -4.25,
+    -14.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__b__terreo__nordeste",
+   "n_faces": 10,
+   "rotulo": "zona:b/terreo/nordeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    -11.0,
+    -6.5,
+    -17.0,
+    -11.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    -8.75,
+    -14.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__b__terreo__noroeste",
+   "n_faces": 10,
+   "rotulo": "zona:b/terreo/noroeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    -6.5,
+    -2.0,
+    -23.0,
+    -17.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    -4.25,
+    -20.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__b__terreo__sudeste",
+   "n_faces": 10,
+   "rotulo": "zona:b/terreo/sudeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    -11.0,
+    -6.5,
+    -23.0,
+    -17.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    -8.75,
+    -20.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__b__terreo__sudoeste",
+   "n_faces": 10,
+   "rotulo": "zona:b/terreo/sudoeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    5.5,
+    10.0,
+    17.0,
+    23.0,
+    3.0,
+    5.8
+   ],
+   "cdg": [
+    7.75,
+    20.0,
+    4.4
+   ],
+   "grupo_fisico_salome": "vol__zona__c__superior__nordeste",
+   "n_faces": 10,
+   "rotulo": "zona:c/superior/nordeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    1.0,
+    5.5,
+    17.0,
+    23.0,
+    3.0,
+    5.8
+   ],
+   "cdg": [
+    3.25,
+    20.0,
+    4.4
+   ],
+   "grupo_fisico_salome": "vol__zona__c__superior__noroeste",
+   "n_faces": 10,
+   "rotulo": "zona:c/superior/noroeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    5.5,
+    10.0,
+    11.0,
+    17.0,
+    3.0,
+    5.8
+   ],
+   "cdg": [
+    7.75,
+    14.0,
+    4.4
+   ],
+   "grupo_fisico_salome": "vol__zona__c__superior__sudeste",
+   "n_faces": 10,
+   "rotulo": "zona:c/superior/sudeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    1.0,
+    5.5,
+    11.0,
+    17.0,
+    3.0,
+    5.8
+   ],
+   "cdg": [
+    3.25,
+    14.0,
+    4.4
+   ],
+   "grupo_fisico_salome": "vol__zona__c__superior__sudoeste",
+   "n_faces": 11,
+   "rotulo": "zona:c/superior/sudoeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    5.5,
+    10.0,
+    17.0,
+    23.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    7.75,
+    20.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__c__terreo__nordeste",
+   "n_faces": 10,
+   "rotulo": "zona:c/terreo/nordeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    1.0,
+    5.5,
+    17.0,
+    23.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    3.25,
+    20.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__c__terreo__noroeste",
+   "n_faces": 10,
+   "rotulo": "zona:c/terreo/noroeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    5.5,
+    10.0,
+    11.0,
+    17.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    7.75,
+    14.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__c__terreo__sudeste",
+   "n_faces": 10,
+   "rotulo": "zona:c/terreo/sudeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    1.0,
+    5.5,
+    11.0,
+    17.0,
+    0.0,
+    3.0
+   ],
+   "cdg": [
+    3.236910995,
+    13.994764398,
+    1.415706806
+   ],
+   "grupo_fisico_salome": "vol__zona__c__terreo__sudoeste",
+   "n_faces": 15,
+   "rotulo": "zona:c/terreo/sudoeste",
+   "tipo_volume": "ar",
+   "volume_m3": 76.4,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    5.5,
+    10.0,
+    -17.0,
+    -11.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    7.75,
+    -14.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__d__terreo__nordeste",
+   "n_faces": 10,
+   "rotulo": "zona:d/terreo/nordeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    1.0,
+    5.5,
+    -17.0,
+    -11.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    3.25,
+    -14.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__d__terreo__noroeste",
+   "n_faces": 10,
+   "rotulo": "zona:d/terreo/noroeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    5.5,
+    10.0,
+    -23.0,
+    -17.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    7.75,
+    -20.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__d__terreo__sudeste",
+   "n_faces": 10,
+   "rotulo": "zona:d/terreo/sudeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  },
+  {
+   "bbox": [
+    1.0,
+    5.5,
+    -23.0,
+    -17.0,
+    0.0,
+    2.8
+   ],
+   "cdg": [
+    3.25,
+    -20.0,
+    1.4
+   ],
+   "grupo_fisico_salome": "vol__zona__d__terreo__sudoeste",
+   "n_faces": 10,
+   "rotulo": "zona:d/terreo/sudoeste",
+   "tipo_volume": "ar",
+   "volume_m3": 75.6,
+   "volume_nominal_m3": 75.6
+  }
+ ]
+}

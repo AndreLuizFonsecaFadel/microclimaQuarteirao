@@ -1,0 +1,1434 @@
+{
+ "identidade": {
+  "n_manifesto": 135,
+  "n_inventario": 135,
+  "duplicados_no_manifesto": [],
+  "duplicados_no_inventario": [],
+  "nomes_de_grupo_duplicados": [],
+  "ausentes_no_inventario": [],
+  "ausentes_que_nao_sao_interface_legada": [],
+  "extras_no_inventario": [],
+  "interfaces_legadas_no_manifesto": 24,
+  "sha256_manifesto_no_inventario": "5e8a89bd8a17246e9f17e756b189d72bc3520d6cca1da669c1317d740ceebd7d",
+  "sha256_manifesto_atual": "5e8a89bd8a17246e9f17e756b189d72bc3520d6cca1da669c1317d740ceebd7d",
+  "manifesto_atual_confere_com_fonte_do_inventario": true
+ },
+ "grupos": {
+  "entidades_com_vinculo_no_manifesto": 62,
+  "vinculos_conferidos_igual": 62,
+  "vinculos_divergentes": [],
+  "patch_diferente_do_grupo_no_manifesto": [],
+  "sem_vinculo_no_manifesto_com_grupo_proposto": 49,
+  "grupo_proposto_exemplo": [
+   {
+    "id": "entidade:a/terreo/parede-interna/leste",
+    "grupo": "ent__a__terreo__parede-interna__leste"
+   },
+   {
+    "id": "entidade:a/terreo/parede-interna/norte",
+    "grupo": "ent__a__terreo__parede-interna__norte"
+   },
+   {
+    "id": "entidade:a/terreo/parede-interna/oeste",
+    "grupo": "ent__a__terreo__parede-interna__oeste"
+   }
+  ],
+  "entidades_sem_grupo_no_inventario": [
+   "interface:a/parede-terreo-q0-q1",
+   "interface:a/parede-terreo-q0-q2",
+   "interface:a/parede-terreo-q1-q3",
+   "interface:a/parede-terreo-q2-q3",
+   "interface:b/parede-terreo-q0-q1",
+   "interface:b/parede-terreo-q0-q2",
+   "interface:b/parede-terreo-q1-q3",
+   "interface:b/parede-terreo-q2-q3",
+   "interface:c/laje-intermediaria-q0",
+   "interface:c/laje-intermediaria-q1",
+   "interface:c/laje-intermediaria-q2",
+   "interface:c/laje-intermediaria-q3",
+   "interface:c/parede-superior-q0-q1",
+   "interface:c/parede-superior-q0-q2",
+   "interface:c/parede-superior-q1-q3",
+   "interface:c/parede-superior-q2-q3",
+   "interface:c/parede-terreo-q0-q1",
+   "interface:c/parede-terreo-q0-q2",
+   "interface:c/parede-terreo-q1-q3",
+   "interface:c/parede-terreo-q2-q3",
+   "interface:d/parede-terreo-q0-q1",
+   "interface:d/parede-terreo-q0-q2",
+   "interface:d/parede-terreo-q1-q3",
+   "interface:d/parede-terreo-q2-q3"
+  ],
+  "interfaces_logicas_sem_grupo": [
+   "interface:a/parede-terreo-q0-q1",
+   "interface:a/parede-terreo-q0-q2",
+   "interface:a/parede-terreo-q1-q3",
+   "interface:a/parede-terreo-q2-q3",
+   "interface:b/parede-terreo-q0-q1",
+   "interface:b/parede-terreo-q0-q2",
+   "interface:b/parede-terreo-q1-q3",
+   "interface:b/parede-terreo-q2-q3",
+   "interface:c/laje-intermediaria-q0",
+   "interface:c/laje-intermediaria-q1",
+   "interface:c/laje-intermediaria-q2",
+   "interface:c/laje-intermediaria-q3",
+   "interface:c/parede-superior-q0-q1",
+   "interface:c/parede-superior-q0-q2",
+   "interface:c/parede-superior-q1-q3",
+   "interface:c/parede-superior-q2-q3",
+   "interface:c/parede-terreo-q0-q1",
+   "interface:c/parede-terreo-q0-q2",
+   "interface:c/parede-terreo-q1-q3",
+   "interface:c/parede-terreo-q2-q3",
+   "interface:d/parede-terreo-q0-q1",
+   "interface:d/parede-terreo-q0-q2",
+   "interface:d/parede-terreo-q1-q3",
+   "interface:d/parede-terreo-q2-q3"
+  ],
+  "geometrias_pendentes_sem_grupo": [],
+  "estado_no_inventario": {
+   "materializado": 111,
+   "relacao_logica_sem_superficie_unica": 24
+  },
+  "origem_do_nome_do_grupo": {
+   "convencao-D93": 62,
+   "id-estavel-normalizado": 49
+  }
+ },
+ "papeis_e_tipos_divergentes": [],
+ "conectividade": {
+  "divergentes_medido_vs_manifesto": [],
+  "n_divergentes": 0,
+  "nao_medidas_por_estado": [
+   {
+    "id": "interface:a/parede-terreo-q0-q1",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:a/terreo/noroeste",
+     "zona:a/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "interface:a/parede-terreo-q0-q2",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:a/terreo/sudeste",
+     "zona:a/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "interface:a/parede-terreo-q1-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:a/terreo/nordeste",
+     "zona:a/terreo/noroeste"
+    ]
+   },
+   {
+    "id": "interface:a/parede-terreo-q2-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:a/terreo/nordeste",
+     "zona:a/terreo/sudeste"
+    ]
+   },
+   {
+    "id": "interface:b/parede-terreo-q0-q1",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:b/terreo/noroeste",
+     "zona:b/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "interface:b/parede-terreo-q0-q2",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:b/terreo/sudeste",
+     "zona:b/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "interface:b/parede-terreo-q1-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:b/terreo/nordeste",
+     "zona:b/terreo/noroeste"
+    ]
+   },
+   {
+    "id": "interface:b/parede-terreo-q2-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:b/terreo/nordeste",
+     "zona:b/terreo/sudeste"
+    ]
+   },
+   {
+    "id": "interface:c/laje-intermediaria-q0",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:c/superior/sudoeste",
+     "zona:c/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "interface:c/laje-intermediaria-q1",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:c/superior/noroeste",
+     "zona:c/terreo/noroeste"
+    ]
+   },
+   {
+    "id": "interface:c/laje-intermediaria-q2",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:c/superior/sudeste",
+     "zona:c/terreo/sudeste"
+    ]
+   },
+   {
+    "id": "interface:c/laje-intermediaria-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:c/superior/nordeste",
+     "zona:c/terreo/nordeste"
+    ]
+   },
+   {
+    "id": "interface:c/parede-superior-q0-q1",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:c/superior/noroeste",
+     "zona:c/superior/sudoeste"
+    ]
+   },
+   {
+    "id": "interface:c/parede-superior-q0-q2",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:c/superior/sudeste",
+     "zona:c/superior/sudoeste"
+    ]
+   },
+   {
+    "id": "interface:c/parede-superior-q1-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:c/superior/nordeste",
+     "zona:c/superior/noroeste"
+    ]
+   },
+   {
+    "id": "interface:c/parede-superior-q2-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:c/superior/nordeste",
+     "zona:c/superior/sudeste"
+    ]
+   },
+   {
+    "id": "interface:c/parede-terreo-q0-q1",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:c/terreo/noroeste",
+     "zona:c/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "interface:c/parede-terreo-q0-q2",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:c/terreo/sudeste",
+     "zona:c/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "interface:c/parede-terreo-q1-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:c/terreo/nordeste",
+     "zona:c/terreo/noroeste"
+    ]
+   },
+   {
+    "id": "interface:c/parede-terreo-q2-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:c/terreo/nordeste",
+     "zona:c/terreo/sudeste"
+    ]
+   },
+   {
+    "id": "interface:d/parede-terreo-q0-q1",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:d/terreo/noroeste",
+     "zona:d/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "interface:d/parede-terreo-q0-q2",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:d/terreo/sudeste",
+     "zona:d/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "interface:d/parede-terreo-q1-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:d/terreo/nordeste",
+     "zona:d/terreo/noroeste"
+    ]
+   },
+   {
+    "id": "interface:d/parede-terreo-q2-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "zonas_declaradas": [
+     "zona:d/terreo/nordeste",
+     "zona:d/terreo/sudeste"
+    ]
+   }
+  ],
+  "nota": "em telhados, zonas_conectadas sao as zonas com sobreposicao positiva da projecao XY da face; zonas_via_corpo e apenas a lista de zonas que tocam o mesmo solido de cobertura e nao substitui a cobertura por superficie"
+ },
+ "areas_por_zona_telhado": {
+  "regra": "sobreposicao positiva da projecao XY de cada face retangular com o retangulo da zona",
+  "medida_superficie": "area real da face distribuida proporcionalmente a sua area projetada",
+  "n_entidades": 9,
+  "invalidas": [],
+  "entidades": [
+   {
+    "id": "entidade:a/terreo/telhado/cumeeira",
+    "zonas_manifesto": [
+     "zona:a/terreo/nordeste",
+     "zona:a/terreo/noroeste",
+     "zona:a/terreo/sudeste",
+     "zona:a/terreo/sudoeste"
+    ],
+    "zonas_cobertas_no_brep": [
+     "zona:a/terreo/nordeste",
+     "zona:a/terreo/noroeste",
+     "zona:a/terreo/sudeste",
+     "zona:a/terreo/sudoeste"
+    ],
+    "area_por_zona_m2": {
+     "zona:a/terreo/nordeste": {
+      "area_projetada_m2": 3.0,
+      "area_superficie_m2": 3.0
+     },
+     "zona:a/terreo/noroeste": {
+      "area_projetada_m2": 3.0,
+      "area_superficie_m2": 3.0
+     },
+     "zona:a/terreo/sudeste": {
+      "area_projetada_m2": 3.0,
+      "area_superficie_m2": 3.0
+     },
+     "zona:a/terreo/sudoeste": {
+      "area_projetada_m2": 3.0,
+      "area_superficie_m2": 3.0
+     }
+    },
+    "area_projetada_total_m2": 12.0,
+    "area_projetada_faces_m2": 12.0,
+    "soma_area_projetada_confere": true,
+    "area_superficie_total_m2": 12.0,
+    "area_entidade_m2": 12.0,
+    "soma_area_real_confere": true,
+    "zonas_e_areas_conferem": true,
+    "zonas_via_corpo": [
+     "zona:a/terreo/nordeste",
+     "zona:a/terreo/noroeste",
+     "zona:a/terreo/sudeste",
+     "zona:a/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "entidade:a/terreo/telhado/telhado-leste",
+    "zonas_manifesto": [
+     "zona:a/terreo/nordeste",
+     "zona:a/terreo/sudeste"
+    ],
+    "zonas_cobertas_no_brep": [
+     "zona:a/terreo/nordeste",
+     "zona:a/terreo/sudeste"
+    ],
+    "area_por_zona_m2": {
+     "zona:a/terreo/nordeste": {
+      "area_projetada_m2": 24.0,
+      "area_superficie_m2": 25.056735621
+     },
+     "zona:a/terreo/sudeste": {
+      "area_projetada_m2": 24.0,
+      "area_superficie_m2": 25.056735621
+     }
+    },
+    "area_projetada_total_m2": 48.0,
+    "area_projetada_faces_m2": 48.0,
+    "soma_area_projetada_confere": true,
+    "area_superficie_total_m2": 50.113471,
+    "area_entidade_m2": 50.113471,
+    "soma_area_real_confere": true,
+    "zonas_e_areas_conferem": true,
+    "zonas_via_corpo": [
+     "zona:a/terreo/nordeste",
+     "zona:a/terreo/noroeste",
+     "zona:a/terreo/sudeste",
+     "zona:a/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "entidade:a/terreo/telhado/telhado-oeste",
+    "zonas_manifesto": [
+     "zona:a/terreo/noroeste",
+     "zona:a/terreo/sudoeste"
+    ],
+    "zonas_cobertas_no_brep": [
+     "zona:a/terreo/noroeste",
+     "zona:a/terreo/sudoeste"
+    ],
+    "area_por_zona_m2": {
+     "zona:a/terreo/noroeste": {
+      "area_projetada_m2": 24.0,
+      "area_superficie_m2": 25.056735621
+     },
+     "zona:a/terreo/sudoeste": {
+      "area_projetada_m2": 24.0,
+      "area_superficie_m2": 25.056735621
+     }
+    },
+    "area_projetada_total_m2": 48.0,
+    "area_projetada_faces_m2": 48.0,
+    "soma_area_projetada_confere": true,
+    "area_superficie_total_m2": 50.113471,
+    "area_entidade_m2": 50.113471,
+    "soma_area_real_confere": true,
+    "zonas_e_areas_conferem": true,
+    "zonas_via_corpo": [
+     "zona:a/terreo/nordeste",
+     "zona:a/terreo/noroeste",
+     "zona:a/terreo/sudeste",
+     "zona:a/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "entidade:b/terreo/telhado/cumeeira",
+    "zonas_manifesto": [
+     "zona:b/terreo/nordeste",
+     "zona:b/terreo/noroeste",
+     "zona:b/terreo/sudeste",
+     "zona:b/terreo/sudoeste"
+    ],
+    "zonas_cobertas_no_brep": [
+     "zona:b/terreo/nordeste",
+     "zona:b/terreo/noroeste",
+     "zona:b/terreo/sudeste",
+     "zona:b/terreo/sudoeste"
+    ],
+    "area_por_zona_m2": {
+     "zona:b/terreo/nordeste": {
+      "area_projetada_m2": 3.0,
+      "area_superficie_m2": 3.0
+     },
+     "zona:b/terreo/noroeste": {
+      "area_projetada_m2": 3.0,
+      "area_superficie_m2": 3.0
+     },
+     "zona:b/terreo/sudeste": {
+      "area_projetada_m2": 3.0,
+      "area_superficie_m2": 3.0
+     },
+     "zona:b/terreo/sudoeste": {
+      "area_projetada_m2": 3.0,
+      "area_superficie_m2": 3.0
+     }
+    },
+    "area_projetada_total_m2": 12.0,
+    "area_projetada_faces_m2": 12.0,
+    "soma_area_projetada_confere": true,
+    "area_superficie_total_m2": 12.0,
+    "area_entidade_m2": 12.0,
+    "soma_area_real_confere": true,
+    "zonas_e_areas_conferem": true,
+    "zonas_via_corpo": [
+     "zona:b/terreo/nordeste",
+     "zona:b/terreo/noroeste",
+     "zona:b/terreo/sudeste",
+     "zona:b/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "entidade:b/terreo/telhado/telhado-leste",
+    "zonas_manifesto": [
+     "zona:b/terreo/nordeste",
+     "zona:b/terreo/sudeste"
+    ],
+    "zonas_cobertas_no_brep": [
+     "zona:b/terreo/nordeste",
+     "zona:b/terreo/sudeste"
+    ],
+    "area_por_zona_m2": {
+     "zona:b/terreo/nordeste": {
+      "area_projetada_m2": 24.0,
+      "area_superficie_m2": 25.056735621
+     },
+     "zona:b/terreo/sudeste": {
+      "area_projetada_m2": 24.0,
+      "area_superficie_m2": 25.056735621
+     }
+    },
+    "area_projetada_total_m2": 48.0,
+    "area_projetada_faces_m2": 48.0,
+    "soma_area_projetada_confere": true,
+    "area_superficie_total_m2": 50.113471,
+    "area_entidade_m2": 50.113471,
+    "soma_area_real_confere": true,
+    "zonas_e_areas_conferem": true,
+    "zonas_via_corpo": [
+     "zona:b/terreo/nordeste",
+     "zona:b/terreo/noroeste",
+     "zona:b/terreo/sudeste",
+     "zona:b/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "entidade:b/terreo/telhado/telhado-oeste",
+    "zonas_manifesto": [
+     "zona:b/terreo/noroeste",
+     "zona:b/terreo/sudoeste"
+    ],
+    "zonas_cobertas_no_brep": [
+     "zona:b/terreo/noroeste",
+     "zona:b/terreo/sudoeste"
+    ],
+    "area_por_zona_m2": {
+     "zona:b/terreo/noroeste": {
+      "area_projetada_m2": 24.0,
+      "area_superficie_m2": 25.056735621
+     },
+     "zona:b/terreo/sudoeste": {
+      "area_projetada_m2": 24.0,
+      "area_superficie_m2": 25.056735621
+     }
+    },
+    "area_projetada_total_m2": 48.0,
+    "area_projetada_faces_m2": 48.0,
+    "soma_area_projetada_confere": true,
+    "area_superficie_total_m2": 50.113471,
+    "area_entidade_m2": 50.113471,
+    "soma_area_real_confere": true,
+    "zonas_e_areas_conferem": true,
+    "zonas_via_corpo": [
+     "zona:b/terreo/nordeste",
+     "zona:b/terreo/noroeste",
+     "zona:b/terreo/sudeste",
+     "zona:b/terreo/sudoeste"
+    ]
+   },
+   {
+    "id": "entidade:c/superior/telhado/cumeeira",
+    "zonas_manifesto": [
+     "zona:c/superior/nordeste",
+     "zona:c/superior/noroeste",
+     "zona:c/superior/sudeste",
+     "zona:c/superior/sudoeste"
+    ],
+    "zonas_cobertas_no_brep": [
+     "zona:c/superior/nordeste",
+     "zona:c/superior/noroeste",
+     "zona:c/superior/sudeste",
+     "zona:c/superior/sudoeste"
+    ],
+    "area_por_zona_m2": {
+     "zona:c/superior/nordeste": {
+      "area_projetada_m2": 3.0,
+      "area_superficie_m2": 3.0
+     },
+     "zona:c/superior/noroeste": {
+      "area_projetada_m2": 3.0,
+      "area_superficie_m2": 3.0
+     },
+     "zona:c/superior/sudeste": {
+      "area_projetada_m2": 3.0,
+      "area_superficie_m2": 3.0
+     },
+     "zona:c/superior/sudoeste": {
+      "area_projetada_m2": 3.0,
+      "area_superficie_m2": 3.0
+     }
+    },
+    "area_projetada_total_m2": 12.0,
+    "area_projetada_faces_m2": 12.0,
+    "soma_area_projetada_confere": true,
+    "area_superficie_total_m2": 12.0,
+    "area_entidade_m2": 12.0,
+    "soma_area_real_confere": true,
+    "zonas_e_areas_conferem": true,
+    "zonas_via_corpo": [
+     "zona:c/superior/nordeste",
+     "zona:c/superior/noroeste",
+     "zona:c/superior/sudeste",
+     "zona:c/superior/sudoeste"
+    ]
+   },
+   {
+    "id": "entidade:c/superior/telhado/telhado-leste",
+    "zonas_manifesto": [
+     "zona:c/superior/nordeste",
+     "zona:c/superior/sudeste"
+    ],
+    "zonas_cobertas_no_brep": [
+     "zona:c/superior/nordeste",
+     "zona:c/superior/sudeste"
+    ],
+    "area_por_zona_m2": {
+     "zona:c/superior/nordeste": {
+      "area_projetada_m2": 24.0,
+      "area_superficie_m2": 25.056735621
+     },
+     "zona:c/superior/sudeste": {
+      "area_projetada_m2": 24.0,
+      "area_superficie_m2": 25.056735621
+     }
+    },
+    "area_projetada_total_m2": 48.0,
+    "area_projetada_faces_m2": 48.0,
+    "soma_area_projetada_confere": true,
+    "area_superficie_total_m2": 50.113471,
+    "area_entidade_m2": 50.113471,
+    "soma_area_real_confere": true,
+    "zonas_e_areas_conferem": true,
+    "zonas_via_corpo": [
+     "zona:c/superior/nordeste",
+     "zona:c/superior/noroeste",
+     "zona:c/superior/sudeste",
+     "zona:c/superior/sudoeste"
+    ]
+   },
+   {
+    "id": "entidade:c/superior/telhado/telhado-oeste",
+    "zonas_manifesto": [
+     "zona:c/superior/noroeste",
+     "zona:c/superior/sudoeste"
+    ],
+    "zonas_cobertas_no_brep": [
+     "zona:c/superior/noroeste",
+     "zona:c/superior/sudoeste"
+    ],
+    "area_por_zona_m2": {
+     "zona:c/superior/noroeste": {
+      "area_projetada_m2": 24.0,
+      "area_superficie_m2": 25.056735621
+     },
+     "zona:c/superior/sudoeste": {
+      "area_projetada_m2": 24.0,
+      "area_superficie_m2": 25.056735621
+     }
+    },
+    "area_projetada_total_m2": 48.0,
+    "area_projetada_faces_m2": 48.0,
+    "soma_area_projetada_confere": true,
+    "area_superficie_total_m2": 50.113471,
+    "area_entidade_m2": 50.113471,
+    "soma_area_real_confere": true,
+    "zonas_e_areas_conferem": true,
+    "zonas_via_corpo": [
+     "zona:c/superior/nordeste",
+     "zona:c/superior/noroeste",
+     "zona:c/superior/sudeste",
+     "zona:c/superior/sudoeste"
+    ]
+   }
+  ]
+ },
+ "conectividade_arquitetura": {
+  "n_declaradas": 40,
+  "divergentes": [],
+  "sem_entidade_no_inventario": []
+ },
+ "area": {
+  "indisponiveis_ou_nao_positivas": [],
+  "sem_area_por_estado_de_nao_materializacao": [
+   {
+    "id": "interface:a/parede-terreo-q0-q1",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:a/parede-terreo-q0-q2",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:a/parede-terreo-q1-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:a/parede-terreo-q2-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:b/parede-terreo-q0-q1",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:b/parede-terreo-q0-q2",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:b/parede-terreo-q1-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:b/parede-terreo-q2-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:c/laje-intermediaria-q0",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:c/laje-intermediaria-q1",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:c/laje-intermediaria-q2",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:c/laje-intermediaria-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:c/parede-superior-q0-q1",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:c/parede-superior-q0-q2",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:c/parede-superior-q1-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:c/parede-superior-q2-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:c/parede-terreo-q0-q1",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:c/parede-terreo-q0-q2",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:c/parede-terreo-q1-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:c/parede-terreo-q2-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:d/parede-terreo-q0-q1",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:d/parede-terreo-q0-q2",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:d/parede-terreo-q1-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   },
+   {
+    "id": "interface:d/parede-terreo-q2-q3",
+    "estado": "relacao_logica_sem_superficie_unica",
+    "motivo": "o ID descreve um par de zonas, nao uma superficie fisica unica; as superficies que materializam a interface tem IDs proprios"
+   }
+  ],
+  "faces_com_area_nao_positiva": [],
+  "soma_das_faces_diferente_do_registrado": []
+ },
+ "area_vs_dimensao_nominal": {
+  "n_comparadas": 45,
+  "por_tipo": {
+   "parede": 20,
+   "porta": 20,
+   "escada": 1,
+   "laje": 4
+  },
+  "incoerentes": [],
+  "posicao_xy_divergente": [],
+  "posicao_z_divergente": [],
+  "posicao_z_nao_comparada": [
+   "entidade:c/terreo-superior/escada/principal"
+  ]
+ },
+ "volume_zonas": {
+  "n_zonas_manifesto": 20,
+  "n_zonas_no_brep": 20,
+  "zonas_sem_volume_no_brep": [],
+  "zonas_no_brep_fora_do_manifesto": [],
+  "reconciliacao_vao_escada": {
+   "id": "entidade:c/terreo-superior/escada/principal",
+   "zona_inferior": "zona:c/terreo/sudoeste",
+   "zona_superior": "zona:c/superior/sudoeste",
+   "laje": "entidade:c/terreo-superior/laje/sudoeste",
+   "area_abertura_m2": 4.0,
+   "espessura_laje_m": 0.2,
+   "volume_adicional_esperado_m3": 0.8
+  },
+  "divergentes": []
+ },
+ "interfaces_legadas_sem_grupo": [
+  {
+   "id": "interface:a/parede-terreo-q0-q1",
+   "zonas": [
+    "zona:a/terreo/noroeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:a/terreo/parede-interna/oeste",
+     "tipo": "parede",
+     "area_m2": 10.92,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:a/terreo/porta/oeste",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:a/parede-terreo-q0-q2",
+   "zonas": [
+    "zona:a/terreo/sudeste",
+    "zona:a/terreo/sudoeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:a/terreo/parede-interna/sul",
+     "tipo": "parede",
+     "area_m2": 15.12,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:a/terreo/porta/sul",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:a/parede-terreo-q1-q3",
+   "zonas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/noroeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:a/terreo/parede-interna/norte",
+     "tipo": "parede",
+     "area_m2": 15.12,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:a/terreo/porta/norte",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:a/parede-terreo-q2-q3",
+   "zonas": [
+    "zona:a/terreo/nordeste",
+    "zona:a/terreo/sudeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:a/terreo/parede-interna/leste",
+     "tipo": "parede",
+     "area_m2": 10.92,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:a/terreo/porta/leste",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:b/parede-terreo-q0-q1",
+   "zonas": [
+    "zona:b/terreo/noroeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:b/terreo/parede-interna/oeste",
+     "tipo": "parede",
+     "area_m2": 10.92,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:b/terreo/porta/oeste",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:b/parede-terreo-q0-q2",
+   "zonas": [
+    "zona:b/terreo/sudeste",
+    "zona:b/terreo/sudoeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:b/terreo/parede-interna/sul",
+     "tipo": "parede",
+     "area_m2": 15.12,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:b/terreo/porta/sul",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:b/parede-terreo-q1-q3",
+   "zonas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/noroeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:b/terreo/parede-interna/norte",
+     "tipo": "parede",
+     "area_m2": 15.12,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:b/terreo/porta/norte",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:b/parede-terreo-q2-q3",
+   "zonas": [
+    "zona:b/terreo/nordeste",
+    "zona:b/terreo/sudeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:b/terreo/parede-interna/leste",
+     "tipo": "parede",
+     "area_m2": 10.92,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:b/terreo/porta/leste",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:c/laje-intermediaria-q0",
+   "zonas": [
+    "zona:c/superior/sudoeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:c/terreo-superior/escada/principal",
+     "tipo": "escada",
+     "area_m2": 4.0,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:c/terreo-superior/laje/sudoeste",
+     "tipo": "laje",
+     "area_m2": 23.0,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:c/laje-intermediaria-q1",
+   "zonas": [
+    "zona:c/superior/noroeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:c/terreo-superior/laje/noroeste",
+     "tipo": "laje",
+     "area_m2": 27.0,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:c/laje-intermediaria-q2",
+   "zonas": [
+    "zona:c/superior/sudeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:c/terreo-superior/laje/sudeste",
+     "tipo": "laje",
+     "area_m2": 27.0,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:c/laje-intermediaria-q3",
+   "zonas": [
+    "zona:c/superior/nordeste",
+    "zona:c/terreo/nordeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:c/terreo-superior/laje/nordeste",
+     "tipo": "laje",
+     "area_m2": 27.0,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:c/parede-superior-q0-q1",
+   "zonas": [
+    "zona:c/superior/noroeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:c/superior/parede-interna/oeste",
+     "tipo": "parede",
+     "area_m2": 10.92,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:c/superior/porta/oeste",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:c/parede-superior-q0-q2",
+   "zonas": [
+    "zona:c/superior/sudeste",
+    "zona:c/superior/sudoeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:c/superior/parede-interna/sul",
+     "tipo": "parede",
+     "area_m2": 15.12,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:c/superior/porta/sul",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:c/parede-superior-q1-q3",
+   "zonas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/noroeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:c/superior/parede-interna/norte",
+     "tipo": "parede",
+     "area_m2": 15.12,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:c/superior/porta/norte",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:c/parede-superior-q2-q3",
+   "zonas": [
+    "zona:c/superior/nordeste",
+    "zona:c/superior/sudeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:c/superior/parede-interna/leste",
+     "tipo": "parede",
+     "area_m2": 10.92,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:c/superior/porta/leste",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:c/parede-terreo-q0-q1",
+   "zonas": [
+    "zona:c/terreo/noroeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:c/terreo/parede-interna/oeste",
+     "tipo": "parede",
+     "area_m2": 10.92,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:c/terreo/porta/oeste",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:c/parede-terreo-q0-q2",
+   "zonas": [
+    "zona:c/terreo/sudeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:c/terreo/parede-interna/sul",
+     "tipo": "parede",
+     "area_m2": 15.12,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:c/terreo/porta/sul",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:c/parede-terreo-q1-q3",
+   "zonas": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/noroeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:c/terreo/parede-interna/norte",
+     "tipo": "parede",
+     "area_m2": 15.12,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:c/terreo/porta/norte",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:c/parede-terreo-q2-q3",
+   "zonas": [
+    "zona:c/terreo/nordeste",
+    "zona:c/terreo/sudeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:c/terreo/parede-interna/leste",
+     "tipo": "parede",
+     "area_m2": 10.92,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:c/terreo/porta/leste",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:d/parede-terreo-q0-q1",
+   "zonas": [
+    "zona:d/terreo/noroeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:d/terreo/parede-interna/oeste",
+     "tipo": "parede",
+     "area_m2": 10.92,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:d/terreo/porta/oeste",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:d/parede-terreo-q0-q2",
+   "zonas": [
+    "zona:d/terreo/sudeste",
+    "zona:d/terreo/sudoeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:d/terreo/parede-interna/sul",
+     "tipo": "parede",
+     "area_m2": 15.12,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:d/terreo/porta/sul",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:d/parede-terreo-q1-q3",
+   "zonas": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/noroeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:d/terreo/parede-interna/norte",
+     "tipo": "parede",
+     "area_m2": 15.12,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:d/terreo/porta/norte",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  },
+  {
+   "id": "interface:d/parede-terreo-q2-q3",
+   "zonas": [
+    "zona:d/terreo/nordeste",
+    "zona:d/terreo/sudeste"
+   ],
+   "candidatas": [
+    {
+     "id": "entidade:d/terreo/parede-interna/leste",
+     "tipo": "parede",
+     "area_m2": 10.92,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    },
+    {
+     "id": "entidade:d/terreo/porta/leste",
+     "tipo": "porta",
+     "area_m2": 1.68,
+     "area_abertura_m2": null,
+     "estado": "materializado"
+    }
+   ],
+   "estado": "relacao_logica_sem_superficie_unica",
+   "motivo": "a interface legada e um par de zonas, nao uma superficie: o mesmo par corresponde a entidades fisicas com IDs proprios; nao e criada uma superficie/patch duplicada"
+  }
+ ],
+ "escadas_representadas_como_abertura": [
+  {
+   "id": "entidade:c/terreo-superior/escada/principal",
+   "grupo_fisico_salome": "ent__c__terreo-superior__escada__principal",
+   "zonas_conectadas": [
+    "zona:c/superior/sudoeste",
+    "zona:c/terreo/sudoeste"
+   ],
+   "area_abertura_m2": 4.0,
+   "geometria_representada": "abertura_horizontal",
+   "limitacao": "o grupo representa o vao medido na laje, nao os degraus, lances ou o corpo da escada"
+  }
+ ],
+ "cobertura_de_faces": {
+  "faces_com_grupo_entidade_ou_aux": 216,
+  "faces_em_mais_de_um_grupo": 0,
+  "faces_por_numero_de_solidos_vizinhos": {
+   "1": 29,
+   "2": 187
+  },
+  "faces_sem_grupo": 0,
+  "faces_total": 216,
+  "sem_grupo": []
+ },
+ "verificacao_brep_hdf": {
+  "todos_ok": true,
+  "itens": 15,
+  "falhas": []
+ },
+ "resumo": {
+  "entidades_manifesto": 135,
+  "materializadas_com_grupo": 111,
+  "interfaces_logicas_sem_superficie": 24,
+  "geometrias_pendentes_sem_grupo": 0,
+  "escadas_representadas_como_abertura": 1,
+  "ids_ausentes_no_inventario": 0,
+  "extras": 0,
+  "duplicados": 0,
+  "conectividade_divergente": 0,
+  "area_incoerente_vs_nominal": 0,
+  "malha_tetraedrica": "nao iniciada nesta etapa; CAD estrutural validado, malha nao solicitada"
+ }
+}

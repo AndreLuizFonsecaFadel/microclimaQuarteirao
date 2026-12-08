@@ -17,6 +17,11 @@ Estados da referencia:
 
 | Id | Decisao | Motivo registrado |
 |---|---|---|
+| D101 | **Usar IDs semanticos hierarquicos, independentes de quantidade, geometria, malha e patch, para a rede multizona** | pedido do autor consolidado em 2026-12-08. Ver secao "D101". |
+| D100 | **O contrato multizona deve aceitar tanto malhas importadas do SALOME quanto malhas geradas por `snappyHexMesh`** | decisao do autor, 2026-12-02. Ver secao "D100". |
+| D99 | **Avaliar D97--D98 ao fim do piloto paralelo antes de propor o metodo como padrao de outros repositorios** | decisao do autor, 2026-12-02. Ver secao "D99". |
+| D98 | **O `infoParaInteligencia` da raiz e o quadro unico obrigatorio de coordenacao entre chats e agentes** | decisao do autor, 2026-12-02. Ver secao "D98". |
+| D97 | **Em trabalho paralelo, somente o agente integrador atribui IDs `DNN`; os demais usam `PENDENTE-<tema>-<slug>` ate a consolidacao** | decisao do autor, 2026-12-02. Ver secao "D97". |
 | D01 | Ordem do ciclo: geometria, malha, parametros fisicos, modelo, contorno, inicial | decisao do autor |
 | D02 | Cenarios E0 (vazio) a E4; quatro casas em etapas (terrea, terrea, sobrado, terrea) | decisao do autor; E0 e acrescimo proposto como referencia |
 | D03 | Metrica inclui a **temperatura interna** de cada casa | decisao do autor |
@@ -1315,8 +1320,17 @@ Contrato de entrada: dicionario `constant/zonasTermicas`, gerado pelo Python a
 partir de `caso_quadrantes.json`. As fases 2 a 4 acrescentam secoes; secao
 ausente significa fechado e deixa o resultado da fase 1 inalterado.
 
+**Decisao adicional (2026-12-02):** a rede sera generica e configuravel. O
+numero de casas/apartamentos, pisos, quadrantes, paredes, lajes, janelas,
+portas, escadas e suas dimensoes nao sera fixado no nucleo C++. A Fase 0 passa
+a incluir o esquema de configuracao, IDs estaveis, geracao do grafo de nos e
+arestas, validacao estrutural e uma familia de casos minimos. O planejamento
+completo e os portoes estao em
+[`microclimaQuarteiraoCpp/PLANO_VENTILACAO_MULTIZONA.md`](microclimaQuarteiraoCpp/PLANO_VENTILACAO_MULTIZONA.md).
+
 | Fase | Entrega | Portao |
 |---|---|---|
+| 0 | contrato parametrico e geracao de uma rede generica | casos de uma zona, duas zonas, quatro quadrantes, multiplos pisos e validacao estrutural |
 | 1 | modelo de quadrantes em C++, no lugar do callback Python | paridade e medida de tempo (passo a passo em `microclimaQuarteiraoCpp/`) |
 | 2 | vazao analitica por janelas; so troca de massa e entalpia na zona, sem fonte nem sumidouro no CFD | analiticos; `Sum(m) = 0`; com `Cd*A = 0` igual a fase 1 |
 | 3 | vazao analitica por portas entre quadrantes (escoamento bidirecional) | idem; duas zonas com porta |
@@ -1330,6 +1344,47 @@ perturba-lo, ou vir de Cp analitico; escolha pendente. Mesmo sem fonte no CFD,
 o ar que entra altera a entalpia da zona e, por ela, as temperaturas de face
 devolvidas ao CFD.
 
+### Referencias tecnicas para a ventilacao por rede multizona
+
+Estas referencias fundamentam as fases 2--4; nao sao ainda parametros adotados
+para o caso. A arquitetura comum e representar zonas como nos de pressao e
+janelas, portas, frestas e escadas como arestas, resolvendo a conservacao de
+massa em cada no:
+
+- **ASHRAE Handbook, Fundamentals, cap. 13 — Multizone Network Airflow and
+  Contaminant Transport Modeling:** introduz redes multizona, pressao
+  hidrostatica, vento, empuxo e caminhos de fluxo entre zonas.
+  <https://handbook.ashrae.org/handbooks/F21/IP/f21_ch13/f21_ch13_ip.aspx>
+- **ASHRAE Handbook, Fundamentals, cap. 16 — Ventilation and Infiltration:**
+  descreve a lei de potencia `Q = c (Delta p)^n` para frestas e infiltracao,
+  limites teoricos do expoente e ensaio de pressurizacao para obter `c` e `n`.
+  <https://handbook.ashrae.org/Handbooks/F25/IP/F25_Ch16/F25_Ch16_ip.aspx>
+- **EnergyPlus AirflowNetwork, Engineering Reference:** documenta aberturas
+  simples e detalhadas, aberturas horizontais, fluxo bidirecional e o criterio
+  de convergencia baseado na conservacao de massa.
+  <https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/airflownetwork-model.html>
+- **NIST CONTAM — Multizone Modeling e User Guide:** referencia pratica para
+  infiltracao, portas, janelas, escadas, ventilacao natural e transporte de
+  contaminantes em redes de zonas.
+  <https://www.nist.gov/el/beed/nist-multizone-modeling>
+  <https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1887r1.pdf>
+- **Wetter, M. (2006), Multizone Airflow Model in Modelica:** apresenta
+  orificio, lei de potencia, abertura vertical grande discretizada em altura,
+  altura neutra, fluxo reverso e abertura horizontal; compara resultados com
+  CONTAM. <https://simulationresearch.lbl.gov/modelica/releases/latest/Resources/Images/Airflow/Multizone/Wetter-airflow-2006.pdf>
+- **IEA EBC Annex 23, COMIS — Multizone Air Flow Modelling:** descreve
+  algoritmos para frestas, grandes aberturas, portas, escadas e ventilacao
+  passiva, incluindo fluxo simultaneo em sentidos opostos.
+  <https://annex71.iea-ebc.org/Data/publications/EBC_Annex_23_tsr.pdf>
+
+Aplicacao ao projeto: a fase 2 usara uma ligacao casa--exterior; a fase 3,
+ligacoes por portas entre quadrantes; e a fase 4, ligacoes verticais por
+escadas. As referencias recomendam tratar grandes aberturas verticais por
+segmentos em altura quando o empuxo puder produzir fluxo bidirecional. Elas
+tambem deixam claro que `Cd`, area efetiva, expoente de vazamento e pressao
+externa precisam de fonte, medicao ou estudo de sensibilidade; nao devem ser
+apresentados como propriedades fisicas ja validadas do quarteirao.
+
 **Correcao de uma afirmacao anterior:** as `troca_*.json` guardam so saidas;
 as entradas por face (`T.out`, `qr.out`, `qprimaryRad_0.out`) sao sobrescritas.
 O oraculo de paridade exige gravar entradas ou rodar o modo sombra.
@@ -1340,6 +1395,76 @@ janelas, portas e escadas sao hipoteses do autor, **sem fonte** (candidatas em
 `FONTES_A_BUSCAR.md`: ASHRAE Fundamentals cap. 16, CONTAM, NBR 15575, NBR
 16401, nenhuma lida); (c) quais casas tem escada; (d) nome padrao de
 maiusculas entre `microclimaQuarteirao` e o nome do autor.
+
+## D101 — IDs semanticos multizona independentes de malha
+
+**Decisao do autor (consolidada em 2026-12-08):** toda entidade nova da rede
+multizona usa IDs hierarquicos em minusculas, com `:` entre a categoria e a
+raiz e `/` entre componentes: edificio, apartamento, nivel, zona, superficie
+e ligacao. O ID nao codifica ordem de lista, coordenada, face, celula, malha,
+patch ou rotulo humano. O contrato aceita qualquer quantidade de edificios,
+niveis e zonas, incluindo poroes, sotoes e corredores.
+
+`geometria/identificadores_e4.py` e a fonte executavel unica; o E4 continua
+compativel com `zona:a/terreo/sudoeste` e converte `terreo_qN` apenas como
+alias legado. A associacao entre ID, grupo SALOME e patch OpenFOAM fica
+declarada no manifesto. A regra e verificada por
+`geometria/testa_identificadores_e4.py` e documentada em
+`sessoes/log_sessao_2026-12-04_padrao_identificadores_semanticos.md`.
+
+## D97 — atribuicao de decisoes com agentes paralelos
+
+**Decisao do autor (2026-12-02):** quando agentes trabalharem em paralelo,
+somente o agente integrador atribui o identificador definitivo `DNN` e
+consolida a edicao em `DECISOES.md`. Ate essa consolidacao, cada proposta usa
+um identificador temporario unico no formato `PENDENTE-<tema>-<slug>`.
+
+**Procedimento:** antes de consolidar, o integrador relê `DECISOES.md` e o
+estado do Git, atribui os proximos numeros livres na ordem de integracao,
+substitui todas as referencias temporarias e atualiza `infoParaInteligencia` e
+o log em `sessoes/` na mesma sessao. Nenhuma referencia permanente pode manter
+`PENDENTE-*` depois da consolidacao. A regra operacional unica esta em
+[`CLAUDE.md`](CLAUDE.md), na secao "Decisoes com agentes paralelos".
+
+## D98 — quadro unico de coordenacao entre chats
+
+**Decisao do autor (2026-12-02):** o `infoParaInteligencia` da raiz do
+repositorio e o local unico e obrigatorio para coordenar chats e agentes. Ele
+e lido depois de `CLAUDE.md` e antes de qualquer atividade; o estado de cada
+subprojeto continua complementar.
+
+O quadro lista para cada frente o identificador temporario, o estado e os
+caminhos canonicos a ler. Decisoes permanecem em `DECISOES.md` e narrativas
+com evidencia permanecem em `sessoes/`; o quadro apenas aponta para elas, sem
+duplicar seus conteudos. A manutencao e feita no inicio e no encerramento de
+cada intervencao, respeitando a consolidacao de IDs da D97.
+
+## D99 — avaliacao do metodo de coordenacao para outros repositorios
+
+**Decisao do autor (2026-12-02):** D97 e D98 sao inicialmente um piloto neste
+repositorio. Ao fim do trabalho paralelo da Fase 0 e da interface
+SALOME--OpenFOAM, avaliar se o metodo foi eficiente antes de propo-lo como
+padrao em cada repositorio.
+
+**Criterios minimos da avaliacao:** nao haver colisao ou perda de decisao;
+cada frente poder ser retomada a partir do quadro, dos caminhos apontados e
+dos logs; e `DECISOES.md`, os estados de retomada e os logs concordarem. A
+eventual padronizacao inter-repositorios exige nova decisao do autor e nao e
+estabelecida por esta D99.
+
+## D100 — contrato multizona independente da origem da malha
+
+**Decisao do autor (2026-12-02):** a Fase 0 deve funcionar tanto com a malha
+tetraedrica criada no SALOME e importada pelo OpenFOAM quanto com a malha
+gerada por `snappyHexMesh`. A origem da malha nao integra a identidade de
+zonas, entidades ou arestas.
+
+O adaptador de cada origem produz o mesmo inventario semantico: IDs estaveis,
+grupos ou patches, areas medidas e conectividade. O contrato nao pode inferir
+topologia pela ordem de faces, celulas ou pontos, nem pelos nomes atuais de
+patches. O portao da Fase 0 deve comparar os inventarios de casos equivalentes
+e validar cada caminho de malha separadamente, sem alterar os casos CFD
+existentes.
 
 ## Valores propostos ate agora, sem fonte
 

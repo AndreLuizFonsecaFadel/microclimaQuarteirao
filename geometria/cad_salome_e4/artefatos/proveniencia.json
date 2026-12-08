@@ -1,0 +1,20 @@
+{
+ "formato": "proveniencia-cad-e4-0.1",
+ "brep_sha256": "b7922d23bf56f9a2e8b1c2c25299c84bcc1aad1668706d8ef88a73a827b58f1a",
+ "fonte_do_brep": "arquitetura_e4.json + parametros.json + janelas_piloto.json (nunca malha OpenFOAM)",
+ "sha256": {
+  "geometria/cad_salome_e4/artefatos/e4_casas_cad.brep": "b7922d23bf56f9a2e8b1c2c25299c84bcc1aad1668706d8ef88a73a827b58f1a",
+  "geometria/cad_salome_e4/artefatos/e4_casas_cad.hdf": "35a4e4cabb5f2fd19d2d459b1f582f1b4972547caf54e51eebe8d825e3e94960",
+  "geometria/cad_salome_e4/artefatos/inventario_estrutural.json": "3ac0656b5d65dda0df7eaa3768a26f3de39110b3209b6789662e69521eeb518b",
+  "geometria/cad_salome_e4/artefatos/verificacao_brep_hdf.json": "99a8dcb0eed06fadd51d242baacfd017e1c8a670b1b4549124b6b14e861402e0",
+  "geometria/arquitetura_e4.json": "507d4125fa1c136dc48ea661932c0fc56c2dd9944d09e199216997e2fe3c0f20",
+  "geometria/manifestos/E4_salome_cumeeira1m.json": "5e8a89bd8a17246e9f17e756b189d72bc3520d6cca1da669c1317d740ceebd7d",
+  "geometria/parametros.json": "717b1d4f524f45db5d06c7b5867232b198dc42c215acc18d091a85f9d350ba39",
+  "geometria/janelas_piloto.json": "0b41da908600faf44fc5fe210309a46b337205cf981d8939c54e8a3d08b1c02b",
+  "geometria/gera_manifesto_canonico.py": "71ba8a2ba6073078e5cdbc0fd644f34ff46e9efe71ec1ec84cd37f7ffd3e9775",
+  "geometria/cad_salome_e4/gera_cad_e4_salome.py": "602fd1217060d77c7a856684f52c45a0e55487f162cab71f4c22a2be1e0c6e47",
+  "geometria/cad_salome_e4/verifica_cad_e4_salome.py": "0052910e393437d23e7f4c670a3956ab3870c23453bc675efa5ee219fba414e4",
+  "geometria/cad_salome_e4/compara_inventario_manifesto.py": "35888149bf497b831dd381c85d87e04288e947171e791f0e13da9ded086ed226"
+ },
+ "brep_sha256_coincide_com_arquivo": true
+}

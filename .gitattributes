@@ -1,0 +1,2 @@
+# BREP e artefato CAD gerado: preservar bytes, inclusive espacos significativos.
+*.brep -text -diff

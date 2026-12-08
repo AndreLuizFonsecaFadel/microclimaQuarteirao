@@ -13,12 +13,15 @@ add_library(mqcNucleo STATIC
     nucleo/src/geometria.cpp
     nucleo/src/glue.cpp
     nucleo/src/linear.cpp
+    nucleo/src/rede_multizona.cpp
     nucleo/src/saida_json.cpp
     nucleo/src/zonas.cpp
 )
 target_include_directories(mqcNucleo PUBLIC nucleo/include)
 
 enable_testing()
+
+find_package(Python3 COMPONENTS Interpreter REQUIRED)
 
 add_executable(teste_constantes testes/teste_constantes.cpp)
 target_include_directories(teste_constantes PRIVATE testes)
@@ -59,3 +62,11 @@ target_link_libraries(teste_json PRIVATE mqcNucleo)
 target_compile_definitions(teste_json PRIVATE
     MQC_DIR_DADOS="${CMAKE_CURRENT_SOURCE_DIR}/testes/dados")
 add_test(NAME json COMMAND teste_json)
+
+add_test(NAME rede_multizona
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/testes/testa_rede_multizona.py)
+
+add_executable(teste_rede_multizona testes/teste_rede_multizona.cpp)
+target_include_directories(teste_rede_multizona PRIVATE testes)
+target_link_libraries(teste_rede_multizona PRIVATE mqcNucleo)
+add_test(NAME rede_multizona_cpp COMMAND teste_rede_multizona)

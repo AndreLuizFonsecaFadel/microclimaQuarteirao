@@ -24,3 +24,15 @@ que e especifico deste projeto e nao duplica aquelas regras.
 - Compatibilidade nao se infere da presenca de uma instalacao: so de evidencia
   registrada.
 - Medidas de geometria vem do artefato gerado, nunca copiadas de outro lugar.
+
+## Decisoes com agentes paralelos
+
+- Durante trabalho paralelo, somente o agente integrador atribui identificadores
+  definitivos `DNN` e edita `DECISOES.md` para consolidar decisoes.
+- Antes da consolidacao, cada agente usa um identificador temporario unico no
+  formato `PENDENTE-<tema>-<slug>`; ele nao e uma decisao canonica.
+- O integrador relê `DECISOES.md` e o estado do Git, atribui os proximos numeros
+  livres na ordem de integracao, substitui todas as referencias temporarias e
+  atualiza `infoParaInteligencia` e o log em `sessoes/` na mesma sessao.
+- Nenhuma referencia permanente, documento de retomada ou entrega pode manter
+  um identificador `PENDENTE-*` depois da consolidacao.

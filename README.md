@@ -175,6 +175,24 @@ referencia apos meia-noite; a diferenca de irradiancia foi desprezivel nas
 condicoes particulares deste ciclo. Isso nao valida outros horarios ou dias.
 Veja limites e evidencias em [`infoParaInteligencia`](infoParaInteligencia).
 
+#### Malhas exteriores do CAD E4
+
+`execucao/prepara_cad_e4.py MODELO MALHA BASE DESTINO` prepara um caso novo
+de 20 zonas e CFD completo, sem modificar o modelo nem a malha de entrada.
+`MODELO` e o caso termico anterior com janelas reais; `MALHA` fornece
+`constant/polyMesh`; `BASE` e `DESTINO` devem ser caminhos novos. As areas
+externas vem da malha, e as internas e os volumes, do inventario do BREP;
+o preparador confere os grupos e suas zonas contra esse inventario. As portas
+usam propriedades da parede; o vao da escada nao troca calor nem ar.
+
+Para a configuracao testada nesta frente, acrescente `--teto-inicial 0.05
+--turbulencia-upwind --correcao-limitada`. Esses ajustes numericos se aplicam
+as duas malhas e nao validam a fisica nem a estabilidade de 24 h. As
+verificacoes de qualidade e suas excecoes aprovadas estao no
+[`log da sessao`](sessoes/log_sessao_2026-12-03_termica_cfd_malhas_cad_e4.md).
+Os mesmos `--duracao`, `--periodo`, `--gravacoes` e `--hora-inicial` permitem
+testes curtos; a submissao usa `execucao/submete_termico_adaptativo.sh`.
+
 ### Diagnostico com vento congelado
 
 O preparador usa o campo da referencia em `t=36000 s` (15h) por padrao,

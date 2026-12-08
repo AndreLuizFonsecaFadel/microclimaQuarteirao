@@ -3,6 +3,11 @@
 Estado atual. Decisão de origem: D96 em `../DECISOES.md`. Narrativa das sessões
 em `../sessoes/`.
 
+Planejamento vigente da rede configurável e do acoplamento progressivo com o
+CFD: [`PLANO_VENTILACAO_MULTIZONA.md`](PLANO_VENTILACAO_MULTIZONA.md). A Fase 0
+desse plano é pré-requisito: o núcleo não pode assumir quatro quadrantes, cinco
+pisos ou vinte zonas; esses casos devem ser gerados a partir de configuração.
+
 ## Estado
 
 - Fase 1, passos 1 a 4 feitos: projeto CMake, biblioteca `mqcNucleo`
@@ -204,5 +209,40 @@ cmake -S . -B build && cmake --build build && ctest --test-dir build
 - Em aberto de D96, sem resposta: infiltração (D76) como aresta de frestas ou
   parâmetro; posição, dimensões e `Cd` de janelas, portas e escadas; quais casas
   têm escada.
+- Referências técnicas para D96 foram registradas em `../DECISOES.md`, na
+  subseção "Referencias tecnicas para a ventilacao por rede multizona": ASHRAE
+  Fundamentals caps. 13 e 16, EnergyPlus AirflowNetwork, NIST CONTAM, Wetter
+  (2006) e COMIS/IEA EBC Annex 23. Elas fundamentam nós de pressão, arestas de
+  fluxo, leis pressão-vazão, conservação de massa e discretização de grandes
+  aberturas; não definem ainda os parâmetros físicos do quarteirão.
+- Decisão de 2026-12-02: número de zonas, apartamentos, pisos, quadrantes,
+  paredes, lajes, janelas, portas, escadas e dimensões será configurável. O
+  gerador deverá produzir um grafo genérico de nós e arestas, com IDs estáveis,
+  validação estrutural e casos mínimos antes da Fase 1 física.
 - Fase 3: conferir que porta aberta e laje com `h` interno não contam a mesma
   troca duas vezes.
+
+## Levantamento SALOME--OpenFOAM para a Fase 0 (2026-12-02)
+
+- **Fato verificado:** a referencia D93 tem 59 patches. Os 47 patches termicos
+  das casas incluem paredes, coberturas/laje e janelas; os demais incluem solo,
+  rua, calcadas, garagens, entrada, saida, topo e laterais. A lista e as areas
+  devem continuar sendo medidas da malha que for importada, nao reproduzidas a
+  partir de dimensoes nominais.
+- **Fato verificado:** o adaptador C++ atual ainda e o porte do caso de
+  quadrantes: `corte <casa> x y`, `quadranteDaZona`, pesos por face e a chave
+  `(patch, quadrante)`. Ele tambem deduz a casa pelo nome `casa_<casa>_...`.
+  Isso serve a paridade D93, mas nao e a futura interface generica.
+- **D101 (consolidada):** na Fase 0, introduzir
+  um manifesto versionado de associacao semantica `entidade_estavel ->
+  grupo_fisico_salome -> patch_openfoam`. Entidades termicas e ventilatorias
+  terao IDs estaveis; nenhum indice de celula, ponto ou face sera identidade.
+  O adaptador resolvera os nomes de patch pelo manifesto e medira da malha
+  importada as areas e a conectividade necessarias ao acoplamento. O formato,
+  validacao e migracao do contrato atual seguem como trabalho futuro; nao houve
+  alteracao em caso CFD, lei de vazao ou
+  acoplamento fluidodinamico.
+- **Risco a verificar antes de implementar:** `ideasUnvToFoam` do v2606 aceita
+  UNV, mas a preservacao dos grupos fisicos do SALOME, dos nomes e da topologia
+  tetraedrica ainda nao foi demonstrada neste projeto. Um caso minimo tera de
+  conferir esses tres pontos e `checkMesh` antes de qualquer integracao.

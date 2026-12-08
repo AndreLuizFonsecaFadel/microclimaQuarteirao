@@ -1,0 +1,82 @@
+{
+ "formato": "verificacao-cad-e4-0.1",
+ "itens": [
+  {
+   "verificacao": "estudo HDF reaberto",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "verificacao": "objeto e4_casas_cad no HDF",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "verificacao": "grupos do HDF = grupos do inventario",
+   "ok": true,
+   "detalhe": "158 no HDF, 158 no inventario; extras=[] ausentes=[]"
+  },
+  {
+   "verificacao": "cada grupo do HDF contem exatamente as faces/solido do inventario",
+   "ok": true,
+   "detalhe": "divergentes: []"
+  },
+  {
+   "verificacao": "entidades logicas sem grupo estao explicitamente classificadas",
+   "ok": true,
+   "detalhe": "24 sem grupo; IDs=['interface:a/parede-terreo-q0-q1', 'interface:a/parede-terreo-q0-q2', 'interface:a/parede-terreo-q1-q3', 'interface:a/parede-terreo-q2-q3', 'interface:b/parede-terreo-q0-q1']"
+  },
+  {
+   "verificacao": "escada mapeada ao grupo semantico da abertura medida",
+   "ok": true,
+   "detalhe": "[('ent__c__terreo-superior__escada__principal', 4.0)]"
+  },
+  {
+   "verificacao": "sha256 do BREP igual ao do inventario",
+   "ok": true,
+   "detalhe": "b7922d23bf56f9a2e8b1c2c25299c84bcc1aad1668706d8ef88a73a827b58f1a"
+  },
+  {
+   "verificacao": "BREP importado",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "verificacao": "CheckShape do BREP",
+   "ok": true,
+   "detalhe": ""
+  },
+  {
+   "verificacao": "numero de solidos",
+   "ok": true,
+   "detalhe": "29 (inventario 29)"
+  },
+  {
+   "verificacao": "numero de faces",
+   "ok": true,
+   "detalhe": "216 (inventario 216)"
+  },
+  {
+   "verificacao": "soma dos volumes dos solidos = volume do dominio",
+   "ok": true,
+   "detalhe": "1351167.9999999995 vs 1351168.0"
+  },
+  {
+   "verificacao": "toda face tem 1 ou 2 solidos vizinhos e o histograma bate",
+   "ok": true,
+   "detalhe": "{'1': 29, '2': 187} (inventario {'1': 29, '2': 187})"
+  },
+  {
+   "verificacao": "faces do inventario = faces do BREP",
+   "ok": true,
+   "detalhe": "216 vs 216"
+  },
+  {
+   "verificacao": "cada face do inventario casa uma unica face do BREP (por assinatura)",
+   "ok": true,
+   "detalhe": "[]"
+  }
+ ],
+ "todos_ok": true,
+ "brep_sha256": "b7922d23bf56f9a2e8b1c2c25299c84bcc1aad1668706d8ef88a73a827b58f1a"
+}

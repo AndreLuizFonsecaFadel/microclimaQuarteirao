@@ -1,0 +1,24 @@
+{
+  "versao": "rede-multizona-0.1",
+  "id": "rede:uma-zona",
+  "origem_malha": "sem_malha",
+  "camadas": {
+    "entradas": ["edificios", "apartamentos", "pisos", "subdivisoes", "zonas", "entidades"],
+    "grandezas_derivadas": ["inventario_semantico_malha"],
+    "estado": ["temperatura_zona", "pressao_zona"],
+    "resultados": ["balanco_energia_zona", "vazao_aresta"]
+  },
+  "edificios": [{"id": "edificio:teste"}],
+  "apartamentos": [{"id": "apartamento:teste/principal", "edificio_id": "edificio:teste"}],
+  "pisos": [{"id": "piso:teste/terreo", "apartamento_id": "apartamento:teste/principal"}],
+  "subdivisoes": [],
+  "zonas": [{"id": "zona:teste/terreo/sala", "piso_id": "piso:teste/terreo", "volume_ar_m3": 30.0}],
+  "entidades": [{
+    "id": "entidade:teste/terreo/parede/norte",
+    "tipo": "parede",
+    "papel_termico": "envoltoria_externa",
+    "papel_ventilatorio": "nenhum",
+    "zonas_conectadas": ["zona:teste/terreo/sala"],
+    "vinculos_malha": []
+  }]
+}

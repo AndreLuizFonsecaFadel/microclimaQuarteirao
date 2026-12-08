@@ -1,11 +1,106 @@
 # infoParaInteligencia — microclimaQuarteirao
 
-Atualizado em: 2026-12-02
+Atualizado em: 2026-12-08
 
 Arquivo de retomada. Leia `CLAUDE.md` antes deste arquivo.
 
+## Coordenacao obrigatoria entre chats
+
+Este e o ponto unico de troca entre chats e agentes deste repositorio. Todo
+agente deve le-lo antes de qualquer atividade, depois de `CLAUDE.md`; o
+`infoParaInteligencia` de um subprojeto complementa este quadro, nao o
+substitui. Decisoes canonicas ficam em `DECISOES.md`; a narrativa e evidencia
+de cada intervencao ficam no log apontado em `sessoes/`.
+
+| Frente | Identificador | Estado | Escopo e limites | Paths reservados | Entrada e entrega | Log |
+|---|---|---|---|---|---|---|
+| Termica e CFD completo nas malhas CAD E4 | `F01-termica-cfd-cad-e4` | Rodadas e reconstrucoes concluidas; analise final pendente | 20 zonas, CFD completo e acoplamento C++ a cada passo; sem vento congelado. D93 e casos existentes preservados. | Nenhum path reservado. | Snappy: 7769433 concluiu em 2026-12-03 22:40:49 e 7769434 em 22:51:04; Gmsh: 7769435 concluiu em 2026-12-04 08:15:35 e 7769436 em 08:25:08. Testes curtos passaram com esquemas identicos; usuario aprovou excecao do determinante Gmsh. | `sessoes/log_sessao_2026-12-03_termica_cfd_malhas_cad_e4.md` |
+| Avaliacao parcial das rodadas CAD E4 | `F02-avaliacao-parcial-cad-e4` | Parcial concluida; monitorar rodadas | Leitura nao destrutiva das rodadas 7769433/7769435: intervalo fechado, logs de estabilidade e comparacao das 20 zonas. | Paths liberados; fontes reprodutiveis em `verificacao/termica/analisa_parcial_cad_e4.py` e `verificacao/termica/compara_parciais_completa_cad_e4.py`; dados locais ignorados em `workspace/analises/avaliacao_parcial_cad_e4_20261203_153856/`. | Janela segura inicial 0--8640 s; extensao D93 x CAD em 0--9504 s: maximo de media por casa contra D93 = 0,179955 K (B/snappy). | `sessoes/log_sessao_2026-12-03_avaliacao_parcial_rodadas_cad_e4.md` |
+| Comparacao completa snappy x Gmsh | `F03-comparacao-completa-cad-e4` | Concluida; paths liberados | Comparacao por `tempo_transiente_s` das 20 zonas nas 24 h completas; nao altera casos, jobs ou resultados de origem. | Script `verificacao/termica/analisa_parcial_cad_e4.py`; dados e graficos ignorados em `workspace/analises/comparacao_completa_cad_e4_20261204_086400/`. | 300 instantes x 20 zonas: diferenca absoluta maxima 0,862046 K em B/terreo_q0 a 45216 s; media absoluta global 0,306728 K. Diagnostico, nao validacao fisica ou independencia de malha. | `sessoes/log_sessao_2026-12-04_comparacao_completa_cad_e4_e_vista_oposta.md` |
+| Teste e preparo dos videos CAD E4 | `F04-videos-cad-e4` | Cinco pos-processamentos concluidos; conferir os MP4 | Pos-processamento sem tocar nos casos; os arquivos de video permanecem fora do Git. | `execucao/submete_videos_termicos.sh`; finais nos diretorios `resultados_24h/` e `resultados_planos/` de cada caso. | 7773056, 7773058, 7773059, 7773061 e 7773062 concluiram com `0:0`; finais tem 300 quadros de 288 s, mas a conferencia por `ffprobe` ainda esta pendente. | `sessoes/log_sessao_2026-12-04_videos_cad_e4.md` |
+| Vista comparativa das malhas CAD E4 | `F05-vista-malhas-cad-e4` | Concluida; paths liberados | Duas imagens isometricas conjuntas de snappy e Gmsh, com zoom no quarteirao e plano vertical diagonal em Crinkle Clip; sem alterar casos, malhas, campos, tempos ou jobs. | Script em `verificacao/termica/gera_vista_malhas_cad_e4.py`; PNGs regeneraveis ignorados em `workspace/analises/vista_malhas_cad_e4_20261204/`. | Cada PNG tem 2400 x 1200 px; plano `x + 0,3 y = 0`; `--lado-oposto` inverte camera e normal para `(-1,-0,3,0)`, deixando a face Crinkle diante da camera. | `sessoes/log_sessao_2026-12-04_comparacao_completa_cad_e4_e_vista_oposta.md` |
+| Padrao canonico de identificadores | `D101` | Consolidado | IDs estaveis para casas, niveis, zonas, superficies, ligacoes, interfaces, patches e artefatos; aliases transitórios de execucao sao mapeamentos, nao identidade. | `geometria/identificadores_e4.py`, `geometria/identificadores_e4.schema.json` e `geometria/testa_identificadores_e4.py`. | Cobre quantidade arbitraria de edificios/niveis/zonas, inclusive subsolo, sotao e corredores, e mantem os IDs E4 e alias `terreo_qN`. Nenhum caso existente foi renomeado. | `sessoes/log_sessao_2026-12-04_padrao_identificadores_semanticos.md` |
+| Balanco energetico das 20 zonas | `F06-balanco-energia-20-zonas` | Bloqueada por parcelas nao gravadas | Verificador de leitura para armazenamento, envoltoria, CFD, solar, infiltracao e trocas interzonais nos dois CAD parciais e na D93 de 24 h. | Paths liberados. | Os JSONs de troca registram estado final, interfaces e residuo, mas nao as entradas/parcelas externas e de capacidade por passo; balanco completo retrospectivo exigiria inferencia nao verificavel. | `sessoes/log_sessao_2026-12-03_bloqueio_balanco_energia_zonas.md` |
+| Malhas CAD E4 comparaveis | `F07-malhas-cad-e4` | Malhas criadas; pendencias de Gmsh | Gmsh e snappy somente para o ar exterior do CAD E4. | Nenhum path reservado. | Gmsh: 94.478 tetraedros, um determinante baixo; snappy: 98.125 celulas, 3.562 concavas; 62 patches em ambas. | `sessoes/log_sessao_2026-12-03_malhas_cad_e4.md` |
+| Rede multizona configuravel | `F08-multizona-contrato-v1` | Nucleo parametrico A--D concluido; CAD interno pendente | Fonte parametrica unica e visualizacao; sem lei de vazao ou alteracao de caso CFD. | Nenhum path reservado. | `arquitetura-parametrica-0.2` declara edificios, apartamentos e pisos sem regra especial; 45 componentes internos e manifesto de 135 entidades/62 patches. | `sessoes/log_sessao_2026-12-03_modelo_parametrico_visualizacao.md` |
+| Malha SALOME--OpenFOAM | `F09-salome-tetra-contrato-semantico` | Entrega de cumeeira plana concluida; Gmsh aprovada, snappy pendente | Exportar as mesmas superficies fisicas do BREP SALOME D93 para casos novos. | `geometria/salome_tetra/`, `malha/salome_tetra/` e `workspace/alternativa_salome_tetra_D93/`. | Gmsh: 97.706 tetraedros, 62 patches e `Mesh OK`; snappy: 98.125 celulas, 3.562 concavidades e um `checkMesh` falho. | `sessoes/log_sessao_2026-12-02_levantamento_salome_tetra_rede_multizona.md`; `sessoes/log_sessao_2026-12-02_gate_salome_tetra_minimo.md` |
+| Materializacao CAD SALOME do E4 | `F10-salome-cad-e4-estrutural` | CAD estrutural validado (15/15); abertura de escada aceita | Sem lei de vazao, acoplamento, CFD, MPI ou termica; D93 e casos existentes intocados. | BREP/HDF e inventario finais em `geometria/cad_salome_e4/artefatos/`. | 135 IDs cobertos: 111 grupos fisicos e 24 interfaces logicas sem superficie propria; a escada e vao horizontal de 4 m2. | `sessoes/log_sessao_2026-12-03_salome_cad_e4_estrutural.md` |
+
+Antes de editar, a frente marca `em andamento`, declara os paths que reserva e
+explicita a entrada e a entrega na propria linha. Ao concluir ou bloquear,
+libera os paths, atualiza o estado e aponta o log com a narrativa e evidencias.
+O quadro nao substitui decisoes nem logs. Frentes consolidadas usam `FNN`; uma
+proposta ainda nao consolidada usa o identificador temporario definido pela D97
+e deve ser removida ou promovida pelo integrador na mesma sessao. Nao registrar
+nomes de chats ou modelos de IA nos arquivos. Por D99, este e um piloto local:
+ao fim das frentes paralelas, avaliar colisoes, retomada e concordancia
+documental antes de propor o metodo como padrao em outros repositorios.
+
 ## Estado atual
 
+- **Avaliacao parcial das rodadas CAD E4 (0--8640 s):** em consulta de
+  2026-12-03T15:38:56-03:00, cada caso tinha oito ranks e a intersecao comum
+  fechada terminou em 8640 s; os ultimos tempos vistos (snappy 9216 s, Gmsh
+  8928 s) foram excluidos. Em 30 instantes fisicos e 20 zonas, a comparacao por
+  `tempo_transiente_s` (nao por indice de troca) deu maximo de 0,182611 K em
+  C/superior_q2 a 8640 s e media absoluta 0,010927 K. Campos `T`, `U`, `p`,
+  `k` e `epsilon` estavam presentes, nao vazios e sem `NaN`/`Inf` textual nos
+  oito ranks e 31 tempos fechados de cada caso; sem bounding ou fatal nos logs
+  consultados. Isto nao e resultado de 24 h, balanco global, validacao fisica
+  nem prova de independencia de malha. Evidencias, comandos, CSVs e graficos:
+  `sessoes/log_sessao_2026-12-03_avaliacao_parcial_rodadas_cad_e4.md`.
+  Extensao contra a D93 completa, com intervalo seguro 0--9504 s: medias
+  aritmeticas por casa diferiram da D93 em ate +0,179955 K (B/snappy); trata-se
+  de diagnostico entre geometrias/patches distintos, nao de validacao.
+
+- **Balanco energetico completo das 20 zonas:** ainda nao pode ser calculado
+  retrospectivamente para D93 ou as rodadas CAD. Os JSONs por troca conservam
+  temperaturas, potencia interzonal e residuo de Newton, mas nao as parcelas
+  de capacidade, conveccao/radiacao do CFD, solar, infiltracao e temperatura
+  externa efetivamente usadas. A lacuna e evidenciada em
+  `sessoes/log_sessao_2026-12-03_bloqueio_balanco_energia_zonas.md`; a saida
+  da rede deve ser instrumentada e verificada antes de nova rodada autorizada.
+
+- **CFD completo nas duas malhas CAD E4:** casos novos em
+  `workspace/termica_cad_e4/rodada24h_snappy/` e `rodada24h_gmsh/`,
+  respectivamente jobs 7769433 e 7769435; reconstrucoes 7769434 e 7769436
+  dependem de sucesso. A Gmsh foi reconvertida com `cellZone ar_externo`,
+  mantendo pontos e conectividade da malha anterior. O autor aprovou a
+  excecao da unica celula com determinante 0,0009764; a snappy preserva as
+  concavidades anteriormente aceitas. Testes de 60 s passaram nas duas,
+  sem bounding de turbulencia, com Co maximo 0,031 e 0,279; testes solares
+  de 8 s tambem passaram. O modelo usa portas com propriedades da parede e
+  abertura da escada sem troca termica ou vazao. Nao ha vento congelado.
+  Resultados longos, estabilidade de 24 h e validacao fisica ainda pendentes;
+  detalhes e limites em `sessoes/log_sessao_2026-12-03_termica_cfd_malhas_cad_e4.md`.
+
+- **Malhas do ar exterior do CAD E4:** Gmsh e snappy foram geradas com 62
+  patches e contagens proximas; ambas falham o `checkMesh`. Detalhes e
+  comparacao medida no log `sessoes/log_sessao_2026-12-03_malhas_cad_e4.md`.
+  O autor considera as celulas concavas aceitaveis. A Gmsh tem uma celula
+  com determinante baixo na parede oeste de B; a cellZone foi corrigida na
+  copia reconvertida usada pela rodada. Nao incluem malha interna nem validam conectividade
+  das zonas internas.
+
+- **Cumeeiras planas de 1 m:** entrega geometricamente e semanticamente
+  concluida: o BREP, os STLs e as malhas novas contem as tres entidades
+  estaveis `casa_{A,B,C}_telhado_cumeeira` (62 patches). A Gmsh tetraedrica
+  passou `checkMesh`; a snappy conserva uma unica falha por concavidade e nao
+  fecha o portao CFD. D93 permanece inalterada.
+
+- **Cumeeiras SALOME--snappy:** o ensaio com A, B e C unificadas
+  (`snappy_salome_janelas_telhados_soldados_v1/`) foi reprovado: 98.125
+  celulas/59 patches, mas seis `face tets`, quatro arestas nulas e 3.554
+  concavidades. Nao promover a regra a padrao. Gmsh regenerado com o mesmo
+  BREP e fator 0,78 repetiu 95.246 tetraedros/59 patches no MSH v2; o caso
+  convertido v1 permanece `Mesh OK`. Evidencias no log de gate SALOME tetra.
+
+- **D97, decisoes em trabalho paralelo:** para evitar colisao de numeracao,
+  somente o agente integrador atribui IDs definitivos `DNN` em `DECISOES.md`.
+  Os demais agentes usam `PENDENTE-<tema>-<slug>` ate a consolidacao; o
+  integrador substitui essas referencias, atualiza este arquivo e registra o
+  log em `sessoes/`. Regra operacional: `CLAUDE.md`, secao "Decisoes com
+  agentes paralelos".
 - **Diagnostico de vento congelado:** `execucao/prepara_vento_congelado.py`
   prepara `chtMultiRegionFoam` com `frozenFlow` a partir do D93; o supervisor
   adaptativo aceita esse modo e `--comparar` enfileira a comparacao apos
@@ -783,6 +878,49 @@ execucao/submete_rodada.sh --so-video <rodada reconstruida>
   chamar `Render` antes de fixar `CameraParallelScale`. `log.*` dos cenarios e
   ignorado pelo Git.
 - Nao gerada: a malha de teste de 2 m.
+
+## CAD SALOME do E4 (`geometria/cad_salome_e4/`)
+
+BREP das quatro casas gerado de `arquitetura_e4.json`, nunca de malha OpenFOAM.
+Scripts: `gera_cad_e4_salome.py`, `verifica_cad_e4_salome.py` (SALOME 9.14 em
+modo batch) e `compara_inventario_manifesto.py` (Python puro). Comandos,
+decisoes, evidencias e limites no log apontado no quadro de coordenacao.
+
+- `artefatos/` contem BREP/HDF, inventario estrutural, verificacao SALOME,
+  comparacao JSON/Markdown e proveniencia SHA-256. SHA-256 do BREP:
+  `b7922d23bf56f9a2e8b1c2c25299c84bcc1aad1668706d8ef88a73a827b58f1a`.
+- Estrutura verificada: 29 solidos, 216 faces, 158 grupos (129 de face e 29 de
+  solido); todas as faces estao em exatamente um grupo semantico ou auxiliar.
+  Identidade por geometria e ID estavel; indices OCC nao definem identidade.
+- Inventario: 135/135 IDs; 111 entidades com grupo fisico (incluindo a escada
+  representada pelo vao horizontal) e 24 `interface:*` como relacoes logicas sem
+  superficie unica. Zero IDs ausentes/extras/duplicados ou pendencias geometricas;
+  62/62 vinculos
+  `grupo_fisico_salome -> patch_openfoam` do manifesto preservados; a conversao
+  da malha completa em patches OpenFOAM ainda nao foi exercida. Os 49 grupos
+  das entidades sem vinculo no manifesto (48 paredes/portas/lajes/pisos mais
+  a escada) usam `ent__<ID sem prefixo, / -> __>` deterministicamente.
+- Telhados usam sobreposicao positiva da projecao XY; cumeeira plana de 1 m
+  cobre quatro zonas, aguas cobrem duas cada. Areas projetadas/reais por zona
+  conferem em 9/9 telhados; conectividade medida divergente: zero.
+- Reconciliacoes medidas: laje SW de C = 23 m2, igual a area nominal de 27 m2
+  menos abertura de 4 m2. Volume de ar C/SW = 76,4 m3 contra 75,6 m3 nominais;
+  o adicional de 0,8 m3 e igual a abertura de 4 m2 x espessura da laje de
+  0,2 m. Cota z das lajes confere com a face inferior e `cota_inferior_m`.
+- A fonte da escada fornece caixa, largura e desnivel, mas nao define lances,
+  degraus, espelhos ou corpo. Conforme aprovado, o ID da escada e representado
+  pelo grupo SALOME do vao horizontal, com area medida de 4 m2; nao foram
+  adicionados degraus nem volume solido de escada.
+- As 24 `interface:*` representam pares de zonas, nao superficies unicas;
+  permanecem como relacoes logicas sem grupo fisico. As superficies de parede,
+  porta, laje e o vao da escada conservam IDs/grupos proprios.
+- Hipoteses sem fonte ainda herdadas: portas 0,8 x 2,1 m, abertura da escada
+  1,0 x 4,0 m, paredes internas sem espessura e cobertura solida sem sotao.
+  Verificacao do HDF/BREP feita em SALOME batch; a GUI nao esta disponivel.
+- O gate estrutural CAD esta validado para a representacao aprovada. A frente
+  posterior gerou malhas apenas do ar externo e verificou 62 patches;
+  superficies interiores nao foram malhadas. Nenhuma lei de vazao, simulacao
+  termica ou caso CFD foi iniciada.
 
 ## Geometria (Fase 1)
 

@@ -1,0 +1,89 @@
+{
+  "versao": "arquitetura-parametrica-0.2",
+  "id": "arquitetura:e4",
+  "fontes": {
+    "envelope": "geometria/parametros.json",
+    "janelas_externas": "geometria/janelas_piloto.json",
+    "contrato_semantico": "geometria/salome_tetra/contrato_d93_salome.json"
+  },
+  "limites": {
+    "altera_envelope_externo": false,
+    "gera_grupos_fisicos_salome": false,
+    "gera_patches_openfoam": false,
+    "observacao": "A configuracao interna prepara CAD e contrato termico; a materializacao em BREP/malha depende da frente SALOME."
+  },
+  "edificios": [
+    {"id":"edificio:a","referencia_envelope":"casa:A","apartamentos":[{"id":"apartamento:a/principal","pisos":[{"id":"piso:a/terreo","cota_piso_m":0.0,"altura_livre_m":2.8,"zonas":[{"id":"zona:a/terreo/sudoeste","retangulo_local_m":[0.0,0.0,4.5,6.0]},{"id":"zona:a/terreo/noroeste","retangulo_local_m":[0.0,6.0,4.5,12.0]},{"id":"zona:a/terreo/sudeste","retangulo_local_m":[4.5,0.0,9.0,6.0]},{"id":"zona:a/terreo/nordeste","retangulo_local_m":[4.5,6.0,9.0,12.0]}],"paredes_internas":[{"id":"entidade:a/terreo/parede-interna/sul","zonas_conectadas":["zona:a/terreo/sudoeste","zona:a/terreo/sudeste"],"segmento_local_m":[4.5,0.0,4.5,6.0]},{"id":"entidade:a/terreo/parede-interna/norte","zonas_conectadas":["zona:a/terreo/noroeste","zona:a/terreo/nordeste"],"segmento_local_m":[4.5,6.0,4.5,12.0]},{"id":"entidade:a/terreo/parede-interna/oeste","zonas_conectadas":["zona:a/terreo/sudoeste","zona:a/terreo/noroeste"],"segmento_local_m":[0.0,6.0,4.5,6.0]},{"id":"entidade:a/terreo/parede-interna/leste","zonas_conectadas":["zona:a/terreo/sudeste","zona:a/terreo/nordeste"],"segmento_local_m":[4.5,6.0,9.0,6.0]}],"portas_internas":[{"id":"entidade:a/terreo/porta/sul","zonas_conectadas":["zona:a/terreo/sudoeste","zona:a/terreo/sudeste"],"largura_m":0.8,"altura_m":2.1,"centro_local_m":[4.5,3.0]},{"id":"entidade:a/terreo/porta/norte","zonas_conectadas":["zona:a/terreo/noroeste","zona:a/terreo/nordeste"],"largura_m":0.8,"altura_m":2.1,"centro_local_m":[4.5,9.0]},{"id":"entidade:a/terreo/porta/oeste","zonas_conectadas":["zona:a/terreo/sudoeste","zona:a/terreo/noroeste"],"largura_m":0.8,"altura_m":2.1,"centro_local_m":[2.25,6.0]},{"id":"entidade:a/terreo/porta/leste","zonas_conectadas":["zona:a/terreo/sudeste","zona:a/terreo/nordeste"],"largura_m":0.8,"altura_m":2.1,"centro_local_m":[6.75,6.0]}]}],"componentes_verticais":[]}]},
+    {"id":"edificio:b","referencia_envelope":"casa:B","apartamentos":[{"id":"apartamento:b/principal","pisos":[{"id":"piso:b/terreo","cota_piso_m":0.0,"altura_livre_m":2.8,"zonas":[{"id":"zona:b/terreo/sudoeste","retangulo_local_m":[0.0,0.0,4.5,6.0]},{"id":"zona:b/terreo/noroeste","retangulo_local_m":[0.0,6.0,4.5,12.0]},{"id":"zona:b/terreo/sudeste","retangulo_local_m":[4.5,0.0,9.0,6.0]},{"id":"zona:b/terreo/nordeste","retangulo_local_m":[4.5,6.0,9.0,12.0]}],"paredes_internas":[{"id":"entidade:b/terreo/parede-interna/sul","zonas_conectadas":["zona:b/terreo/sudoeste","zona:b/terreo/sudeste"],"segmento_local_m":[4.5,0.0,4.5,6.0]},{"id":"entidade:b/terreo/parede-interna/norte","zonas_conectadas":["zona:b/terreo/noroeste","zona:b/terreo/nordeste"],"segmento_local_m":[4.5,6.0,4.5,12.0]},{"id":"entidade:b/terreo/parede-interna/oeste","zonas_conectadas":["zona:b/terreo/sudoeste","zona:b/terreo/noroeste"],"segmento_local_m":[0.0,6.0,4.5,6.0]},{"id":"entidade:b/terreo/parede-interna/leste","zonas_conectadas":["zona:b/terreo/sudeste","zona:b/terreo/nordeste"],"segmento_local_m":[4.5,6.0,9.0,6.0]}],"portas_internas":[{"id":"entidade:b/terreo/porta/sul","zonas_conectadas":["zona:b/terreo/sudoeste","zona:b/terreo/sudeste"],"largura_m":0.8,"altura_m":2.1,"centro_local_m":[4.5,3.0]},{"id":"entidade:b/terreo/porta/norte","zonas_conectadas":["zona:b/terreo/noroeste","zona:b/terreo/nordeste"],"largura_m":0.8,"altura_m":2.1,"centro_local_m":[4.5,9.0]},{"id":"entidade:b/terreo/porta/oeste","zonas_conectadas":["zona:b/terreo/sudoeste","zona:b/terreo/noroeste"],"largura_m":0.8,"altura_m":2.1,"centro_local_m":[2.25,6.0]},{"id":"entidade:b/terreo/porta/leste","zonas_conectadas":["zona:b/terreo/sudeste","zona:b/terreo/nordeste"],"largura_m":0.8,"altura_m":2.1,"centro_local_m":[6.75,6.0]}]}],"componentes_verticais":[]}]},
+    {"id":"edificio:d","referencia_envelope":"casa:D","apartamentos":[{"id":"apartamento:d/principal","pisos":[{"id":"piso:d/terreo","cota_piso_m":0.0,"altura_livre_m":2.8,"zonas":[{"id":"zona:d/terreo/sudoeste","retangulo_local_m":[0.0,0.0,4.5,6.0]},{"id":"zona:d/terreo/noroeste","retangulo_local_m":[0.0,6.0,4.5,12.0]},{"id":"zona:d/terreo/sudeste","retangulo_local_m":[4.5,0.0,9.0,6.0]},{"id":"zona:d/terreo/nordeste","retangulo_local_m":[4.5,6.0,9.0,12.0]}],"paredes_internas":[{"id":"entidade:d/terreo/parede-interna/sul","zonas_conectadas":["zona:d/terreo/sudoeste","zona:d/terreo/sudeste"],"segmento_local_m":[4.5,0.0,4.5,6.0]},{"id":"entidade:d/terreo/parede-interna/norte","zonas_conectadas":["zona:d/terreo/noroeste","zona:d/terreo/nordeste"],"segmento_local_m":[4.5,6.0,4.5,12.0]},{"id":"entidade:d/terreo/parede-interna/oeste","zonas_conectadas":["zona:d/terreo/sudoeste","zona:d/terreo/noroeste"],"segmento_local_m":[0.0,6.0,4.5,6.0]},{"id":"entidade:d/terreo/parede-interna/leste","zonas_conectadas":["zona:d/terreo/sudeste","zona:d/terreo/nordeste"],"segmento_local_m":[4.5,6.0,9.0,6.0]}],"portas_internas":[{"id":"entidade:d/terreo/porta/sul","zonas_conectadas":["zona:d/terreo/sudoeste","zona:d/terreo/sudeste"],"largura_m":0.8,"altura_m":2.1,"centro_local_m":[4.5,3.0]},{"id":"entidade:d/terreo/porta/norte","zonas_conectadas":["zona:d/terreo/noroeste","zona:d/terreo/nordeste"],"largura_m":0.8,"altura_m":2.1,"centro_local_m":[4.5,9.0]},{"id":"entidade:d/terreo/porta/oeste","zonas_conectadas":["zona:d/terreo/sudoeste","zona:d/terreo/noroeste"],"largura_m":0.8,"altura_m":2.1,"centro_local_m":[2.25,6.0]},{"id":"entidade:d/terreo/porta/leste","zonas_conectadas":["zona:d/terreo/sudeste","zona:d/terreo/nordeste"],"largura_m":0.8,"altura_m":2.1,"centro_local_m":[6.75,6.0]}]}],"componentes_verticais":[]}]},
+    {
+      "id": "edificio:c",
+      "referencia_envelope": "casa:C",
+      "apartamentos": [
+        {
+          "id": "apartamento:c/principal",
+          "pisos": [
+            {
+              "id": "piso:c/terreo",
+              "cota_piso_m": 0.0,
+              "altura_livre_m": 2.8,
+              "zonas": [
+                {"id": "zona:c/terreo/sudoeste", "retangulo_local_m": [0.0, 0.0, 4.5, 6.0]},
+                {"id": "zona:c/terreo/noroeste", "retangulo_local_m": [0.0, 6.0, 4.5, 12.0]},
+                {"id": "zona:c/terreo/sudeste", "retangulo_local_m": [4.5, 0.0, 9.0, 6.0]},
+                {"id": "zona:c/terreo/nordeste", "retangulo_local_m": [4.5, 6.0, 9.0, 12.0]}
+              ],
+              "paredes_internas": [
+                {"id": "entidade:c/terreo/parede-interna/sul", "zonas_conectadas": ["zona:c/terreo/sudoeste", "zona:c/terreo/sudeste"], "segmento_local_m": [4.5, 0.0, 4.5, 6.0]},
+                {"id": "entidade:c/terreo/parede-interna/norte", "zonas_conectadas": ["zona:c/terreo/noroeste", "zona:c/terreo/nordeste"], "segmento_local_m": [4.5, 6.0, 4.5, 12.0]},
+                {"id": "entidade:c/terreo/parede-interna/oeste", "zonas_conectadas": ["zona:c/terreo/sudoeste", "zona:c/terreo/noroeste"], "segmento_local_m": [0.0, 6.0, 4.5, 6.0]},
+                {"id": "entidade:c/terreo/parede-interna/leste", "zonas_conectadas": ["zona:c/terreo/sudeste", "zona:c/terreo/nordeste"], "segmento_local_m": [4.5, 6.0, 9.0, 6.0]}
+              ],
+              "portas_internas": [
+                {"id": "entidade:c/terreo/porta/sul", "zonas_conectadas": ["zona:c/terreo/sudoeste", "zona:c/terreo/sudeste"], "largura_m": 0.8, "altura_m": 2.1, "centro_local_m": [4.5, 3.0]},
+                {"id": "entidade:c/terreo/porta/norte", "zonas_conectadas": ["zona:c/terreo/noroeste", "zona:c/terreo/nordeste"], "largura_m": 0.8, "altura_m": 2.1, "centro_local_m": [4.5, 9.0]},
+                {"id": "entidade:c/terreo/porta/oeste", "zonas_conectadas": ["zona:c/terreo/sudoeste", "zona:c/terreo/noroeste"], "largura_m": 0.8, "altura_m": 2.1, "centro_local_m": [2.25, 6.0]},
+                {"id": "entidade:c/terreo/porta/leste", "zonas_conectadas": ["zona:c/terreo/sudeste", "zona:c/terreo/nordeste"], "largura_m": 0.8, "altura_m": 2.1, "centro_local_m": [6.75, 6.0]}
+              ]
+            },
+            {
+              "id": "piso:c/superior",
+              "cota_piso_m": 3.0,
+              "altura_livre_m": 2.8,
+              "zonas": [
+                {"id": "zona:c/superior/sudoeste", "retangulo_local_m": [0.0, 0.0, 4.5, 6.0]},
+                {"id": "zona:c/superior/noroeste", "retangulo_local_m": [0.0, 6.0, 4.5, 12.0]},
+                {"id": "zona:c/superior/sudeste", "retangulo_local_m": [4.5, 0.0, 9.0, 6.0]},
+                {"id": "zona:c/superior/nordeste", "retangulo_local_m": [4.5, 6.0, 9.0, 12.0]}
+              ],
+              "paredes_internas": [
+                {"id": "entidade:c/superior/parede-interna/sul", "zonas_conectadas": ["zona:c/superior/sudoeste", "zona:c/superior/sudeste"], "segmento_local_m": [4.5, 0.0, 4.5, 6.0]},
+                {"id": "entidade:c/superior/parede-interna/norte", "zonas_conectadas": ["zona:c/superior/noroeste", "zona:c/superior/nordeste"], "segmento_local_m": [4.5, 6.0, 4.5, 12.0]},
+                {"id": "entidade:c/superior/parede-interna/oeste", "zonas_conectadas": ["zona:c/superior/sudoeste", "zona:c/superior/noroeste"], "segmento_local_m": [0.0, 6.0, 4.5, 6.0]},
+                {"id": "entidade:c/superior/parede-interna/leste", "zonas_conectadas": ["zona:c/superior/sudeste", "zona:c/superior/nordeste"], "segmento_local_m": [4.5, 6.0, 9.0, 6.0]}
+              ],
+              "portas_internas": [
+                {"id": "entidade:c/superior/porta/sul", "zonas_conectadas": ["zona:c/superior/sudoeste", "zona:c/superior/sudeste"], "largura_m": 0.8, "altura_m": 2.1, "centro_local_m": [4.5, 3.0]},
+                {"id": "entidade:c/superior/porta/norte", "zonas_conectadas": ["zona:c/superior/noroeste", "zona:c/superior/nordeste"], "largura_m": 0.8, "altura_m": 2.1, "centro_local_m": [4.5, 9.0]},
+                {"id": "entidade:c/superior/porta/oeste", "zonas_conectadas": ["zona:c/superior/sudoeste", "zona:c/superior/noroeste"], "largura_m": 0.8, "altura_m": 2.1, "centro_local_m": [2.25, 6.0]},
+                {"id": "entidade:c/superior/porta/leste", "zonas_conectadas": ["zona:c/superior/sudeste", "zona:c/superior/nordeste"], "largura_m": 0.8, "altura_m": 2.1, "centro_local_m": [6.75, 6.0]}
+              ]
+            }
+          ],
+          "componentes_verticais": [
+            {"id": "entidade:c/terreo-superior/laje/sudoeste", "tipo": "laje", "zona_inferior": "zona:c/terreo/sudoeste", "zona_superior": "zona:c/superior/sudoeste", "retangulo_local_m": [0.0, 0.0, 4.5, 6.0], "espessura_m": 0.2, "cota_inferior_m": 2.8},
+            {"id": "entidade:c/terreo-superior/laje/noroeste", "tipo": "laje", "zona_inferior": "zona:c/terreo/noroeste", "zona_superior": "zona:c/superior/noroeste", "retangulo_local_m": [0.0, 6.0, 4.5, 12.0], "espessura_m": 0.2, "cota_inferior_m": 2.8},
+            {"id": "entidade:c/terreo-superior/laje/sudeste", "tipo": "laje", "zona_inferior": "zona:c/terreo/sudeste", "zona_superior": "zona:c/superior/sudeste", "retangulo_local_m": [4.5, 0.0, 9.0, 6.0], "espessura_m": 0.2, "cota_inferior_m": 2.8},
+            {"id": "entidade:c/terreo-superior/laje/nordeste", "tipo": "laje", "zona_inferior": "zona:c/terreo/nordeste", "zona_superior": "zona:c/superior/nordeste", "retangulo_local_m": [4.5, 6.0, 9.0, 12.0], "espessura_m": 0.2, "cota_inferior_m": 2.8},
+            {"id": "entidade:c/terreo-superior/escada/principal", "tipo": "escada", "zona_inferior": "zona:c/terreo/sudoeste", "zona_superior": "zona:c/superior/sudoeste", "caixa_local_m": [0.5, 0.5, 1.5, 4.5], "largura_m": 1.0, "desnivel_m": 3.0}
+          ]
+        }
+      ]
+    }
+  ],
+  "hipoteses_pendentes": [
+    "Portas internas de 0,8 x 2,1 m e escada de 1,0 x 4,0 m sao parametros iniciais editaveis, sem fonte e sem efeito de vazao nesta fase.",
+    "Paredes internas sao planos sem espessura nesta configuracao; a espessura e a construcao serao definidas antes da materializacao CAD/CFD.",
+    "As janelas externas permanecem na fonte janelas_piloto.json e nos patches existentes; esta configuracao apenas preserva as zonas que elas conectam."
+  ]
+}
