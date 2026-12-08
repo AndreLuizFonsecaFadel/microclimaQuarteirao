@@ -21,6 +21,10 @@ namespace mqc
 // repr() do Python para float: o menor texto que volta ao mesmo double
 std::string formataDouble(double valor);
 
+// Mesmo resultado sem std::to_chars (unico caminho possivel no GCC 8); existe
+// para o teste cruzar os dois caminhos
+std::string formataDoublePortavel(double valor);
+
 // termica_trocas/troca_NNNN.json
 std::string jsonTroca
 (

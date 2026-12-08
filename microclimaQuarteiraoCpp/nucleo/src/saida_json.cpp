@@ -2,11 +2,18 @@
 
 #include <charconv>
 #include <cmath>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <memory>
 #include <stdexcept>
 #include <utility>
+
+// std::to_chars de double so existe no libstdc++ a partir do GCC 11
+#if defined(__cpp_lib_to_chars) && __cpp_lib_to_chars >= 201611L
+#define MQC_TEM_TO_CHARS 1
+#endif
 
 namespace mqc
 {
@@ -495,7 +502,113 @@ EstadoRetomada leEstadoJson(const std::string& texto, const EstadoContrato& mode
     return r;
 }
 
-std::string formataDouble(double valor)
+namespace
+{
+
+// Os p digitos significativos de |v| em texto "d.ddde+XX" tem de voltar ao
+// mesmo double. O candidato de snprintf e o decimal de p digitos mais proximo
+// de v; se ele cai fora do intervalo de arredondamento (assimetrico nas
+// potencias de dois), o vizinho do outro lado pode estar dentro.
+bool candidatoComDigitos(double v, int p, std::string& digitos, int& expoente)
+{
+    char buf[48];
+    std::snprintf(buf, sizeof(buf), "%.*e", p - 1, v);
+    const char* const e = std::strchr(buf, 'e');
+    std::string d;
+    for (const char* c = buf; c < e; ++c)
+    {
+        if (*c != '.')
+        {
+            d += *c;
+        }
+    }
+    const int exp10 = std::atoi(e + 1);
+    if (std::strtod(buf, nullptr) == v)
+    {
+        digitos = d;
+        expoente = exp10;
+        return true;
+    }
+    const std::uint64_t n = std::stoull(d);
+    std::uint64_t limite = 1;
+    for (int i = 0; i < p - 1; ++i)
+    {
+        limite *= 10;
+    }
+    for (const int passo : {-1, 1})
+    {
+        const std::uint64_t m = passo < 0 ? n - 1 : n + 1;
+        if (m < limite || m > limite*10)
+        {
+            continue;
+        }
+        const std::string texto = std::to_string(m) + "e" + std::to_string(exp10 - (p - 1));
+        if (std::strtod(texto.c_str(), nullptr) == v)
+        {
+            digitos = std::to_string(m);
+            expoente = exp10 + static_cast<int>(digitos.size()) - p;
+            return true;
+        }
+    }
+    return false;
+}
+
+// Texto "d.ddde+XX" mais curto que volta ao mesmo double. Com std::to_chars
+// disponivel e o caminho padrao (cerca de 150x mais rapido); o caminho portavel
+// (GCC < 11) e o unico em GCC 8 e e conferido contra o to_chars e contra o
+// json.dumps do Python nos testes. Existe um decimal de p digitos dentro do
+// intervalo de arredondamento sempre que existe um de p-1, o que permite busca
+// binaria; a tentativa de 17 digitos sempre volta ao mesmo double.
+std::string cientificoMaisCurto(double valor, bool portavel)
+{
+#ifdef MQC_TEM_TO_CHARS
+    if (!portavel)
+    {
+        char buf[40];
+        const auto r = std::to_chars(buf, buf + sizeof(buf), valor, std::chars_format::scientific);
+        return std::string(buf, r.ptr);
+    }
+#else
+    (void)portavel;
+#endif
+    const double v = std::fabs(valor);
+    std::string digitos;
+    int expoente = 0;
+    int baixo = 1;
+    int alto = 17;
+    candidatoComDigitos(v, alto, digitos, expoente);
+    while (baixo < alto)
+    {
+        const int meio = (baixo + alto)/2;
+        std::string d;
+        int x = 0;
+        if (candidatoComDigitos(v, meio, d, x))
+        {
+            digitos = d;
+            expoente = x;
+            alto = meio;
+        }
+        else
+        {
+            baixo = meio + 1;
+        }
+    }
+    while (digitos.size() > 1 && digitos.back() == '0')
+    {
+        digitos.pop_back();
+    }
+    char ex[16];
+    std::snprintf(ex, sizeof(ex), "e%c%02d", expoente < 0 ? '-' : '+', std::abs(expoente));
+    std::string r = valor < 0 ? "-" : "";
+    r += digitos.substr(0, 1);
+    if (digitos.size() > 1)
+    {
+        r += "." + digitos.substr(1);
+    }
+    return r + ex;
+}
+
+std::string formata(double valor, bool portavel)
 {
     if (!std::isfinite(valor))
     {
@@ -507,9 +620,7 @@ std::string formataDouble(double valor)
     }
 
     // Menor texto cientifico que volta ao mesmo double: d.ddde+XX
-    char buf[40];
-    const auto r = std::to_chars(buf, buf + sizeof(buf), valor, std::chars_format::scientific);
-    const std::string cient(buf, r.ptr);
+    const std::string cient = cientificoMaisCurto(valor, portavel);
     const std::size_t e = cient.find('e');
     std::string mantissa = cient.substr(0, e);
     const int expoente = std::stoi(cient.substr(e + 1));
@@ -551,6 +662,18 @@ std::string formataDouble(double valor)
         return sinal + digitos.substr(0, inteira) + "." + digitos.substr(inteira);
     }
     return sinal + "0." + std::string(static_cast<std::size_t>(-expoente - 1), '0') + digitos;
+}
+
+}  // namespace
+
+std::string formataDouble(double valor)
+{
+    return formata(valor, false);
+}
+
+std::string formataDoublePortavel(double valor)
+{
+    return formata(valor, true);
 }
 
 std::string jsonTroca

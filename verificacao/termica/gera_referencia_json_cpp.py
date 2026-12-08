@@ -37,6 +37,15 @@ def doubles():
         else:
             v = float(r.randint(-10**6, 10**6)) * 10.0 ** r.randint(-3, 18)
         valores.append(v)
+    # Potencias de dois e vizinhos: o intervalo de arredondamento e assimetrico
+    # ali, e o decimal mais proximo de p digitos pode cair fora dele. Sem estes
+    # valores o formatador portavel (GCC < 11) nao seria conferido contra o Python.
+    for expoente in range(-1074, 1024):
+        base = struct.unpack("<Q", struct.pack("<d", 2.0 ** expoente))[0]
+        for passo in (-1, 0, 1):
+            v = struct.unpack("<d", struct.pack("<Q", base + passo))[0]
+            if v == v and v not in (float("inf"), float("-inf")) and v > 0:
+                valores.append(v)
     return valores
 
 

@@ -200,6 +200,20 @@ cmake -S . -B build && cmake --build build && ctest --test-dir build
   exige mudar a outra, ou a paridade (|ΔT| ≤ ~1e-6 K) deixa de valer.
 - O alvo do porte é `multizona_quadrantes.resolve` (N zonas). `resolve_casa_multizona`
   (2 zonas, modo janelas) não entra.
+- Portabilidade do JSON (GCC 8.5, compilador padrão do sistema, sem
+  `std::to_chars(double)`): `formataDouble` usa `std::to_chars` quando
+  `__cpp_lib_to_chars >= 201611L` (GCC >= 11) e, senão, o caminho portável
+  (`snprintf %.*e` com busca binária de 1 a 17 dígitos, `strtod` de ida e volta
+  e teste dos vizinhos do último dígito: o `snprintf` ingênuo erra nas
+  potências de dois). `formataDoublePortavel` expõe o caminho portável em
+  qualquer compilador, para o teste. `teste_json` confere os dois caminhos
+  contra o oráculo Python (`testes/dados/referencia_json_doubles.txt`, 10 293
+  valores, incluindo potências de dois e vizinhos) e um contra o outro (100 mil
+  sorteios + 3 vizinhos de cada potência de dois). Medido fora do `ctest` em
+  28 milhões de valores: 0 divergências; o caminho portável custa ~7,7 µs/valor
+  contra ~0,05 µs (por isso o `to_chars` segue o padrão quando existe). Suíte
+  completa (8 testes) passa com GCC 8.5.0 (`-DCMAKE_CXX_COMPILER=/usr/bin/g++`)
+  e GCC 13.2; a lib `openfoam/zonasTermicas` compila no ambiente v2606.
 
 ## Pendências
 

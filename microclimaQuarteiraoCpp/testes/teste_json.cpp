@@ -4,7 +4,10 @@
 #include "mqc/saida_json.hpp"
 #include "teste_minimo.hpp"
 
+#include <cmath>
+#include <cstdint>
 #include <cstdlib>
+#include <cstring>
 #include <fstream>
 #include <iterator>
 #include <sstream>
@@ -62,9 +65,53 @@ void testaDoubles()
                          hex.c_str(), obtido.c_str(), repr.c_str());
             CHECK(obtido == repr);
         }
+        const std::string portavel = mqc::formataDoublePortavel(v);
+        if (portavel != repr)
+        {
+            std::fprintf(stderr, "double %s (portavel): obtido %s, esperado %s\n",
+                         hex.c_str(), portavel.c_str(), repr.c_str());
+            CHECK(portavel == repr);
+        }
         ++n;
     }
-    CHECK(n >= 4000);
+    CHECK(n >= 10000);
+}
+
+// Em GCC >= 11 formataDouble usa std::to_chars e o caminho portavel (o unico
+// do GCC 8) tem de dar o mesmo texto; as potencias de dois sao o caso em que o
+// decimal mais proximo pode cair fora do intervalo de arredondamento.
+void testaCaminhosIguais()
+{
+    std::uint64_t estado = 0x9e3779b97f4a7c15ULL;
+    for (int i = 0; i < 100000; ++i)
+    {
+        estado = estado*6364136223846793005ULL + 1442695040888963407ULL;
+        double v;
+        std::uint64_t bits = estado;
+        if (i % 2)
+        {
+            std::memcpy(&v, &bits, sizeof(v));
+        }
+        else
+        {
+            v = 250.0 + static_cast<double>(bits >> 11)*0x1p-53*100.0;
+        }
+        if (std::isfinite(v))
+        {
+            CHECK(mqc::formataDouble(v) == mqc::formataDoublePortavel(v));
+        }
+    }
+    for (int e = -1074; e <= 1023; ++e)
+    {
+        const double p = std::ldexp(1.0, e);
+        for (double v : {std::nextafter(p, 0.0), p, std::nextafter(p, HUGE_VAL)})
+        {
+            if (v > 0 && std::isfinite(v))
+            {
+                CHECK(mqc::formataDouble(v) == mqc::formataDoublePortavel(v));
+            }
+        }
+    }
 }
 
 void testaTroca()
@@ -172,6 +219,7 @@ void testaRecusas()
 int main()
 {
     testaDoubles();
+    testaCaminhosIguais();
     testaTroca();
     testaEstado();
     testaRecusas();
