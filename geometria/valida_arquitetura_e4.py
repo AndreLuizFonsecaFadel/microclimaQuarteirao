@@ -4,12 +4,22 @@
 O nucleo nao depende de nomes de casas, quantidade de edificios, pisos ou
 zonas. A configuracao fornece essas instancias; envelope e malha sao fontes
 separadas para medidas realizadas.
+
+Qualquer composicao e valida desde que siga a gramatica de
+``identificadores_e4``: varios edificios, porao (cota negativa), sotao e
+pisos de alturas diferentes, corredor como zona comum, apartamentos como
+conteineres. Padroes globais de ``parametros.json`` (planta, pe-direito,
+laje) podem ser trocados por edificio (``envelope_local_m``,
+``espessura_laje_m``) e por piso (``planta_local_m``, ``altura_livre_m``).
 """
 from __future__ import print_function
 
 import json
 import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import identificadores_e4 as d101
 
 PADRAO = os.path.join(os.path.dirname(__file__), "arquitetura_e4.json")
 PARAMETROS = os.path.join(os.path.dirname(__file__), "parametros.json")
@@ -25,10 +35,10 @@ def le_json(caminho):
         return json.load(arquivo)
 
 
-def numero(valor, onde, aceita_zero=False):
+def numero(valor, onde, aceita_zero=False, aceita_negativo=False):
     if not isinstance(valor, (int, float)) or isinstance(valor, bool):
         falha(onde + " deve ser numero")
-    if valor < 0 or (not aceita_zero and valor <= 0):
+    if (valor < 0 and not aceita_negativo) or (not aceita_zero and valor <= 0):
         falha(onde + " deve ser " + ("nao negativo" if aceita_zero else "positivo"))
     return float(valor)
 
@@ -46,10 +56,14 @@ def retangulo(valor, onde, largura, profundidade, aceita_segmento=False):
     return (x0, y0, x1, y1)
 
 
-def adiciona_id(vistos, objeto, onde):
+def adiciona_id(vistos, objeto, onde, categoria):
     ident = objeto.get("id") if isinstance(objeto, dict) else None
     if not isinstance(ident, str) or not ident:
         falha(onde + " sem id estavel")
+    try:
+        d101.valida_id(ident, categoria)
+    except ValueError as erro:
+        falha("{}: {}".format(onde, erro))
     if ident in vistos:
         falha("id duplicado: " + ident)
     vistos.add(ident)
@@ -113,12 +127,16 @@ def conectado(ids_zonas, pares):
     return visitadas == ids_zonas
 
 
-def valida_piso(piso, vistos, largura, profundidade, altura_padrao, cota_anterior):
-    piso_id = adiciona_id(vistos, piso, "piso")
-    cota = numero(piso.get("cota_piso_m"), piso_id + " cota", True)
+def valida_piso(piso, vistos, largura, profundidade, cota_anterior):
+    piso_id = adiciona_id(vistos, piso, "piso", "piso")
+    if "planta_local_m" in piso:
+        planta = piso["planta_local_m"]
+        if not isinstance(planta, list) or len(planta) != 2:
+            falha(piso_id + " planta_local_m deve ser [largura, profundidade]")
+        largura = numero(planta[0], piso_id + " largura da planta")
+        profundidade = numero(planta[1], piso_id + " profundidade da planta")
+    cota = numero(piso.get("cota_piso_m"), piso_id + " cota", True, True)
     altura = numero(piso.get("altura_livre_m"), piso_id + " altura livre")
-    if abs(altura - altura_padrao) > EPS:
-        falha(piso_id + " diverge do pe-direito do envelope")
     if cota_anterior is not None and cota <= cota_anterior + EPS:
         falha(piso_id + " nao esta acima do piso anterior")
     zonas = piso.get("zonas")
@@ -126,7 +144,7 @@ def valida_piso(piso, vistos, largura, profundidade, altura_padrao, cota_anterio
         falha(piso_id + " sem zonas")
     ids_zonas, retangulos = set(), {}
     for zona in zonas:
-        ident = adiciona_id(vistos, zona, "zona")
+        ident = adiciona_id(vistos, zona, "zona", "zona")
         ids_zonas.add(ident)
         retangulos[ident] = retangulo(zona.get("retangulo_local_m"), ident, largura, profundidade)
     valores = list(retangulos.values())
@@ -149,7 +167,7 @@ def valida_piso(piso, vistos, largura, profundidade, altura_padrao, cota_anterio
         falha(piso_id + " paredes_internas deve ser lista")
     por_parede, entidades = {}, []
     for parede in paredes:
-        ident = adiciona_id(vistos, parede, "parede interna")
+        ident = adiciona_id(vistos, parede, "parede interna", "entidade")
         zonas_ligadas = parede.get("zonas_conectadas")
         if not isinstance(zonas_ligadas, list) or len(zonas_ligadas) != 2:
             falha(ident + " nao liga duas zonas")
@@ -172,7 +190,7 @@ def valida_piso(piso, vistos, largura, profundidade, altura_padrao, cota_anterio
         falha(piso_id + " portas_internas deve ser lista")
     por_porta = set()
     for porta in portas:
-        ident = adiciona_id(vistos, porta, "porta interna")
+        ident = adiciona_id(vistos, porta, "porta interna", "entidade")
         zonas_ligadas = porta.get("zonas_conectadas")
         if not isinstance(zonas_ligadas, list) or len(zonas_ligadas) != 2:
             falha(ident + " nao liga duas zonas")
@@ -205,14 +223,14 @@ def valida_componentes(componentes, vistos, pisos, espessura_laje, largura, prof
         for zona in piso["zonas"]:
             zona_piso[zona] = piso
     for componente in componentes:
-        ident = adiciona_id(vistos, componente, "componente vertical")
+        ident = adiciona_id(vistos, componente, "componente vertical", "entidade")
         baixo, alto = componente.get("zona_inferior"), componente.get("zona_superior")
         if baixo not in zona_piso or alto not in zona_piso or zona_piso[alto]["cota"] <= zona_piso[baixo]["cota"]:
             falha(ident + " nao liga dois pisos validos")
         if componente.get("tipo") == "laje":
             caixa = retangulo(componente.get("retangulo_local_m"), ident, largura, profundidade)
             espessura = numero(componente.get("espessura_m"), ident + " espessura")
-            cota = numero(componente.get("cota_inferior_m"), ident + " cota", True)
+            cota = numero(componente.get("cota_inferior_m"), ident + " cota", True, True)
             if abs(espessura - espessura_laje) > EPS or abs(cota - (zona_piso[baixo]["cota"] + zona_piso[baixo]["altura"])) > EPS:
                 falha(ident + " diverge da laje entre pisos")
             entidades.append(entidade(ident, "laje", [baixo, alto],
@@ -246,24 +264,77 @@ def valida(dados, parametros):
         falha("sem edificios")
     vistos, entidades = set(), []
     for edificio in edificios:
-        edificio_id = adiciona_id(vistos, edificio, "edificio")
+        antes = set(vistos)
+        edificio_id = adiciona_id(vistos, edificio, "edificio", "edificio")
+        codigo = d101.analisa_id(edificio_id)["edificio"]
+        if codigo == d101.RESERVADO_DOMINIO:
+            falha(edificio_id + " usa codigo reservado")
         referencia = edificio.get("referencia_envelope")
-        if not isinstance(referencia, str) or not referencia.startswith("casa:"):
-            falha(edificio_id + " sem referencia de envelope")
+        if referencia is not None and (not isinstance(referencia, str) or not referencia):
+            falha(edificio_id + " com referencia de envelope invalida")
+        larg_ed, prof_ed, esp_ed = largura, profundidade, espessura
+        if "envelope_local_m" in edificio:
+            envelope = edificio["envelope_local_m"]
+            if not isinstance(envelope, list) or len(envelope) != 2:
+                falha(edificio_id + " envelope_local_m deve ser [largura, profundidade]")
+            larg_ed = numero(envelope[0], edificio_id + " largura")
+            prof_ed = numero(envelope[1], edificio_id + " profundidade")
+        if "espessura_laje_m" in edificio:
+            esp_ed = numero(edificio["espessura_laje_m"], edificio_id + " espessura de laje")
         apartamentos = edificio.get("apartamentos")
         if not isinstance(apartamentos, list) or not apartamentos:
             falha(edificio_id + " sem apartamentos")
+        pisos_do_edificio, componentes = [], []
         for apartamento in apartamentos:
-            adiciona_id(vistos, apartamento, "apartamento")
+            adiciona_id(vistos, apartamento, "apartamento", "apartamento")
             declarados = apartamento.get("pisos")
             if not isinstance(declarados, list) or not declarados:
                 falha("apartamento sem pisos")
-            pisos, anterior = [], None
+            anterior = None
             for piso in declarados:
-                validado, entidades_piso = valida_piso(piso, vistos, largura, profundidade, altura, anterior)
-                pisos.append(validado); entidades.extend(entidades_piso); anterior = validado["cota"]
-            entidades.extend(valida_componentes(apartamento.get("componentes_verticais", []), vistos, pisos, espessura, largura, profundidade))
+                validado, entidades_piso = valida_piso(piso, vistos, larg_ed, prof_ed, anterior)
+                pisos_do_edificio.append(validado); entidades.extend(entidades_piso); anterior = validado["cota"]
+            componentes.extend(apartamento.get("componentes_verticais", []))
+        entidades.extend(valida_componentes(componentes, vistos, pisos_do_edificio, esp_ed, larg_ed, prof_ed))
+        for ident in sorted(vistos - antes):
+            if d101.analisa_id(ident)["edificio"] != codigo:
+                falha("{} nao pertence ao edificio {}".format(ident, edificio_id))
     return entidades
+
+
+def rede_da_arquitetura(dados, entidades, origem_malha="sem_malha"):
+    """Contrato ``rede-multizona-0.1`` das zonas e interfaces internas.
+
+    O volume de ar de cada zona e retangulo x altura livre do piso; as
+    interfaces internas vem de ``entidades`` (saida de ``valida``).
+    Envoltoria externa e vinculos de malha pertencem a outra fonte.
+    """
+    rede = {"versao": "rede-multizona-0.1",
+            "id": "rede:" + dados["id"].split(":", 1)[1],
+            "origem_malha": origem_malha,
+            "camadas": {"entradas": ["edificios", "apartamentos", "pisos", "zonas", "entidades"],
+                        "grandezas_derivadas": ["inventario_semantico_malha"],
+                        "estado": ["temperatura_zona", "pressao_zona"],
+                        "resultados": ["balanco_energia_zona", "vazao_aresta"]},
+            "edificios": [], "apartamentos": [], "pisos": [], "subdivisoes": [],
+            "zonas": [], "entidades": []}
+    for edificio in dados["edificios"]:
+        rede["edificios"].append({"id": edificio["id"]})
+        for apartamento in edificio["apartamentos"]:
+            rede["apartamentos"].append({"id": apartamento["id"], "edificio_id": edificio["id"]})
+            for piso in apartamento["pisos"]:
+                rede["pisos"].append({"id": piso["id"], "apartamento_id": apartamento["id"]})
+                for zona in piso["zonas"]:
+                    rede["zonas"].append({
+                        "id": zona["id"], "piso_id": piso["id"],
+                        "apartamento_id": apartamento["id"],
+                        "volume_ar_m3": area_retangulo(zona["retangulo_local_m"]) * piso["altura_livre_m"]})
+    ventilacao = {"porta": "interzonal", "escada": "vertical"}
+    for item in entidades:
+        copia = dict(item)
+        copia["papel_ventilatorio"] = ventilacao.get(item["tipo"], "nenhum")
+        rede["entidades"].append(copia)
+    return rede
 
 
 def carrega(caminho=PADRAO):

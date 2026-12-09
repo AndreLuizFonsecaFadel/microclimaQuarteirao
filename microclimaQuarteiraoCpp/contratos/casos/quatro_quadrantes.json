@@ -33,116 +33,116 @@
   ],
   "entidades": [
     {
-      "id": "entidade:teste/principal/terreo/parede/externa-sudoeste",
+      "id": "entidade:teste/terreo/parede/externa-sudoeste",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "nenhum",
       "tipo": "parede",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/sudoeste"
+        "zona:teste/terreo/sudoeste"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/janela/externa-sudoeste",
+      "id": "entidade:teste/terreo/janela/externa-sudoeste",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "exterior",
       "tipo": "janela",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/sudoeste"
+        "zona:teste/terreo/sudoeste"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/parede/externa-noroeste",
+      "id": "entidade:teste/terreo/parede/externa-noroeste",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "nenhum",
       "tipo": "parede",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/noroeste"
+        "zona:teste/terreo/noroeste"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/janela/externa-noroeste",
+      "id": "entidade:teste/terreo/janela/externa-noroeste",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "exterior",
       "tipo": "janela",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/noroeste"
+        "zona:teste/terreo/noroeste"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/parede/externa-sudeste",
+      "id": "entidade:teste/terreo/parede/externa-sudeste",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "nenhum",
       "tipo": "parede",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/sudeste"
+        "zona:teste/terreo/sudeste"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/janela/externa-sudeste",
+      "id": "entidade:teste/terreo/janela/externa-sudeste",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "exterior",
       "tipo": "janela",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/sudeste"
+        "zona:teste/terreo/sudeste"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/parede/externa-nordeste",
+      "id": "entidade:teste/terreo/parede/externa-nordeste",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "nenhum",
       "tipo": "parede",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/nordeste"
+        "zona:teste/terreo/nordeste"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/janela/externa-nordeste",
+      "id": "entidade:teste/terreo/janela/externa-nordeste",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "exterior",
       "tipo": "janela",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/nordeste"
+        "zona:teste/terreo/nordeste"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/porta/1",
+      "id": "entidade:teste/terreo/porta/porta-1",
       "papel_termico": "interface_interna",
       "papel_ventilatorio": "interzonal",
       "tipo": "porta",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/sudoeste",
-        "zona:teste/principal/terreo/noroeste"
+        "zona:teste/terreo/sudoeste",
+        "zona:teste/terreo/noroeste"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/porta/2",
+      "id": "entidade:teste/terreo/porta/porta-2",
       "papel_termico": "interface_interna",
       "papel_ventilatorio": "interzonal",
       "tipo": "porta",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/noroeste",
-        "zona:teste/principal/terreo/sudeste"
+        "zona:teste/terreo/noroeste",
+        "zona:teste/terreo/sudeste"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/porta/3",
+      "id": "entidade:teste/terreo/porta/porta-3",
       "papel_termico": "interface_interna",
       "papel_ventilatorio": "interzonal",
       "tipo": "porta",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/sudeste",
-        "zona:teste/principal/terreo/nordeste"
+        "zona:teste/terreo/sudeste",
+        "zona:teste/terreo/nordeste"
       ]
     }
   ],
@@ -151,30 +151,34 @@
   "pisos": [
     {
       "apartamento_id": "apartamento:teste/principal",
-      "id": "piso:teste/principal/terreo"
+      "id": "piso:teste/terreo"
     }
   ],
   "subdivisoes": [],
   "versao": "rede-multizona-0.1",
   "zonas": [
     {
-      "id": "zona:teste/principal/terreo/sudoeste",
-      "piso_id": "piso:teste/principal/terreo",
+      "apartamento_id": "apartamento:teste/principal",
+      "id": "zona:teste/terreo/sudoeste",
+      "piso_id": "piso:teste/terreo",
       "volume_ar_m3": 30.0
     },
     {
-      "id": "zona:teste/principal/terreo/noroeste",
-      "piso_id": "piso:teste/principal/terreo",
+      "apartamento_id": "apartamento:teste/principal",
+      "id": "zona:teste/terreo/noroeste",
+      "piso_id": "piso:teste/terreo",
       "volume_ar_m3": 30.0
     },
     {
-      "id": "zona:teste/principal/terreo/sudeste",
-      "piso_id": "piso:teste/principal/terreo",
+      "apartamento_id": "apartamento:teste/principal",
+      "id": "zona:teste/terreo/sudeste",
+      "piso_id": "piso:teste/terreo",
       "volume_ar_m3": 30.0
     },
     {
-      "id": "zona:teste/principal/terreo/nordeste",
-      "piso_id": "piso:teste/principal/terreo",
+      "apartamento_id": "apartamento:teste/principal",
+      "id": "zona:teste/terreo/nordeste",
+      "piso_id": "piso:teste/terreo",
       "volume_ar_m3": 30.0
     }
   ]

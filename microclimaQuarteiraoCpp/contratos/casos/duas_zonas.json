@@ -33,54 +33,54 @@
   ],
   "entidades": [
     {
-      "id": "entidade:teste/principal/terreo/parede/externa-sala",
+      "id": "entidade:teste/terreo/parede/externa-sala",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "nenhum",
       "tipo": "parede",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/sala"
+        "zona:teste/terreo/sala"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/janela/externa-sala",
+      "id": "entidade:teste/terreo/janela/externa-sala",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "exterior",
       "tipo": "janela",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/sala"
+        "zona:teste/terreo/sala"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/parede/externa-cozinha",
+      "id": "entidade:teste/terreo/parede/externa-cozinha",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "nenhum",
       "tipo": "parede",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/cozinha"
+        "zona:teste/terreo/cozinha"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/janela/externa-cozinha",
+      "id": "entidade:teste/terreo/janela/externa-cozinha",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "exterior",
       "tipo": "janela",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/cozinha"
+        "zona:teste/terreo/cozinha"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/porta/1",
+      "id": "entidade:teste/terreo/porta/porta-1",
       "papel_termico": "interface_interna",
       "papel_ventilatorio": "interzonal",
       "tipo": "porta",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/sala",
-        "zona:teste/principal/terreo/cozinha"
+        "zona:teste/terreo/sala",
+        "zona:teste/terreo/cozinha"
       ]
     }
   ],
@@ -89,20 +89,22 @@
   "pisos": [
     {
       "apartamento_id": "apartamento:teste/principal",
-      "id": "piso:teste/principal/terreo"
+      "id": "piso:teste/terreo"
     }
   ],
   "subdivisoes": [],
   "versao": "rede-multizona-0.1",
   "zonas": [
     {
-      "id": "zona:teste/principal/terreo/sala",
-      "piso_id": "piso:teste/principal/terreo",
+      "apartamento_id": "apartamento:teste/principal",
+      "id": "zona:teste/terreo/sala",
+      "piso_id": "piso:teste/terreo",
       "volume_ar_m3": 30.0
     },
     {
-      "id": "zona:teste/principal/terreo/cozinha",
-      "piso_id": "piso:teste/principal/terreo",
+      "apartamento_id": "apartamento:teste/principal",
+      "id": "zona:teste/terreo/cozinha",
+      "piso_id": "piso:teste/terreo",
       "volume_ar_m3": 30.0
     }
   ]

@@ -3,7 +3,12 @@
 from __future__ import print_function
 
 import json
+import os
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "..", "..", "geometria"))
+import identificadores_e4 as d101
 
 VERSAO = "rede-multizona-0.1"
 ORIGENS = set(["snappyHexMesh", "SALOME-OpenFOAM", "sem_malha"])
@@ -31,7 +36,34 @@ def lista(documento, chave):
     return valor
 
 
-def valida(documento):
+def valida_gramatica(documento):
+    """Aplica a gramatica D101 a edificio, apartamento, piso, zona e entidade.
+
+    Opcional porque manifestos anteriores usam categorias proprias
+    (``interface:``, ``subdivisao:``); todo contrato novo deve passar.
+    """
+    for chave, categoria in (("edificios", "edificio"), ("apartamentos", "apartamento"),
+                             ("pisos", "piso"), ("zonas", "zona"), ("entidades", "entidade")):
+        for item in lista(documento, chave):
+            try:
+                d101.valida_id(item["id"], categoria)
+            except ValueError as erro:
+                invalido(str(erro))
+    for zona in lista(documento, "zonas"):
+        analise = d101.analisa_id(zona["id"])
+        esperado = "piso:{}/{}".format(analise["edificio"], analise["piso"])
+        if zona["piso_id"] != esperado:
+            invalido("zona {} fora do piso {}".format(zona["id"], zona["piso_id"]))
+    for item in lista(documento, "apartamentos"):
+        if d101.analisa_id(item["id"])["edificio"] != d101.analisa_id(item["edificio_id"])["edificio"]:
+            invalido("apartamento fora do edificio: " + item["id"])
+    ids_apartamentos = set(a["id"] for a in lista(documento, "apartamentos"))
+    for zona in lista(documento, "zonas"):
+        if "apartamento_id" in zona and zona["apartamento_id"] not in ids_apartamentos:
+            invalido("zona com apartamento inexistente: " + zona["id"])
+
+
+def valida(documento, gramatica=False):
     if not isinstance(documento, dict):
         invalido("raiz deve ser objeto")
     if documento.get("versao") != VERSAO:
@@ -124,6 +156,8 @@ def valida(documento):
             grupo = vinculo.get("grupo_fisico_salome")
             if grupo is not None and (not isinstance(grupo, str) or not grupo):
                 invalido("grupo_fisico_salome invalido: " + item["id"])
+    if gramatica:
+        valida_gramatica(documento)
     return documento
 
 
@@ -165,15 +199,17 @@ def serializa_grafo(documento):
                       ensure_ascii=True) + "\n"
 
 
-def carrega(caminho):
+def carrega(caminho, gramatica=False):
     with open(caminho) as arquivo:
-        return valida(json.load(arquivo))
+        return valida(json.load(arquivo), gramatica)
 
 
 def main(argv):
+    gramatica = "--gramatica" in argv
+    argv = [a for a in argv if a != "--gramatica"]
     if len(argv) != 2:
-        sys.exit("uso: valida_rede_multizona.py CONTRATO.json")
-    carrega(argv[1])
+        sys.exit("uso: valida_rede_multizona.py [--gramatica] CONTRATO.json")
+    carrega(argv[1], gramatica)
     print("ok")
 
 

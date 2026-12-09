@@ -33,65 +33,65 @@
   ],
   "entidades": [
     {
-      "id": "entidade:teste/principal/terreo/parede/externa-sala",
+      "id": "entidade:teste/terreo/parede/externa-sala",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "nenhum",
       "tipo": "parede",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/sala"
+        "zona:teste/terreo/sala"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo/janela/externa-sala",
+      "id": "entidade:teste/terreo/janela/externa-sala",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "exterior",
       "tipo": "janela",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/sala"
+        "zona:teste/terreo/sala"
       ]
     },
     {
-      "id": "entidade:teste/principal/superior/parede/externa-quarto",
+      "id": "entidade:teste/superior/parede/externa-quarto",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "nenhum",
       "tipo": "parede",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/superior/quarto"
+        "zona:teste/superior/quarto"
       ]
     },
     {
-      "id": "entidade:teste/principal/superior/janela/externa-quarto",
+      "id": "entidade:teste/superior/janela/externa-quarto",
       "papel_termico": "envoltoria_externa",
       "papel_ventilatorio": "exterior",
       "tipo": "janela",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/superior/quarto"
+        "zona:teste/superior/quarto"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo-superior/laje",
+      "id": "entidade:teste/terreo/laje/para-superior",
       "papel_termico": "interface_interna",
       "papel_ventilatorio": "nenhum",
       "tipo": "laje",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/sala",
-        "zona:teste/principal/superior/quarto"
+        "zona:teste/terreo/sala",
+        "zona:teste/superior/quarto"
       ]
     },
     {
-      "id": "entidade:teste/principal/terreo-superior/escada",
+      "id": "entidade:teste/terreo/escada/para-superior",
       "papel_termico": "interface_interna",
       "papel_ventilatorio": "vertical",
       "tipo": "escada",
       "vinculos_malha": [],
       "zonas_conectadas": [
-        "zona:teste/principal/terreo/sala",
-        "zona:teste/principal/superior/quarto"
+        "zona:teste/terreo/sala",
+        "zona:teste/superior/quarto"
       ]
     }
   ],
@@ -100,24 +100,26 @@
   "pisos": [
     {
       "apartamento_id": "apartamento:teste/principal",
-      "id": "piso:teste/principal/terreo"
+      "id": "piso:teste/terreo"
     },
     {
       "apartamento_id": "apartamento:teste/principal",
-      "id": "piso:teste/principal/superior"
+      "id": "piso:teste/superior"
     }
   ],
   "subdivisoes": [],
   "versao": "rede-multizona-0.1",
   "zonas": [
     {
-      "id": "zona:teste/principal/terreo/sala",
-      "piso_id": "piso:teste/principal/terreo",
+      "apartamento_id": "apartamento:teste/principal",
+      "id": "zona:teste/terreo/sala",
+      "piso_id": "piso:teste/terreo",
       "volume_ar_m3": 30.0
     },
     {
-      "id": "zona:teste/principal/superior/quarto",
-      "piso_id": "piso:teste/principal/superior",
+      "apartamento_id": "apartamento:teste/principal",
+      "id": "zona:teste/superior/quarto",
+      "piso_id": "piso:teste/superior",
       "volume_ar_m3": 30.0
     }
   ]
