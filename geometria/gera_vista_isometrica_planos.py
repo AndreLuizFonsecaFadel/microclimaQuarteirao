@@ -11,6 +11,13 @@ entram em cinza, so como referencia de posicao.
 Uso (pvpython, sem DISPLAY):
     pvpython --opengl-window-backend=OSMesa geometria/gera_vista_isometrica_planos.py \
         CASO DESTINO.png --tempo 36000
+
+Sequencia para video (um quadro por tempo gravado, de PASSO em PASSO segundos;
+`--particao I/N` renderiza so os quadros de indice I mod N, para rodar N
+processos em paralelo; os quadros saem como DIRETORIO/quadro_<tempo>.png e o
+mp4 e montado por `execucao/video_isometrica_planos.slurm`):
+    pvpython ... gera_vista_isometrica_planos.py CASO DIRETORIO --sequencia \
+        --passo 288 --fim 86400 --particao 0/10
 """
 import argparse
 import datetime
@@ -47,16 +54,20 @@ def horario(caso, tempo):
     return (inicio + datetime.timedelta(seconds=tempo)).strftime("%d/%m/%Y %H:%M:%S")
 
 
-def executa(caso, destino, tempo, escala, resolucao):
+def executa(caso, saidas, escala, resolucao):
+    """`saidas` e uma lista de (tempo, arquivo.png); o pipeline e montado uma vez."""
+    tempo = saidas[0][0]
     from paraview.simple import (OpenFOAMReader, CellDatatoPointData, Slice, Show,
                                  GetActiveViewOrCreate, Render, SaveScreenshot,
-                                 GetColorTransferFunction, GetScalarBar, Text, MergeBlocks, ColorBy,
-                                 Calculator, Clip)
+                                 GetColorTransferFunction, GetScalarBar, Text, GetAnimationScene,
+                                 MergeBlocks, ColorBy, Calculator, Clip)
 
     leitor = OpenFOAMReader(FileName=os.path.join(caso, "case.foam"))
     leitor.UpdatePipelineInformation()
-    if tempo not in set(float(t) for t in leitor.TimestepValues):
-        raise ValueError("tempo ausente na rodada: {:g} s".format(tempo))
+    disponiveis = set(float(t) for t in leitor.TimestepValues)
+    ausentes = [t for t, _ in saidas if t not in disponiveis]
+    if ausentes:
+        raise ValueError("tempo ausente na rodada: {:g} s".format(ausentes[0]))
     regioes = list(leitor.MeshRegions.Available)
     superficies = [r for r in regioes if r.startswith("patch/") and
                    (r.startswith("patch/casa_") or r.startswith("patch/garagem_"))]
@@ -144,8 +155,9 @@ def executa(caso, destino, tempo, escala, resolucao):
         e.FontSize = tamanho
         e.WindowLocation = "Any Location"
         e.Position = [x, y]
+        return t
 
-    texto("Temperatura do ar em dois planos - {} BRT".format(horario(caso, tempo)), 0.02, 0.94, 22)
+    titulo = texto("", 0.02, 0.94, 22)
     texto("z = 4,5 m (transparente, {:.0f} %) sobre z = 1,5 m. "
           "Escala fixa {:g} a {:g} °C (a mesma dos videos de planos).".format(
               100 * OPACIDADE_SUPERIOR, escala[0], escala[1]), 0.02, 0.90, 14)
@@ -156,24 +168,52 @@ def executa(caso, destino, tempo, escala, resolucao):
     vista.CameraPosition = [0.5 * (X0 + X1) + 200.0, 0.5 * (Y0 + Y1) - 200.0, 3.0 + 200.0]
     vista.CameraViewUp = [0, 0, 1]
     vista.CameraParallelScale = 48.0
-    Render(vista)
-    if os.path.exists(destino):
-        raise ValueError("destino ja existe: " + destino)
-    SaveScreenshot(destino, vista, ImageResolution=list(resolucao))
-    print("Vista gravada em " + destino, flush=True)
+    cena = GetAnimationScene()
+    cena.UpdateAnimationUsingDataTimeSteps()
+    for t, destino in saidas:
+        if os.path.exists(destino):
+            raise ValueError("destino ja existe: " + destino)
+        cena.AnimationTime = t
+        vista.ViewTime = t
+        titulo.Text = "Temperatura do ar em dois planos - {} BRT".format(horario(caso, t))
+        Render(vista)
+        SaveScreenshot(destino, vista, ImageResolution=list(resolucao))
+        print("Vista gravada em " + destino, flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("caso")
     parser.add_argument("destino")
-    parser.add_argument("--tempo", type=float, required=True, help="tempo fisico (s)")
+    parser.add_argument("--tempo", type=float, help="tempo fisico (s); imagem unica")
+    parser.add_argument("--sequencia", action="store_true",
+                        help="destino e um diretorio; grava um quadro por tempo")
+    parser.add_argument("--passo", type=float, default=288.0, help="intervalo entre quadros (s)")
+    parser.add_argument("--fim", type=float, default=86400.0, help="ultimo tempo (s)")
+    parser.add_argument("--particao", default="0/1", help="I/N: so os quadros de indice I mod N")
     parser.add_argument("--escala", type=float, nargs=2, metavar=("TMIN_C", "TMAX_C"))
     parser.add_argument("--resolucao", type=int, nargs=2, default=(2000, 1300))
     args = parser.parse_args()
     caso = os.path.abspath(args.caso)
     escala = tuple(args.escala) if args.escala else escala_dos_planos(caso)
-    executa(caso, os.path.abspath(args.destino), args.tempo, escala, tuple(args.resolucao))
+    destino = os.path.abspath(args.destino)
+    if args.sequencia:
+        indice, total = (int(v) for v in args.particao.split("/"))
+        n_quadros = int(round(args.fim / args.passo))
+        # O tempo 0 nao e lido pelo OpenFOAMReader (SkipZeroTime): o primeiro quadro e o do primeiro passo.
+        tempos = [i * args.passo for i in range(1, n_quadros + 1)]
+        os.makedirs(destino, exist_ok=True)
+        saidas = [(t, os.path.join(destino, "quadro_{:07d}.png".format(int(round(t)))))
+                  for i, t in enumerate(tempos) if i % total == indice]
+        saidas = [(t, f) for t, f in saidas if not os.path.exists(f)]
+        if not saidas:
+            print("nada a renderizar nesta particao")
+            return
+    else:
+        if args.tempo is None:
+            parser.error("--tempo e obrigatorio sem --sequencia")
+        saidas = [(args.tempo, destino)]
+    executa(caso, saidas, escala, tuple(args.resolucao))
 
 
 if __name__ == "__main__":

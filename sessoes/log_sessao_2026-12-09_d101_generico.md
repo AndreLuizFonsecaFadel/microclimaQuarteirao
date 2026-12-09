@@ -76,3 +76,15 @@ planta, de codigo `dominio` e de rotulos que colidem.
 
 7782905 RUNNING (21 h 37), 7782906/7782910/7782911 pendentes por `afterok`. A
 comparacao nova x F01 continua pendente.
+
+## Video da vista isometrica (snappy)
+
+`geometria/gera_vista_isometrica_planos.py` ganhou `--sequencia` (quadros por
+tempo, `--particao I/N`); `execucao/video_isometrica_planos.slurm` roda 8
+particoes e monta o mp4 com ffmpeg. Job 7787126, COMPLETED em
+1 min 39 s: 300 quadros (t = 288 a 86400 s, passo 288 s; o tempo 0 nao e lido
+pelo OpenFOAMReader), 1920x1080, 2 fps, 150 s.
+Saida (nao versionada): `workspace/d101_cad_e4/snappy/resultados_planos/vista_isometrica_planos_24h.mp4`
+(md5 cd35051a77a06d869de402f68b3901ce); quadros em `quadros_isometrica/`.
+Mesmos planos, escala 19,9-23,1 C e opacidade de 50 % no plano superior do PNG.
+Pendente: equivalente no Gmsh quando a rodada terminar.
