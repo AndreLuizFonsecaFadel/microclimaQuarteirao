@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Vista isometrica da temperatura do ar nos dois planos horizontais da rodada.
+
+Usa os mesmos planos (z = 1,5 e 4,5 m) e a mesma escala fixa de temperatura dos
+videos de `gera_videos_vento_termico.py`; a escala e lida da linha
+`Escalas fixas` do log do job de planos, ou passada em --escala. O plano
+superior e semitransparente para deixar ver o inferior. Os planos recortam a mesma janela
+(x -30 a 30 m, y -40 a 70 m). Casas, garagens e solo
+entram em cinza, so como referencia de posicao.
+
+Uso (pvpython, sem DISPLAY):
+    pvpython --opengl-window-backend=OSMesa geometria/gera_vista_isometrica_planos.py \
+        CASO DESTINO.png --tempo 36000
+"""
+import argparse
+import datetime
+import glob
+import json
+import os
+import re
+import sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+
+ALTURAS = (1.5, 4.5)
+# Mesma janela amostrada pelos videos de planos.
+X0, X1, Y0, Y1 = -30.0, 30.0, -40.0, 70.0
+OPACIDADE_SUPERIOR = 0.5
+
+
+def escala_dos_planos(caso):
+    for log in sorted(glob.glob(os.path.join(caso, "log.slurm_vidplan.*.out"))):
+        with open(log, errors="replace") as arquivo:
+            for linha in arquivo:
+                achado = re.search(r"Escalas fixas:.*temperatura \(([-0-9.]+), ([-0-9.]+)\)", linha)
+                if achado:
+                    return float(achado.group(1)), float(achado.group(2))
+    raise ValueError("escala nao encontrada nos logs de planos; use --escala")
+
+
+def horario(caso, tempo):
+    with open(os.path.join(caso, "caso_janelas.json")) as arquivo:
+        instante = json.load(arquivo)["instante"]
+    inicio = datetime.datetime.strptime(
+        instante["data"] + " " + instante["hora_local"], "%Y-%m-%d %H:%M:%S")
+    return (inicio + datetime.timedelta(seconds=tempo)).strftime("%d/%m/%Y %H:%M:%S")
+
+
+def executa(caso, destino, tempo, escala, resolucao):
+    from paraview.simple import (OpenFOAMReader, CellDatatoPointData, Slice, Show,
+                                 GetActiveViewOrCreate, Render, SaveScreenshot,
+                                 GetColorTransferFunction, GetScalarBar, Text, MergeBlocks, ColorBy,
+                                 Calculator, Clip)
+
+    leitor = OpenFOAMReader(FileName=os.path.join(caso, "case.foam"))
+    leitor.UpdatePipelineInformation()
+    if tempo not in set(float(t) for t in leitor.TimestepValues):
+        raise ValueError("tempo ausente na rodada: {:g} s".format(tempo))
+    regioes = list(leitor.MeshRegions.Available)
+    superficies = [r for r in regioes if r.startswith("patch/") and
+                   (r.startswith("patch/casa_") or r.startswith("patch/garagem_"))]
+    solo = [r for r in regioes if r in ("patch/terreno_grama", "patch/rua_asfalto", "patch/calcada")]
+    if "internalMesh" not in regioes or not superficies:
+        raise ValueError("regioes esperadas ausentes: " + str(regioes[:8]))
+    leitor.MeshRegions = ["internalMesh"]
+    leitor.CellArrays = ["T"]
+    leitor.UpdatePipeline(tempo)
+
+    def leitor_de(nomes):
+        novo = OpenFOAMReader(FileName=os.path.join(caso, "case.foam"))
+        novo.UpdatePipelineInformation()
+        novo.MeshRegions = nomes
+        novo.CellArrays = []
+        novo.UpdatePipeline(tempo)
+        return novo
+
+    vista = GetActiveViewOrCreate("RenderView")
+    vista.ViewSize = list(resolucao)
+    vista.ViewTime = tempo
+    vista.Background = [1.0, 1.0, 1.0]
+    vista.OrientationAxesVisibility = 1
+    vista.UseColorPaletteForBackground = 0
+    vista.EnableRenderOnInteraction = 0
+    vista.CameraParallelProjection = 1
+    vista.DepthPeeling = 1
+    vista.MaximumNumberOfPeels = 8
+
+    def bloco(nomes, cor, recorta=False):
+        fonte = MergeBlocks(Input=leitor_de(nomes))
+        if recorta:
+            fonte = Clip(Input=fonte, ClipType="Box")
+            fonte.ClipType.Position = [X0, Y0, -10.0]
+            fonte.ClipType.Length = [X1 - X0, Y1 - Y0, 20.0]
+            fonte.Invert = 1
+            fonte.Exact = 1
+        exibe = Show(fonte, vista)
+        exibe.ColorArrayName = ["POINTS", ""]
+        exibe.AmbientColor = exibe.DiffuseColor = cor
+
+    bloco(solo, [0.80, 0.80, 0.80], recorta=True)
+    bloco(superficies, [0.45, 0.45, 0.50])
+
+    pontos = Calculator(Input=CellDatatoPointData(Input=leitor))
+    pontos.Function = "T-273.15"
+    pontos.ResultArrayName = "T_C"
+    funcao = GetColorTransferFunction("T_C")
+    funcao.ApplyPreset("Cool to Warm", True)
+    funcao.AutomaticRescaleRangeMode = "Never"
+    funcao.RescaleTransferFunction(escala[0], escala[1])
+    for altura in ALTURAS:
+        corte = Slice(Input=pontos)
+        corte.SliceType = "Plane"
+        corte.SliceType.Normal = [0, 0, 1]
+        corte.SliceType.Origin = [0, 0, altura]
+        janela = Clip(Input=MergeBlocks(Input=corte), ClipType="Box")
+        janela.ClipType.Position = [X0, Y0, altura - 1.0]
+        janela.ClipType.Length = [X1 - X0, Y1 - Y0, 2.0]
+        janela.Invert = 1
+        janela.Exact = 1
+        exibe = Show(janela, vista)
+        ColorBy(exibe, ("POINTS", "T_C"))
+        exibe.LookupTable = funcao
+        exibe.Opacity = OPACIDADE_SUPERIOR if altura == max(ALTURAS) else 1.0
+        exibe.Ambient = 0.6
+        exibe.Diffuse = 0.4
+
+    funcao.RescaleTransferFunction(escala[0], escala[1])
+    barra = GetScalarBar(funcao, vista)
+    barra.Title = "Temperatura do ar (°C)"
+    barra.ComponentTitle = ""
+    barra.TitleColor = barra.LabelColor = [0, 0, 0]
+    barra.WindowLocation = "Any Location"
+    barra.Orientation = "Vertical"
+    barra.Position = [0.90, 0.20]
+    barra.ScalarBarLength = 0.55
+    barra.RangeLabelFormat = "%-#6.1f"
+    barra.Visibility = 1
+
+    def texto(conteudo, x, y, tamanho):
+        t = Text(Text=conteudo)
+        e = Show(t, vista)
+        e.Color = [0, 0, 0]
+        e.FontSize = tamanho
+        e.WindowLocation = "Any Location"
+        e.Position = [x, y]
+
+    texto("Temperatura do ar em dois planos - {} BRT".format(horario(caso, tempo)), 0.02, 0.94, 22)
+    texto("z = 4,5 m (transparente, {:.0f} %) sobre z = 1,5 m. "
+          "Escala fixa {:g} a {:g} °C (a mesma dos videos de planos).".format(
+              100 * OPACIDADE_SUPERIOR, escala[0], escala[1]), 0.02, 0.90, 14)
+    texto("Isometrica vista do sudeste; eixos: x leste, y norte, z cima. Piloto experimental "
+          "nao validado.", 0.02, 0.03, 13)
+
+    vista.CameraFocalPoint = [0.5 * (X0 + X1), 0.5 * (Y0 + Y1), 3.0]
+    vista.CameraPosition = [0.5 * (X0 + X1) + 200.0, 0.5 * (Y0 + Y1) - 200.0, 3.0 + 200.0]
+    vista.CameraViewUp = [0, 0, 1]
+    vista.CameraParallelScale = 48.0
+    Render(vista)
+    if os.path.exists(destino):
+        raise ValueError("destino ja existe: " + destino)
+    SaveScreenshot(destino, vista, ImageResolution=list(resolucao))
+    print("Vista gravada em " + destino, flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("caso")
+    parser.add_argument("destino")
+    parser.add_argument("--tempo", type=float, required=True, help="tempo fisico (s)")
+    parser.add_argument("--escala", type=float, nargs=2, metavar=("TMIN_C", "TMAX_C"))
+    parser.add_argument("--resolucao", type=int, nargs=2, default=(2000, 1300))
+    args = parser.parse_args()
+    caso = os.path.abspath(args.caso)
+    escala = tuple(args.escala) if args.escala else escala_dos_planos(caso)
+    executa(caso, os.path.abspath(args.destino), args.tempo, escala, tuple(args.resolucao))
+
+
+if __name__ == "__main__":
+    main()

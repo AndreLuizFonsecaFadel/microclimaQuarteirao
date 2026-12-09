@@ -138,3 +138,30 @@ O modelo de turbulencia vem do `log`, nao do dicionario (armadilha do
 `testa_valida_caso_d101.py` (4), `testa_identificadores_e4.py`,
 `valida_arquitetura_e4.py`, `testa_arquitetura_e4.py`,
 `testa_adapta_quadrantes_cad.py`: ok. Suite C++ 8/8 (GCC 8.5 e 13.2).
+
+## 7. Atualizacao 2026-12-09 -- snappy concluido e vista isometrica dos planos
+
+- **Fato (snappy):** simulacao 7782903 COMPLETED (11 h 16; 396.602 passos, 8
+  processos, 86.400 s -- mesmo numero de passos da F01); reconstrucao 7782904
+  (10 min) e videos 7782908 (34 min) e 7782909 (18 min) COMPLETED. Videos em
+  `workspace/d101_cad_e4/snappy/resultados_24h/` e `resultados_planos/`.
+- **Gmsh:** 7782905 ainda RUNNING (19 h 41 min; t = 37.638 s fisicos).
+- **Pedido do usuario:** vista isometrica de temperatura com os dois planos e a
+  escala dos videos de planos, plano superior transparente.
+- Script novo `geometria/gera_vista_isometrica_planos.py` (pvpython/OSMesa): fatias
+  z = 1,5 e 4,5 m recortadas na janela dos videos (x -30..30, y -40..70);
+  z = 4,5 m a 50 % de opacidade; escala 19,9 a 23,1 C lida do log do job de
+  planos; casas/garagens/solo em cinza so como referencia (interpretacao do
+  pedido: as temperaturas mostradas sao as do ar nos planos).
+
+```bash
+source ../ativar_v2606.sh; unset DISPLAY
+C=workspace/d101_cad_e4/snappy
+$PARAVIEW_BIN/pvpython --opengl-window-backend=OSMesa geometria/gera_vista_isometrica_planos.py \
+    $C $C/resultados_planos/vista_isometrica_planos_t36000.png --tempo 36000
+```
+
+  Saida (gitignored): `workspace/d101_cad_e4/snappy/resultados_planos/vista_isometrica_planos_t36000.png`
+  (t = 36.000 s = 15:00 BRT). Corrigido durante o desenvolvimento: a escala
+  saia do intervalo dos dados e nao da escala fixa dos videos (re-escalonada
+  apos os `Show`).
