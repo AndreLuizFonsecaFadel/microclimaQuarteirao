@@ -24,6 +24,8 @@ if [ "$#" -ne 1 ]; then
     exit 2
 fi
 RAIZ=$(cd "$(dirname "$0")/.." && pwd)
+# MQC_BIBLIOTECAS aponta outra pasta de .so sem tocar na que rodadas vivas usam
+BIBLIOTECAS="${MQC_BIBLIOTECAS:-$RAIZ/workspace/bibliotecas_microclima}"
 CASO=$(cd "$1" && pwd)
 if [ "$COMPARAR" = 1 ] && [ ! -f "$CASO/vento_congelado.json" ]; then
     echo "ERRO: --comparar requer caso de vento congelado" >&2
@@ -33,12 +35,12 @@ VALIDA=(python3 "$RAIZ/execucao/roda_termico_adaptativo.py" "$CASO" --validar)
 if [ "$RETOMAR" = 1 ]; then VALIDA+=(--retomar); fi
 "${VALIDA[@]}"
 if [ -f "$CASO/caso_quadrantes.json" ] && \
-        [ ! -f "$RAIZ/workspace/bibliotecas_microclima/libmicroclimaControlePasso.so" ]; then
+        [ ! -f "$BIBLIOTECAS/libmicroclimaControlePasso.so" ]; then
     echo "ERRO: biblioteca do limitador ausente; compile antes de submeter" >&2
     exit 1
 fi
 if grep -q 'type[[:space:]]*acoplamentoEsparso' "$CASO/system/controlDict" && \
-        [ ! -f "$RAIZ/workspace/bibliotecas_microclima/libmicroclimaAcoplamentoEsparso.so" ]; then
+        [ ! -f "$BIBLIOTECAS/libmicroclimaAcoplamentoEsparso.so" ]; then
     echo "ERRO: biblioteca do acoplamento esparso ausente; compile antes de submeter" >&2
     exit 1
 fi
@@ -46,7 +48,7 @@ fi
 CPP=0
 if [ -f "$CASO/constant/zonasTermicas.contrato" ]; then
     CPP=1
-    [ -f "$RAIZ/workspace/bibliotecas_microclima/libmicroclimaZonas.so" ] || {
+    [ -f "$BIBLIOTECAS/libmicroclimaZonas.so" ] || {
         echo "ERRO: libmicroclimaZonas ausente; compile antes de submeter" >&2
         exit 1
     }

@@ -33,6 +33,8 @@ def linhas_contrato(contrato):
             nome, zonas.f(geo["xm"]), zonas.f((geo["ya"] + geo["yb"]) / 2.0)))
     for casa in contrato["casas"]:
         out.extend(zonas.linhas_casa(casa, com_cfd=True))
+    for patch, pesos in sorted(contrato.get("pesos_declarados", {}).items()):
+        out.append("pesos %s %s" % (patch, " ".join(zonas.f(w) for w in pesos)))
     return out
 
 

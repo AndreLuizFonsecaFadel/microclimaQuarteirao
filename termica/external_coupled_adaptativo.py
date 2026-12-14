@@ -70,7 +70,8 @@ def executa(caso):
             if blocos is None:
                 blocos = ext.le_blocos_geometria(os.path.join(dados, "patchFaces"))
                 if usa_quadrantes:
-                    pesos, areas_geometricas = quadrantes.prepara_pesos(dados, blocos)
+                    pesos, areas_geometricas = quadrantes.prepara_pesos(
+                        dados, blocos, contrato.get("pesos_declarados"))
             if frequencia == 1:
                 indice_cfd, tempo, delta = tempo_adaptativo.le_passo(
                     os.path.join(comms, "tempo_cfd"), indice_cfd_anterior, estado["tempo_s"])

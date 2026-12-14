@@ -40,6 +40,46 @@ def adiciona_patches(caminho):
         arquivo.write(texto)
 
 
+def expande_patches(caminho, patches_malha):
+    """Troca o bloco de cada patch ``casa_*`` ausente da malha por um bloco por
+    sub-patch da superficie-zona (``<patch>__...``), com a mesma condicao."""
+    with open(caminho) as arquivo:
+        texto = arquivo.read()
+    presentes = set(patches_malha)
+
+    def troca(m):
+        nome = m.group(1)
+        if nome in presentes:
+            return m.group()
+        filhos = sorted(p for p in presentes if p.startswith(nome + "__"))
+        if not filhos:
+            return m.group()
+        return "\n".join(m.group().replace(nome, filho, 1) for filho in filhos)
+
+    novo = re.sub(r"(?m)^    (casa_\S+)[ \t]*\n[ \t]*\{[^{}]*\}", troca, texto)
+    with open(caminho, "w") as arquivo:
+        arquivo.write(novo)
+
+
+def expande_medias(controle, patches_malha):
+    """Cada functionObject ``media_<patch>`` de patch ausente da malha vira um
+    por sub-patch da superficie-zona; patch inexistente continua erro do solver."""
+    with open(controle) as arquivo:
+        texto = arquivo.read()
+    presentes = set(patches_malha)
+
+    def troca(m):
+        nome = m.group(1)
+        filhos = sorted(p for p in presentes if p.startswith(nome + "__"))
+        if nome in presentes or not filhos:
+            return m.group()
+        return "\n".join(m.group().replace(nome, filho) for filho in filhos)
+
+    novo = re.sub(r"(?m)^    media_(\S+)[ \t]*\n[ \t]*\{[^{}]*\}", troca, texto)
+    with open(controle, "w") as arquivo:
+        arquivo.write(novo)
+
+
 def prepara_base(modelo, malha, destino):
     if os.path.exists(destino):
         raise ValueError("destino ja existe: " + destino)
@@ -65,6 +105,11 @@ def prepara_base(modelo, malha, destino):
             raise ValueError("campo inicial nao uniforme inesperado: " + caminho)
         with open(caminho, "w") as arquivo:
             arquivo.write(texto)
+    patches_malha = [p for p, _, n in confere_malha.le_boundary(
+        os.path.join(destino, "constant", "polyMesh"))]
+    if any("__" in p for p in patches_malha):
+        for nome in ("U", "k", "epsilon", "T"):
+            expande_patches(os.path.join(destino, "0", nome), patches_malha)
     for nome in ("U", "k", "epsilon", "T"):
         adiciona_patches(os.path.join(destino, "0", nome))
     dicionario = os.path.join(destino, "system", "changeDictionaryDict")
@@ -129,6 +174,9 @@ def prepara(modelo, malha, base, destino, duracao, periodo, gravacoes, hora,
     with open(caminho) as arquivo:
         contrato = json.load(arquivo)
     adapta_quadrantes_cad.adapta(contrato)
+    expande_medias(os.path.join(destino, "system", "controlDict"), [
+        p for p, _, _ in confere_malha.le_boundary(
+            os.path.join(destino, "constant", "polyMesh"))])
     patches = {p for p, _, n in confere_malha.le_boundary(
         os.path.join(destino, "constant", "polyMesh"))
         if p.startswith("casa_") and n}

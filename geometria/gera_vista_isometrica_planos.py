@@ -23,6 +23,7 @@ import argparse
 import datetime
 import glob
 import json
+import math
 import os
 import re
 import sys
@@ -34,6 +35,8 @@ ALTURAS = (1.5, 4.5)
 # Mesma janela amostrada pelos videos de planos.
 X0, X1, Y0, Y1 = -30.0, 30.0, -40.0, 70.0
 OPACIDADE_SUPERIOR = 0.5
+ESPACAMENTO_SEMENTES = 1.5
+MARGEM_ENTRADA = 0.5
 
 
 def escala_dos_planos(caso):
@@ -46,6 +49,14 @@ def escala_dos_planos(caso):
     raise ValueError("escala nao encontrada nos logs de planos; use --escala")
 
 
+def direcao_do_escoamento(caso):
+    """Vetor unitario (x, y) para onde o vento sopra; `direcao_de_graus` e de onde vem."""
+    with open(os.path.join(caso, "caso_janelas.json")) as arquivo:
+        graus = json.load(arquivo)["vento"]["direcao_de_graus"]
+    rad = math.radians(graus)
+    return -math.sin(rad), -math.cos(rad)
+
+
 def horario(caso, tempo):
     with open(os.path.join(caso, "caso_janelas.json")) as arquivo:
         instante = json.load(arquivo)["instante"]
@@ -54,13 +65,14 @@ def horario(caso, tempo):
     return (inicio + datetime.timedelta(seconds=tempo)).strftime("%d/%m/%Y %H:%M:%S")
 
 
-def executa(caso, saidas, escala, resolucao):
+def executa(caso, saidas, escala, resolucao, linhas=True):
     """`saidas` e uma lista de (tempo, arquivo.png); o pipeline e montado uma vez."""
     tempo = saidas[0][0]
     from paraview.simple import (OpenFOAMReader, CellDatatoPointData, Slice, Show,
                                  GetActiveViewOrCreate, Render, SaveScreenshot,
                                  GetColorTransferFunction, GetScalarBar, Text, GetAnimationScene,
-                                 MergeBlocks, ColorBy, Calculator, Clip)
+                                 MergeBlocks, ColorBy, Calculator, Clip, ResampleToImage,
+                                 StreamTracerWithCustomSource, Transform, Line)
 
     leitor = OpenFOAMReader(FileName=os.path.join(caso, "case.foam"))
     leitor.UpdatePipelineInformation()
@@ -75,7 +87,7 @@ def executa(caso, saidas, escala, resolucao):
     if "internalMesh" not in regioes or not superficies:
         raise ValueError("regioes esperadas ausentes: " + str(regioes[:8]))
     leitor.MeshRegions = ["internalMesh"]
-    leitor.CellArrays = ["T"]
+    leitor.CellArrays = ["T", "U"]
     leitor.UpdatePipeline(tempo)
 
     def leitor_de(nomes):
@@ -109,6 +121,40 @@ def executa(caso, saidas, escala, resolucao):
         exibe.ColorArrayName = ["POINTS", ""]
         exibe.AmbientColor = exibe.DiffuseColor = cor
 
+    def desenha_linhas(fonte, altura, vista):
+        # Linhas de corrente instantaneas do vetor horizontal (Ux, Uy) no plano de
+        # altura `altura`: grade de 0,25 m. Pontos dentro de casas amostram U = 0 e interrompem a linha.
+        grade = ResampleToImage(Input=fonte)
+        grade.UseInputBounds = 0
+        grade.SamplingBounds = [X0, X1, Y0, Y1, altura, altura]
+        grade.SamplingDimensions = [int((X1 - X0) / 0.25) + 1, int((Y1 - Y0) / 0.25) + 1, 1]
+        horizontal = Calculator(Input=grade)
+        horizontal.Function = "U_X*iHat+U_Y*jHat"
+        horizontal.ResultArrayName = "Uh"
+        # Sementes uniformes na entrada do ar: segmento perpendicular ao vento, rente a
+        # borda de montante da janela, e integracao so a favor do vento.
+        dx, dy = direcao_do_escoamento(caso)
+        cx, cy = 0.5 * (X0 + X1), 0.5 * (Y0 + Y1)
+        meio_ao_longo = 0.5 * (abs(dx) * (X1 - X0) + abs(dy) * (Y1 - Y0)) - MARGEM_ENTRADA
+        meio_atraves = 0.5 * (abs(dy) * (X1 - X0) + abs(dx) * (Y1 - Y0)) - MARGEM_ENTRADA
+        base = (cx - dx * meio_ao_longo, cy - dy * meio_ao_longo)
+        sementes = Line(Point1=[base[0] + dy * meio_atraves, base[1] - dx * meio_atraves, altura],
+                        Point2=[base[0] - dy * meio_atraves, base[1] + dx * meio_atraves, altura],
+                        Resolution=int(round(2 * meio_atraves / ESPACAMENTO_SEMENTES)))
+        rastro = StreamTracerWithCustomSource(Input=horizontal, SeedSource=sementes)
+        rastro.Vectors = ["POINTS", "Uh"]
+        rastro.IntegrationDirection = "FORWARD"
+        rastro.MaximumStreamlineLength = 2.0 * (meio_ao_longo + MARGEM_ENTRADA) + 10.0
+        rastro.IntegratorType = "Runge-Kutta 4-5"
+        elevado = Transform(Input=rastro)
+        elevado.Transform.Translate = [0.0, 0.0, 0.08]
+        exibe = Show(elevado, vista)
+        exibe.ColorArrayName = ["POINTS", ""]
+        exibe.AmbientColor = exibe.DiffuseColor = [0.05, 0.05, 0.05]
+        exibe.LineWidth = 1.3
+        exibe.Ambient = 1.0
+        exibe.Diffuse = 0.0
+
     bloco(solo, [0.80, 0.80, 0.80], recorta=True)
     bloco(superficies, [0.45, 0.45, 0.50])
 
@@ -135,6 +181,8 @@ def executa(caso, saidas, escala, resolucao):
         exibe.Opacity = OPACIDADE_SUPERIOR if altura == max(ALTURAS) else 1.0
         exibe.Ambient = 0.6
         exibe.Diffuse = 0.4
+        if linhas:
+            desenha_linhas(pontos, altura, vista)
 
     funcao.RescaleTransferFunction(escala[0], escala[1])
     barra = GetScalarBar(funcao, vista)
@@ -161,6 +209,9 @@ def executa(caso, saidas, escala, resolucao):
     texto("z = 4,5 m (transparente, {:.0f} %) sobre z = 1,5 m. "
           "Escala fixa {:g} a {:g} °C (a mesma dos videos de planos).".format(
               100 * OPACIDADE_SUPERIOR, escala[0], escala[1]), 0.02, 0.90, 14)
+    if linhas:
+        texto("Linhas pretas: linhas de corrente instantaneas do vetor horizontal em cada plano, "
+              "semeadas uniformemente na entrada do ar (nao sao trajetorias).", 0.02, 0.87, 14)
     texto("Isometrica vista do sudeste; eixos: x leste, y norte, z cima. Piloto experimental "
           "nao validado.", 0.02, 0.03, 13)
 
@@ -191,6 +242,8 @@ def main():
     parser.add_argument("--passo", type=float, default=288.0, help="intervalo entre quadros (s)")
     parser.add_argument("--fim", type=float, default=86400.0, help="ultimo tempo (s)")
     parser.add_argument("--particao", default="0/1", help="I/N: so os quadros de indice I mod N")
+    parser.add_argument("--sem-linhas", action="store_true",
+                        help="omite as linhas de corrente")
     parser.add_argument("--escala", type=float, nargs=2, metavar=("TMIN_C", "TMAX_C"))
     parser.add_argument("--resolucao", type=int, nargs=2, default=(2000, 1300))
     args = parser.parse_args()
@@ -213,7 +266,7 @@ def main():
         if args.tempo is None:
             parser.error("--tempo e obrigatorio sem --sequencia")
         saidas = [(args.tempo, destino)]
-    executa(caso, saidas, escala, tuple(args.resolucao))
+    executa(caso, saidas, escala, tuple(args.resolucao), linhas=not args.sem_linhas)
 
 
 if __name__ == "__main__":

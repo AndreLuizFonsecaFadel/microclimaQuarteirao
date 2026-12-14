@@ -74,5 +74,17 @@ int main()
     CHECK(recusa("ceu abc\n" + std::string(casaMinima)));
     CHECK(!recusa("# comentario\n\n" + std::string(casaMinima)));
 
+    // Linha "pesos": patch de dono conhecido por construcao
+    std::istringstream comPesos(std::string(casaMinima) +
+        "pesos casa_A_parede_sul__zona__a__terreo__sudoeste 1 0 0 0\n");
+    const mqc::ContratoTexto cp = mqc::leContratoTexto(comPesos);
+    CHECK(cp.pesos.size() == 1);
+    CHECK(cp.pesos.at("casa_A_parede_sul__zona__a__terreo__sudoeste")[0] == 1.0);
+    CHECK(c.pesos.empty());
+    CHECK(recusa(std::string(casaMinima) + "pesos p 0.5 0.4 0 0\n"));
+    CHECK(recusa(std::string(casaMinima) + "pesos p 1.5 -0.5 0 0\n"));
+    CHECK(recusa(std::string(casaMinima) + "pesos p 1 0 0\n"));
+    CHECK(recusa(std::string(casaMinima) + "pesos p 1 0 0 0\npesos p 0 1 0 0\n"));
+
     return mqcTeste::resultado();
 }

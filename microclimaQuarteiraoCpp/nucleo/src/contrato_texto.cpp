@@ -1,5 +1,6 @@
 #include "mqc/contrato_texto.hpp"
 
+#include <cmath>
 #include <stdexcept>
 
 namespace mqc
@@ -112,6 +113,21 @@ bool leLinhaContrato
         std::array<double, 2> c;
         in >> casa >> c[0] >> c[1];
         contrato.cortes[casa] = c;
+        return true;
+    }
+    if (chave == "pesos")
+    {
+        std::string patch;
+        std::array<double, 4> w;
+        in >> patch >> w[0] >> w[1] >> w[2] >> w[3];
+        if (!in.fail())
+        {
+            validaPesosDeclarados(patch, w);
+            if (!contrato.pesos.emplace(patch, w).second)
+            {
+                throw std::invalid_argument("pesos repetidos para " + patch);
+            }
+        }
         return true;
     }
     return leLinhaCasa(chave, in, contrato.contrato.casas);

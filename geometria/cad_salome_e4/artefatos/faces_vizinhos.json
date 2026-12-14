@@ -1,0 +1,4555 @@
+{
+ "brep_sha256": "b7922d23bf56f9a2e8b1c2c25299c84bcc1aad1668706d8ef88a73a827b58f1a",
+ "formato": "faces-vizinhos-cad-e4-0.1",
+ "grupos": {
+  "aux__laje_laje__c": [
+   {
+    "area": 0.9,
+    "bbox": [
+     1.0,
+     5.5,
+     17.0,
+     17.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     3.25,
+     17.0,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/noroeste",
+     "entidade:c/terreo-superior/laje/sudoeste"
+    ]
+   },
+   {
+    "area": 1.2,
+    "bbox": [
+     5.5,
+     5.5,
+     11.0,
+     17.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     5.5,
+     14.0,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/sudeste",
+     "entidade:c/terreo-superior/laje/sudoeste"
+    ]
+   },
+   {
+    "area": 1.2,
+    "bbox": [
+     5.5,
+     5.5,
+     17.0,
+     23.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     5.5,
+     20.0,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/nordeste",
+     "entidade:c/terreo-superior/laje/noroeste"
+    ]
+   },
+   {
+    "area": 0.9,
+    "bbox": [
+     5.5,
+     10.0,
+     17.0,
+     17.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     7.75,
+     17.0,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/nordeste",
+     "entidade:c/terreo-superior/laje/sudeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__a__terreo__nordeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     -6.5,
+     -2.0,
+     17.0,
+     23.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     -4.25,
+     20.0,
+     2.8
+    ],
+    "vizinhos": [
+     "cobertura:A",
+     "zona:a/terreo/nordeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__a__terreo__noroeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     -11.0,
+     -6.5,
+     17.0,
+     23.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     -8.75,
+     20.0,
+     2.8
+    ],
+    "vizinhos": [
+     "cobertura:A",
+     "zona:a/terreo/noroeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__a__terreo__sudeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     -6.5,
+     -2.0,
+     11.0,
+     17.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     -4.25,
+     14.0,
+     2.8
+    ],
+    "vizinhos": [
+     "cobertura:A",
+     "zona:a/terreo/sudeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__a__terreo__sudoeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     -11.0,
+     -6.5,
+     11.0,
+     17.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     -8.75,
+     14.0,
+     2.8
+    ],
+    "vizinhos": [
+     "cobertura:A",
+     "zona:a/terreo/sudoeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__b__terreo__nordeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     -6.5,
+     -2.0,
+     -17.0,
+     -11.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     -4.25,
+     -14.0,
+     2.8
+    ],
+    "vizinhos": [
+     "cobertura:B",
+     "zona:b/terreo/nordeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__b__terreo__noroeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     -11.0,
+     -6.5,
+     -17.0,
+     -11.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     -8.75,
+     -14.0,
+     2.8
+    ],
+    "vizinhos": [
+     "cobertura:B",
+     "zona:b/terreo/noroeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__b__terreo__sudeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     -6.5,
+     -2.0,
+     -23.0,
+     -17.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     -4.25,
+     -20.0,
+     2.8
+    ],
+    "vizinhos": [
+     "cobertura:B",
+     "zona:b/terreo/sudeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__b__terreo__sudoeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     -11.0,
+     -6.5,
+     -23.0,
+     -17.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     -8.75,
+     -20.0,
+     2.8
+    ],
+    "vizinhos": [
+     "cobertura:B",
+     "zona:b/terreo/sudoeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__c__superior__nordeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     5.5,
+     10.0,
+     17.0,
+     23.0,
+     5.8,
+     5.8
+    ],
+    "cdg": [
+     7.75,
+     20.0,
+     5.8
+    ],
+    "vizinhos": [
+     "cobertura:C",
+     "zona:c/superior/nordeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__c__superior__noroeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     1.0,
+     5.5,
+     17.0,
+     23.0,
+     5.8,
+     5.8
+    ],
+    "cdg": [
+     3.25,
+     20.0,
+     5.8
+    ],
+    "vizinhos": [
+     "cobertura:C",
+     "zona:c/superior/noroeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__c__superior__sudeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     5.5,
+     10.0,
+     11.0,
+     17.0,
+     5.8,
+     5.8
+    ],
+    "cdg": [
+     7.75,
+     14.0,
+     5.8
+    ],
+    "vizinhos": [
+     "cobertura:C",
+     "zona:c/superior/sudeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__c__superior__sudoeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     1.0,
+     5.5,
+     11.0,
+     17.0,
+     5.8,
+     5.8
+    ],
+    "cdg": [
+     3.25,
+     14.0,
+     5.8
+    ],
+    "vizinhos": [
+     "cobertura:C",
+     "zona:c/superior/sudoeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__d__terreo__nordeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     5.5,
+     10.0,
+     -17.0,
+     -11.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     7.75,
+     -14.0,
+     2.8
+    ],
+    "vizinhos": [
+     "cobertura:D",
+     "zona:d/terreo/nordeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__d__terreo__noroeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     1.0,
+     5.5,
+     -17.0,
+     -11.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     3.25,
+     -14.0,
+     2.8
+    ],
+    "vizinhos": [
+     "cobertura:D",
+     "zona:d/terreo/noroeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__d__terreo__sudeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     5.5,
+     10.0,
+     -23.0,
+     -17.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     7.75,
+     -20.0,
+     2.8
+    ],
+    "vizinhos": [
+     "cobertura:D",
+     "zona:d/terreo/sudeste"
+    ]
+   }
+  ],
+  "aux__teto__zona__d__terreo__sudoeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     1.0,
+     5.5,
+     -23.0,
+     -17.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     3.25,
+     -20.0,
+     2.8
+    ],
+    "vizinhos": [
+     "cobertura:D",
+     "zona:d/terreo/sudoeste"
+    ]
+   }
+  ],
+  "aux__vao_escada__zona__c__terreo__sudoeste": [
+   {
+    "area": 0.8,
+    "bbox": [
+     1.5,
+     1.5,
+     11.5,
+     15.5,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     1.5,
+     13.5,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/sudoeste",
+     "zona:c/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 0.2,
+    "bbox": [
+     1.5,
+     2.5,
+     11.5,
+     11.5,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     2.0,
+     11.5,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/sudoeste",
+     "zona:c/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 0.2,
+    "bbox": [
+     1.5,
+     2.5,
+     15.5,
+     15.5,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     2.0,
+     15.5,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/sudoeste",
+     "zona:c/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 0.8,
+    "bbox": [
+     2.5,
+     2.5,
+     11.5,
+     15.5,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     2.5,
+     13.5,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/sudoeste",
+     "zona:c/terreo/sudoeste"
+    ]
+   }
+  ],
+  "calcada": [
+   {
+    "area": 60.0,
+    "bbox": [
+     -12.0,
+     12.0,
+     -6.0,
+     -3.5,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     -0.0,
+     -4.75,
+     0.0
+    ],
+    "vizinhos": [
+     "fluido"
+    ]
+   },
+   {
+    "area": 60.0,
+    "bbox": [
+     -12.0,
+     12.0,
+     3.5,
+     6.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     -0.0,
+     4.75,
+     0.0
+    ],
+    "vizinhos": [
+     "fluido"
+    ]
+   }
+  ],
+  "casa_A_janela_leste": [
+   {
+    "area": 2.0,
+    "bbox": [
+     -2.0,
+     -2.0,
+     13.0,
+     15.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -2.0,
+     14.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/sudeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     -2.0,
+     -2.0,
+     19.0,
+     21.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -2.0,
+     20.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/nordeste"
+    ]
+   }
+  ],
+  "casa_A_janela_norte": [
+   {
+    "area": 2.0,
+    "bbox": [
+     -10.0,
+     -8.0,
+     23.0,
+     23.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -9.0,
+     23.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/noroeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     -5.0,
+     -3.0,
+     23.0,
+     23.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -4.0,
+     23.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/nordeste"
+    ]
+   }
+  ],
+  "casa_A_janela_oeste": [
+   {
+    "area": 2.0,
+    "bbox": [
+     -11.0,
+     -11.0,
+     13.0,
+     15.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -11.0,
+     14.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     -11.0,
+     -11.0,
+     19.0,
+     21.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -11.0,
+     20.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/noroeste"
+    ]
+   }
+  ],
+  "casa_A_janela_sul": [
+   {
+    "area": 2.0,
+    "bbox": [
+     -10.0,
+     -8.0,
+     11.0,
+     11.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -9.0,
+     11.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     -5.0,
+     -3.0,
+     11.0,
+     11.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -4.0,
+     11.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/sudeste"
+    ]
+   }
+  ],
+  "casa_A_parede_leste": [
+   {
+    "area": 14.8,
+    "bbox": [
+     -2.0,
+     -2.0,
+     11.0,
+     17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -2.0,
+     14.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/sudeste"
+    ]
+   },
+   {
+    "area": 2.4,
+    "bbox": [
+     -2.0,
+     -2.0,
+     11.0,
+     23.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     -2.0,
+     17.0,
+     2.9
+    ],
+    "vizinhos": [
+     "cobertura:A",
+     "fluido"
+    ]
+   },
+   {
+    "area": 14.8,
+    "bbox": [
+     -2.0,
+     -2.0,
+     17.0,
+     23.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -2.0,
+     20.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/nordeste"
+    ]
+   }
+  ],
+  "casa_A_parede_norte": [
+   {
+    "area": 10.6,
+    "bbox": [
+     -11.0,
+     -6.5,
+     23.0,
+     23.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -8.702830189,
+     23.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/noroeste"
+    ]
+   },
+   {
+    "area": 7.8,
+    "bbox": [
+     -11.0,
+     -2.0,
+     23.0,
+     23.0,
+     2.8,
+     4.2
+    ],
+    "cdg": [
+     -6.5,
+     23.0,
+     3.315384615
+    ],
+    "vizinhos": [
+     "cobertura:A",
+     "fluido"
+    ]
+   },
+   {
+    "area": 10.6,
+    "bbox": [
+     -6.5,
+     -2.0,
+     23.0,
+     23.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -4.297169811,
+     23.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/nordeste"
+    ]
+   }
+  ],
+  "casa_A_parede_oeste": [
+   {
+    "area": 14.8,
+    "bbox": [
+     -11.0,
+     -11.0,
+     11.0,
+     17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -11.0,
+     14.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 2.4,
+    "bbox": [
+     -11.0,
+     -11.0,
+     11.0,
+     23.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     -11.0,
+     17.0,
+     2.9
+    ],
+    "vizinhos": [
+     "cobertura:A",
+     "fluido"
+    ]
+   },
+   {
+    "area": 14.8,
+    "bbox": [
+     -11.0,
+     -11.0,
+     17.0,
+     23.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -11.0,
+     20.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/noroeste"
+    ]
+   }
+  ],
+  "casa_A_parede_sul": [
+   {
+    "area": 10.6,
+    "bbox": [
+     -11.0,
+     -6.5,
+     11.0,
+     11.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -8.702830189,
+     11.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 7.8,
+    "bbox": [
+     -11.0,
+     -2.0,
+     11.0,
+     11.0,
+     2.8,
+     4.2
+    ],
+    "cdg": [
+     -6.5,
+     11.0,
+     3.315384615
+    ],
+    "vizinhos": [
+     "cobertura:A",
+     "fluido"
+    ]
+   },
+   {
+    "area": 10.6,
+    "bbox": [
+     -6.5,
+     -2.0,
+     11.0,
+     11.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -4.297169811,
+     11.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:a/terreo/sudeste"
+    ]
+   }
+  ],
+  "casa_A_telhado_cumeeira": [
+   {
+    "area": 12.0,
+    "bbox": [
+     -7.0,
+     -6.0,
+     11.0,
+     23.0,
+     4.2,
+     4.2
+    ],
+    "cdg": [
+     -6.5,
+     17.0,
+     4.2
+    ],
+    "vizinhos": [
+     "cobertura:A",
+     "fluido"
+    ]
+   }
+  ],
+  "casa_A_telhado_leste": [
+   {
+    "area": 50.113471243,
+    "bbox": [
+     -6.0,
+     -2.0,
+     11.0,
+     23.0,
+     3.0,
+     4.2
+    ],
+    "cdg": [
+     -4.0,
+     17.0,
+     3.6
+    ],
+    "vizinhos": [
+     "cobertura:A",
+     "fluido"
+    ]
+   }
+  ],
+  "casa_A_telhado_oeste": [
+   {
+    "area": 50.113471243,
+    "bbox": [
+     -11.0,
+     -7.0,
+     11.0,
+     23.0,
+     3.0,
+     4.2
+    ],
+    "cdg": [
+     -9.0,
+     17.0,
+     3.6
+    ],
+    "vizinhos": [
+     "cobertura:A",
+     "fluido"
+    ]
+   }
+  ],
+  "casa_B_janela_leste": [
+   {
+    "area": 2.0,
+    "bbox": [
+     -2.0,
+     -2.0,
+     -21.0,
+     -19.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -2.0,
+     -20.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/sudeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     -2.0,
+     -2.0,
+     -15.0,
+     -13.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -2.0,
+     -14.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/nordeste"
+    ]
+   }
+  ],
+  "casa_B_janela_norte": [
+   {
+    "area": 2.0,
+    "bbox": [
+     -10.0,
+     -8.0,
+     -11.0,
+     -11.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -9.0,
+     -11.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/noroeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     -5.0,
+     -3.0,
+     -11.0,
+     -11.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -4.0,
+     -11.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/nordeste"
+    ]
+   }
+  ],
+  "casa_B_janela_oeste": [
+   {
+    "area": 2.0,
+    "bbox": [
+     -11.0,
+     -11.0,
+     -21.0,
+     -19.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -11.0,
+     -20.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     -11.0,
+     -11.0,
+     -15.0,
+     -13.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -11.0,
+     -14.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/noroeste"
+    ]
+   }
+  ],
+  "casa_B_janela_sul": [
+   {
+    "area": 2.0,
+    "bbox": [
+     -10.0,
+     -8.0,
+     -23.0,
+     -23.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -9.0,
+     -23.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     -5.0,
+     -3.0,
+     -23.0,
+     -23.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     -4.0,
+     -23.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/sudeste"
+    ]
+   }
+  ],
+  "casa_B_parede_leste": [
+   {
+    "area": 14.8,
+    "bbox": [
+     -2.0,
+     -2.0,
+     -23.0,
+     -17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -2.0,
+     -20.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/sudeste"
+    ]
+   },
+   {
+    "area": 2.4,
+    "bbox": [
+     -2.0,
+     -2.0,
+     -23.0,
+     -11.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     -2.0,
+     -17.0,
+     2.9
+    ],
+    "vizinhos": [
+     "cobertura:B",
+     "fluido"
+    ]
+   },
+   {
+    "area": 14.8,
+    "bbox": [
+     -2.0,
+     -2.0,
+     -17.0,
+     -11.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -2.0,
+     -14.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/nordeste"
+    ]
+   }
+  ],
+  "casa_B_parede_norte": [
+   {
+    "area": 10.6,
+    "bbox": [
+     -11.0,
+     -6.5,
+     -11.0,
+     -11.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -8.702830189,
+     -11.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/noroeste"
+    ]
+   },
+   {
+    "area": 7.8,
+    "bbox": [
+     -11.0,
+     -2.0,
+     -11.0,
+     -11.0,
+     2.8,
+     4.2
+    ],
+    "cdg": [
+     -6.5,
+     -11.0,
+     3.315384615
+    ],
+    "vizinhos": [
+     "cobertura:B",
+     "fluido"
+    ]
+   },
+   {
+    "area": 10.6,
+    "bbox": [
+     -6.5,
+     -2.0,
+     -11.0,
+     -11.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -4.297169811,
+     -11.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/nordeste"
+    ]
+   }
+  ],
+  "casa_B_parede_oeste": [
+   {
+    "area": 14.8,
+    "bbox": [
+     -11.0,
+     -11.0,
+     -23.0,
+     -17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -11.0,
+     -20.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 2.4,
+    "bbox": [
+     -11.0,
+     -11.0,
+     -23.0,
+     -11.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     -11.0,
+     -17.0,
+     2.9
+    ],
+    "vizinhos": [
+     "cobertura:B",
+     "fluido"
+    ]
+   },
+   {
+    "area": 14.8,
+    "bbox": [
+     -11.0,
+     -11.0,
+     -17.0,
+     -11.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -11.0,
+     -14.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/noroeste"
+    ]
+   }
+  ],
+  "casa_B_parede_sul": [
+   {
+    "area": 10.6,
+    "bbox": [
+     -11.0,
+     -6.5,
+     -23.0,
+     -23.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -8.702830189,
+     -23.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 7.8,
+    "bbox": [
+     -11.0,
+     -2.0,
+     -23.0,
+     -23.0,
+     2.8,
+     4.2
+    ],
+    "cdg": [
+     -6.5,
+     -23.0,
+     3.315384615
+    ],
+    "vizinhos": [
+     "cobertura:B",
+     "fluido"
+    ]
+   },
+   {
+    "area": 10.6,
+    "bbox": [
+     -6.5,
+     -2.0,
+     -23.0,
+     -23.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -4.297169811,
+     -23.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:b/terreo/sudeste"
+    ]
+   }
+  ],
+  "casa_B_telhado_cumeeira": [
+   {
+    "area": 12.0,
+    "bbox": [
+     -7.0,
+     -6.0,
+     -23.0,
+     -11.0,
+     4.2,
+     4.2
+    ],
+    "cdg": [
+     -6.5,
+     -17.0,
+     4.2
+    ],
+    "vizinhos": [
+     "cobertura:B",
+     "fluido"
+    ]
+   }
+  ],
+  "casa_B_telhado_leste": [
+   {
+    "area": 50.113471243,
+    "bbox": [
+     -6.0,
+     -2.0,
+     -23.0,
+     -11.0,
+     3.0,
+     4.2
+    ],
+    "cdg": [
+     -4.0,
+     -17.0,
+     3.6
+    ],
+    "vizinhos": [
+     "cobertura:B",
+     "fluido"
+    ]
+   }
+  ],
+  "casa_B_telhado_oeste": [
+   {
+    "area": 50.113471243,
+    "bbox": [
+     -11.0,
+     -7.0,
+     -23.0,
+     -11.0,
+     3.0,
+     4.2
+    ],
+    "cdg": [
+     -9.0,
+     -17.0,
+     3.6
+    ],
+    "vizinhos": [
+     "cobertura:B",
+     "fluido"
+    ]
+   }
+  ],
+  "casa_C_janela_leste_superior": [
+   {
+    "area": 2.0,
+    "bbox": [
+     10.0,
+     10.0,
+     13.0,
+     15.0,
+     4.0,
+     5.0
+    ],
+    "cdg": [
+     10.0,
+     14.0,
+     4.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/sudeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     10.0,
+     10.0,
+     19.0,
+     21.0,
+     4.0,
+     5.0
+    ],
+    "cdg": [
+     10.0,
+     20.0,
+     4.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/nordeste"
+    ]
+   }
+  ],
+  "casa_C_janela_leste_terreo": [
+   {
+    "area": 2.0,
+    "bbox": [
+     10.0,
+     10.0,
+     13.0,
+     15.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     10.0,
+     14.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/sudeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     10.0,
+     10.0,
+     19.0,
+     21.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     10.0,
+     20.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/nordeste"
+    ]
+   }
+  ],
+  "casa_C_janela_norte_superior": [
+   {
+    "area": 2.0,
+    "bbox": [
+     2.0,
+     4.0,
+     23.0,
+     23.0,
+     4.0,
+     5.0
+    ],
+    "cdg": [
+     3.0,
+     23.0,
+     4.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/noroeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     7.0,
+     9.0,
+     23.0,
+     23.0,
+     4.0,
+     5.0
+    ],
+    "cdg": [
+     8.0,
+     23.0,
+     4.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/nordeste"
+    ]
+   }
+  ],
+  "casa_C_janela_norte_terreo": [
+   {
+    "area": 2.0,
+    "bbox": [
+     2.0,
+     4.0,
+     23.0,
+     23.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     3.0,
+     23.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/noroeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     7.0,
+     9.0,
+     23.0,
+     23.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     8.0,
+     23.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/nordeste"
+    ]
+   }
+  ],
+  "casa_C_janela_oeste_superior": [
+   {
+    "area": 2.0,
+    "bbox": [
+     1.0,
+     1.0,
+     13.0,
+     15.0,
+     4.0,
+     5.0
+    ],
+    "cdg": [
+     1.0,
+     14.0,
+     4.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/sudoeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     1.0,
+     1.0,
+     19.0,
+     21.0,
+     4.0,
+     5.0
+    ],
+    "cdg": [
+     1.0,
+     20.0,
+     4.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/noroeste"
+    ]
+   }
+  ],
+  "casa_C_janela_oeste_terreo": [
+   {
+    "area": 2.0,
+    "bbox": [
+     1.0,
+     1.0,
+     13.0,
+     15.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     1.0,
+     14.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     1.0,
+     1.0,
+     19.0,
+     21.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     1.0,
+     20.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/noroeste"
+    ]
+   }
+  ],
+  "casa_C_janela_sul_superior": [
+   {
+    "area": 2.0,
+    "bbox": [
+     2.0,
+     4.0,
+     11.0,
+     11.0,
+     4.0,
+     5.0
+    ],
+    "cdg": [
+     3.0,
+     11.0,
+     4.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/sudoeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     7.0,
+     9.0,
+     11.0,
+     11.0,
+     4.0,
+     5.0
+    ],
+    "cdg": [
+     8.0,
+     11.0,
+     4.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/sudeste"
+    ]
+   }
+  ],
+  "casa_C_janela_sul_terreo": [
+   {
+    "area": 2.0,
+    "bbox": [
+     2.0,
+     4.0,
+     11.0,
+     11.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     3.0,
+     11.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     7.0,
+     9.0,
+     11.0,
+     11.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     8.0,
+     11.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/sudeste"
+    ]
+   }
+  ],
+  "casa_C_parede_leste_superior": [
+   {
+    "area": 14.8,
+    "bbox": [
+     10.0,
+     10.0,
+     11.0,
+     17.0,
+     3.0,
+     5.8
+    ],
+    "cdg": [
+     10.0,
+     14.0,
+     4.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/sudeste"
+    ]
+   },
+   {
+    "area": 2.4,
+    "bbox": [
+     10.0,
+     10.0,
+     11.0,
+     23.0,
+     5.8,
+     6.0
+    ],
+    "cdg": [
+     10.0,
+     17.0,
+     5.9
+    ],
+    "vizinhos": [
+     "cobertura:C",
+     "fluido"
+    ]
+   },
+   {
+    "area": 14.8,
+    "bbox": [
+     10.0,
+     10.0,
+     17.0,
+     23.0,
+     3.0,
+     5.8
+    ],
+    "cdg": [
+     10.0,
+     20.0,
+     4.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/nordeste"
+    ]
+   }
+  ],
+  "casa_C_parede_leste_terreo": [
+   {
+    "area": 14.8,
+    "bbox": [
+     10.0,
+     10.0,
+     11.0,
+     17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     10.0,
+     14.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/sudeste"
+    ]
+   },
+   {
+    "area": 1.2,
+    "bbox": [
+     10.0,
+     10.0,
+     11.0,
+     17.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     10.0,
+     14.0,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/sudeste",
+     "fluido"
+    ]
+   },
+   {
+    "area": 14.8,
+    "bbox": [
+     10.0,
+     10.0,
+     17.0,
+     23.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     10.0,
+     20.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/nordeste"
+    ]
+   },
+   {
+    "area": 1.2,
+    "bbox": [
+     10.0,
+     10.0,
+     17.0,
+     23.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     10.0,
+     20.0,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/nordeste",
+     "fluido"
+    ]
+   }
+  ],
+  "casa_C_parede_norte_superior": [
+   {
+    "area": 10.6,
+    "bbox": [
+     1.0,
+     5.5,
+     23.0,
+     23.0,
+     3.0,
+     5.8
+    ],
+    "cdg": [
+     3.297169811,
+     23.0,
+     4.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/noroeste"
+    ]
+   },
+   {
+    "area": 7.8,
+    "bbox": [
+     1.0,
+     10.0,
+     23.0,
+     23.0,
+     5.8,
+     7.2
+    ],
+    "cdg": [
+     5.5,
+     23.0,
+     6.315384615
+    ],
+    "vizinhos": [
+     "cobertura:C",
+     "fluido"
+    ]
+   },
+   {
+    "area": 10.6,
+    "bbox": [
+     5.5,
+     10.0,
+     23.0,
+     23.0,
+     3.0,
+     5.8
+    ],
+    "cdg": [
+     7.702830189,
+     23.0,
+     4.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/nordeste"
+    ]
+   }
+  ],
+  "casa_C_parede_norte_terreo": [
+   {
+    "area": 0.9,
+    "bbox": [
+     1.0,
+     5.5,
+     23.0,
+     23.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     3.25,
+     23.0,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/noroeste",
+     "fluido"
+    ]
+   },
+   {
+    "area": 10.6,
+    "bbox": [
+     1.0,
+     5.5,
+     23.0,
+     23.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     3.297169811,
+     23.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/noroeste"
+    ]
+   },
+   {
+    "area": 10.6,
+    "bbox": [
+     5.5,
+     10.0,
+     23.0,
+     23.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     7.702830189,
+     23.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/nordeste"
+    ]
+   },
+   {
+    "area": 0.9,
+    "bbox": [
+     5.5,
+     10.0,
+     23.0,
+     23.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     7.75,
+     23.0,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/nordeste",
+     "fluido"
+    ]
+   }
+  ],
+  "casa_C_parede_oeste_superior": [
+   {
+    "area": 14.8,
+    "bbox": [
+     1.0,
+     1.0,
+     11.0,
+     17.0,
+     3.0,
+     5.8
+    ],
+    "cdg": [
+     1.0,
+     14.0,
+     4.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/sudoeste"
+    ]
+   },
+   {
+    "area": 2.4,
+    "bbox": [
+     1.0,
+     1.0,
+     11.0,
+     23.0,
+     5.8,
+     6.0
+    ],
+    "cdg": [
+     1.0,
+     17.0,
+     5.9
+    ],
+    "vizinhos": [
+     "cobertura:C",
+     "fluido"
+    ]
+   },
+   {
+    "area": 14.8,
+    "bbox": [
+     1.0,
+     1.0,
+     17.0,
+     23.0,
+     3.0,
+     5.8
+    ],
+    "cdg": [
+     1.0,
+     20.0,
+     4.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/noroeste"
+    ]
+   }
+  ],
+  "casa_C_parede_oeste_terreo": [
+   {
+    "area": 14.8,
+    "bbox": [
+     1.0,
+     1.0,
+     11.0,
+     17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     1.0,
+     14.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 1.2,
+    "bbox": [
+     1.0,
+     1.0,
+     11.0,
+     17.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     1.0,
+     14.0,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/sudoeste",
+     "fluido"
+    ]
+   },
+   {
+    "area": 14.8,
+    "bbox": [
+     1.0,
+     1.0,
+     17.0,
+     23.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     1.0,
+     20.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/noroeste"
+    ]
+   },
+   {
+    "area": 1.2,
+    "bbox": [
+     1.0,
+     1.0,
+     17.0,
+     23.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     1.0,
+     20.0,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/noroeste",
+     "fluido"
+    ]
+   }
+  ],
+  "casa_C_parede_sul_superior": [
+   {
+    "area": 10.6,
+    "bbox": [
+     1.0,
+     5.5,
+     11.0,
+     11.0,
+     3.0,
+     5.8
+    ],
+    "cdg": [
+     3.297169811,
+     11.0,
+     4.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/sudoeste"
+    ]
+   },
+   {
+    "area": 7.8,
+    "bbox": [
+     1.0,
+     10.0,
+     11.0,
+     11.0,
+     5.8,
+     7.2
+    ],
+    "cdg": [
+     5.5,
+     11.0,
+     6.315384615
+    ],
+    "vizinhos": [
+     "cobertura:C",
+     "fluido"
+    ]
+   },
+   {
+    "area": 10.6,
+    "bbox": [
+     5.5,
+     10.0,
+     11.0,
+     11.0,
+     3.0,
+     5.8
+    ],
+    "cdg": [
+     7.702830189,
+     11.0,
+     4.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/superior/sudeste"
+    ]
+   }
+  ],
+  "casa_C_parede_sul_terreo": [
+   {
+    "area": 0.9,
+    "bbox": [
+     1.0,
+     5.5,
+     11.0,
+     11.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     3.25,
+     11.0,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/sudoeste",
+     "fluido"
+    ]
+   },
+   {
+    "area": 10.6,
+    "bbox": [
+     1.0,
+     5.5,
+     11.0,
+     11.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     3.297169811,
+     11.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 10.6,
+    "bbox": [
+     5.5,
+     10.0,
+     11.0,
+     11.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     7.702830189,
+     11.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:c/terreo/sudeste"
+    ]
+   },
+   {
+    "area": 0.9,
+    "bbox": [
+     5.5,
+     10.0,
+     11.0,
+     11.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     7.75,
+     11.0,
+     2.9
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/sudeste",
+     "fluido"
+    ]
+   }
+  ],
+  "casa_C_telhado_cumeeira": [
+   {
+    "area": 12.0,
+    "bbox": [
+     5.0,
+     6.0,
+     11.0,
+     23.0,
+     7.2,
+     7.2
+    ],
+    "cdg": [
+     5.5,
+     17.0,
+     7.2
+    ],
+    "vizinhos": [
+     "cobertura:C",
+     "fluido"
+    ]
+   }
+  ],
+  "casa_C_telhado_leste": [
+   {
+    "area": 50.113471243,
+    "bbox": [
+     6.0,
+     10.0,
+     11.0,
+     23.0,
+     6.0,
+     7.2
+    ],
+    "cdg": [
+     8.0,
+     17.0,
+     6.6
+    ],
+    "vizinhos": [
+     "cobertura:C",
+     "fluido"
+    ]
+   }
+  ],
+  "casa_C_telhado_oeste": [
+   {
+    "area": 50.113471243,
+    "bbox": [
+     1.0,
+     5.0,
+     11.0,
+     23.0,
+     6.0,
+     7.2
+    ],
+    "cdg": [
+     3.0,
+     17.0,
+     6.6
+    ],
+    "vizinhos": [
+     "cobertura:C",
+     "fluido"
+    ]
+   }
+  ],
+  "casa_D_janela_leste": [
+   {
+    "area": 2.0,
+    "bbox": [
+     10.0,
+     10.0,
+     -21.0,
+     -19.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     10.0,
+     -20.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/sudeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     10.0,
+     10.0,
+     -15.0,
+     -13.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     10.0,
+     -14.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/nordeste"
+    ]
+   }
+  ],
+  "casa_D_janela_norte": [
+   {
+    "area": 2.0,
+    "bbox": [
+     2.0,
+     4.0,
+     -11.0,
+     -11.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     3.0,
+     -11.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/noroeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     7.0,
+     9.0,
+     -11.0,
+     -11.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     8.0,
+     -11.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/nordeste"
+    ]
+   }
+  ],
+  "casa_D_janela_oeste": [
+   {
+    "area": 2.0,
+    "bbox": [
+     1.0,
+     1.0,
+     -21.0,
+     -19.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     1.0,
+     -20.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     1.0,
+     1.0,
+     -15.0,
+     -13.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     1.0,
+     -14.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/noroeste"
+    ]
+   }
+  ],
+  "casa_D_janela_sul": [
+   {
+    "area": 2.0,
+    "bbox": [
+     2.0,
+     4.0,
+     -23.0,
+     -23.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     3.0,
+     -23.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 2.0,
+    "bbox": [
+     7.0,
+     9.0,
+     -23.0,
+     -23.0,
+     1.0,
+     2.0
+    ],
+    "cdg": [
+     8.0,
+     -23.0,
+     1.5
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/sudeste"
+    ]
+   }
+  ],
+  "casa_D_laje_cobertura": [
+   {
+    "area": 108.0,
+    "bbox": [
+     1.0,
+     10.0,
+     -23.0,
+     -11.0,
+     3.0,
+     3.0
+    ],
+    "cdg": [
+     5.5,
+     -17.0,
+     3.0
+    ],
+    "vizinhos": [
+     "cobertura:D",
+     "fluido"
+    ]
+   }
+  ],
+  "casa_D_parede_leste": [
+   {
+    "area": 14.8,
+    "bbox": [
+     10.0,
+     10.0,
+     -23.0,
+     -17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     10.0,
+     -20.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/sudeste"
+    ]
+   },
+   {
+    "area": 2.4,
+    "bbox": [
+     10.0,
+     10.0,
+     -23.0,
+     -11.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     10.0,
+     -17.0,
+     2.9
+    ],
+    "vizinhos": [
+     "cobertura:D",
+     "fluido"
+    ]
+   },
+   {
+    "area": 14.8,
+    "bbox": [
+     10.0,
+     10.0,
+     -17.0,
+     -11.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     10.0,
+     -14.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/nordeste"
+    ]
+   }
+  ],
+  "casa_D_parede_norte": [
+   {
+    "area": 10.6,
+    "bbox": [
+     1.0,
+     5.5,
+     -11.0,
+     -11.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     3.297169811,
+     -11.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/noroeste"
+    ]
+   },
+   {
+    "area": 1.8,
+    "bbox": [
+     1.0,
+     10.0,
+     -11.0,
+     -11.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     5.5,
+     -11.0,
+     2.9
+    ],
+    "vizinhos": [
+     "cobertura:D",
+     "fluido"
+    ]
+   },
+   {
+    "area": 10.6,
+    "bbox": [
+     5.5,
+     10.0,
+     -11.0,
+     -11.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     7.702830189,
+     -11.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/nordeste"
+    ]
+   }
+  ],
+  "casa_D_parede_oeste": [
+   {
+    "area": 14.8,
+    "bbox": [
+     1.0,
+     1.0,
+     -23.0,
+     -17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     1.0,
+     -20.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 2.4,
+    "bbox": [
+     1.0,
+     1.0,
+     -23.0,
+     -11.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     1.0,
+     -17.0,
+     2.9
+    ],
+    "vizinhos": [
+     "cobertura:D",
+     "fluido"
+    ]
+   },
+   {
+    "area": 14.8,
+    "bbox": [
+     1.0,
+     1.0,
+     -17.0,
+     -11.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     1.0,
+     -14.0,
+     1.386486486
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/noroeste"
+    ]
+   }
+  ],
+  "casa_D_parede_sul": [
+   {
+    "area": 10.6,
+    "bbox": [
+     1.0,
+     5.5,
+     -23.0,
+     -23.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     3.297169811,
+     -23.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 1.8,
+    "bbox": [
+     1.0,
+     10.0,
+     -23.0,
+     -23.0,
+     2.8,
+     3.0
+    ],
+    "cdg": [
+     5.5,
+     -23.0,
+     2.9
+    ],
+    "vizinhos": [
+     "cobertura:D",
+     "fluido"
+    ]
+   },
+   {
+    "area": 10.6,
+    "bbox": [
+     5.5,
+     10.0,
+     -23.0,
+     -23.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     7.702830189,
+     -23.0,
+     1.381132075
+    ],
+    "vizinhos": [
+     "fluido",
+     "zona:d/terreo/sudeste"
+    ]
+   }
+  ],
+  "ent__a__terreo__parede-interna__leste": [
+   {
+    "area": 10.92,
+    "bbox": [
+     -6.5,
+     -2.0,
+     17.0,
+     17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -4.25,
+     17.0,
+     1.453846154
+    ],
+    "vizinhos": [
+     "zona:a/terreo/nordeste",
+     "zona:a/terreo/sudeste"
+    ]
+   }
+  ],
+  "ent__a__terreo__parede-interna__norte": [
+   {
+    "area": 15.12,
+    "bbox": [
+     -6.5,
+     -6.5,
+     17.0,
+     23.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -6.5,
+     20.0,
+     1.438888889
+    ],
+    "vizinhos": [
+     "zona:a/terreo/nordeste",
+     "zona:a/terreo/noroeste"
+    ]
+   }
+  ],
+  "ent__a__terreo__parede-interna__oeste": [
+   {
+    "area": 10.92,
+    "bbox": [
+     -11.0,
+     -6.5,
+     17.0,
+     17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -8.75,
+     17.0,
+     1.453846154
+    ],
+    "vizinhos": [
+     "zona:a/terreo/noroeste",
+     "zona:a/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__a__terreo__parede-interna__sul": [
+   {
+    "area": 15.12,
+    "bbox": [
+     -6.5,
+     -6.5,
+     11.0,
+     17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -6.5,
+     14.0,
+     1.438888889
+    ],
+    "vizinhos": [
+     "zona:a/terreo/sudeste",
+     "zona:a/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__a__terreo__piso__piso-solo": [
+   {
+    "area": 27.0,
+    "bbox": [
+     -11.0,
+     -6.5,
+     11.0,
+     17.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     -8.75,
+     14.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:a/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     -11.0,
+     -6.5,
+     17.0,
+     23.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     -8.75,
+     20.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:a/terreo/noroeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     -6.5,
+     -2.0,
+     11.0,
+     17.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     -4.25,
+     14.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:a/terreo/sudeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     -6.5,
+     -2.0,
+     17.0,
+     23.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     -4.25,
+     20.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:a/terreo/nordeste"
+    ]
+   }
+  ],
+  "ent__a__terreo__porta__leste": [
+   {
+    "area": 1.68,
+    "bbox": [
+     -4.65,
+     -3.85,
+     17.0,
+     17.0,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     -4.25,
+     17.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:a/terreo/nordeste",
+     "zona:a/terreo/sudeste"
+    ]
+   }
+  ],
+  "ent__a__terreo__porta__norte": [
+   {
+    "area": 1.68,
+    "bbox": [
+     -6.5,
+     -6.5,
+     19.6,
+     20.4,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     -6.5,
+     20.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:a/terreo/nordeste",
+     "zona:a/terreo/noroeste"
+    ]
+   }
+  ],
+  "ent__a__terreo__porta__oeste": [
+   {
+    "area": 1.68,
+    "bbox": [
+     -9.15,
+     -8.35,
+     17.0,
+     17.0,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     -8.75,
+     17.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:a/terreo/noroeste",
+     "zona:a/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__a__terreo__porta__sul": [
+   {
+    "area": 1.68,
+    "bbox": [
+     -6.5,
+     -6.5,
+     13.6,
+     14.4,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     -6.5,
+     14.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:a/terreo/sudeste",
+     "zona:a/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__b__terreo__parede-interna__leste": [
+   {
+    "area": 10.92,
+    "bbox": [
+     -6.5,
+     -2.0,
+     -17.0,
+     -17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -4.25,
+     -17.0,
+     1.453846154
+    ],
+    "vizinhos": [
+     "zona:b/terreo/nordeste",
+     "zona:b/terreo/sudeste"
+    ]
+   }
+  ],
+  "ent__b__terreo__parede-interna__norte": [
+   {
+    "area": 15.12,
+    "bbox": [
+     -6.5,
+     -6.5,
+     -17.0,
+     -11.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -6.5,
+     -14.0,
+     1.438888889
+    ],
+    "vizinhos": [
+     "zona:b/terreo/nordeste",
+     "zona:b/terreo/noroeste"
+    ]
+   }
+  ],
+  "ent__b__terreo__parede-interna__oeste": [
+   {
+    "area": 10.92,
+    "bbox": [
+     -11.0,
+     -6.5,
+     -17.0,
+     -17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -8.75,
+     -17.0,
+     1.453846154
+    ],
+    "vizinhos": [
+     "zona:b/terreo/noroeste",
+     "zona:b/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__b__terreo__parede-interna__sul": [
+   {
+    "area": 15.12,
+    "bbox": [
+     -6.5,
+     -6.5,
+     -23.0,
+     -17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     -6.5,
+     -20.0,
+     1.438888889
+    ],
+    "vizinhos": [
+     "zona:b/terreo/sudeste",
+     "zona:b/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__b__terreo__piso__piso-solo": [
+   {
+    "area": 27.0,
+    "bbox": [
+     -11.0,
+     -6.5,
+     -23.0,
+     -17.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     -8.75,
+     -20.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:b/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     -11.0,
+     -6.5,
+     -17.0,
+     -11.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     -8.75,
+     -14.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:b/terreo/noroeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     -6.5,
+     -2.0,
+     -23.0,
+     -17.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     -4.25,
+     -20.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:b/terreo/sudeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     -6.5,
+     -2.0,
+     -17.0,
+     -11.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     -4.25,
+     -14.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:b/terreo/nordeste"
+    ]
+   }
+  ],
+  "ent__b__terreo__porta__leste": [
+   {
+    "area": 1.68,
+    "bbox": [
+     -4.65,
+     -3.85,
+     -17.0,
+     -17.0,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     -4.25,
+     -17.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:b/terreo/nordeste",
+     "zona:b/terreo/sudeste"
+    ]
+   }
+  ],
+  "ent__b__terreo__porta__norte": [
+   {
+    "area": 1.68,
+    "bbox": [
+     -6.5,
+     -6.5,
+     -14.4,
+     -13.6,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     -6.5,
+     -14.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:b/terreo/nordeste",
+     "zona:b/terreo/noroeste"
+    ]
+   }
+  ],
+  "ent__b__terreo__porta__oeste": [
+   {
+    "area": 1.68,
+    "bbox": [
+     -9.15,
+     -8.35,
+     -17.0,
+     -17.0,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     -8.75,
+     -17.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:b/terreo/noroeste",
+     "zona:b/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__b__terreo__porta__sul": [
+   {
+    "area": 1.68,
+    "bbox": [
+     -6.5,
+     -6.5,
+     -20.4,
+     -19.6,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     -6.5,
+     -20.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:b/terreo/sudeste",
+     "zona:b/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__c__superior__parede-interna__leste": [
+   {
+    "area": 10.92,
+    "bbox": [
+     5.5,
+     10.0,
+     17.0,
+     17.0,
+     3.0,
+     5.8
+    ],
+    "cdg": [
+     7.75,
+     17.0,
+     4.453846154
+    ],
+    "vizinhos": [
+     "zona:c/superior/nordeste",
+     "zona:c/superior/sudeste"
+    ]
+   }
+  ],
+  "ent__c__superior__parede-interna__norte": [
+   {
+    "area": 15.12,
+    "bbox": [
+     5.5,
+     5.5,
+     17.0,
+     23.0,
+     3.0,
+     5.8
+    ],
+    "cdg": [
+     5.5,
+     20.0,
+     4.438888889
+    ],
+    "vizinhos": [
+     "zona:c/superior/nordeste",
+     "zona:c/superior/noroeste"
+    ]
+   }
+  ],
+  "ent__c__superior__parede-interna__oeste": [
+   {
+    "area": 10.92,
+    "bbox": [
+     1.0,
+     5.5,
+     17.0,
+     17.0,
+     3.0,
+     5.8
+    ],
+    "cdg": [
+     3.25,
+     17.0,
+     4.453846154
+    ],
+    "vizinhos": [
+     "zona:c/superior/noroeste",
+     "zona:c/superior/sudoeste"
+    ]
+   }
+  ],
+  "ent__c__superior__parede-interna__sul": [
+   {
+    "area": 15.12,
+    "bbox": [
+     5.5,
+     5.5,
+     11.0,
+     17.0,
+     3.0,
+     5.8
+    ],
+    "cdg": [
+     5.5,
+     14.0,
+     4.438888889
+    ],
+    "vizinhos": [
+     "zona:c/superior/sudeste",
+     "zona:c/superior/sudoeste"
+    ]
+   }
+  ],
+  "ent__c__superior__porta__leste": [
+   {
+    "area": 1.68,
+    "bbox": [
+     7.35,
+     8.15,
+     17.0,
+     17.0,
+     3.0,
+     5.1
+    ],
+    "cdg": [
+     7.75,
+     17.0,
+     4.05
+    ],
+    "vizinhos": [
+     "zona:c/superior/nordeste",
+     "zona:c/superior/sudeste"
+    ]
+   }
+  ],
+  "ent__c__superior__porta__norte": [
+   {
+    "area": 1.68,
+    "bbox": [
+     5.5,
+     5.5,
+     19.6,
+     20.4,
+     3.0,
+     5.1
+    ],
+    "cdg": [
+     5.5,
+     20.0,
+     4.05
+    ],
+    "vizinhos": [
+     "zona:c/superior/nordeste",
+     "zona:c/superior/noroeste"
+    ]
+   }
+  ],
+  "ent__c__superior__porta__oeste": [
+   {
+    "area": 1.68,
+    "bbox": [
+     2.85,
+     3.65,
+     17.0,
+     17.0,
+     3.0,
+     5.1
+    ],
+    "cdg": [
+     3.25,
+     17.0,
+     4.05
+    ],
+    "vizinhos": [
+     "zona:c/superior/noroeste",
+     "zona:c/superior/sudoeste"
+    ]
+   }
+  ],
+  "ent__c__superior__porta__sul": [
+   {
+    "area": 1.68,
+    "bbox": [
+     5.5,
+     5.5,
+     13.6,
+     14.4,
+     3.0,
+     5.1
+    ],
+    "cdg": [
+     5.5,
+     14.0,
+     4.05
+    ],
+    "vizinhos": [
+     "zona:c/superior/sudeste",
+     "zona:c/superior/sudoeste"
+    ]
+   }
+  ],
+  "ent__c__terreo-superior__escada__principal": [
+   {
+    "area": 4.0,
+    "bbox": [
+     1.5,
+     2.5,
+     11.5,
+     15.5,
+     3.0,
+     3.0
+    ],
+    "cdg": [
+     2.0,
+     13.5,
+     3.0
+    ],
+    "vizinhos": [
+     "zona:c/superior/sudoeste",
+     "zona:c/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__c__terreo-superior__laje__nordeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     5.5,
+     10.0,
+     17.0,
+     23.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     7.75,
+     20.0,
+     2.8
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/nordeste",
+     "zona:c/terreo/nordeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     5.5,
+     10.0,
+     17.0,
+     23.0,
+     3.0,
+     3.0
+    ],
+    "cdg": [
+     7.75,
+     20.0,
+     3.0
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/nordeste",
+     "zona:c/superior/nordeste"
+    ]
+   }
+  ],
+  "ent__c__terreo-superior__laje__noroeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     1.0,
+     5.5,
+     17.0,
+     23.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     3.25,
+     20.0,
+     2.8
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/noroeste",
+     "zona:c/terreo/noroeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     1.0,
+     5.5,
+     17.0,
+     23.0,
+     3.0,
+     3.0
+    ],
+    "cdg": [
+     3.25,
+     20.0,
+     3.0
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/noroeste",
+     "zona:c/superior/noroeste"
+    ]
+   }
+  ],
+  "ent__c__terreo-superior__laje__sudeste": [
+   {
+    "area": 27.0,
+    "bbox": [
+     5.5,
+     10.0,
+     11.0,
+     17.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     7.75,
+     14.0,
+     2.8
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/sudeste",
+     "zona:c/terreo/sudeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     5.5,
+     10.0,
+     11.0,
+     17.0,
+     3.0,
+     3.0
+    ],
+    "cdg": [
+     7.75,
+     14.0,
+     3.0
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/sudeste",
+     "zona:c/superior/sudeste"
+    ]
+   }
+  ],
+  "ent__c__terreo-superior__laje__sudoeste": [
+   {
+    "area": 23.0,
+    "bbox": [
+     1.0,
+     5.5,
+     11.0,
+     17.0,
+     2.8,
+     2.8
+    ],
+    "cdg": [
+     3.467391304,
+     14.086956522,
+     2.8
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/sudoeste",
+     "zona:c/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 23.0,
+    "bbox": [
+     1.0,
+     5.5,
+     11.0,
+     17.0,
+     3.0,
+     3.0
+    ],
+    "cdg": [
+     3.467391304,
+     14.086956522,
+     3.0
+    ],
+    "vizinhos": [
+     "entidade:c/terreo-superior/laje/sudoeste",
+     "zona:c/superior/sudoeste"
+    ]
+   }
+  ],
+  "ent__c__terreo__parede-interna__leste": [
+   {
+    "area": 10.92,
+    "bbox": [
+     5.5,
+     10.0,
+     17.0,
+     17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     7.75,
+     17.0,
+     1.453846154
+    ],
+    "vizinhos": [
+     "zona:c/terreo/nordeste",
+     "zona:c/terreo/sudeste"
+    ]
+   }
+  ],
+  "ent__c__terreo__parede-interna__norte": [
+   {
+    "area": 15.12,
+    "bbox": [
+     5.5,
+     5.5,
+     17.0,
+     23.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     5.5,
+     20.0,
+     1.438888889
+    ],
+    "vizinhos": [
+     "zona:c/terreo/nordeste",
+     "zona:c/terreo/noroeste"
+    ]
+   }
+  ],
+  "ent__c__terreo__parede-interna__oeste": [
+   {
+    "area": 10.92,
+    "bbox": [
+     1.0,
+     5.5,
+     17.0,
+     17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     3.25,
+     17.0,
+     1.453846154
+    ],
+    "vizinhos": [
+     "zona:c/terreo/noroeste",
+     "zona:c/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__c__terreo__parede-interna__sul": [
+   {
+    "area": 15.12,
+    "bbox": [
+     5.5,
+     5.5,
+     11.0,
+     17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     5.5,
+     14.0,
+     1.438888889
+    ],
+    "vizinhos": [
+     "zona:c/terreo/sudeste",
+     "zona:c/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__c__terreo__piso__piso-solo": [
+   {
+    "area": 27.0,
+    "bbox": [
+     1.0,
+     5.5,
+     11.0,
+     17.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     3.25,
+     14.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:c/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     1.0,
+     5.5,
+     17.0,
+     23.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     3.25,
+     20.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:c/terreo/noroeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     5.5,
+     10.0,
+     11.0,
+     17.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     7.75,
+     14.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:c/terreo/sudeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     5.5,
+     10.0,
+     17.0,
+     23.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     7.75,
+     20.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:c/terreo/nordeste"
+    ]
+   }
+  ],
+  "ent__c__terreo__porta__leste": [
+   {
+    "area": 1.68,
+    "bbox": [
+     7.35,
+     8.15,
+     17.0,
+     17.0,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     7.75,
+     17.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:c/terreo/nordeste",
+     "zona:c/terreo/sudeste"
+    ]
+   }
+  ],
+  "ent__c__terreo__porta__norte": [
+   {
+    "area": 1.68,
+    "bbox": [
+     5.5,
+     5.5,
+     19.6,
+     20.4,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     5.5,
+     20.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:c/terreo/nordeste",
+     "zona:c/terreo/noroeste"
+    ]
+   }
+  ],
+  "ent__c__terreo__porta__oeste": [
+   {
+    "area": 1.68,
+    "bbox": [
+     2.85,
+     3.65,
+     17.0,
+     17.0,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     3.25,
+     17.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:c/terreo/noroeste",
+     "zona:c/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__c__terreo__porta__sul": [
+   {
+    "area": 1.68,
+    "bbox": [
+     5.5,
+     5.5,
+     13.6,
+     14.4,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     5.5,
+     14.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:c/terreo/sudeste",
+     "zona:c/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__d__terreo__parede-interna__leste": [
+   {
+    "area": 10.92,
+    "bbox": [
+     5.5,
+     10.0,
+     -17.0,
+     -17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     7.75,
+     -17.0,
+     1.453846154
+    ],
+    "vizinhos": [
+     "zona:d/terreo/nordeste",
+     "zona:d/terreo/sudeste"
+    ]
+   }
+  ],
+  "ent__d__terreo__parede-interna__norte": [
+   {
+    "area": 15.12,
+    "bbox": [
+     5.5,
+     5.5,
+     -17.0,
+     -11.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     5.5,
+     -14.0,
+     1.438888889
+    ],
+    "vizinhos": [
+     "zona:d/terreo/nordeste",
+     "zona:d/terreo/noroeste"
+    ]
+   }
+  ],
+  "ent__d__terreo__parede-interna__oeste": [
+   {
+    "area": 10.92,
+    "bbox": [
+     1.0,
+     5.5,
+     -17.0,
+     -17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     3.25,
+     -17.0,
+     1.453846154
+    ],
+    "vizinhos": [
+     "zona:d/terreo/noroeste",
+     "zona:d/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__d__terreo__parede-interna__sul": [
+   {
+    "area": 15.12,
+    "bbox": [
+     5.5,
+     5.5,
+     -23.0,
+     -17.0,
+     0.0,
+     2.8
+    ],
+    "cdg": [
+     5.5,
+     -20.0,
+     1.438888889
+    ],
+    "vizinhos": [
+     "zona:d/terreo/sudeste",
+     "zona:d/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__d__terreo__piso__piso-solo": [
+   {
+    "area": 27.0,
+    "bbox": [
+     1.0,
+     5.5,
+     -23.0,
+     -17.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     3.25,
+     -20.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:d/terreo/sudoeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     1.0,
+     5.5,
+     -17.0,
+     -11.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     3.25,
+     -14.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:d/terreo/noroeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     5.5,
+     10.0,
+     -23.0,
+     -17.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     7.75,
+     -20.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:d/terreo/sudeste"
+    ]
+   },
+   {
+    "area": 27.0,
+    "bbox": [
+     5.5,
+     10.0,
+     -17.0,
+     -11.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     7.75,
+     -14.0,
+     0.0
+    ],
+    "vizinhos": [
+     "zona:d/terreo/nordeste"
+    ]
+   }
+  ],
+  "ent__d__terreo__porta__leste": [
+   {
+    "area": 1.68,
+    "bbox": [
+     7.35,
+     8.15,
+     -17.0,
+     -17.0,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     7.75,
+     -17.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:d/terreo/nordeste",
+     "zona:d/terreo/sudeste"
+    ]
+   }
+  ],
+  "ent__d__terreo__porta__norte": [
+   {
+    "area": 1.68,
+    "bbox": [
+     5.5,
+     5.5,
+     -14.4,
+     -13.6,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     5.5,
+     -14.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:d/terreo/nordeste",
+     "zona:d/terreo/noroeste"
+    ]
+   }
+  ],
+  "ent__d__terreo__porta__oeste": [
+   {
+    "area": 1.68,
+    "bbox": [
+     2.85,
+     3.65,
+     -17.0,
+     -17.0,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     3.25,
+     -17.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:d/terreo/noroeste",
+     "zona:d/terreo/sudoeste"
+    ]
+   }
+  ],
+  "ent__d__terreo__porta__sul": [
+   {
+    "area": 1.68,
+    "bbox": [
+     5.5,
+     5.5,
+     -20.4,
+     -19.6,
+     0.0,
+     2.1
+    ],
+    "cdg": [
+     5.5,
+     -20.0,
+     1.05
+    ],
+    "vizinhos": [
+     "zona:d/terreo/sudeste",
+     "zona:d/terreo/sudoeste"
+    ]
+   }
+  ],
+  "garagem_A": [
+   {
+    "area": 15.0,
+    "bbox": [
+     -11.0,
+     -8.0,
+     6.0,
+     11.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     -9.5,
+     8.5,
+     0.0
+    ],
+    "vizinhos": [
+     "fluido"
+    ]
+   }
+  ],
+  "garagem_B": [
+   {
+    "area": 15.0,
+    "bbox": [
+     -11.0,
+     -8.0,
+     -11.0,
+     -6.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     -9.5,
+     -8.5,
+     0.0
+    ],
+    "vizinhos": [
+     "fluido"
+    ]
+   }
+  ],
+  "garagem_C": [
+   {
+    "area": 15.0,
+    "bbox": [
+     1.0,
+     4.0,
+     6.0,
+     11.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     2.5,
+     8.5,
+     0.0
+    ],
+    "vizinhos": [
+     "fluido"
+    ]
+   }
+  ],
+  "garagem_D": [
+   {
+    "area": 15.0,
+    "bbox": [
+     1.0,
+     4.0,
+     -11.0,
+     -6.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     2.5,
+     -8.5,
+     0.0
+    ],
+    "vizinhos": [
+     "fluido"
+    ]
+   }
+  ],
+  "leste": [
+   {
+    "area": 12992.0,
+    "bbox": [
+     52.0,
+     52.0,
+     -76.0,
+     156.0,
+     0.0,
+     56.0
+    ],
+    "cdg": [
+     52.0,
+     40.0,
+     28.0
+    ],
+    "vizinhos": [
+     "fluido"
+    ]
+   }
+  ],
+  "norte": [
+   {
+    "area": 5824.0,
+    "bbox": [
+     -52.0,
+     52.0,
+     156.0,
+     156.0,
+     0.0,
+     56.0
+    ],
+    "cdg": [
+     -0.0,
+     156.0,
+     28.0
+    ],
+    "vizinhos": [
+     "fluido"
+    ]
+   }
+  ],
+  "oeste": [
+   {
+    "area": 12992.0,
+    "bbox": [
+     -52.0,
+     -52.0,
+     -76.0,
+     156.0,
+     0.0,
+     56.0
+    ],
+    "cdg": [
+     -52.0,
+     40.0,
+     28.0
+    ],
+    "vizinhos": [
+     "fluido"
+    ]
+   }
+  ],
+  "rua_asfalto": [
+   {
+    "area": 168.0,
+    "bbox": [
+     -12.0,
+     12.0,
+     -3.5,
+     3.5,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "vizinhos": [
+     "fluido"
+    ]
+   }
+  ],
+  "sul": [
+   {
+    "area": 5824.0,
+    "bbox": [
+     -52.0,
+     52.0,
+     -76.0,
+     -76.0,
+     0.0,
+     56.0
+    ],
+    "cdg": [
+     -0.0,
+     -76.0,
+     28.0
+    ],
+    "vizinhos": [
+     "fluido"
+    ]
+   }
+  ],
+  "terreno_grama": [
+   {
+    "area": 23348.0,
+    "bbox": [
+     -52.0,
+     52.0,
+     -76.0,
+     156.0,
+     0.0,
+     0.0
+    ],
+    "cdg": [
+     0.018245674,
+     41.336302895,
+     0.0
+    ],
+    "vizinhos": [
+     "fluido"
+    ]
+   }
+  ],
+  "topo": [
+   {
+    "area": 24128.0,
+    "bbox": [
+     -52.0,
+     52.0,
+     -76.0,
+     156.0,
+     56.0,
+     56.0
+    ],
+    "cdg": [
+     0.0,
+     40.0,
+     56.0
+    ],
+    "vizinhos": [
+     "fluido"
+    ]
+   }
+  ]
+ }
+}

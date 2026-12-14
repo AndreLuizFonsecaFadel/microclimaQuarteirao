@@ -6,8 +6,13 @@ import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import remapeia_campos_malha
 
 
 CAMPOS_VENTO = ("U", "p", "p_rgh", "phi", "k", "epsilon", "nut", "alphat")
@@ -40,7 +45,27 @@ def ajusta(caso, arquivo, entrada, valor):
         "-entry", entrada, "-set", str(valor)])
 
 
-def prepara(referencia, destino, tempo_vento, duracao, intervalo, intervalo_trocas=1):
+def restaura_precisao(origem, destino):
+    """O foamDictionary regrava numeros com 6 digitos; maxDeltaT arredondado
+    para baixo reprova a validacao do limitador. Repoe o texto original."""
+    with open(origem) as arquivo:
+        original = arquivo.read()
+    with open(destino) as arquivo:
+        texto = arquivo.read()
+    for chave in ("deltaT", "maxDeltaT", "tetoInicial"):
+        valor = re.search(r"(?m)^[ \t]*" + chave + r"\s+([^;\s]+);", original)
+        if not valor:
+            raise ValueError("entrada ausente no controlDict de origem: " + chave)
+        texto, n = re.subn(r"(?m)^([ \t]*" + chave + r"\s+)[^;\s]+;",
+                           lambda m: m.group(1) + valor.group(1) + ";", texto)
+        if n != 1:
+            raise ValueError("entrada ambigua no controlDict de destino: " + chave)
+    with open(destino, "w") as arquivo:
+        arquivo.write(texto)
+
+
+def prepara(referencia, destino, tempo_vento, duracao, intervalo, intervalo_trocas=1,
+            caso_malha=None):
     if not all(math.isfinite(x) and x > 0
                for x in (tempo_vento, duracao, intervalo)):
         raise ValueError("tempo de vento, duracao e intervalo devem ser positivos")
@@ -65,20 +90,31 @@ def prepara(referencia, destino, tempo_vento, duracao, intervalo, intervalo_troc
         concluida = json.load(arquivo)
     if not math.isclose(concluida["tempo_s"], 86400.0, abs_tol=1e-8):
         raise ValueError("referencia nao concluiu 24 h")
-    with open(os.path.join(referencia, "system", "controlDict")) as arquivo:
+    # com caso_malha, pastas e contratos vem dele; so o vento vem da referencia
+    base = caso_malha or referencia
+    if caso_malha:
+        for caminho in ("0/T", "constant/polyMesh/boundary", "system/controlDict",
+                        "system/fvSolution", "caso_janelas.json", "caso_quadrantes.json"):
+            if not os.path.isfile(os.path.join(base, caminho)):
+                raise ValueError("caso de malha incompleto: " + caminho)
+    with open(os.path.join(base, "system", "controlDict")) as arquivo:
         control = arquivo.read()
     if "application     buoyantPimpleFoam;" not in control:
         raise ValueError("referencia nao usa buoyantPimpleFoam esperado")
 
     os.makedirs(destino)
     for pasta in ("0", "constant", "system"):
-        shutil.copytree(os.path.join(referencia, pasta), os.path.join(destino, pasta))
+        shutil.copytree(os.path.join(base, pasta), os.path.join(destino, pasta))
     for nome in ("caso_janelas.json", "caso_quadrantes.json"):
-        shutil.copy2(os.path.join(referencia, nome), os.path.join(destino, nome))
+        shutil.copy2(os.path.join(base, nome), os.path.join(destino, nome))
     hashes = {}
     for campo in CAMPOS_VENTO:
         origem = os.path.join(fonte, campo)
-        shutil.copy2(origem, os.path.join(destino, "0", campo))
+        if caso_malha:
+            remapeia_campos_malha.remapeia(
+                referencia, caso_malha, origem, os.path.join(destino, "0", campo))
+        else:
+            shutil.copy2(origem, os.path.join(destino, "0", campo))
         hashes[campo] = hash_arquivo(origem)
     os.makedirs(os.path.join(destino, "comms"))
     with open(os.path.join(destino, "constant", "regionProperties"), "x") as arquivo:
@@ -104,9 +140,12 @@ def prepara(referencia, destino, tempo_vento, duracao, intervalo, intervalo_troc
                 ("functions/acoplamentoCasas/intervaloPassos", intervalo_trocas))
         for chave, valor in alteracoes:
             ajusta(destino, "system/controlDict", chave, valor)
+    restaura_precisao(os.path.join(base, "system", "controlDict"),
+                      os.path.join(destino, "system", "controlDict"))
     manifesto = {
         "versao": 1,
         "referencia": os.path.realpath(referencia),
+        "caso_malha": os.path.realpath(caso_malha) if caso_malha else None,
         "tempo_vento_s": tempo_vento,
         "sha256_campos_vento": hashes,
         "duracao_s": duracao,
@@ -129,9 +168,12 @@ def main():
     parser.add_argument("--duracao", type=float, default=86400.0)
     parser.add_argument("--intervalo", type=float, default=288.0)
     parser.add_argument("--intervalo-trocas", type=int, default=1)
+    parser.add_argument("--caso-malha", help="caso preparado cuja malha e contratos "
+                        "substituem os da referencia (mesmas celulas, outros patches)")
     args = parser.parse_args()
     prepara(os.path.abspath(args.referencia), os.path.abspath(args.destino),
-            args.tempo_vento, args.duracao, args.intervalo, args.intervalo_trocas)
+            args.tempo_vento, args.duracao, args.intervalo, args.intervalo_trocas,
+            os.path.abspath(args.caso_malha) if args.caso_malha else None)
 
 
 if __name__ == "__main__":

@@ -78,6 +78,20 @@ GeometriaFace preparaFace
     const Poligono& vertices, double xCentro, double yCentro
 );
 
+// Face de patch cuja zona-dona e declarada (superficie-zona por construcao):
+// area triangulada como em preparaFace, pesos os declarados
+GeometriaFace preparaFaceDeclarada
+(
+    const Poligono& vertices, const std::array<double, 4>& pesos
+);
+
+// Pesos declarados: finitos, em [0, 1] e somando 1 (tolerancia 1e-9);
+// std::invalid_argument caso contrario
+void validaPesosDeclarados
+(
+    const std::string& patch, const std::array<double, 4>& pesos
+);
+
 // Quadrante do sufixo "_q<n>" do nome da zona, n em 0..3
 int quadranteDaZona(const std::string& nomeZona);
 

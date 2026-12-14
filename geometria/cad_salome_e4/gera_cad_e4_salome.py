@@ -42,7 +42,8 @@ os.makedirs(SAIDA, exist_ok=True)
 ARQ_BREP = os.path.join(SAIDA, "e4_casas_cad.brep")
 ARQ_HDF = os.path.join(SAIDA, "e4_casas_cad.hdf")
 ARQ_INV = os.path.join(SAIDA, "inventario_estrutural.json")
-for caminho in (ARQ_BREP, ARQ_HDF, ARQ_INV):
+ARQ_VIZ = os.path.join(SAIDA, "faces_vizinhos.json")
+for caminho in (ARQ_BREP, ARQ_HDF, ARQ_INV, ARQ_VIZ):
     if os.path.exists(caminho):
         raise RuntimeError("destino ja existe: " + caminho)
 
@@ -864,6 +865,19 @@ saida = {
 }
 with open(ARQ_INV, "w") as f:
     json.dump(saida, f, indent=1, sort_keys=True, ensure_ascii=False)
+    f.write("\n")
+
+# Vizinhanca por face (rotulos dos solidos que a tocam, da topologia do BREP):
+# insumo da atribuicao face -> zona por construcao. Arquivo a parte, para o
+# inventario acima continuar byte a byte igual.
+grupos_viz = {}
+for e in list(entidades.values()) + list(auxiliares.values()):
+    grupos_viz[e["grupo"]] = sorted(
+        (dict(sig_face(f), vizinhos=faces[f]["viz"]) for f in e["faces"]),
+        key=lambda s: (s["cdg"], s["area"]))
+with open(ARQ_VIZ, "w") as f:
+    json.dump({"formato": "faces-vizinhos-cad-e4-0.1", "brep_sha256": brep_sha,
+               "grupos": grupos_viz}, f, indent=1, sort_keys=True, ensure_ascii=False)
     f.write("\n")
 
 ok_hdf = salome.myStudy.SaveAs(ARQ_HDF, False, False)

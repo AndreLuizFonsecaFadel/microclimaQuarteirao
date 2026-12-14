@@ -226,6 +226,7 @@ void zonasTermicas::prepara()
             continue;
         }
         const polyPatch& pp = bm[id];
+        const auto declarados = contratoTxt_.pesos.find(nome);
         faces.resize(pp.size());
         forAll(pp, i)
         {
@@ -238,10 +239,13 @@ void zonasTermicas::prepara()
                     {{pontos[p].x(), pontos[p].y(), pontos[p].z()}}
                 );
             }
-            const mqc::GeometriaFace g = mqc::preparaFace
-            (
-                vertices, corte->second[0], corte->second[1]
-            );
+            const mqc::GeometriaFace g =
+                (declarados != contratoTxt_.pesos.end())
+              ? mqc::preparaFaceDeclarada(vertices, declarados->second)
+              : mqc::preparaFace
+                (
+                    vertices, corte->second[0], corte->second[1]
+                );
             faces[i].pesos = g.pesos;
             faces[i].areaGeometricaM2 = g.areaM2;
         }

@@ -383,6 +383,31 @@ void testaGeometriaEQuadrante()
         CHECK_PROXIMO(p, 0.25, 1e-12);
     }
 
+    // Peso declarado vence a geometria: a mesma face, que a geometria divide
+    // em quatro, vai inteira para o quadrante 2; a area triangulada nao muda
+    const mqc::GeometriaFace d = mqc::preparaFaceDeclarada
+    (
+        {{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}}, {{0.0, 0.0, 1.0, 0.0}}
+    );
+    CHECK_PROXIMO(d.areaM2, h.areaM2, 1e-12);
+    CHECK(d.pesos[2] == 1.0 && d.pesos[0] == 0.0);
+    for (const std::array<double, 4>& ruim :
+         {std::array<double, 4>{{0.5, 0.4, 0.0, 0.0}},
+          std::array<double, 4>{{1.5, -0.5, 0.0, 0.0}},
+          std::array<double, 4>{{NAN, 0.0, 0.0, 0.0}}})
+    {
+        bool lancou = false;
+        try
+        {
+            mqc::validaPesosDeclarados("p", ruim);
+        }
+        catch (const std::invalid_argument&)
+        {
+            lancou = true;
+        }
+        CHECK(lancou);
+    }
+
     CHECK(mqc::quadranteDaZona("casa_A_q0") == 0);
     CHECK(mqc::quadranteDaZona("casa_C_terreo_q3") == 3);
     for (const char* ruim : {"casa_A", "casa_A_q", "casa_A_q4", "casa_A_q12"})

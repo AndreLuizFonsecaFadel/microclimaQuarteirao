@@ -7,6 +7,10 @@
 // Uma linha por registro, campos separados por espaco, "-" = ausente:
 //   ceu <temperatura do ceu, K>
 //   corte <casa> <x do corte> <y do corte>      centro dos quadrantes da casa
+//   pesos <patch> <w0> <w1> <w2> <w3>           patch cuja zona-dona e conhecida
+//                                               por construcao: todas as suas
+//                                               faces usam estes pesos (soma 1)
+//                                               em vez da divisao geometrica
 //   casa / zona / comp / cfd / lig              ver gera_referencia_zonas_cpp.py
 // Linha em branco e linha iniciada por '#' sao ignoradas.
 
@@ -27,6 +31,7 @@ struct ContratoTexto
 {
     ContratoZonas contrato;
     std::map<std::string, std::array<double, 2>> cortes;   // casa -> {x, y}
+    std::map<std::string, std::array<double, 4>> pesos;    // patch -> pesos
 };
 
 // "-" vira nullopt; erro de formato lanca std::invalid_argument
@@ -38,7 +43,7 @@ bool leLinhaCasa
     const std::string& chave, std::istringstream& in, std::vector<Casa>& casas
 );
 
-// Linha de contrato: as de leLinhaCasa mais ceu e corte. false se desconhecida.
+// Linha de contrato: as de leLinhaCasa mais ceu, corte e pesos. false se desconhecida.
 bool leLinhaContrato
 (
     const std::string& chave, std::istringstream& in, ContratoTexto& contrato

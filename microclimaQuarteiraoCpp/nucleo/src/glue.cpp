@@ -74,6 +74,34 @@ GeometriaFace preparaFace
     return {fracoes(vertices, xCentro, yCentro), areaTriangulada(vertices)};
 }
 
+GeometriaFace preparaFaceDeclarada
+(
+    const Poligono& vertices, const std::array<double, 4>& pesos
+)
+{
+    return {pesos, areaTriangulada(vertices)};
+}
+
+void validaPesosDeclarados
+(
+    const std::string& patch, const std::array<double, 4>& pesos
+)
+{
+    double soma = 0.0;
+    for (double w : pesos)
+    {
+        if (!std::isfinite(w) || w < 0.0 || w > 1.0)
+        {
+            invalido("pesos declarados fora de [0, 1] em " + patch);
+        }
+        soma += w;
+    }
+    if (std::fabs(soma - 1.0) > 1e-9)
+    {
+        invalido("pesos declarados de " + patch + " nao somam 1");
+    }
+}
+
 int quadranteDaZona(const std::string& nomeZona)
 {
     const std::size_t pos = nomeZona.rfind("_q");

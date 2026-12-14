@@ -5,11 +5,14 @@ import hashlib
 import json
 import math
 import os
+import sys
 
 
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 CAD = os.path.join(RAIZ, "geometria", "cad_salome_e4", "artefatos")
 QUADRANTES = ("sudoeste", "noroeste", "sudeste", "nordeste")
+sys.path.insert(0, os.path.join(RAIZ, "geometria", "malhas_cad_e4"))
+import dono_da_face
 
 
 def acrescenta_cumeeiras(contrato):
@@ -130,8 +133,34 @@ def valida_vinculos(contrato, inventario=None):
                 patch = componente.get("patch_cfd")
                 if patch and componente["area_m2"] > 1e-7:
                     medidos.setdefault(patch, set()).add(id_zona)
-    if set(medidos) != set(entidades):
-        raise ValueError("grupos CAD e patches termicos divergentes")
+    declarados = contrato.get("pesos_declarados", {})
+    por_grupo = {}
     for patch, zonas in medidos.items():
-        if zonas != set(entidades[patch]["zonas_conectadas"]):
-            raise ValueError("conectividade CAD divergente no patch " + patch)
+        dono = dono_da_face.zona_do_patch(patch)
+        grupo = dono[0] if dono else patch
+        por_grupo.setdefault(grupo, []).append((patch, dono, zonas))
+    if set(por_grupo) != set(entidades):
+        raise ValueError("grupos CAD e patches termicos divergentes")
+    for grupo, patches in por_grupo.items():
+        conectadas = set(entidades[grupo]["zonas_conectadas"])
+        donas = set()
+        for patch, dono, zonas in patches:
+            if dono is None:
+                if declarados.get(patch):
+                    raise ValueError("pesos declarados em patch sem dono: " + patch)
+                donas |= zonas
+            elif dono[1] is None:
+                # empena/telhado: dono nao e zona, ficam as zonas por projecao
+                if not zonas <= set(entidades[grupo]["zonas_via_corpo"]):
+                    raise ValueError("cobertura fora das zonas do corpo: " + patch)
+            else:
+                if zonas != {dono[1]} or dono[1] not in conectadas:
+                    raise ValueError("patch de zona-dona divergente: " + patch)
+                peso = declarados.get(patch)
+                quadrante = QUADRANTES.index(dono[1].split("/")[-1])
+                if (peso is None or len(peso) != 4 or peso[quadrante] != 1.0
+                        or sum(peso) != 1.0):
+                    raise ValueError("pesos declarados ausentes ou errados: " + patch)
+                donas |= zonas
+        if donas != conectadas:
+            raise ValueError("conectividade CAD divergente no grupo " + grupo)

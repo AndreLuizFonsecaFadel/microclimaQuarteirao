@@ -22,7 +22,7 @@ PARAVIEW_BIN="${PARAVIEW_BIN:-/nethome/dados/chave/br79/OpenFOAM/paraview6/bin}"
 [ ! -e "$DESTINO" ] || { echo "ERRO: destino ja existe: $DESTINO" >&2; exit 1; }
 unset DISPLAY
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-QUADROS="$(dirname "$DESTINO")/quadros_isometrica"
+QUADROS="${DESTINO%.mp4}_quadros"
 N=8
 PIDS=()
 for i in $(seq 0 $((N - 1))); do

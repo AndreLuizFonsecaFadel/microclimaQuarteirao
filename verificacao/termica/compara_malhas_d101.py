@@ -74,6 +74,9 @@ class Serie(object):
         if not self.indices:
             raise ValueError("sem trocas em " + caso)
         self.cache = {}
+        # Clones `<nome>_empena` (empena ligada a `__cobertura` na superficie por
+        # construcao) nao tem entidade no manifesto: so a temperatura da zona os cobre.
+        self.empenas_ignoradas = set()
 
     def troca(self, posicao):
         indice = self.indices[posicao]
@@ -89,7 +92,12 @@ class Serie(object):
                     zona_id = self.zonas[chave]
                     temperaturas[zona_id] = zona["temperatura_ar_interno_K"]
                     for superficie in zona["superficies"]:
-                        alvo = self.superficies[chave + (superficie["nome"],)]
+                        alvo = self.superficies.get(chave + (superficie["nome"],))
+                        if alvo is None:
+                            if not superficie["nome"].endswith("_empena"):
+                                raise KeyError(chave + (superficie["nome"],))
+                            self.empenas_ignoradas.add(chave + (superficie["nome"],))
+                            continue
                         faces[alvo] = (superficie["temperatura_face_interna_K"],
                                        superficie.get("temperatura_face_externa_K", float("nan")))
             self.cache[indice] = (dado["tempo_transiente_s"], temperaturas, faces)
@@ -272,6 +280,8 @@ def main():
                "rms_delta_K": rms,
                "media_abs_delta_pct": sum(abs(a["delta_pct"]) for a in amostras) / len(amostras),
                "max_abs_delta_pct": max(abs(a["delta_pct"]) for a in amostras),
+               "componentes_empena_ignorados": sorted("/".join(c) for c in (
+                   snappy.empenas_ignoradas | gmsh.empenas_ignoradas)),
                "metodo": "tempo_transiente_s interpolado; chave = ID D101; indice nao e identidade"}
     with open(os.path.join(args.saida, "resumo_global.json"), "w") as arquivo:
         json.dump(global_, arquivo, indent=2, sort_keys=True)

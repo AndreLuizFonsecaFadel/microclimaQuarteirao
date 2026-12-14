@@ -59,7 +59,12 @@ def le_geometria(caminho, pontos):
     return resultado
 
 
-def prepara_pesos(diretorio, blocos):
+def prepara_pesos(diretorio, blocos, declarados=None):
+    """Pesos por face e area triangulada.
+
+    ``declarados`` mapeia patch -> pesos por quadrante dados pela construcao
+    (superficie-zona): valem para todas as faces do patch, sem projecao."""
+    declarados = declarados or {}
     pontos = le_geometria(os.path.join(diretorio, "patchPoints"), True)
     faces = le_geometria(os.path.join(diretorio, "patchFaces"), False)
     if set(pontos) != set(faces) or set(faces) != set(p for p, _ in blocos):
@@ -81,8 +86,10 @@ def prepara_pesos(diretorio, blocos):
             if any(indice < 0 or indice >= len(pontos[patch]) for indice in face):
                 raise ValueError("indice de ponto invalido em " + patch)
             vertices = [pontos[patch][indice] for indice in face]
-            pesos[patch].append(quadrantes_superficie.fracoes(
-                vertices, geo["xm"], (geo["ya"] + geo["yb"]) / 2.0))
+            pesos[patch].append(
+                [float(w) for w in declarados[patch]] if patch in declarados
+                else quadrantes_superficie.fracoes(
+                    vertices, geo["xm"], (geo["ya"] + geo["yb"]) / 2.0))
             areas_geometricas[patch].append(sum(
                 quadrantes_superficie.area(tri)
                 for tri in quadrantes_superficie.triangula(vertices)))
