@@ -67,6 +67,27 @@ Buscar o que **vale hoje**, pois lei e decreto mudam. Sem numero, de proposito.
 | Akbari et al., artigos de refletancia solar de pavimentos | refletancia do asfalto | memoria |
 | Allen et al. (1998), FAO Irrigation and Drainage Paper 56, evapotranspiracao | tratamento da grama (item 5 das decisoes em aberto) | memoria |
 
+### 4.1 Valores lidos para solo, calcada e rua (acesso em 2026-12-14)
+
+Leitura de paginas na internet, para a proposta `PENDENTE-d101-modelo-termico-solo`.
+**Nenhum valor foi aplicado a caso**: hoje os tres patches usam o mesmo
+`emissividade 0,90` e `absortividade 0,60`. A tabela e candidata; adotar e
+decisao do autor (D14).
+
+| Material | Grandeza | Valor lido | Fonte e o que ela e | Estado |
+|---|---|---|---|---|
+| Asfalto (pavimento escuro) | absortividade solar | 0,80 a 0,95 | LBNL Heat Island Group, "Cool Pavements" (heatisland.lbl.gov/coolscience/cool-pavements): "dark pavements ... absorb 80-95% of sunlight" | lido; pagina institucional |
+| Asfalto | emissividade | 0,93 | Engineering ToolBox, "Emissivity Coefficients" (valor a 300 K) | lido; fonte secundaria, sem referencia primaria na pagina |
+| Concreto | absortividade solar | 0,60 | Engineering ToolBox, "Absorbed Solar Radiation" | lido; fonte secundaria |
+| Concreto | emissividade | 0,85 (liso) a 0,94 (rugoso) | Engineering ToolBox, "Emissivity Coefficients" | lido; fonte secundaria |
+| Grama | absortividade solar e emissividade | **nao encontrado** | as duas paginas acima nao trazem grama | sem fonte; ver Oke et al. (2017) e FAO-56 (secao 4) |
+
+Condutividade, calor especifico, densidade e espessura efetiva por material
+(entrada do balanco 1D do solo) **nao foram lidos**. Faltam tambem a absortividade
+medida do asfalto envelhecido e do concreto da calcada do Rio. Os valores acima
+sao faixas de catalogo, nao medicao do local; usa-los como valor unico seria
+escolher um ponto da faixa sem criterio, e essa escolha e hipotese.
+
 ## 5. Radiacao solar no OpenFOAM v2606
 
 A autoridade aqui e o **codigo do v2606**, nao a internet. Ler, em

@@ -103,9 +103,18 @@ a borda aparece colorida; ver o solo exige ocultar os planos (não implementado)
 Quadro de teste: `/tmp/solo_fluxo/qr_43200.png` (workspace, não versionado).
 Comportamento padrão (solo cinza) inalterado.
 
+## Materiais do solo (D14), levantamento de fontes
+
+Pergunta do usuário: melhorias para solo, calçada e rua. Fato lido nos casos:
+`T fixedValue 293.15` e radiação idêntica (ε 0,90, α 0,60) nos três patches.
+Levantamento em `FONTES_A_BUSCAR.md`, seção 4.1: asfalto α 0,80–0,95 (LBNL),
+ε 0,93; concreto α 0,60, ε 0,85–0,94 (Engineering ToolBox, fonte secundária);
+grama sem fonte encontrada. Nenhum caso nem dicionário foi alterado.
+
 ## Pendências
 
 1. Adaptador CAD→superfícies para composição nova e rodada CFD não-E4.
 2. `PENDENTE-d101-cobertura-por-construcao` (CAD v4).
 3. `PENDENTE-d101-modelo-termico-solo` (decisão do autor).
-4. Opção de ocultar os planos para visualizar o solo.
+4. Fonte para grama e propriedades térmicas (k, cp, ρ, espessura) dos materiais; depois aprovar valores (D14) e o balanço 1D.
+5. Opção de ocultar os planos para visualizar o solo.
