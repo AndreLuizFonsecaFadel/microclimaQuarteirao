@@ -66,8 +66,19 @@ def _nome_interface(ident):
     return ids.analisa_id(ident) and ident.split(":", 1)[1].replace("/", "__")
 
 
-def gera(rede, envoltoria, temperatura_ceu_K=293.15):
+CHAVES_INTERFACE = ("resistencia_condutiva_m2K_W", "capacidade_areal_J_m2K",
+                    "h_zona_a_W_m2K", "h_zona_b_W_m2K",
+                    "emissividade_zona_a", "emissividade_zona_b")
+
+
+def gera(rede, envoltoria, temperatura_ceu_K=293.15, interfaces=None):
+    """``interfaces``: propriedades por tipo de entidade (laje/parede/porta);
+    o que nao for declarado usa as da parede-prototipo."""
     achados, condicoes = prototipos()
+    interfaces = interfaces or {}
+    for tipo, props in interfaces.items():
+        if tipo not in ("laje", "parede", "porta") or set(props) != set(CHAVES_INTERFACE):
+            raise ValueError("propriedades de interface invalidas: " + str(tipo))
     por_edificio = {}
     for zona in rede["zonas"]:
         edificio = ids.analisa_id(zona["id"])["edificio"]
@@ -129,17 +140,20 @@ def gera(rede, envoltoria, temperatura_ceu_K=293.15):
         a, b = sorted(entidade["zonas_conectadas"])
         if fatia[a][0] != fatia[b][0]:
             raise ValueError("interface entre edificios: " + entidade["id"])
-        casas[fatia[a][0]]["acoplamentos_interzonais"].append({
-            "nome": _nome_interface(entidade["id"]),
-            "entidade_cad_id": entidade["id"],
-            "zona_a": ids.nome_execucao(a), "zona_b": ids.nome_execucao(b),
-            "area_m2": _area_interface(entidade),
+        props = interfaces.get(entidade["tipo"], {
             "resistencia_condutiva_m2K_W": modelo["resistencia_condutiva_m2K_W"],
             "capacidade_areal_J_m2K": modelo["capacidade_areal_J_m2K"],
             "h_zona_a_W_m2K": modelo["h_interno_W_m2K"],
             "h_zona_b_W_m2K": modelo["h_interno_W_m2K"],
             "emissividade_zona_a": modelo["emissividade_interna"],
             "emissividade_zona_b": modelo["emissividade_interna"]})
+        ligacao = {
+            "nome": _nome_interface(entidade["id"]),
+            "entidade_cad_id": entidade["id"],
+            "zona_a": ids.nome_execucao(a), "zona_b": ids.nome_execucao(b),
+            "area_m2": _area_interface(entidade)}
+        ligacao.update(props)
+        casas[fatia[a][0]]["acoplamentos_interzonais"].append(ligacao)
     return {"versao": 1, "temperatura_ceu_K": temperatura_ceu_K,
             "gerado_por": "termica/gera_contrato_d101.py",
             "casas": [casas[e] for e in sorted(casas)],

@@ -10,6 +10,7 @@ Formato (uma linha por registro, valores com %.17g, "-" = ausente):
   caso <id> <perm|trans> <dt|-> <tolerancia> <max_iter>
   casa <nome> <troca_ar_interzonal_kg_s>
   zona <nome> <volume> <renov_h> <rho> <cp> <ganho_W> <frac_ar> <distribuicao>
+  arfixo <t_ar_imposta_K>                     (opcional; pertence a ultima zona)
   comp <nome> <tipo> <orientacao> <area> <t_ext> <resist> <h_int> <e_int>
        <irradiancia> <transmitancia> <cap> <f_conv> <f_solar> <absort>
        <h_ext> <f_lw> <t_ceu> <e_ext>          (pertence a ultima zona)
@@ -121,6 +122,8 @@ def linhas_casa(casa, com_cfd=False):
             cz["distribuicao_solar_interna"]))
         if "fatia" in z:
             out.append("fatia %d" % z["fatia"])
+        if "temperatura_ar_imposta_K" in cz:
+            out.append("arfixo %s" % f(cz["temperatura_ar_imposta_K"]))
         for c in z["componentes"]:
             out.append("comp %s %s %s %s" % (
                 c["nome"], c["tipo"], c["orientacao"], " ".join(f(c.get(k)) for k in (

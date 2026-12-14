@@ -83,8 +83,16 @@ decisao do autor (D14).
 | Grama | absortividade solar e emissividade | **nao encontrado** | as duas paginas acima nao trazem grama | sem fonte; ver Oke et al. (2017) e FAO-56 (secao 4) |
 | Grama | absortividade solar e emissividade | **proposta, hipotese**: alfa 0,78 (albedo ~0,22) e epsilon 0,95 | conhecimento geral de climatologia urbana, de memoria; nao conferido em fonte | sem fonte; conferir em Oke et al. (2017) antes de citar |
 
+**Valores provisorios em `termica/materiais.json` (2026-12-15), todos hipotese de
+memoria, nenhum lido em fonte:** grama alfa 0,78, epsilon 0,95, k 1,0 W/mK,
+rho*c 2,0e6 J/m3K; asfalto alfa 0,85, epsilon 0,93, k 1,0, rho*c 2,0e6; concreto
+alfa 0,60, epsilon 0,90, k 1,4, rho*c 2,0e6. A espessura efetiva sai de
+`termica/materiais.py` (casa a admitancia diaria do semi-infinito): 0,116 m
+(grama, asfalto) e 0,137 m (concreto). Trocar o valor e editar o JSON; o teste
+`verificacao/termica/testa_materiais.py` mede o erro de amplitude e fase.
+
 Condutividade, calor especifico, densidade e espessura efetiva por material
-(entrada do balanco 1D do solo) **nao foram lidos**. Faltam tambem a absortividade
+(entrada do balanco 1D do solo) **nao foram lidos em fonte**. Faltam tambem a absortividade
 medida do asfalto envelhecido e do concreto da calcada do Rio. Os valores acima
 sao faixas de catalogo, nao medicao do local; usa-los como valor unico seria
 escolher um ponto da faixa sem criterio, e essa escolha e hipotese.

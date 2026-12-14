@@ -51,10 +51,22 @@ def resolve(casa, estado_anterior=None, delta_t_s=None, tolerancia=1e-6,
             raise ValueError("nomes de superficies duplicados em " + zona["nome"])
         externos = [c for c in componentes if c["orientacao"] != "solo"]
         area_ext = sum(c["area_m2"] for c in externos)
-        if area_ext <= 0:
+        t_imposta = zona["condicoes_zona"].get("temperatura_ar_imposta_K")
+        if t_imposta is not None and not (
+                math.isfinite(t_imposta) and 180.0 < t_imposta < 500.0):
+            raise ValueError("temperatura de ar imposta invalida em " + zona["nome"])
+        if area_ext > 0:
+            t_ext = sum(c["area_m2"] * c["temperatura_externa_K"]
+                        for c in externos) / area_ext
+        elif t_imposta is not None:
+            t_ext = t_imposta
+        elif componentes and zona["condicoes_zona"]["renovacoes_ar_h"] == 0:
+            # zona enterrada sem renovacao: a T externa nao entra no balanco
+            area_solo = sum(c["area_m2"] for c in componentes)
+            t_ext = sum(c["area_m2"] * c["temperatura_externa_K"]
+                        for c in componentes) / area_solo
+        else:
             raise ValueError("zona sem superficie externa: " + zona["nome"])
-        t_ext = sum(c["area_m2"] * c["temperatura_externa_K"]
-                    for c in externos) / area_ext
         todas = componentes + [ci for _, ci in interfaces]
         area = sum(c["area_m2"] for c in todas)
         if area <= 0 or zona["volume_ar_m3"] <= 0:
@@ -86,7 +98,8 @@ def resolve(casa, estado_anterior=None, delta_t_s=None, tolerancia=1e-6,
         dados.append({"it": it, "ext": ext, "interno": interno, "inter": inter,
                       "componentes": componentes, "interfaces": interfaces,
                       "todas": todas, "area": area, "t_ext": t_ext,
-                      "solar": solar, "anterior": anterior})
+                      "solar": solar, "anterior": anterior,
+                      "t_imposta": t_imposta})
 
     indices = {}
     for iz, dado in enumerate(dados):
@@ -135,6 +148,9 @@ def resolve(casa, estado_anterior=None, delta_t_s=None, tolerancia=1e-6,
                 r[ii] = ri
                 q_ar += ci["area_m2"] * conv
             cond = zona["condicoes_zona"]
+            if d["t_imposta"] is not None:
+                r[d["it"]] = tar - d["t_imposta"]
+                continue
             mdot = (cond["renovacoes_ar_h"] * zona["volume_ar_m3"] *
                     cond["rho_ar_kg_m3"] / 3600.0)
             q_ar += mdot * cond["cp_ar_J_kgK"] * (d["t_ext"] - tar)

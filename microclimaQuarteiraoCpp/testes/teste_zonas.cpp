@@ -168,5 +168,28 @@ int main()
         "%d casos ok, %d de erro; maior |dT| = %.3g K, maior |dP| = %.3g W\n",
         ok, erro, dif.maxT, dif.maxP
     );
+
+    // Zona-reservatorio (ar imposto) e porao enterrado
+    // (verificacao/termica/gera_referencia_reservatorio_cpp.py)
+    const std::vector<Caso> reservatorio = leCasos
+    (
+        std::string(MQC_DIR_DADOS) + "/referencia_zonas_reservatorio.txt"
+    );
+    CHECK(reservatorio.size() == 41);
+    ref::Diferencas difRes;
+    int okRes = 0, erroRes = 0;
+    for (const Caso& c : reservatorio)
+    {
+        comparaCaso(c, difRes);
+        (c.erro ? erroRes : okRes)++;
+    }
+    CHECK(okRes == 37);
+    CHECK(erroRes == 4);
+    std::printf
+    (
+        "reservatorio: %d casos ok, %d de erro; maior |dT| = %.3g K, "
+        "maior |dP| = %.3g W\n",
+        okRes, erroRes, difRes.maxT, difRes.maxP
+    );
     return mqcTeste::resultado();
 }

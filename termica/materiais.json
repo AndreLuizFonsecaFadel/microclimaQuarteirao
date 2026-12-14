@@ -1,0 +1,28 @@
+{
+  "versao": "materiais-solo-0.1",
+  "estado": "HIPOTESE: valores de catalogo/memoria, nao medidos nem aprovados pelo autor (PENDENTE-d101-modelo-termico-solo; FONTES_A_BUSCAR.md 4.1)",
+  "periodo_s": 86400.0,
+  "materiais": {
+    "grama": {
+      "absortancia_solar": 0.78,
+      "emissividade": 0.95,
+      "condutividade_W_mK": 1.0,
+      "capacidade_volumetrica_J_m3K": 2.0e6,
+      "origem": "alfa/epsilon: proposta de FONTES_A_BUSCAR.md 4.1 (memoria); k e rho*c: solo argiloso umido de catalogo, de memoria"
+    },
+    "asfalto": {
+      "absortancia_solar": 0.85,
+      "emissividade": 0.93,
+      "condutividade_W_mK": 1.0,
+      "capacidade_volumetrica_J_m3K": 2.0e6,
+      "origem": "alfa: faixa 0,80-0,95 (LBNL); epsilon: Engineering ToolBox; k e rho*c: faixa tipica de memoria"
+    },
+    "concreto": {
+      "absortancia_solar": 0.60,
+      "emissividade": 0.90,
+      "condutividade_W_mK": 1.4,
+      "capacidade_volumetrica_J_m3K": 2.0e6,
+      "origem": "alfa: Engineering ToolBox; epsilon: ponto da faixa 0,85-0,94; k e rho*c: faixa tipica de memoria"
+    }
+  }
+}

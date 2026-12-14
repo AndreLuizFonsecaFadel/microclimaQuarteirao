@@ -51,6 +51,9 @@ struct CondicoesZona
     double ganhoInternoConvectivoW = 0;
     double fracaoSolarTransmitidaDiretaAoAr = 0;
     std::string distribuicaoSolarInterna = "proporcional_area_opaca";
+    // Zona-reservatorio (solo profundo): o ar e a temperatura imposta, sem
+    // balanco de energia nem capacidade
+    std::optional<double> temperaturaArImpostaK;
 };
 
 struct Zona

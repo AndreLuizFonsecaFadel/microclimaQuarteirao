@@ -63,7 +63,7 @@ bool leLinhaCasa
     }
     if
     (
-        chave != "zona" && chave != "fatia" && chave != "comp"
+        chave != "zona" && chave != "fatia" && chave != "arfixo" && chave != "comp"
      && chave != "cfd" && chave != "lig"
     )
     {
@@ -107,6 +107,16 @@ bool leLinhaCasa
         if (!in.fail())
         {
             casa.zonas.back().fatia = leIndice(n);
+        }
+        return true;
+    }
+    if (chave == "arfixo")
+    {
+        std::string t;
+        in >> t;
+        if (!in.fail())
+        {
+            casa.zonas.back().condicoes.temperaturaArImpostaK = leNumero(t);
         }
         return true;
     }

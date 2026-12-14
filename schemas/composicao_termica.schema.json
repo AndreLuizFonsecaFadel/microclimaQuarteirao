@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "composicao-termica-0.1",
+  "description": "Forma da composicao termica. A validacao completa (zonas existentes, pesos, zona enterrada, materiais) esta em termica/composicao_termica.py: este esquema so fixa a estrutura.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["versao", "arquitetura", "temperatura_ceu_K", "solo", "superficies"],
+  "properties": {
+    "versao": {"const": "composicao-termica-0.1"},
+    "arquitetura": {"type": "object", "description": "arquitetura-parametrica-0.2"},
+    "temperatura_ceu_K": {"type": "number", "exclusiveMinimum": 180, "exclusiveMaximum": 500},
+    "solo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["temperatura_profunda_K", "patches"],
+      "properties": {
+        "temperatura_profunda_K": {"type": "number", "exclusiveMinimum": 180, "exclusiveMaximum": 500},
+        "patches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["patch", "material", "area_m2"],
+            "properties": {
+              "patch": {"type": "string"},
+              "material": {"type": "string", "description": "chave de termica/materiais.json"},
+              "area_m2": {"type": "number", "exclusiveMinimum": 0}
+            }
+          }
+        }
+      }
+    },
+    "superficies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["zona", "tipo", "area_m2"],
+        "properties": {
+          "zona": {"type": "string", "pattern": "^zona:"},
+          "tipo": {"enum": ["parede", "janela", "telhado", "piso", "piso_solo", "parede_enterrada"]},
+          "orientacao": {"type": "string"},
+          "area_m2": {"type": "number", "exclusiveMinimum": 0},
+          "patch": {"type": "string"},
+          "peso": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "condicoes_zonas": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "renovacoes_ar_h": {"type": "number", "minimum": 0},
+          "ganho_interno_convectivo_W": {"type": "number", "minimum": 0}
+        }
+      }
+    },
+    "volumes_zonas": {"type": "object", "additionalProperties": {"type": "number", "exclusiveMinimum": 0}},
+    "propriedades_interfaces": {
+      "type": "object",
+      "propertyNames": {"enum": ["laje", "parede", "porta"]}
+    }
+  }
+}

@@ -173,6 +173,11 @@ public:
                 r[p.i] = ri;
                 qAr += p.areaM2*conv;
             }
+            if (cond.temperaturaArImpostaK)
+            {
+                r[d.it] = tar - *cond.temperaturaArImpostaK;
+                continue;
+            }
             const double mdot =
                 cond.renovacoesArH*zona.volumeArM3*cond.rhoArKgM3/3600.0;
             qAr += mdot*cond.cpArJKgK*(d.tExt - tar);
@@ -305,19 +310,45 @@ ResultadoCasa resolve
                 areaExt += c.areaM2;
             }
         }
-        if (!(areaExt > 0))
+        const std::optional<double>& tImposta =
+            zona.condicoes.temperaturaArImpostaK;
+        if (tImposta && !(std::isfinite(*tImposta) && *tImposta > 180.0
+                          && *tImposta < 500.0))
+        {
+            invalido("temperatura de ar imposta invalida em " + zona.nome);
+        }
+        if (areaExt > 0)
+        {
+            double somaTExt = 0.0;
+            for (const Componente& c : zona.componentes)
+            {
+                if (c.orientacao != "solo")
+                {
+                    somaTExt += c.areaM2*c.temperaturaExternaK;
+                }
+            }
+            d.tExt = somaTExt/areaExt;
+        }
+        else if (tImposta)
+        {
+            d.tExt = *tImposta;
+        }
+        else if (!zona.componentes.empty()
+              && zona.condicoes.renovacoesArH == 0)
+        {
+            // zona enterrada sem renovacao: a T externa nao entra no balanco
+            double areaSolo = 0.0, somaTSolo = 0.0;
+            for (const Componente& c : zona.componentes)
+            {
+                areaSolo += c.areaM2;
+                somaTSolo += c.areaM2*c.temperaturaExternaK;
+            }
+            d.tExt = somaTSolo/areaSolo;
+        }
+        else
         {
             invalido("zona sem superficie externa: " + zona.nome);
         }
-        double somaTExt = 0.0;
-        for (const Componente& c : zona.componentes)
-        {
-            if (c.orientacao != "solo")
-            {
-                somaTExt += c.areaM2*c.temperaturaExternaK;
-            }
-        }
-        d.tExt = somaTExt/areaExt;
 
         // Superficies internas: componentes, depois interfaces (lado desta zona)
         std::vector<SuperficieInterna> todas;

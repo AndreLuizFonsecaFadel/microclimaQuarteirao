@@ -199,6 +199,17 @@ pisos ou vinte zonas; esses casos devem ser gerados a partir de configuração.
   `../verificacao/termica/graficos_comparativos_24h.py DESTINO`.
 - Limites: paridade longa só contra a D93 e a D95; sem `controlDictStages`.
 
+- Zona-reservatorio e zona enterrada (2026-12-15): `CondicoesZona::temperaturaArImpostaK`
+  (registro `arfixo <K>` do contrato texto, logo apos `zona`) fixa o ar da zona;
+  sem balanco nem capacidade. Zona sem superficie externa so e aceita com T
+  imposta ou com `renovacoesArH == 0` (T externa = media ponderada de todos os
+  componentes); com renovacao segue o erro "zona sem superficie externa". Mesma
+  semantica no Python (`temperatura_ar_imposta_K`). Oraculo:
+  `testes/dados/referencia_zonas_reservatorio.txt` (41 casos, 4 de erro), gerado
+  por `../verificacao/termica/gera_referencia_reservatorio_cpp.py`, comparado em
+  `teste_zonas`: |dT| = |dP| = 0. As referencias legadas nao foram regeneradas.
+  Nao ha teste de glue sobre composicao com solo (so o parser e o solver).
+
 ## Comandos
 
 ```bash
