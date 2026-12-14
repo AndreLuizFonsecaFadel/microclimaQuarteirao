@@ -16,6 +16,9 @@ Campos (esquema em ``schemas/composicao_termica.schema.json``):
   solo.patches            [{patch, material, area_m2}]: cada patch do CFD que e
                           chao ganha uma zona-reservatorio ``zona:solo/<patch>/unico``
   superficies             [{zona, tipo, orientacao, area_m2, patch?, peso?}]
+                          ou {derivar: {opcoes}, acrescentar: [...]}: deriva da
+                          geometria (``superficies_da_arquitetura``) e junta as
+                          declaradas em ``acrescentar``
                           tipo: parede | janela | telhado | piso |
                           piso_solo | parede_enterrada (os dois ultimos sem
                           orientacao nem patch: contato direto com o solo)
@@ -32,7 +35,9 @@ Hipoteses do modelo (nenhuma validada contra medicao):
     (h = 1000 W/m2K), o que e um limite superior do acoplamento;
   - porao enterrado exige renovacao de ar 0 (sem abertura acima do solo);
   - o chao e media por patch: sombra e sol sobre o mesmo patch nao se distinguem;
-  - superficies sao declaradas, nao derivadas da geometria da arquitetura.
+  - superficies sao declaradas ou derivadas da geometria com hipoteses declaradas
+    em ``superficies_da_arquitetura`` (janelas por fracao uniforme, planta
+    retangular, solo na cota 0).
 """
 import copy
 import json
@@ -47,6 +52,7 @@ for sub in ("termica", "geometria", "microclimaQuarteiraoCpp/execucao"):
 import gera_contrato_d101
 import identificadores_e4 as ids
 import materiais
+import superficies_da_arquitetura
 import valida_arquitetura_e4 as arq
 import valida_rede_multizona as rede_multizona
 
@@ -135,6 +141,23 @@ def _valida_solo(solo, catalogo):
     return t
 
 
+def superficies_do_doc(doc):
+    """Lista de superficies: a declarada, ou a derivada da arquitetura."""
+    valor = doc["superficies"]
+    if isinstance(valor, list):
+        return valor
+    if not isinstance(valor, dict):
+        raise ValueError("superficies deve ser lista ou {derivar, acrescentar}")
+    _chaves(valor, {"derivar", "acrescentar"}, {"derivar"}, "superficies")
+    if not isinstance(valor["derivar"], dict):
+        raise ValueError("superficies.derivar deve ser objeto de opcoes")
+    extras = valor.get("acrescentar", [])
+    if not isinstance(extras, list):
+        raise ValueError("superficies.acrescentar deve ser lista")
+    return superficies_da_arquitetura.deriva(doc["arquitetura"], valor["derivar"]) \
+        + copy.deepcopy(extras)
+
+
 def valida(doc, catalogo=None):
     """Valida a composicao; devolve (rede, entidades, dados da arquitetura)."""
     catalogo = catalogo or materiais.carrega()
@@ -180,7 +203,7 @@ def valida(doc, catalogo=None):
 
     patches_solo = {i["patch"] for i in doc["solo"]["patches"]}
     por_zona = {}
-    for item in doc["superficies"]:
+    for item in superficies_do_doc(doc):
         _chaves(item, {"zona", "tipo", "orientacao", "area_m2", "patch", "peso"},
                 {"zona", "tipo", "area_m2"}, "superficie")
         if item["zona"] not in zonas:
@@ -219,6 +242,42 @@ def _zonas_do_solo(solo):
              "volume_ar_m3": 1.0} for i in solo["patches"]]
 
 
+def _aplica_materiais_do_solo(por_nome, material_do_patch, t_solo, catalogo):
+    for zona, item in material_do_patch.items():
+        alvo = por_nome[ids.nome_execucao(zona)]
+        mat = materiais.propriedades(item["material"], catalogo)
+        comp = alvo["componentes"][0]
+        comp.update({
+            "resistencia_condutiva_m2K_W": mat["resistencia_condutiva_m2K_W"],
+            "capacidade_areal_J_m2K": mat["capacidade_areal_J_m2K"],
+            "absortancia_solar_externa": mat["absortancia_solar"],
+            "emissividade_externa": mat["emissividade"],
+            "h_interno_W_m2K": materiais.H_INTERNO_RESERVATORIO,
+            "temperatura_externa_K": t_solo, "irradiancia_solar_W_m2": 0.0})
+        alvo["condicoes_zona"].update({"renovacoes_ar_h": 0.0,
+                                       "temperatura_ar_imposta_K": t_solo})
+        alvo["material"] = item["material"]
+
+
+def contrato_do_solo(solo, temperatura_ceu_K, catalogo=None):
+    """Contrato so das zonas-reservatorio do solo (a casa ``solo``), para
+    acrescentar a um caso CFD que ja tem as casas. Cada patch declarado
+    precisa existir na malha; o peso do patch e 1 na fatia da sua zona."""
+    catalogo = catalogo or materiais.carrega()
+    t_solo = _valida_solo(solo, catalogo)
+    rede = {"zonas": _zonas_do_solo(solo), "entidades": []}
+    envoltoria, material_do_patch = [], {}
+    for item in solo["patches"]:
+        zona = "zona:{}/{}/unico".format(EDIFICIO_SOLO, slug_do_patch(item["patch"]))
+        material_do_patch[zona] = item
+        envoltoria.append({"zona": zona, "tipo": "piso", "orientacao": "terreno",
+                           "area_m2": item["area_m2"], "patch": item["patch"]})
+    contrato = gera_contrato_d101.gera(rede, envoltoria, temperatura_ceu_K)
+    por_nome = {z["nome"]: z for c in contrato["casas"] for z in c["zonas"]}
+    _aplica_materiais_do_solo(por_nome, material_do_patch, t_solo, catalogo)
+    return contrato
+
+
 def compoe(doc, catalogo=None):
     """Contrato por zona (o mesmo formato de ``gera_contrato_d101.gera``)."""
     catalogo = catalogo or materiais.carrega()
@@ -232,7 +291,7 @@ def compoe(doc, catalogo=None):
             zona["volume_ar_m3"] = float(volumes[zona["id"]])
 
     envoltoria = []
-    for item in doc["superficies"]:
+    for item in superficies_do_doc(doc):
         novo = copy.deepcopy(item)
         if item["tipo"] in TIPOS_DO_SOLO:
             novo["tipo"] = TIPOS_DO_SOLO[item["tipo"]]
@@ -252,20 +311,7 @@ def compoe(doc, catalogo=None):
     por_nome = {z["nome"]: z for c in contrato["casas"] for z in c["zonas"]}
     for zona, valores in doc.get("condicoes_zonas", {}).items():
         por_nome[ids.nome_execucao(zona)]["condicoes_zona"].update(valores)
-    for zona, item in material_do_patch.items():
-        alvo = por_nome[ids.nome_execucao(zona)]
-        mat = materiais.propriedades(item["material"], catalogo)
-        comp = alvo["componentes"][0]
-        comp.update({
-            "resistencia_condutiva_m2K_W": mat["resistencia_condutiva_m2K_W"],
-            "capacidade_areal_J_m2K": mat["capacidade_areal_J_m2K"],
-            "absortancia_solar_externa": mat["absortancia_solar"],
-            "emissividade_externa": mat["emissividade"],
-            "h_interno_W_m2K": materiais.H_INTERNO_RESERVATORIO,
-            "temperatura_externa_K": t_solo, "irradiancia_solar_W_m2": 0.0})
-        alvo["condicoes_zona"].update({"renovacoes_ar_h": 0.0,
-                                       "temperatura_ar_imposta_K": t_solo})
-        alvo["material"] = item["material"]
+    _aplica_materiais_do_solo(por_nome, material_do_patch, t_solo, catalogo)
     for casa in contrato["casas"]:
         for zona in casa["zonas"]:
             for comp in zona["componentes"]:

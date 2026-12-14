@@ -65,7 +65,7 @@ def restaura_precisao(origem, destino):
 
 
 def prepara(referencia, destino, tempo_vento, duracao, intervalo, intervalo_trocas=1,
-            caso_malha=None):
+            caso_malha=None, tolerante=False):
     if not all(math.isfinite(x) and x > 0
                for x in (tempo_vento, duracao, intervalo)):
         raise ValueError("tempo de vento, duracao e intervalo devem ser positivos")
@@ -112,7 +112,7 @@ def prepara(referencia, destino, tempo_vento, duracao, intervalo, intervalo_troc
         origem = os.path.join(fonte, campo)
         if caso_malha:
             remapeia_campos_malha.remapeia(
-                referencia, caso_malha, origem, os.path.join(destino, "0", campo))
+                referencia, caso_malha, origem, os.path.join(destino, "0", campo), tolerante)
         else:
             shutil.copy2(origem, os.path.join(destino, "0", campo))
         hashes[campo] = hash_arquivo(origem)
@@ -170,10 +170,14 @@ def main():
     parser.add_argument("--intervalo-trocas", type=int, default=1)
     parser.add_argument("--caso-malha", help="caso preparado cuja malha e contratos "
                         "substituem os da referencia (mesmas celulas, outros patches)")
+    parser.add_argument("--remapa-tolerante", action="store_true",
+                        help="patch novo que junta patches de origem com tipos de "
+                        "contorno diferentes herda o bloco da origem majoritaria")
     args = parser.parse_args()
     prepara(os.path.abspath(args.referencia), os.path.abspath(args.destino),
             args.tempo_vento, args.duracao, args.intervalo, args.intervalo_trocas,
-            os.path.abspath(args.caso_malha) if args.caso_malha else None)
+            os.path.abspath(args.caso_malha) if args.caso_malha else None,
+            args.remapa_tolerante)
 
 
 if __name__ == "__main__":

@@ -25,6 +25,8 @@ def id_zona(casa, nome):
     """Zona de execucao -> ID D101; terreo_qN/superior_qN sao apelidos legados."""
     if nome == "sotao":
         return "zona:{}/sotao/unico".format(casa.lower())
+    if nome.startswith("zona__"):
+        return "zona:" + nome[len("zona__"):].replace("__", "/")
     andar, q = nome.rsplit("_q", 1)
     ponto = ("sudoeste", "noroeste", "sudeste", "nordeste")[int(q)]
     return "zona:{}/{}/{}".format(casa.lower(), andar, ponto)

@@ -1,6 +1,6 @@
 # infoParaInteligencia — microclimaQuarteiraoCpp
 
-Atualizado em: 2026-12-15.
+Atualizado em: 2026-12-16.
 
 **Estado do núcleo (2026-12-15):** a chave do acoplamento é (patch, fatia), com
 N zonas por casa. `Zona::fatia` vem do registro `fatia <n>` do contrato ou, na
@@ -239,6 +239,12 @@ cmake -S . -B build && cmake --build build && ctest --test-dir build
   contra ~0,05 µs (por isso o `to_chars` segue o padrão quando existe). Suíte
   completa (8 testes) passa com GCC 8.5.0 (`-DCMAKE_CXX_COMPILER=/usr/bin/g++`)
   e GCC 13.2; a lib `openfoam/zonasTermicas` compila no ambiente v2606.
+- `execucao/verifica_toolchains.sh [SAIDA]` repete a verificacao: cmake + ctest
+  em GCC 8.5.0 e 13.2 (8/8 em ambos) e `wmake libso` das tres bibliotecas em copia
+  de trabalho. Os `.so` saem com sha256 identico aos de
+  `workspace/bibliotecas_microclima_solo` (build reproduzivel). O GCC 13 emite
+  `-Wdangling-reference` em `saida_json.cpp:451,456` (hipotese: falso positivo,
+  nao investigado). O glue nao foi testado em composicao com solo.
 
 ## Pendências
 

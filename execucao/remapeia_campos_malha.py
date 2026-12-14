@@ -3,8 +3,13 @@
 dos patches de contorno.
 
 As faces sao pareadas por (celula dona, conjunto de pontos), nunca por indice,
-nome de patch ou ordem; o pareamento e total ou o script aborta. Cada patch da
-malha de destino deve vir de um unico patch da origem. Listas ``nonuniform`` do
+nome de patch ou ordem; o pareamento e total ou o script aborta. Um patch de
+destino pode vir de varios patches da origem (``rua_asfalto`` = faixa nova +
+pegada antiga) so se as entradas dos blocos coincidirem fora das listas
+``nonuniform``: o campo nao pode distinguir as origens por tipo nem por valor
+uniforme, senao o script aborta. Com ``tolerante=True`` o bloco da origem com
+mais faces vale como modelo (o tipo dos demais se perde, com aviso em stderr);
+os valores por face continuam vindo de cada origem. Listas ``nonuniform`` do
 campo (valores por face de contorno, e a lista interna de campos de face como
 ``phi``) sao reordenadas; as demais entradas do patch sao copiadas.
 Nao altera nenhum arquivo da origem. Python 3.6.
@@ -79,7 +84,49 @@ def patch_de(patches, face):
     return None, face
 
 
-def remapeia_texto(texto, mapa, patches_o, patches_d):
+def esqueleto(corpo):
+    sem = LISTA.sub("<L>", corpo)
+    return LISTA_CURTA.sub("<L>", sem)
+
+
+def bloco_de_varias_origens(nome, por_face, blocos, tolerante=False):
+    origens = sorted(set(o for o, _ in por_face),
+                     key=lambda o: (-sum(1 for x, _ in por_face if x == o), o))
+    esq = set(esqueleto(blocos[o]) for o in origens)
+    if len(esq) != 1 and tolerante:
+        sys.stderr.write("AVISO: patch {} mistura blocos diferentes ({}); vale o de {}\n"
+                         .format(nome, ", ".join(origens), origens[0]))
+    elif len(esq) != 1:
+        raise ValueError("patch {} vem de patches da origem com entradas diferentes: {}"
+                         .format(nome, ", ".join(origens)))
+    corpo = blocos[origens[0]]
+    n_longas, n_curtas = len(LISTA.findall(corpo)), len(LISTA_CURTA.findall(corpo))
+    if n_longas and n_curtas:
+        raise ValueError("patch {}: listas longas e curtas no mesmo bloco".format(nome))
+    if not n_longas and not n_curtas:
+        return "    {}\n    {{\n{}\n    }}\n".format(nome, corpo)
+    listas = {}
+    for o in origens:
+        achados = list(LISTA.finditer(blocos[o])) + list(LISTA_CURTA.finditer(blocos[o]))
+        achados.sort(key=lambda m: m.start())
+        listas[o] = [(m.group(1), m.group(3).split("\n") if m.re is LISTA
+                      else itens_curtos(m.group(3))) for m in achados]
+    n_listas = set(len(v) for v in listas.values())
+    if len(n_listas) != 1:
+        raise ValueError("patch {}: origens com numero de listas diferente".format(nome))
+    k = [0]
+
+    def troca(m):
+        i = k[0]
+        k[0] += 1
+        itens = [listas[o][i][1][loc] for o, loc in por_face]
+        return "nonuniform List<{}> \n{}\n(\n{}\n)\n;".format(
+            m.group(1), len(por_face), "\n".join(itens))
+    novo = LISTA_CURTA.sub(troca, LISTA.sub(troca, corpo))
+    return "    {}\n    {{\n{}\n    }}\n".format(nome, novo)
+
+
+def remapeia_texto(texto, mapa, patches_o, patches_d, tolerante=False):
     n_interno = patches_d[0][1] if patches_d else len(mapa)
     inicio_contorno = texto.index("boundaryField")
     cabeca, cauda = texto[:inicio_contorno], texto[inicio_contorno:]
@@ -98,16 +145,20 @@ def remapeia_texto(texto, mapa, patches_o, patches_d):
     nomes_o = set(n for n, _, _ in patches_o)
     saida = []
     for nome, inicio, quantidade in patches_d:
-        origens = set(patch_de(patches_o, mapa[inicio + i])[0] for i in range(quantidade))
+        por_face = [patch_de(patches_o, mapa[inicio + i]) for i in range(quantidade)]
+        origens = set(o for o, _ in por_face)
         if quantidade == 0:
             origens = {nome} if nome in blocos else set()
-        if len(origens) != 1:
-            raise ValueError("patch {} vem de {} patches da origem".format(
-                nome, len(origens)))
-        origem = origens.pop()
-        if origem not in blocos:
-            raise ValueError("campo sem bloco para o patch de origem " + origem)
-        locais = [patch_de(patches_o, mapa[inicio + i])[1] for i in range(quantidade)]
+        if len(origens) == 0:
+            raise ValueError("patch {} sem faces e sem bloco".format(nome))
+        for origem in origens:
+            if origem not in blocos:
+                raise ValueError("campo sem bloco para o patch de origem " + origem)
+        if len(origens) > 1:
+            saida.append(bloco_de_varias_origens(nome, por_face, blocos, tolerante))
+            continue
+        origem = next(iter(origens))
+        locais = [local for _, local in por_face]
 
         def lista(m):
             itens = m.group(3).split("\n")
@@ -131,12 +182,12 @@ def remapeia_texto(texto, mapa, patches_o, patches_d):
         "// ************************************************************************* //\n"
 
 
-def remapeia(origem, destino, campo, saida):
+def remapeia(origem, destino, campo, saida, tolerante=False):
     mapa, patches_o, patches_d = mapa_de_faces(origem, destino)
     with open(campo) as arquivo:
         texto = arquivo.read()
     with open(saida, "w") as arquivo:
-        arquivo.write(remapeia_texto(texto, mapa, patches_o, patches_d))
+        arquivo.write(remapeia_texto(texto, mapa, patches_o, patches_d, tolerante))
 
 
 def main():

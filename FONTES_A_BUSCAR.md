@@ -104,7 +104,15 @@ A autoridade aqui e o **codigo do v2606**, nao a internet. Ler, em
 `solarLoad` e do `viewFactor`, para saber qual modelo de ceu claro (`fairWeather`,
 parametros A, B e C) e de onde vem. O tutorial `externalSolarLoad` so mostra um
 uso, com Toquio. Se a documentacao on-line do OpenFOAM v2606 (openfoam.com)
-descrever o modelo, buscar la tambem. Estado: **a ler**.
+descrever o modelo, buscar la tambem. Estado: **lido (2026-12-16)**.
+
+Fato verificado no codigo: `solarCalculator.C:313` calcula
+`directSolarRad = A / exp(B / sin(beta))`. Com `B = 0,142` e sol no zenite,
+`A = 2229,78` (valor copiado do tutorial `simpleCarSolarPanel`, que e o que o
+projeto usava) da 1934 W/m2, acima da constante solar (1361 W/m2). Os tutoriais
+`externalSolarLoad` e `solarBeamWithTrees` usam `A = 500`. Hipotese (memoria, a
+confirmar na tabela ASHRAE de ceu claro): `A ~ 1230 W/m2` em janeiro, `B 0,142`,
+`C 0,058`. Registrado como `PENDENTE-d101-irradiancia-fairweather-A`.
 
 ## 6. Conforto a 1,5 m (D40)
 
