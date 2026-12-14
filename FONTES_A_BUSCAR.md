@@ -81,6 +81,7 @@ decisao do autor (D14).
 | Concreto | absortividade solar | 0,60 | Engineering ToolBox, "Absorbed Solar Radiation" | lido; fonte secundaria |
 | Concreto | emissividade | 0,85 (liso) a 0,94 (rugoso) | Engineering ToolBox, "Emissivity Coefficients" | lido; fonte secundaria |
 | Grama | absortividade solar e emissividade | **nao encontrado** | as duas paginas acima nao trazem grama | sem fonte; ver Oke et al. (2017) e FAO-56 (secao 4) |
+| Grama | absortividade solar e emissividade | **proposta, hipotese**: alfa 0,78 (albedo ~0,22) e epsilon 0,95 | conhecimento geral de climatologia urbana, de memoria; nao conferido em fonte | sem fonte; conferir em Oke et al. (2017) antes de citar |
 
 Condutividade, calor especifico, densidade e espessura efetiva por material
 (entrada do balanco 1D do solo) **nao foram lidos**. Faltam tambem a absortividade
