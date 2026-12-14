@@ -1,6 +1,7 @@
 #include "mqc/contrato_texto.hpp"
 
 #include <cmath>
+#include <set>
 #include <stdexcept>
 
 namespace mqc
@@ -21,6 +22,34 @@ std::optional<double> leOpcional(const std::string& s)
     return v;
 }
 
+namespace
+{
+
+// Numero completo e finito; "1x", "nan" e "inf" nao passam
+double leNumero(const std::string& s)
+{
+    std::size_t usados = 0;
+    const double v = std::stod(s, &usados);
+    if (usados != s.size() || !std::isfinite(v))
+    {
+        throw std::invalid_argument("numero ilegivel: " + s);
+    }
+    return v;
+}
+
+int leIndice(const std::string& s)
+{
+    std::size_t usados = 0;
+    const int v = std::stoi(s, &usados);
+    if (usados != s.size() || v < 0)
+    {
+        throw std::invalid_argument("indice ilegivel: " + s);
+    }
+    return v;
+}
+
+} // namespace
+
 bool leLinhaCasa
 (
     const std::string& chave, std::istringstream& in, std::vector<Casa>& casas
@@ -32,7 +61,11 @@ bool leLinhaCasa
         in >> casas.back().nome >> casas.back().trocaArInterzonalKgS;
         return true;
     }
-    if (chave != "zona" && chave != "comp" && chave != "cfd" && chave != "lig")
+    if
+    (
+        chave != "zona" && chave != "fatia" && chave != "comp"
+     && chave != "cfd" && chave != "lig"
+    )
     {
         return false;
     }
@@ -66,6 +99,16 @@ bool leLinhaCasa
     if (casa.zonas.empty())
     {
         throw std::invalid_argument("linha '" + chave + "' antes de 'zona'");
+    }
+    if (chave == "fatia")
+    {
+        std::string n;
+        in >> n;
+        if (!in.fail())
+        {
+            casa.zonas.back().fatia = leIndice(n);
+        }
+        return true;
     }
     if (chave == "cfd")
     {
@@ -118,19 +161,67 @@ bool leLinhaContrato
     if (chave == "pesos")
     {
         std::string patch;
-        std::array<double, 4> w;
-        in >> patch >> w[0] >> w[1] >> w[2] >> w[3];
-        if (!in.fail())
+        in >> patch;
+        std::vector<double> w;
+        std::string campo;
+        while (in >> campo)
         {
-            validaPesosDeclarados(patch, w);
-            if (!contrato.pesos.emplace(patch, w).second)
-            {
-                throw std::invalid_argument("pesos repetidos para " + patch);
-            }
+            w.push_back(leNumero(campo));
         }
+        if (patch.empty() || w.empty())
+        {
+            throw std::invalid_argument("pesos sem patch ou sem valores");
+        }
+        validaPesosDeclarados(patch, w);
+        if (!contrato.pesos.emplace(patch, w).second)
+        {
+            throw std::invalid_argument("pesos repetidos para " + patch);
+        }
+        in.clear(std::ios_base::eofbit);
         return true;
     }
     return leLinhaCasa(chave, in, contrato.contrato.casas);
+}
+
+void validaPesosContraZonas(const ContratoTexto& contrato)
+{
+    std::set<ChaveCfd> componentes;
+    std::set<std::string> patches;
+    for (const Casa& casa : contrato.contrato.casas)
+    {
+        for (const Zona& zona : casa.zonas)
+        {
+            for (const Componente& c : zona.componentes)
+            {
+                if (c.patchCfd)
+                {
+                    componentes.emplace(*c.patchCfd, fatiaDaZona(zona));
+                    patches.insert(*c.patchCfd);
+                }
+            }
+        }
+    }
+    for (const auto& [patch, pesos] : contrato.pesos)
+    {
+        if (!patches.count(patch))
+        {
+            throw std::invalid_argument
+            (
+                "pesos declarados para patch fora do contrato: " + patch
+            );
+        }
+        for (std::size_t k = 0; k < pesos.size(); ++k)
+        {
+            if (pesos[k] > 0.0 && !componentes.count({patch, static_cast<int>(k)}))
+            {
+                throw std::invalid_argument
+                (
+                    "peso positivo sem zona de fatia " + std::to_string(k)
+                  + " em " + patch
+                );
+            }
+        }
+    }
 }
 
 ContratoTexto leContratoTexto(std::istream& is)
@@ -156,6 +247,11 @@ ContratoTexto leContratoTexto(std::istream& is)
             if (in.fail())
             {
                 throw std::invalid_argument("campos ilegiveis ou faltando");
+            }
+            std::string sobra;
+            if (in >> sobra)
+            {
+                throw std::invalid_argument("campo a mais: '" + sobra + "'");
             }
         }
         catch (const std::invalid_argument& e)

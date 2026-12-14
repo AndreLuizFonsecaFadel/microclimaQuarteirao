@@ -29,7 +29,8 @@ namespace mqc
 {
 
 // Dados de uma face do CFD no instante da troca. Os pesos (fracao da area em
-// cada quadrante) e a area geometrica nascem da geometria, uma vez so.
+// cada fatia, indexados pela fatia da zona) e a area geometrica nascem da
+// geometria ou da construcao, uma vez so.
 struct FaceCfd
 {
     double areaM2 = 0;
@@ -37,7 +38,7 @@ struct FaceCfd
     double qdotWm2 = 0;
     double qrWm2 = 0;
     double qPrimarioWm2 = 0;
-    std::array<double, 4> pesos = {{0, 0, 0, 0}};
+    std::vector<double> pesos;
     double areaGeometricaM2 = 0;
 };
 
@@ -52,7 +53,7 @@ struct ContratoZonas
 
 using EstadoContrato = std::map<std::string, EstadoCasa>;   // por nome de casa
 
-using ChaveCfd = std::pair<std::string, int>;   // (patch, quadrante)
+using ChaveCfd = std::pair<std::string, int>;   // (patch, fatia da zona)
 
 // Somas ponderadas por area, as unicas grandezas que atravessam ranks
 struct SomaCfd
@@ -68,7 +69,7 @@ using TemperaturasCfd = std::map<ChaveCfd, double>;
 
 struct GeometriaFace
 {
-    std::array<double, 4> pesos;
+    std::vector<double> pesos;
     double areaM2;
 };
 
@@ -79,21 +80,26 @@ GeometriaFace preparaFace
 );
 
 // Face de patch cuja zona-dona e declarada (superficie-zona por construcao):
-// area triangulada como em preparaFace, pesos os declarados
+// area triangulada como em preparaFace, pesos os declarados (um por fatia,
+// quantas forem as fatias do patch)
 GeometriaFace preparaFaceDeclarada
 (
-    const Poligono& vertices, const std::array<double, 4>& pesos
+    const Poligono& vertices, const std::vector<double>& pesos
 );
 
-// Pesos declarados: finitos, em [0, 1] e somando 1 (tolerancia 1e-9);
-// std::invalid_argument caso contrario
+// Pesos declarados: pelo menos um, finitos, em [0, 1] e somando 1 (tolerancia
+// 1e-9); std::invalid_argument caso contrario
 void validaPesosDeclarados
 (
-    const std::string& patch, const std::array<double, 4>& pesos
+    const std::string& patch, const std::vector<double>& pesos
 );
 
 // Quadrante do sufixo "_q<n>" do nome da zona, n em 0..3
 int quadranteDaZona(const std::string& nomeZona);
+
+// Fatia da zona: a declarada no contrato e, na falta dela, o quadrante do
+// sufixo "_q<n>" (contrato dos quadrantes do E4)
+int fatiaDaZona(const Zona& zona);
 
 // Estado em regime permanente de cada casa, para o primeiro passo
 EstadoContrato inicializa(const ContratoZonas& contrato);

@@ -5,7 +5,7 @@
 // A cada passo, ou a cada intervaloPassos (execute, ao final do passo, como o
 // externalCoupled):
 //   1. cada rank le T, qdot, qr e qPrimario das suas faces e soma por
-//      (patch, quadrante) com mqc::agrega;
+//      (patch, fatia da zona) com mqc::agrega;
 //   2. as somas, as unicas grandezas que cruzam ranks, sao somadas com
 //      Pstream::listReduce, e o resultado e identico em todos os ranks;
 //   3. todos os ranks resolvem as zonas com o mesmo estado e as mesmas somas,
@@ -149,6 +149,7 @@ bool zonasTermicas::read(const dictionary& dict)
     try
     {
         contratoTxt_ = mqc::leContratoTexto(arq);
+        mqc::validaPesosContraZonas(contratoTxt_);
         if (!iniciado_)
         {
             estado_ = mqc::inicializa(contratoTxt_.contrato);
@@ -203,18 +204,26 @@ void zonasTermicas::prepara()
 
     for (const std::string& nome : patchesCfd)
     {
-        // Nome do patch: casa_<casa>_<superficie>
-        const std::size_t a = nome.find('_');
-        const std::size_t b = nome.find('_', a + 1);
-        const std::string casa =
-            (a == std::string::npos) ? "" : nome.substr(a + 1, b - a - 1);
-        const auto corte = contratoTxt_.cortes.find(casa);
-        if (corte == contratoTxt_.cortes.end())
+        // Patch de pesos declarados nao depende do corte dos quadrantes; os
+        // demais, de nome casa_<casa>_<superficie>, dependem do corte da casa
+        const auto declarados = contratoTxt_.pesos.find(nome);
+        std::array<double, 2> corte = {{0.0, 0.0}};
+        if (declarados == contratoTxt_.pesos.end())
         {
-            throw std::invalid_argument
-            (
-                "patch " + nome + ": sem 'corte' para a casa '" + casa + "'"
-            );
+            const std::size_t a = nome.find('_');
+            const std::size_t b = nome.find('_', a + 1);
+            const std::string casa =
+                (a == std::string::npos) ? "" : nome.substr(a + 1, b - a - 1);
+            const auto achado = contratoTxt_.cortes.find(casa);
+            if (achado == contratoTxt_.cortes.end())
+            {
+                throw std::invalid_argument
+                (
+                    "patch " + nome + ": sem 'corte' para a casa '" + casa
+                  + "' e sem 'pesos' declarados"
+                );
+            }
+            corte = achado->second;
         }
 
         // Patch ausente neste rank (decomposicao) conta como vazio
@@ -226,7 +235,6 @@ void zonasTermicas::prepara()
             continue;
         }
         const polyPatch& pp = bm[id];
-        const auto declarados = contratoTxt_.pesos.find(nome);
         faces.resize(pp.size());
         forAll(pp, i)
         {
@@ -244,7 +252,7 @@ void zonasTermicas::prepara()
               ? mqc::preparaFaceDeclarada(vertices, declarados->second)
               : mqc::preparaFace
                 (
-                    vertices, corte->second[0], corte->second[1]
+                    vertices, corte[0], corte[1]
                 );
             faces[i].pesos = g.pesos;
             faces[i].areaGeometricaM2 = g.areaM2;

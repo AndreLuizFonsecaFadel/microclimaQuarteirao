@@ -1,0 +1,83 @@
+# gerado por verificacao/termica/gera_contrato_cpp.py
+ceu 293.14999999999998
+casa casa-b 0
+zona zona__casa-b__sotao__unico 54 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 0
+comp telhado_telhado_leste telhado telhado_leste 24 303.14999999999998 0.315 3 0.90000000000000002 100 0 24000 - - 0.59999999999999998 6 0 - 0.90000000000000002
+cfd casa-b_telhado
+zona zona__casa-b__terreo__unico 93.600000000000009 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 1
+comp parede_sul parede sul 30 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd casa-b_parede
+comp piso_solo piso solo 20 299.14999999999998 0.72380952379999997 2 0.90000000000000002 0 0 1500000 - - 0 1000 0 - 0.90000000000000002
+lig casa-b__terreo__laje__para-sotao zona__casa-b__sotao__unico zona__casa-b__terreo__unico 36 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+casa casa-c 0
+zona zona__casa-c__terreo__unico 302.39999999999998 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 0
+comp parede_oeste parede oeste 36 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd casa-c_parede
+comp telhado_telhado_leste telhado telhado_leste 36 303.14999999999998 0.315 3 0.90000000000000002 100 0 24000 - - 0.59999999999999998 6 0 - 0.90000000000000002
+cfd casa-c_telhado
+casa predio-17 0
+zona zona__predio-17__andar-1__corredor-1 44.799999999999997 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 0
+comp parede_norte parede norte 18 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd predio-17_andar1_norte
+zona zona__predio-17__andar-1__sala-1 89.599999999999994 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 1
+comp parede_oeste parede oeste 24 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd predio-17_andar1_oeste
+zona zona__predio-17__andar-1__sala-2 89.599999999999994 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 2
+comp parede_leste parede leste 24 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd predio-17_andar1_leste
+zona zona__predio-17__porao__unico 184 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 3
+comp parede_sul parede sul 30 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd predio-17_porao_sul
+comp piso_solo piso solo 20 299.14999999999998 0.72380952379999997 2 0.90000000000000002 0 0 1500000 - - 0 1000 0 - 0.90000000000000002
+zona zona__predio-17__sotao__unico 144 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 4
+comp telhado_telhado_oeste telhado telhado_oeste 48 303.14999999999998 0.315 3 0.90000000000000002 100 0 24000 - - 0.59999999999999998 6 0 - 0.90000000000000002
+cfd predio-17_telhado
+zona zona__predio-17__terreo__corredor-1 44.799999999999997 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 5
+comp parede_norte parede norte 24 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd predio-17_terreo_norte
+comp janela_norte janela norte 18 303.14999999999998 0.17499999999999999 3 0.83999999999999997 250 0.75 6000 - - 0.10000000000000001 5 0 - 0.83999999999999997
+cfd predio-17_janela_norte
+zona zona__predio-17__terreo__sala-1 89.599999999999994 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 6
+comp parede_sul parede sul 18 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd predio-17_terreo_sul
+zona zona__predio-17__terreo__sala-2 89.599999999999994 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 7
+comp parede_sul parede sul 18 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd predio-17_terreo_sul
+lig predio-17__andar-1__laje__para-sotao zona__predio-17__andar-1__sala-2 zona__predio-17__sotao__unico 80 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__andar-1__parede-interna__corredor-1-sala-1 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-1 11.199999999999999 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__andar-1__parede-interna__corredor-1-sala-2 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-2 11.199999999999999 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__andar-1__parede-interna__sala-1-sala-2 zona__predio-17__andar-1__sala-1 zona__predio-17__andar-1__sala-2 22.399999999999999 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__andar-1__porta__corredor-1-sala-1 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-1 1.8900000000000001 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__andar-1__porta__corredor-1-sala-2 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-2 1.8900000000000001 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__andar-1__porta__sala-1-sala-2 zona__predio-17__andar-1__sala-1 zona__predio-17__andar-1__sala-2 1.8900000000000001 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__porao__laje__para-terreo zona__predio-17__porao__unico zona__predio-17__terreo__sala-1 80 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__terreo__laje__para-andar-1 zona__predio-17__andar-1__sala-1 zona__predio-17__terreo__sala-1 80 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__terreo__parede-interna__corredor-1-sala-1 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-1 11.199999999999999 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__terreo__parede-interna__corredor-1-sala-2 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-2 11.199999999999999 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__terreo__parede-interna__sala-1-sala-2 zona__predio-17__terreo__sala-1 zona__predio-17__terreo__sala-2 22.399999999999999 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__terreo__porta__corredor-1-sala-1 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-1 1.8900000000000001 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__terreo__porta__corredor-1-sala-2 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-2 1.8900000000000001 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__terreo__porta__sala-1-sala-2 zona__predio-17__terreo__sala-1 zona__predio-17__terreo__sala-2 1.8900000000000001 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+pesos casa-b_parede 0 1
+pesos casa-b_telhado 1
+pesos casa-c_parede 1
+pesos casa-c_telhado 1
+pesos predio-17_andar1_leste 0 0 1
+pesos predio-17_andar1_norte 1
+pesos predio-17_andar1_oeste 0 1
+pesos predio-17_janela_norte 0 0 0 0 0 1
+pesos predio-17_porao_sul 0 0 0 1
+pesos predio-17_telhado 0 0 0 0 1
+pesos predio-17_terreo_norte 0 0 0 0 0 1
+pesos predio-17_terreo_sul 0 0 0 0 0 0 0.5 0.5

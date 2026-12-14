@@ -55,8 +55,13 @@ Referencia leReferencia(const std::string& caminho)
         else if (k == "face")
         {
             mqc::FaceCfd f;
-            in >> f.areaGeometricaM2 >> f.pesos[0] >> f.pesos[1] >> f.pesos[2]
-               >> f.pesos[3];
+            in >> f.areaGeometricaM2;
+            double w;
+            while (in >> w)
+            {
+                f.pesos.push_back(w);
+            }
+            CHECK(!f.pesos.empty());
             r.faces[patch].push_back(f);
         }
         else if (k == "passo")
@@ -387,14 +392,15 @@ void testaGeometriaEQuadrante()
     // em quatro, vai inteira para o quadrante 2; a area triangulada nao muda
     const mqc::GeometriaFace d = mqc::preparaFaceDeclarada
     (
-        {{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}}, {{0.0, 0.0, 1.0, 0.0}}
+        {{0, 0, 0}, {1, 0, 0}, {1, 1, 0}, {0, 1, 0}}, {0.0, 0.0, 1.0, 0.0}
     );
     CHECK_PROXIMO(d.areaM2, h.areaM2, 1e-12);
     CHECK(d.pesos[2] == 1.0 && d.pesos[0] == 0.0);
-    for (const std::array<double, 4>& ruim :
-         {std::array<double, 4>{{0.5, 0.4, 0.0, 0.0}},
-          std::array<double, 4>{{1.5, -0.5, 0.0, 0.0}},
-          std::array<double, 4>{{NAN, 0.0, 0.0, 0.0}}})
+    for (const std::vector<double>& ruim :
+         {std::vector<double>{0.5, 0.4, 0.0, 0.0},
+          std::vector<double>{1.5, -0.5, 0.0, 0.0},
+          std::vector<double>{NAN, 0.0, 0.0, 0.0},
+          std::vector<double>{}})
     {
         bool lancou = false;
         try
@@ -430,27 +436,71 @@ void testaGeometriaEQuadrante()
 // Sem argumento usa a referencia sintetica versionada; com um caminho, usa uma
 // referencia feita de rodada real (converte_gravacao_glue_cpp.py), sem as
 // assercoes de forma da sintetica.
-int main(int argc, char** argv)
+void executa(const std::string& caminho)
 {
-    testaGeometriaEQuadrante();
-
-    const bool sintetica = argc < 2;
-    const std::string caminho = sintetica
-        ? std::string(MQC_DIR_DADOS) + "/referencia_glue.txt"
-        : std::string(argv[1]);
     const Referencia r = leReferencia(caminho);
     CHECK(!r.contrato.casas.empty());
     CHECK(!r.passos.empty());
-    if (sintetica)
-    {
-        CHECK(r.contrato.casas.size() == 4);
-        CHECK(r.ordemPatches.size() == 47);
-        CHECK(r.passos.size() == 3);
-    }
-
     ref::Diferencas dif;
     testaCadeia(r, dif);
     testaMutacoes(r);
     testaDivisaoEntreRanks(r);
+}
+
+// Composicao que nao e o E4 (referencia_glue_composicao.txt): zonas sem sufixo
+// _q<n>, com a fatia declarada, patch dividido entre duas zonas e pesos de
+// comprimento diferente de quatro
+void testaFormaDaComposicao(const Referencia& r)
+{
+    CHECK(r.contrato.casas.size() == 3);
+    std::size_t zonas = 0;
+    for (const mqc::Casa& casa : r.contrato.casas)
+    {
+        zonas += casa.zonas.size();
+        for (const mqc::Zona& z : casa.zonas)
+        {
+            CHECK(z.fatia.has_value());
+            CHECK(z.nome.find("_q") == std::string::npos);
+        }
+    }
+    CHECK(zonas == 11);
+    CHECK(r.passos.size() == 3);
+    bool dividido = false;
+    bool fatiaAlemDeQuatro = false;
+    for (const auto& [patch, faces] : r.faces)
+    {
+        const std::vector<double>& w = faces.front().pesos;
+        std::size_t positivos = 0;
+        for (double v : w)
+        {
+            positivos += v > 0.0;
+        }
+        dividido = dividido || positivos > 1;
+        fatiaAlemDeQuatro = fatiaAlemDeQuatro || w.size() > 4;
+    }
+    CHECK(dividido);
+    CHECK(fatiaAlemDeQuatro);
+}
+
+int main(int argc, char** argv)
+{
+    testaGeometriaEQuadrante();
+
+    if (argc >= 2)
+    {
+        executa(argv[1]);
+        return mqcTeste::resultado();
+    }
+
+    const Referencia e4 = leReferencia
+        (std::string(MQC_DIR_DADOS) + "/referencia_glue.txt");
+    CHECK(e4.contrato.casas.size() == 4);
+    CHECK(e4.ordemPatches.size() == 47);
+    CHECK(e4.passos.size() == 3);
+    executa(std::string(MQC_DIR_DADOS) + "/referencia_glue.txt");
+
+    testaFormaDaComposicao(leReferencia
+        (std::string(MQC_DIR_DADOS) + "/referencia_glue_composicao.txt"));
+    executa(std::string(MQC_DIR_DADOS) + "/referencia_glue_composicao.txt");
     return mqcTeste::resultado();
 }

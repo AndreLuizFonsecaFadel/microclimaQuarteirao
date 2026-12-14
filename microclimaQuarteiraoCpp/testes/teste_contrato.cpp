@@ -37,6 +37,31 @@ int main()
     std::ifstream arq(std::string(MQC_DIR_DADOS) + "/contrato_D93.txt");
     CHECK(arq.good());
     const mqc::ContratoTexto c = mqc::leContratoTexto(arq);
+    mqc::validaPesosContraZonas(c);
+
+    // Composicao fora do E4: sem "corte", fatia declarada, pesos de qualquer
+    // comprimento, patch dividido entre duas zonas
+    std::ifstream comp(std::string(MQC_DIR_DADOS) + "/contrato_composicao.txt");
+    CHECK(comp.good());
+    const mqc::ContratoTexto g = mqc::leContratoTexto(comp);
+    mqc::validaPesosContraZonas(g);
+    CHECK(g.contrato.casas.size() == 3);
+    CHECK(g.cortes.empty());
+    CHECK(g.pesos.size() == 12);
+    const std::vector<double>& dividido = g.pesos.at("predio-17_terreo_sul");
+    int positivos = 0;
+    for (double w : dividido)
+    {
+        positivos += w > 0.0;
+    }
+    CHECK(positivos == 2);
+    for (const mqc::Casa& casa : g.contrato.casas)
+    {
+        for (const mqc::Zona& z : casa.zonas)
+        {
+            CHECK(z.fatia.has_value());
+        }
+    }
 
     CHECK(c.contrato.casas.size() == 4);
     CHECK_PROXIMO(c.contrato.temperaturaCeuK, 293.15, 1e-12);
@@ -83,8 +108,80 @@ int main()
     CHECK(c.pesos.empty());
     CHECK(recusa(std::string(casaMinima) + "pesos p 0.5 0.4 0 0\n"));
     CHECK(recusa(std::string(casaMinima) + "pesos p 1.5 -0.5 0 0\n"));
-    CHECK(recusa(std::string(casaMinima) + "pesos p 1 0 0\n"));
     CHECK(recusa(std::string(casaMinima) + "pesos p 1 0 0 0\npesos p 0 1 0 0\n"));
+
+    // Linha "pesos" malformada nunca passa em silencio: campo ilegivel, sem
+    // valores, sem patch, "#" no meio da linha e o parser de linha chamado
+    // direto (que antes devolvia true com a linha rejeitada). Peso a mais nao
+    // e erro: a quantidade e uma por fatia.
+    CHECK(recusa(std::string(casaMinima) + "pesos p 1 0 0 0 lixo\n"));
+    CHECK(recusa(std::string(casaMinima) + "pesos p 1 0 0 abc\n"));
+    CHECK(recusa(std::string(casaMinima) + "pesos p 1 0 0 0 # c\n"));
+    CHECK(recusa(std::string(casaMinima) + "pesos p 1x 0\n"));
+    CHECK(recusa(std::string(casaMinima) + "pesos p nan\n"));
+    CHECK(recusa(std::string(casaMinima) + "pesos p\n"));
+    CHECK(recusa(std::string(casaMinima) + "pesos\n"));
+    {
+        mqc::ContratoTexto direto;
+        std::istringstream in("p 1 0 0 abc");
+        bool lancou = false;
+        try
+        {
+            mqc::leLinhaContrato("pesos", in, direto);
+        }
+        catch (const std::invalid_argument&)
+        {
+            lancou = true;
+        }
+        CHECK(lancou);
+        CHECK(direto.pesos.empty());
+    }
+    // Campo a mais em qualquer outro registro tambem e erro
+    CHECK(recusa("casa A 0 7\n"));
+    CHECK(recusa("ceu 293.15 1\n"));
+    CHECK(recusa("casa A 0\nzona z0 10 1 1.2 1005 0 0 x extra\n"));
+
+    // Quantidade de pesos livre: uma fatia por zona da casa
+    std::istringstream muitos(std::string(casaMinima) +
+        "pesos p 0 0 0.25 0 0.75 0 0 0 0 0 0\n");
+    CHECK(mqc::leContratoTexto(muitos).pesos.at("p").size() == 11);
+
+    // Fatia da zona: declarada, ou do sufixo _q<n> quando ausente
+    std::istringstream comFatia(
+        "casa A 0\n"
+        "zona sala 10 1 1.2 1005 0 0 proporcional_area_opaca\n"
+        "fatia 7\n"
+        "zona z_q2 10 1 1.2 1005 0 0 proporcional_area_opaca\n");
+    const mqc::ContratoTexto cf = mqc::leContratoTexto(comFatia);
+    CHECK(cf.contrato.casas[0].zonas[0].fatia.value() == 7);
+    CHECK(!cf.contrato.casas[0].zonas[1].fatia);
+    CHECK(mqc::fatiaDaZona(cf.contrato.casas[0].zonas[0]) == 7);
+    CHECK(mqc::fatiaDaZona(cf.contrato.casas[0].zonas[1]) == 2);
+    CHECK(recusa(std::string(casaMinima) + "fatia -1\n"));
+    CHECK(recusa(std::string(casaMinima) + "fatia x\n"));
+    CHECK(recusa("casa A 0\nfatia 1\n"));
+
+    // Pesos contra zonas: peso positivo precisa de zona na fatia, com cfd
+    const std::string com2 = std::string(casaMinima) + "fatia 0\n" +
+        "comp c parede sul 1 293 0.4 3 0.9 0 0 - - - 0.5 5 0 - 0.9\n"
+        "cfd p\n";
+    std::istringstream ok(com2 + "pesos p 1 0\n");
+    mqc::validaPesosContraZonas(mqc::leContratoTexto(ok));
+    for (const char* ruim :
+         {"pesos p 0 1\n", "pesos outro 1 0\n"})
+    {
+        std::istringstream is(com2 + ruim);
+        bool lancou = false;
+        try
+        {
+            mqc::validaPesosContraZonas(mqc::leContratoTexto(is));
+        }
+        catch (const std::invalid_argument&)
+        {
+            lancou = true;
+        }
+        CHECK(lancou);
+    }
 
     return mqcTeste::resultado();
 }

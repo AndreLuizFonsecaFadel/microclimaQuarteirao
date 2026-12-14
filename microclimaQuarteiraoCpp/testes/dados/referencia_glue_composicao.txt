@@ -1,0 +1,735 @@
+glue 293.14999999999998 3
+casa casa-b 0
+zona zona__casa-b__sotao__unico 54 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 0
+comp telhado_telhado_leste telhado telhado_leste 24 303.14999999999998 0.315 3 0.90000000000000002 100 0 24000 - - 0.59999999999999998 6 0 - 0.90000000000000002
+cfd casa-b_telhado
+zona zona__casa-b__terreo__unico 93.600000000000009 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 1
+comp parede_sul parede sul 30 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd casa-b_parede
+comp piso_solo piso solo 20 299.14999999999998 0.72380952379999997 2 0.90000000000000002 0 0 1500000 - - 0 1000 0 - 0.90000000000000002
+lig casa-b__terreo__laje__para-sotao zona__casa-b__sotao__unico zona__casa-b__terreo__unico 36 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+casa casa-c 0
+zona zona__casa-c__terreo__unico 302.39999999999998 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 0
+comp parede_oeste parede oeste 36 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd casa-c_parede
+comp telhado_telhado_leste telhado telhado_leste 36 303.14999999999998 0.315 3 0.90000000000000002 100 0 24000 - - 0.59999999999999998 6 0 - 0.90000000000000002
+cfd casa-c_telhado
+casa predio-17 0
+zona zona__predio-17__andar-1__corredor-1 44.799999999999997 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 0
+comp parede_norte parede norte 18 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd predio-17_andar1_norte
+zona zona__predio-17__andar-1__sala-1 89.599999999999994 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 1
+comp parede_oeste parede oeste 24 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd predio-17_andar1_oeste
+zona zona__predio-17__andar-1__sala-2 89.599999999999994 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 2
+comp parede_leste parede leste 24 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd predio-17_andar1_leste
+zona zona__predio-17__porao__unico 184 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 3
+comp parede_sul parede sul 30 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd predio-17_porao_sul
+comp piso_solo piso solo 20 299.14999999999998 0.72380952379999997 2 0.90000000000000002 0 0 1500000 - - 0 1000 0 - 0.90000000000000002
+zona zona__predio-17__sotao__unico 144 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 4
+comp telhado_telhado_oeste telhado telhado_oeste 48 303.14999999999998 0.315 3 0.90000000000000002 100 0 24000 - - 0.59999999999999998 6 0 - 0.90000000000000002
+cfd predio-17_telhado
+zona zona__predio-17__terreo__corredor-1 44.799999999999997 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 5
+comp parede_norte parede norte 24 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd predio-17_terreo_norte
+comp janela_norte janela norte 18 303.14999999999998 0.17499999999999999 3 0.83999999999999997 250 0.75 6000 - - 0.10000000000000001 5 0 - 0.83999999999999997
+cfd predio-17_janela_norte
+zona zona__predio-17__terreo__sala-1 89.599999999999994 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 6
+comp parede_sul parede sul 18 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd predio-17_terreo_sul
+zona zona__predio-17__terreo__sala-2 89.599999999999994 1 1.2 1005 0 0 proporcional_area_opaca
+fatia 7
+comp parede_sul parede sul 18 303.14999999999998 0.40555555560000001 3 0.90000000000000002 250 0 216000 - - 0.5 5 0 - 0.90000000000000002
+cfd predio-17_terreo_sul
+lig predio-17__andar-1__laje__para-sotao zona__predio-17__andar-1__sala-2 zona__predio-17__sotao__unico 80 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__andar-1__parede-interna__corredor-1-sala-1 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-1 11.199999999999999 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__andar-1__parede-interna__corredor-1-sala-2 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-2 11.199999999999999 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__andar-1__parede-interna__sala-1-sala-2 zona__predio-17__andar-1__sala-1 zona__predio-17__andar-1__sala-2 22.399999999999999 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__andar-1__porta__corredor-1-sala-1 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-1 1.8900000000000001 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__andar-1__porta__corredor-1-sala-2 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-2 1.8900000000000001 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__andar-1__porta__sala-1-sala-2 zona__predio-17__andar-1__sala-1 zona__predio-17__andar-1__sala-2 1.8900000000000001 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__porao__laje__para-terreo zona__predio-17__porao__unico zona__predio-17__terreo__sala-1 80 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__terreo__laje__para-andar-1 zona__predio-17__andar-1__sala-1 zona__predio-17__terreo__sala-1 80 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__terreo__parede-interna__corredor-1-sala-1 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-1 11.199999999999999 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__terreo__parede-interna__corredor-1-sala-2 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-2 11.199999999999999 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__terreo__parede-interna__sala-1-sala-2 zona__predio-17__terreo__sala-1 zona__predio-17__terreo__sala-2 22.399999999999999 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__terreo__porta__corredor-1-sala-1 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-1 1.8900000000000001 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__terreo__porta__corredor-1-sala-2 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-2 1.8900000000000001 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+lig predio-17__terreo__porta__sala-1-sala-2 zona__predio-17__terreo__sala-1 zona__predio-17__terreo__sala-2 1.8900000000000001 0.40555555560000001 216000 3 3 0.90000000000000002 0.90000000000000002
+patch casa-b_parede 5
+face 6 0 1
+face 6 0 1
+face 6 0 1
+face 6 0 1
+face 6 0 1
+patch casa-b_telhado 4
+face 6 1
+face 6 1
+face 6 1
+face 6 1
+patch casa-c_parede 6
+face 6 1
+face 6 1
+face 6 1
+face 6 1
+face 6 1
+face 6 1
+patch casa-c_telhado 6
+face 6 1
+face 6 1
+face 6 1
+face 6 1
+face 6 1
+face 6 1
+patch predio-17_andar1_leste 4
+face 6 0 0 1
+face 6 0 0 1
+face 6 0 0 1
+face 6 0 0 1
+patch predio-17_andar1_norte 3
+face 6 1
+face 6 1
+face 6 1
+patch predio-17_andar1_oeste 4
+face 6 0 1
+face 6 0 1
+face 6 0 1
+face 6 0 1
+patch predio-17_janela_norte 3
+face 6 0 0 0 0 0 1
+face 6 0 0 0 0 0 1
+face 6 0 0 0 0 0 1
+patch predio-17_porao_sul 5
+face 6 0 0 0 1
+face 6 0 0 0 1
+face 6 0 0 0 1
+face 6 0 0 0 1
+face 6 0 0 0 1
+patch predio-17_telhado 8
+face 6 0 0 0 0 1
+face 6 0 0 0 0 1
+face 6 0 0 0 0 1
+face 6 0 0 0 0 1
+face 6 0 0 0 0 1
+face 6 0 0 0 0 1
+face 6 0 0 0 0 1
+face 6 0 0 0 0 1
+patch predio-17_terreo_norte 4
+face 6 0 0 0 0 0 1
+face 6 0 0 0 0 0 1
+face 6 0 0 0 0 0 1
+face 6 0 0 0 0 0 1
+patch predio-17_terreo_sul 6
+face 6 0 0 0 0 0 0 0.5 0.5
+face 6 0 0 0 0 0 0 0.5 0.5
+face 6 0 0 0 0 0 0 0.5 0.5
+face 6 0 0 0 0 0 0 0.5 0.5
+face 6 0 0 0 0 0 0 0.5 0.5
+face 6 0 0 0 0 0 0 0.5 0.5
+passo 1
+dado 6 289.656517 -25.2550911 176.298323 -190.358231
+dado 6 305.265599 29.6575464 59.8697064 -111.357277
+dado 6 299.728394 -75.9780074 23.5328512 -96.5351171
+dado 6 301.020236 11.5097332 103.515331 -203.941875
+dado 6 289.187981 -63.0874906 6.11733894 -53.8001677
+dado 6 305.724467 48.4085937 12.3553541 -6.31043697
+dado 6 291.887831 -48.1217544 127.156858 -171.482901
+dado 6 304.121692 17.9514906 43.0081276 -203.608742
+dado 6 299.655277 -71.3793267 60.7811689 -32.975619
+dado 6 291.737864 30.0768561 67.254203 -206.587504
+dado 6 291.604996 32.2661418 80.7591821 -60.0059185
+dado 6 290.238254 -38.0619553 28.1587987 -160.06378
+dado 6 299.013433 20.5381084 127.42083 -69.7270023
+dado 6 297.66707 -25.7027695 72.489133 -227.350445
+dado 6 288.135999 -28.1029101 131.034452 -102.408907
+dado 6 292.711421 -43.3316454 149.003936 -103.401053
+dado 6 302.20938 -65.5017026 186.232577 -89.6838315
+dado 6 292.684476 17.4572704 50.9534067 -39.2248468
+dado 6 304.673286 46.3949387 141.663045 -131.443009
+dado 6 296.359606 -41.5276753 58.891934 -174.384062
+dado 6 294.934027 77.5675585 55.2973729 -136.228603
+dado 6 295.960127 12.0291419 54.620817 -96.9609304
+dado 6 293.466377 -38.971947 119.527737 -141.417785
+dado 6 303.883696 -25.3745218 52.2891051 -209.701897
+dado 6 291.026371 -49.5866517 107.727495 -80.1824868
+dado 6 300.122903 36.9602477 159.648775 -187.732157
+dado 6 298.046088 -45.9250015 46.037948 -202.687039
+dado 6 302.283262 69.2452409 84.4312645 -167.167928
+dado 6 297.619904 57.5077017 198.976308 -121.524802
+dado 6 292.548362 -6.75664003 6.34209014 -97.8754917
+dado 6 299.940788 23.5822571 83.6246924 -3.6159091
+dado 6 301.502788 -77.7513355 111.072485 -75.7864382
+dado 6 289.237097 53.411472 68.9331004 -8.62375136
+dado 6 299.623968 4.68739671 167.887612 -233.494027
+dado 6 299.579942 3.62073754 194.03305 -171.765781
+dado 6 305.773179 -1.55126884 9.62329194 -203.363969
+dado 6 295.748825 13.5188692 32.8182277 -113.691315
+dado 6 297.90717 -41.7238389 73.7421732 -46.8212842
+dado 6 289.630904 -31.2061148 3.09561991 -231.197635
+dado 6 303.373401 75.6488336 25.1379041 -180.79932
+dado 6 292.776616 -13.8371273 8.97446003 -82.5086656
+dado 6 292.631683 -47.0295225 180.496143 -72.0057163
+dado 6 294.599737 -2.52538577 68.0574707 -88.4812266
+dado 6 288.15475 -69.9482628 40.8715842 -13.8586089
+dado 6 298.197183 8.9105372 127.542548 -40.0536095
+dado 6 302.431567 -12.0082301 162.387508 -11.9340611
+dado 6 292.982389 -36.1424059 111.759747 -103.363851
+dado 6 294.603965 -44.5919764 20.855966 -165.620193
+dado 6 304.538447 67.3331641 40.692786 -218.85208
+dado 6 304.582747 -63.9491591 148.184244 -98.8309367
+dado 6 289.180302 -2.36798556 68.9336483 -68.3135543
+dado 6 294.602015 -39.7190806 170.051946 -234.5484
+dado 6 290.143057 -41.1972793 126.987282 -18.5517574
+dado 6 303.600921 -78.425894 142.694153 -151.644419
+dado 6 296.656785 13.5155532 162.046136 -194.114358
+dado 6 290.509139 -41.4669342 0.606852266 -93.8231487
+dado 6 291.178982 -69.7429564 137.151574 -106.243195
+dado 6 304.874511 66.6659299 172.627295 -200.892949
+rcasa casa-b
+rzona zona__casa-b__sotao__unico 310.84607479185377
+rsup telhado_telhado_leste 312.66073037827141 311.69569152034984
+rsup casa-b__terreo__laje__para-sotao - 311.5687586185349
+rzona zona__casa-b__terreo__unico 311.86107955268881
+rsup parede_sul 323.76803884268361 314.87804757528085
+rsup piso_solo 299.16588034825816 310.66022765878034
+rsup casa-b__terreo__laje__para-sotao - 312.32081628528704
+rlig casa-b__terreo__laje__para-sotao zona__casa-b__sotao__unico zona__casa-b__terreo__unico -66.757995616709351
+rcasa casa-c
+rzona zona__casa-c__terreo__unico 310.69239159446516
+rsup parede_oeste 323.92600560972869 315.35633027635822
+rsup telhado_telhado_leste 313.15208292083094 313.10322108679645
+rcasa predio-17
+rzona zona__predio-17__andar-1__corredor-1 316.43733349298867
+rsup parede_norte 325.14402705163587 319.04185890965965
+rsup predio-17__andar-1__parede-interna__corredor-1-sala-1 - 317.41360780928119
+rsup predio-17__andar-1__parede-interna__corredor-1-sala-2 - 316.95767061780879
+rsup predio-17__andar-1__porta__corredor-1-sala-1 - 317.41360780928119
+rsup predio-17__andar-1__porta__corredor-1-sala-2 - 316.95767061780879
+rzona zona__predio-17__andar-1__sala-1 316.48247989472753
+rsup parede_oeste 325.04681581151419 318.75307206331291
+rsup predio-17__andar-1__parede-interna__corredor-1-sala-1 - 317.18838612120442
+rsup predio-17__andar-1__parede-interna__sala-1-sala-2 - 316.67322849773092
+rsup predio-17__andar-1__porta__corredor-1-sala-1 - 317.18838612120442
+rsup predio-17__andar-1__porta__sala-1-sala-2 - 316.67322849773092
+rsup predio-17__terreo__laje__para-andar-1 - 317.29533111474035
+rzona zona__predio-17__andar-1__sala-2 313.92975442483902
+rsup parede_leste 324.30249703377018 316.49595382948934
+rsup predio-17__andar-1__laje__para-sotao - 314.03850710648538
+rsup predio-17__andar-1__parede-interna__corredor-1-sala-2 - 314.97321541582676
+rsup predio-17__andar-1__parede-interna__sala-1-sala-2 - 314.91399207394591
+rsup predio-17__andar-1__porta__corredor-1-sala-2 - 314.97321541582676
+rsup predio-17__andar-1__porta__sala-1-sala-2 - 314.91399207394591
+rzona zona__predio-17__porao__unico 313.57778358070755
+rsup parede_sul 324.36262366854055 316.67904033084153
+rsup piso_solo 299.16851319020532 312.56853657674162
+rsup predio-17__porao__laje__para-terreo - 315.26122255994545
+rzona zona__predio-17__sotao__unico 311.3650310223029
+rsup telhado_telhado_oeste 312.85483511743331 312.26137673055183
+rsup predio-17__andar-1__laje__para-sotao - 312.47844678171157
+rzona zona__predio-17__terreo__corredor-1 337.15602056387161
+rsup parede_norte 333.04686853119432 342.98083845096346
+rsup janela_norte 321.33429241893435 332.67843455645539
+rsup predio-17__terreo__parede-interna__corredor-1-sala-1 - 341.1200502623787
+rsup predio-17__terreo__parede-interna__corredor-1-sala-2 - 341.70357772239157
+rsup predio-17__terreo__porta__corredor-1-sala-1 - 341.1200502623787
+rsup predio-17__terreo__porta__corredor-1-sala-2 - 341.70357772239157
+rzona zona__predio-17__terreo__sala-1 317.63049137983541
+rsup parede_sul 325.31839386842324 319.57105891658597
+rsup predio-17__porao__laje__para-terreo - 317.51583925720229
+rsup predio-17__terreo__laje__para-andar-1 - 317.93335014767985
+rsup predio-17__terreo__parede-interna__corredor-1-sala-1 - 322.75576700892498
+rsup predio-17__terreo__parede-interna__sala-1-sala-2 - 318.77522342917632
+rsup predio-17__terreo__porta__corredor-1-sala-1 - 322.75576700892498
+rsup predio-17__terreo__porta__sala-1-sala-2 - 318.77522342917632
+rzona zona__predio-17__terreo__sala-2 319.95198746119519
+rsup parede_sul 326.43302818240016 322.94598842608804
+rsup predio-17__terreo__parede-interna__corredor-1-sala-2 - 325.971566947349
+rsup predio-17__terreo__parede-interna__sala-1-sala-2 - 321.41024913403919
+rsup predio-17__terreo__porta__corredor-1-sala-2 - 325.971566947349
+rsup predio-17__terreo__porta__sala-1-sala-2 - 321.41024913403919
+rlig predio-17__andar-1__laje__para-sotao zona__predio-17__andar-1__sala-2 zona__predio-17__sotao__unico 307.73792704494565
+rlig predio-17__andar-1__parede-interna__corredor-1-sala-1 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-1 6.2198208645618296
+rlig predio-17__andar-1__parede-interna__corredor-1-sala-2 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-2 54.80358475010059
+rlig predio-17__andar-1__parede-interna__sala-1-sala-2 zona__predio-17__andar-1__sala-1 zona__predio-17__andar-1__sala-2 97.167688492107203
+rlig predio-17__andar-1__porta__corredor-1-sala-1 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-1 1.0495947708948088
+rlig predio-17__andar-1__porta__corredor-1-sala-2 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-2 9.2481049265794759
+rlig predio-17__andar-1__porta__sala-1-sala-2 zona__predio-17__andar-1__sala-1 zona__predio-17__andar-1__sala-2 8.1985237165215459
+rlig predio-17__porao__laje__para-terreo zona__predio-17__porao__unico zona__predio-17__terreo__sala-1 -444.74630735534885
+rlig predio-17__terreo__laje__para-andar-1 zona__predio-17__andar-1__sala-1 zona__predio-17__terreo__sala-1 -125.85580922358768
+rlig predio-17__terreo__parede-interna__corredor-1-sala-1 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-1 507.15609636856777
+rlig predio-17__terreo__parede-interna__corredor-1-sala-2 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-2 434.46210573986463
+rlig predio-17__terreo__parede-interna__sala-1-sala-2 zona__predio-17__terreo__sala-1 zona__predio-17__terreo__sala-2 -145.54004987455846
+rlig predio-17__terreo__porta__corredor-1-sala-1 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-1 85.582591262195834
+rlig predio-17__terreo__porta__corredor-1-sala-2 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-2 73.315480343602161
+rlig predio-17__terreo__porta__sala-1-sala-2 zona__predio-17__terreo__sala-1 zona__predio-17__terreo__sala-2 -12.279941708165872
+taplic 296.478821369
+taplic 308.966086969
+taplic 304.536322969
+taplic 305.569796569
+taplic 296.103992569
+taplic 307.111719676
+taplic 296.042410876
+taplic 305.829499676
+taplic 302.256367676
+taplic 298.175492322
+taplic 298.069197922
+taplic 296.975804322
+taplic 303.995947522
+taplic 302.918857122
+taplic 295.294000322
+taplic 296.799553384
+taplic 304.397920584
+taplic 296.777997384
+taplic 306.369045384
+taplic 299.718101384
+taplic 298.577638184
+taplic 301.628601007
+taplic 299.633601007
+taplic 307.967456207
+taplic 297.681596207
+taplic 305.12712781
+taplic 303.46567581
+taplic 306.85541501
+taplic 303.105286362
+taplic 299.048052762
+taplic 304.961993562
+taplic 306.211593562
+taplic 295.656536084
+taplic 303.966032884
+taplic 303.930812084
+taplic 309.491067934
+taplic 301.471584734
+taplic 303.198260734
+taplic 296.577247934
+taplic 307.571245534
+taplic 296.792259823
+taplic 296.676313423
+taplic 298.250756623
+taplic 293.094767023
+taplic 301.128713423
+taplic 304.516220623
+taplic 296.956878223
+taplic 298.254139023
+taplic 310.240131306
+taplic 310.275571306
+taplic 297.953615306
+taplic 302.290985706
+taplic 297.289587805
+taplic 308.055879005
+taplic 302.500570205
+taplic 297.582453405
+taplic 298.118327805
+taplic 309.074751005
+fimpasso
+passo 30
+dado 6 296.35086 52.9239764 57.2686658 -189.972759
+dado 6 308.942641 -33.0497527 153.23455 -221.103149
+dado 6 304.313639 -6.79709511 160.377178 -226.632781
+dado 6 305.31251 -4.04666617 28.3748735 -63.3880399
+dado 6 296.082969 -70.0478132 99.8520764 -38.5826189
+dado 6 307.014672 -61.5798587 160.262607 -154.077971
+dado 6 295.84058 5.32703208 4.92907817 -137.458667
+dado 6 306.016608 20.7240432 14.7781013 -27.1083733
+dado 6 302.311029 -62.5426018 171.536669 -208.845818
+dado 6 298.01872 4.00213246 35.3353113 -98.5554654
+dado 6 298.168309 72.4861347 159.673121 -120.988614
+dado 6 296.916088 -75.0118477 197.817509 -72.5135963
+dado 6 304.113782 -48.0287982 148.208854 -179.628095
+dado 6 302.691599 56.7010192 60.3286981 -150.739518
+dado 6 295.09395 -35.8365263 172.744641 -126.535901
+dado 6 296.503886 35.1828393 44.7848826 -84.9842648
+dado 6 304.606846 -73.2013456 40.0622202 -56.590884
+dado 6 296.524701 26.0076985 73.4818321 -16.4586466
+dado 6 306.502094 11.0747498 29.0280187 -81.4803438
+dado 6 299.637464 -7.5587493 44.4522442 -158.504769
+dado 6 298.309757 -7.02950677 74.8966413 -9.51037369
+dado 6 301.474022 64.7789559 30.6328985 -148.218149
+dado 6 299.558586 24.0825597 21.4531537 -161.89547
+dado 6 308.041747 -59.2637675 16.106265 -230.805422
+dado 6 297.616847 -28.9342664 75.1535633 -181.863793
+dado 6 305.357063 -56.924104 27.8053881 -190.356803
+dado 6 303.183513 37.6687371 111.168715 -92.6789808
+dado 6 306.995936 -18.6574324 81.5841111 -3.21495449
+dado 6 303.146018 1.85644506 26.6082548 -47.9468672
+dado 6 298.821698 -50.6266124 167.438301 -40.4281886
+dado 6 304.862579 31.167798 138.963711 -138.146313
+dado 6 306.314884 -16.4528874 99.3625716 -159.562805
+dado 6 295.787055 -33.1991701 172.759324 -152.784094
+dado 6 303.869679 21.5165891 105.050141 -71.156862
+dado 6 303.792443 -50.2383272 14.5486561 -249.192628
+dado 6 309.296111 70.1747395 157.378114 -6.51372455
+dado 6 301.295223 -24.6620073 65.5307054 -130.235548
+dado 6 303.366751 -45.2217877 85.0282044 -196.060214
+dado 6 296.631823 53.3890757 50.880558 -168.05689
+dado 6 307.56925 -37.2172683 40.1031691 -248.184161
+dado 6 296.869495 -12.048247 101.07898 -83.0069923
+dado 6 296.381491 29.6461355 35.4164747 -28.143858
+dado 6 298.541472 10.407815 127.734328 -175.480756
+dado 6 292.898655 50.2541496 3.94960445 -186.885851
+dado 6 301.295514 -5.25385012 93.8155713 -13.2413831
+dado 6 304.79248 46.3674852 116.058647 -92.4752186
+dado 6 297.249565 -43.9785292 188.397984 -92.3542057
+dado 6 298.043988 23.8181976 59.1333668 -162.144005
+dado 6 310.439378 11.5949175 131.055662 -14.1943979
+dado 6 310.568383 54.5731304 14.6857571 -106.434763
+dado 6 297.907372 -43.4889359 93.4599963 -107.560228
+dado 6 302.054814 -14.9273873 34.8300583 -181.744416
+dado 6 297.4834 -35.8687093 139.168419 -118.656745
+dado 6 308.091305 12.7287167 167.357177 -7.41269586
+dado 6 302.701864 50.7516048 140.440844 -207.597206
+dado 6 297.415889 -15.3909434 1.3832322 -76.1148403
+dado 6 298.236376 -68.1975576 40.8480179 -123.389934
+dado 6 309.261117 9.74406302 139.242981 -180.124379
+rcasa casa-b
+rzona zona__casa-b__sotao__unico 310.84622918853512
+rsup telhado_telhado_leste 313.30134172164804 311.7007622777636
+rsup casa-b__terreo__laje__para-sotao - 311.56876222475739
+rzona zona__casa-b__terreo__unico 311.86108042980675
+rsup parede_sul 323.8240284477518 314.87808680376168
+rsup piso_solo 299.16588034825833 310.66022766234352
+rsup casa-b__terreo__laje__para-sotao - 312.32081631266578
+rlig casa-b__terreo__laje__para-sotao zona__casa-b__sotao__unico zona__casa-b__terreo__unico -66.757677933045372
+rcasa casa-c
+rzona zona__casa-c__terreo__unico 310.6924055620961
+rsup parede_oeste 323.97499972195999 315.35636611676983
+rsup telhado_telhado_leste 313.3365264464714 313.10479362120901
+rcasa predio-17
+rzona zona__predio-17__andar-1__corredor-1 316.43733389598754
+rsup parede_norte 325.16299454307182 319.04187338439669
+rsup predio-17__andar-1__parede-interna__corredor-1-sala-1 - 317.41360782049384
+rsup predio-17__andar-1__parede-interna__corredor-1-sala-2 - 316.95767062902502
+rsup predio-17__andar-1__porta__corredor-1-sala-1 - 317.41360782049384
+rsup predio-17__andar-1__porta__corredor-1-sala-2 - 316.95767062902502
+rzona zona__predio-17__andar-1__sala-1 316.4824802404388
+rsup parede_oeste 325.07488928600759 318.75309149883805
+rsup predio-17__andar-1__parede-interna__corredor-1-sala-1 - 317.18838612755019
+rsup predio-17__andar-1__parede-interna__sala-1-sala-2 - 316.67322850407709
+rsup predio-17__andar-1__porta__corredor-1-sala-1 - 317.18838612755019
+rsup predio-17__andar-1__porta__sala-1-sala-2 - 316.67322850407709
+rsup predio-17__terreo__laje__para-andar-1 - 317.29533112109908
+rzona zona__predio-17__andar-1__sala-2 313.92975508406136
+rsup parede_leste 324.35519607903245 316.49599086834098
+rsup predio-17__andar-1__laje__para-sotao - 314.03850711985802
+rsup predio-17__andar-1__parede-interna__corredor-1-sala-2 - 314.97321542767759
+rsup predio-17__andar-1__parede-interna__sala-1-sala-2 - 314.91399208579355
+rsup predio-17__andar-1__porta__corredor-1-sala-2 - 314.97321542767759
+rsup predio-17__andar-1__porta__sala-1-sala-2 - 314.91399208579355
+rzona zona__predio-17__porao__unico 313.57778395880911
+rsup parede_sul 324.40948635054514 316.67907315373321
+rsup piso_solo 299.16851319020543 312.5685365787391
+rsup predio-17__porao__laje__para-terreo - 315.26122257390273
+rzona zona__predio-17__sotao__unico 311.36510905100204
+rsup telhado_telhado_oeste 313.27697246876886 312.26474071845178
+rsup predio-17__andar-1__laje__para-sotao - 312.47844902200694
+rzona zona__predio-17__terreo__corredor-1 337.1829738310488
+rsup parede_norte 333.05954324145449 343.27019539359958
+rsup janela_norte 324.39571728013402 332.85277956938171
+rsup predio-17__terreo__parede-interna__corredor-1-sala-1 - 341.40940847735669
+rsup predio-17__terreo__parede-interna__corredor-1-sala-2 - 341.99293248594341
+rsup predio-17__terreo__porta__corredor-1-sala-1 - 341.40940847735669
+rsup predio-17__terreo__porta__corredor-1-sala-2 - 341.99293248594341
+rzona zona__predio-17__terreo__sala-1 317.63049361447509
+rsup parede_sul 325.35754985313275 319.57108690797543
+rsup predio-17__porao__laje__para-terreo - 317.51583928704952
+rsup predio-17__terreo__laje__para-andar-1 - 317.93335017752167
+rsup predio-17__terreo__parede-interna__corredor-1-sala-1 - 322.75597126026804
+rsup predio-17__terreo__parede-interna__sala-1-sala-2 - 318.77522345909142
+rsup predio-17__terreo__porta__corredor-1-sala-1 - 322.75597126026804
+rsup predio-17__terreo__porta__sala-1-sala-2 - 318.77522345909142
+rzona zona__predio-17__terreo__sala-2 319.95198997158997
+rsup parede_sul 326.47154595716444 322.94601604973866
+rsup predio-17__terreo__parede-interna__corredor-1-sala-2 - 325.97177126869042
+rsup predio-17__terreo__parede-interna__sala-1-sala-2 - 321.41024924799081
+rsup predio-17__terreo__porta__corredor-1-sala-2 - 325.97177126869042
+rsup predio-17__terreo__porta__sala-1-sala-2 - 321.41024924799081
+rlig predio-17__andar-1__laje__para-sotao zona__predio-17__andar-1__sala-2 zona__predio-17__sotao__unico 307.73748776155753
+rlig predio-17__andar-1__parede-interna__corredor-1-sala-1 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-1 6.219820998967629
+rlig predio-17__andar-1__parede-interna__corredor-1-sala-2 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-2 54.803584732575203
+rlig predio-17__andar-1__parede-interna__sala-1-sala-2 zona__predio-17__andar-1__sala-1 zona__predio-17__andar-1__sala-2 97.167688188244838
+rlig predio-17__andar-1__porta__corredor-1-sala-1 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-1 1.0495947935757877
+rlig predio-17__andar-1__porta__corredor-1-sala-2 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-2 9.2481049236220674
+rlig predio-17__andar-1__porta__sala-1-sala-2 zona__predio-17__andar-1__sala-1 zona__predio-17__andar-1__sala-2 8.1985236908831585
+rlig predio-17__porao__laje__para-terreo zona__predio-17__porao__unico zona__predio-17__terreo__sala-1 -444.74631048980518
+rlig predio-17__terreo__laje__para-andar-1 zona__predio-17__andar-1__sala-1 zona__predio-17__terreo__sala-1 -125.8558138558697
+rlig predio-17__terreo__parede-interna__corredor-1-sala-1 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-1 515.14149897985737
+rlig predio-17__terreo__parede-interna__corredor-1-sala-2 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-2 442.44741110195145
+rlig predio-17__terreo__parede-interna__sala-1-sala-2 zona__predio-17__terreo__sala-1 zona__predio-17__terreo__sala-2 -145.54005451613691
+rlig predio-17__terreo__porta__corredor-1-sala-1 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-1 86.930127952850938
+rlig predio-17__terreo__porta__corredor-1-sala-2 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-2 74.663000623454323
+rlig predio-17__terreo__porta__sala-1-sala-2 zona__predio-17__terreo__sala-1 zona__predio-17__terreo__sala-2 -12.279942099799053
+taplic 301.84549369
+taplic 311.91891849
+taplic 308.21571689
+taplic 309.01481369
+taplic 301.63118089
+taplic 308.272005944
+taplic 299.332732344
+taplic 307.473554744
+taplic 304.509091544
+taplic 303.209975944
+taplic 303.329647144
+taplic 302.327870344
+taplic 308.086025544
+taplic 306.948279144
+taplic 300.870159944
+taplic 299.870414089
+taplic 306.352782089
+taplic 299.887066089
+taplic 307.868980489
+taplic 302.377276489
+taplic 301.315110889
+taplic 306.050256816
+taplic 304.517908016
+taplic 311.304436816
+taplic 302.964516816
+taplic 309.318249309
+taplic 307.579409309
+taplic 310.629347709
+taplic 307.531792257
+taplic 304.072336257
+taplic 308.905041057
+taplic 310.066885057
+taplic 301.508787456
+taplic 307.974886656
+taplic 307.913097856
+taplic 312.31878607
+taplic 305.91807567
+taplic 307.57529807
+taplic 302.18735567
+taplic 310.93729727
+taplic 300.150990494
+taplic 299.760587294
+taplic 301.488572094
+taplic 296.974318494
+taplic 303.691805694
+taplic 306.489378494
+taplic 300.455046494
+taplic 301.090584894
+taplic 314.963411048
+taplic 315.066615048
+taplic 304.937806248
+taplic 308.255759848
+taplic 303.169629581
+taplic 311.655953581
+taplic 307.344400781
+taplic 303.115620781
+taplic 303.772010381
+taplic 312.591803181
+fimpasso
+passo 300
+dado 6 302.092664 40.0940029 7.34184198 -142.251156
+dado 6 311.915749 -1.61493923 104.504242 -143.454464
+dado 6 308.039069 -57.1016549 99.7021675 -196.653637
+dado 6 308.941247 78.0968818 73.7960844 -103.650991
+dado 6 301.776062 74.9424864 13.8598849 -133.682314
+dado 6 308.116091 -75.3682176 92.0711433 -35.3927717
+dado 6 299.551151 64.7426375 34.4091085 -93.970667
+dado 6 307.678944 -33.9700823 77.5532977 -225.183929
+dado 6 304.226337 69.2005079 118.383059 -229.100969
+dado 6 303.038432 -49.0121871 15.6092418 -9.08488613
+dado 6 303.569403 -67.8348894 198.681365 -198.323431
+dado 6 302.537577 -8.07731132 191.799662 -231.745224
+dado 6 308.156746 -48.3490138 145.172901 -32.0801707
+dado 6 306.931986 44.7122495 68.9650675 -65.973798
+dado 6 300.853311 -32.3749892 2.61635652 -37.22712
+dado 6 299.753974 -35.5531109 161.308568 -38.486506
+dado 6 306.496326 -57.6683738 90.0419672 -78.4647645
+dado 6 299.890286 66.523295 72.1178602 -117.846506
+dado 6 308.118165 38.6878394 11.8710714 -87.6362027
+dado 6 302.348575 37.2896851 48.9013955 -63.3429295
+dado 6 301.197737 -38.212584 120.849174 -55.2966363
+dado 6 305.905783 56.3426536 38.308887 -44.9477563
+dado 6 304.719576 -40.4402625 65.4480231 -187.153761
+dado 6 311.038743 -39.0171329 154.861192 -222.544842
+dado 6 303.199996 27.4801289 78.0287322 -222.295248
+dado 6 309.092458 67.4303698 66.1969214 -232.006284
+dado 6 307.694586 30.3536215 58.1095247 -70.090717
+dado 6 310.432104 -18.4006542 186.067505 -213.631176
+dado 6 307.768302 25.5968293 14.6072322 -155.714606
+dado 6 304.173277 47.2473074 125.780244 -66.6455946
+dado 6 309.165513 52.7618574 49.6346515 -223.633009
+dado 6 309.91749 -8.6009881 98.7797596 -78.0514592
+dado 6 301.65721 21.8679273 54.2163372 -54.3698941
+dado 6 307.730234 51.2982091 150.822825 -152.560297
+dado 6 307.70827 9.56252019 29.7473643 -63.4002634
+dado 6 312.541169 -22.9245223 62.938721 -16.406094
+dado 6 306.053838 -15.4749075 20.9958193 -148.087602
+dado 6 307.483847 -27.4338294 3.17297684 -195.762228
+dado 6 301.930056 -49.0604798 196.819277 -56.0417161
+dado 6 310.811383 -21.7583978 38.7520279 -137.622612
+dado 6 300.309947 -68.7728993 74.3309223 -1.83984547
+dado 6 299.781465 4.1934422 94.9296761 -182.143413
+dado 6 301.77583 30.5482302 129.302636 -220.896932
+dado 6 297.057401 -21.8772569 141.903661 -154.840241
+dado 6 303.589628 -56.6995932 177.572917 -42.2248177
+dado 6 306.50607 19.3448806 122.993795 -74.2896604
+dado 6 300.595964 57.8420476 75.5067686 -82.8347246
+dado 6 301.030543 14.4982619 46.6564359 -238.943066
+dado 6 314.835235 20.113226 132.803321 -103.249465
+dado 6 315.286324 24.4590829 115.662923 -77.8197108
+dado 6 305.22065 -54.5022761 185.98805 -164.333867
+dado 6 308.19098 -22.5675852 176.157757 -53.8726142
+dado 6 302.909844 -14.1657361 125.609065 -42.4385236
+dado 6 311.397785 -44.7911214 84.5053586 -155.545442
+dado 6 307.356682 -7.29235794 77.3569343 -22.2114435
+dado 6 303.258109 -56.9887625 17.5198428 -31.3381994
+dado 6 303.518636 39.5833501 110.007361 -19.1946847
+dado 6 312.352397 -38.6265447 60.5330437 -143.366953
+rcasa casa-b
+rzona zona__casa-b__sotao__unico 310.91064530178465
+rsup telhado_telhado_leste 318.2915122116749 312.06304689143712
+rsup casa-b__terreo__laje__para-sotao - 311.57176205103019
+rzona zona__casa-b__terreo__unico 311.86143400962357
+rsup parede_sul 324.13400180030374 314.88053990225956
+rsup piso_solo 299.16588034925849 310.66023019364218
+rsup casa-b__terreo__laje__para-sotao - 312.32085428085151
+rlig casa-b__terreo__laje__para-sotao zona__casa-b__sotao__unico zona__casa-b__terreo__unico -66.494762311098114
+rcasa casa-c
+rzona zona__casa-c__terreo__unico 310.70421003691109
+rsup parede_oeste 324.28777269071588 315.36028237196632
+rsup telhado_telhado_leste 315.64056972630681 313.26685788499634
+rcasa predio-17
+rzona zona__predio-17__andar-1__corredor-1 316.43800021178049
+rsup parede_norte 325.73705736214947 319.0458521695457
+rsup predio-17__andar-1__parede-interna__corredor-1-sala-1 - 317.4136426029695
+rsup predio-17__andar-1__parede-interna__corredor-1-sala-2 - 316.95770547193149
+rsup predio-17__andar-1__porta__corredor-1-sala-1 - 317.4136426029695
+rsup predio-17__andar-1__porta__corredor-1-sala-2 - 316.95770547193149
+rzona zona__predio-17__andar-1__sala-1 316.48265515544171
+rsup parede_oeste 325.33576939968179 318.75501572147397
+rsup predio-17__andar-1__parede-interna__corredor-1-sala-1 - 317.18839374520047
+rsup predio-17__andar-1__parede-interna__sala-1-sala-2 - 316.67323599886737
+rsup predio-17__andar-1__porta__corredor-1-sala-1 - 317.18839374520047
+rsup predio-17__andar-1__porta__sala-1-sala-2 - 316.67323599886737
+rsup predio-17__terreo__laje__para-andar-1 - 317.29533865084124
+rzona zona__predio-17__andar-1__sala-2 313.93014300045348
+rsup parede_leste 324.93499283593144 316.50020910346717
+rsup predio-17__andar-1__laje__para-sotao - 314.03854042503787
+rsup predio-17__andar-1__parede-interna__corredor-1-sala-2 - 314.97323175998923
+rsup predio-17__andar-1__parede-interna__sala-1-sala-2 - 314.9140082368815
+rsup predio-17__andar-1__porta__corredor-1-sala-2 - 314.97323175998923
+rsup predio-17__andar-1__porta__sala-1-sala-2 - 314.9140082368815
+rzona zona__predio-17__porao__unico 313.57796002003664
+rsup parede_sul 324.69649471746845 316.68130400914401
+rsup piso_solo 299.16851319080104 312.56853808634924
+rsup predio-17__porao__laje__para-terreo - 315.26123336558533
+rzona zona__predio-17__sotao__unico 311.41473395969899
+rsup telhado_telhado_oeste 318.18074798610502 312.60573448881058
+rsup predio-17__andar-1__laje__para-sotao - 312.4810404479087
+rzona zona__predio-17__terreo__corredor-1 338.29746067675029
+rsup parede_norte 333.43457553963913 344.99877423009082
+rsup janela_norte 329.66897031260635 335.38578934839177
+rsup predio-17__terreo__parede-interna__corredor-1-sala-1 - 343.13623459161033
+rsup predio-17__terreo__parede-interna__corredor-1-sala-2 - 343.7195319029895
+rsup predio-17__terreo__porta__corredor-1-sala-1 - 343.13623459161033
+rsup predio-17__terreo__porta__corredor-1-sala-2 - 343.7195319029895
+rzona zona__predio-17__terreo__sala-1 317.63106364118704
+rsup parede_sul 325.43446451292135 319.57188852022239
+rsup predio-17__porao__laje__para-terreo - 317.51586083220997
+rsup predio-17__terreo__laje__para-andar-1 - 317.93337169951565
+rsup predio-17__terreo__parede-interna__corredor-1-sala-1 - 322.7694032132963
+rsup predio-17__terreo__parede-interna__sala-1-sala-2 - 318.77524543076174
+rsup predio-17__terreo__porta__corredor-1-sala-1 - 322.7694032132963
+rsup predio-17__terreo__porta__sala-1-sala-2 - 318.77524543076174
+rzona zona__predio-17__terreo__sala-2 319.95304600156726
+rsup parede_sul 326.54222881286643 322.94682568028196
+rsup predio-17__terreo__parede-interna__corredor-1-sala-2 - 325.98524820049204
+rsup predio-17__terreo__parede-interna__sala-1-sala-2 - 321.4103249823583
+rsup predio-17__terreo__porta__corredor-1-sala-2 - 325.98524820049204
+rsup predio-17__terreo__porta__sala-1-sala-2 - 321.4103249823583
+rlig predio-17__andar-1__laje__para-sotao zona__predio-17__andar-1__sala-2 zona__predio-17__sotao__unico 307.23287216715295
+rlig predio-17__andar-1__parede-interna__corredor-1-sala-1 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-1 6.2205711946931901
+rlig predio-17__andar-1__parede-interna__corredor-1-sala-2 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-2 54.804095929276137
+rlig predio-17__andar-1__parede-interna__sala-1-sala-2 zona__predio-17__andar-1__sala-1 zona__predio-17__andar-1__sala-2 97.167210076023096
+rlig predio-17__andar-1__porta__corredor-1-sala-1 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-1 1.0497213891044759
+rlig predio-17__andar-1__porta__corredor-1-sala-2 zona__predio-17__andar-1__corredor-1 zona__predio-17__andar-1__sala-2 9.2481911880653485
+rlig predio-17__andar-1__porta__sala-1-sala-2 zona__predio-17__andar-1__sala-1 zona__predio-17__andar-1__sala-2 8.1984833501644498
+rlig predio-17__porao__laje__para-terreo zona__predio-17__porao__unico zona__predio-17__terreo__sala-1 -444.74843172379224
+rlig predio-17__terreo__laje__para-andar-1 zona__predio-17__andar-1__sala-1 zona__predio-17__terreo__sala-1 -125.85857397129469
+rlig predio-17__terreo__parede-interna__corredor-1-sala-1 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-1 562.45934320796448
+rlig predio-17__terreo__parede-interna__corredor-1-sala-2 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-2 489.75775260707979
+rlig predio-17__terreo__parede-interna__sala-1-sala-2 zona__predio-17__terreo__sala-1 zona__predio-17__terreo__sala-2 -145.54302398456153
+rlig predio-17__terreo__porta__corredor-1-sala-1 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-1 94.915014166344022
+rlig predio-17__terreo__porta__corredor-1-sala-2 zona__predio-17__terreo__corredor-1 zona__predio-17__terreo__sala-2 82.646620752444719
+rlig predio-17__terreo__porta__sala-1-sala-2 zona__predio-17__terreo__sala-1 zona__predio-17__terreo__sala-2 -12.280192648697378
+taplic 306.50093156
+taplic 314.35939956
+taplic 311.25805556
+taplic 311.97979796
+taplic 306.24764996
+taplic 310.151175242
+taplic 303.299223242
+taplic 309.801457642
+taplic 307.039372042
+taplic 307.288300138
+taplic 307.713076938
+taplic 306.887616138
+taplic 311.382951338
+taplic 310.403143338
+taplic 305.540203338
+taplic 302.931293145
+taplic 308.325174745
+taplic 303.040342745
+taplic 309.622645945
+taplic 305.006973945
+taplic 304.086303545
+taplic 309.711624967
+taplic 308.762659367
+taplic 313.817992967
+taplic 307.546995367
+taplic 312.421377872
+taplic 311.303080272
+taplic 313.493094672
+taplic 311.28179548
+taplic 308.40577548
+taplic 312.39956428
+taplic 313.00114588
+taplic 307.259562063
+taplic 312.117981263
+taplic 312.100410063
+taplic 314.972234143
+taplic 309.782369343
+taplic 310.926376543
+taplic 306.483343743
+taplic 313.588405343
+taplic 303.884107197
+taplic 303.461321597
+taplic 305.056813597
+taplic 301.282070397
+taplic 306.507851997
+taplic 308.841005597
+taplic 304.112920797
+taplic 304.460583997
+taplic 318.555103108
+taplic 318.915974308
+taplic 310.863435108
+taplic 313.239699108
+taplic 307.525544533
+taplic 314.315897333
+taplic 311.083014933
+taplic 307.804156533
+taplic 308.012578133
+taplic 315.079586933
+fimpasso
+mutacao dado_nao_finito
+mutacao area_da_face_inconsistente
+mutacao area_do_componente_inconsistente
+mutacao solar_negativo
+mutacao absortancia_nula
+mutacao componente_duplicado
+mutacao face_sem_componente
+mutacao patch_inexistente
+mutacao estado_sem_casa
+fim

@@ -27,6 +27,10 @@ def linhas_contrato(contrato):
            "ceu %s" % zonas.f(contrato["temperatura_ceu_K"])]
     for casa in contrato["casas"]:
         nome = casa["nome"]
+        if nome not in casas:
+            # casa fora do E4: sem centro de quadrantes, so aceita pesos
+            # declarados (o functionObject recusa patch sem peso nem corte)
+            continue
         geo = gera_geometria.casa_geometria(
             nome, casas[nome], parametros, dimensoes)
         out.append("corte %s %s %s" % (

@@ -1,5 +1,19 @@
 # infoParaInteligencia — microclimaQuarteiraoCpp
 
+Atualizado em: 2026-12-15.
+
+**Estado do núcleo (2026-12-15):** a chave do acoplamento é (patch, fatia), com
+N zonas por casa. `Zona::fatia` vem do registro `fatia <n>` do contrato ou, na
+ausência, do sufixo legado `_q<n>`; `pesos <patch> w0 [w1 ...]` tem tamanho
+variável (slot além do vetor = peso 0) e `corte` só é exigido para patch sem
+`pesos`. O parser é estrito: número finito, sem campo a mais, e
+`validaPesosContraZonas` (chamada pelo functionObject) exige componente para todo
+peso positivo. `saida_json.cpp` não muda (paridade byte a byte). Suíte 8/8 em
+GCC 13.2 e 8.5.0. Referências: `testes/dados/referencia_glue.txt` (E4, legado,
+não regenerar) e `referencia_glue_composicao.txt` (3 casas, 11 zonas, gerada por
+`verificacao/termica/gera_referencia_composicao_cpp.py`). Falta o adaptador
+CAD→superfícies para composição nova.
+
 Estado atual. Decisão de origem: D96 em `../DECISOES.md`. Narrativa das sessões
 em `../sessoes/`.
 

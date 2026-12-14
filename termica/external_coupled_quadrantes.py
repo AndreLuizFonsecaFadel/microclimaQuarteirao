@@ -8,6 +8,7 @@ import shutil
 import sys
 
 import external_coupled_python as ext
+import fatias
 import modelo_zona
 import multizona_quadrantes
 
@@ -69,17 +70,22 @@ def prepara_pesos(diretorio, blocos, declarados=None):
     faces = le_geometria(os.path.join(diretorio, "patchFaces"), False)
     if set(pontos) != set(faces) or set(faces) != set(p for p, _ in blocos):
         raise ValueError("patches de pontos e faces nao correspondem")
-    parametros = gera_geometria.le_parametros()
-    casas = gera_geometria.le_casas()
-    dimensoes = gera_geometria.dimensoes(parametros)
+    parametros = casas = dimensoes = None
     pesos = {}
     areas_geometricas = {}
     for patch, quantidade in blocos:
         if len(faces[patch]) != quantidade:
             raise ValueError("numero de faces inconsistente: " + patch)
-        nome = patch.split("_")[1]
-        geo = gera_geometria.casa_geometria(
-            nome, casas[nome], parametros, dimensoes)
+        geo = None
+        if patch not in declarados:
+            # a geometria do E4 so e necessaria onde o peso e por projecao
+            if casas is None:
+                parametros = gera_geometria.le_parametros()
+                casas = gera_geometria.le_casas()
+                dimensoes = gera_geometria.dimensoes(parametros)
+            nome = patch.split("_")[1]
+            geo = gera_geometria.casa_geometria(
+                nome, casas[nome], parametros, dimensoes)
         pesos[patch] = []
         areas_geometricas[patch] = []
         for face in faces[patch]:
@@ -147,7 +153,7 @@ def processa(diretorio, blocos, pesos, areas_geometricas, contrato, estado,
     usadas = set()
     for casa in entrada["casas"]:
         for zona in casa["zonas"]:
-            quadrante = int(zona["nome"].rsplit("_q", 1)[1])
+            quadrante = fatias.fatia_da_zona(zona)
             for componente in zona["componentes"]:
                 patch = componente.get("patch_cfd")
                 if patch is None:
@@ -156,7 +162,7 @@ def processa(diretorio, blocos, pesos, areas_geometricas, contrato, estado,
                 if chave in usadas:
                     raise ValueError("componente duplicado: {}".format(chave))
                 usadas.add(chave)
-                areas = [linha[0] * peso[quadrante]
+                areas = [linha[0] * fatias.peso_da_fatia(peso, quadrante)
                          for linha, peso in zip(por_t[patch], pesos[patch])]
                 area = sum(areas)
                 if area <= 0 or not math.isclose(
@@ -191,7 +197,7 @@ def processa(diretorio, blocos, pesos, areas_geometricas, contrato, estado,
     for casa, saida in zip(entrada["casas"], casas):
         for zona, zona_saida in zip(casa["zonas"], saida["zonas"]):
             superficies = {s["nome"]: s for s in zona_saida["superficies"]}
-            q = int(zona["nome"].rsplit("_q", 1)[1])
+            q = fatias.fatia_da_zona(zona)
             for componente in zona["componentes"]:
                 if "patch_cfd" in componente:
                     temperaturas[(componente["patch_cfd"], q)] = superficies[

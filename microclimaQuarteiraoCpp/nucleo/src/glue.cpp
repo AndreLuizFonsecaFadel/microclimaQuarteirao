@@ -28,8 +28,8 @@ std::string chaveTexto(const ChaveCfd& chave)
     return "(" + chave.first + ", " + std::to_string(chave.second) + ")";
 }
 
-// Chaves (patch, quadrante) dos componentes do contrato, na ordem do contrato.
-// Duas zonas do mesmo quadrante com o mesmo patch seriam ambiguas.
+// Chaves (patch, fatia) dos componentes do contrato, na ordem do contrato.
+// Duas zonas da mesma fatia com o mesmo patch seriam ambiguas.
 std::vector<ChaveCfd> chavesDoContrato(const ContratoZonas& contrato)
 {
     std::vector<ChaveCfd> chaves;
@@ -38,7 +38,7 @@ std::vector<ChaveCfd> chavesDoContrato(const ContratoZonas& contrato)
     {
         for (const Zona& zona : casa.zonas)
         {
-            const int q = quadranteDaZona(zona.nome);
+            const int q = fatiaDaZona(zona);
             for (const Componente& c : zona.componentes)
             {
                 if (!c.patchCfd)
@@ -71,12 +71,13 @@ GeometriaFace preparaFace
     const Poligono& vertices, double xCentro, double yCentro
 )
 {
-    return {fracoes(vertices, xCentro, yCentro), areaTriangulada(vertices)};
+    const std::array<double, 4> w = fracoes(vertices, xCentro, yCentro);
+    return {std::vector<double>(w.begin(), w.end()), areaTriangulada(vertices)};
 }
 
 GeometriaFace preparaFaceDeclarada
 (
-    const Poligono& vertices, const std::array<double, 4>& pesos
+    const Poligono& vertices, const std::vector<double>& pesos
 )
 {
     return {pesos, areaTriangulada(vertices)};
@@ -84,9 +85,13 @@ GeometriaFace preparaFaceDeclarada
 
 void validaPesosDeclarados
 (
-    const std::string& patch, const std::array<double, 4>& pesos
+    const std::string& patch, const std::vector<double>& pesos
 )
 {
+    if (pesos.empty())
+    {
+        invalido("pesos declarados vazios em " + patch);
+    }
     double soma = 0.0;
     for (double w : pesos)
     {
@@ -115,6 +120,19 @@ int quadranteDaZona(const std::string& nomeZona)
         invalido("quadrante fora de 0..3 na zona " + nomeZona);
     }
     return sufixo[0] - '0';
+}
+
+int fatiaDaZona(const Zona& zona)
+{
+    if (zona.fatia)
+    {
+        if (*zona.fatia < 0)
+        {
+            invalido("fatia negativa na zona " + zona.nome);
+        }
+        return *zona.fatia;
+    }
+    return quadranteDaZona(zona.nome);
 }
 
 EstadoContrato inicializa(const ContratoZonas& contrato)
@@ -156,7 +174,7 @@ SomasCfd agrega(const ContratoZonas& contrato, const Patches& patches)
             {
                 invalido("area CFD nao positiva: " + patch);
             }
-            for (int q = 0; q < 4; ++q)
+            for (std::size_t q = 0; q < face.pesos.size(); ++q)
             {
                 if (face.pesos[q] <= 0.0)
                 {
@@ -165,7 +183,8 @@ SomasCfd agrega(const ContratoZonas& contrato, const Patches& patches)
                 const bool tem = usados != quadrantes.end()
                     && std::find
                        (
-                           usados->second.begin(), usados->second.end(), q
+                           usados->second.begin(), usados->second.end(),
+                           static_cast<int>(q)
                        ) != usados->second.end();
                 if (!tem)
                 {
@@ -183,7 +202,9 @@ SomasCfd agrega(const ContratoZonas& contrato, const Patches& patches)
             for (int q : usados->second)
             {
                 SomaCfd& s = somas[ChaveCfd(patch, q)];
-                const double a = face.areaM2*face.pesos[q];
+                const double a = face.areaM2
+                    *(static_cast<std::size_t>(q) < face.pesos.size()
+                      ? face.pesos[q] : 0.0);
                 s.areaM2 += a;
                 s.areaQdot += a*face.qdotWm2;
                 s.areaQr += a*face.qrWm2;
@@ -208,7 +229,7 @@ std::vector<ResultadoCasa> resolveContrato
     {
         for (Zona& zona : casa.zonas)
         {
-            const int q = quadranteDaZona(zona.nome);
+            const int q = fatiaDaZona(zona);
             for (Componente& c : zona.componentes)
             {
                 if (!c.patchCfd)
@@ -302,7 +323,7 @@ TemperaturasCfd temperaturasExternas
         for (std::size_t iz = 0; iz < casa.zonas.size(); ++iz)
         {
             const Zona& zona = casa.zonas[iz];
-            const int q = quadranteDaZona(zona.nome);
+            const int q = fatiaDaZona(zona);
             for (const Componente& c : zona.componentes)
             {
                 if (!c.patchCfd)
@@ -344,12 +365,13 @@ std::map<std::string, std::vector<double>> distribui
         for (const FaceCfd& face : faces)
         {
             double alvo = 0.0;
-            for (int q = 0; q < 4; ++q)
+            for (std::size_t k = 0; k < face.pesos.size(); ++k)
             {
-                if (!(face.pesos[q] > 0.0))
+                if (!(face.pesos[k] > 0.0))
                 {
                     continue;
                 }
+                const int q = static_cast<int>(k);
                 const auto it = temperaturas.find(ChaveCfd(patch, q));
                 if (it == temperaturas.end())
                 {
@@ -358,7 +380,7 @@ std::map<std::string, std::vector<double>> distribui
                         "sem temperatura para " + chaveTexto(ChaveCfd(patch, q))
                     );
                 }
-                alvo += face.pesos[q]*it->second;
+                alvo += face.pesos[k]*it->second;
             }
             saida.push_back
             (

@@ -12,6 +12,13 @@ Uso (pvpython, sem DISPLAY):
     pvpython --opengl-window-backend=OSMesa geometria/gera_vista_isometrica_planos.py \
         CASO DESTINO.png --tempo 36000
 
+Cor do solo por fluxo radiativo (opcional, so visual; nao altera a fisica do
+caso): `--solo-fluxo` pinta o solo com o campo `qr` do OpenFOAM, no sinal do
+solver, e a escala vem de `--escala-fluxo=MIN,MAX` (W/m2), fixa para os quadros
+de um video serem comparaveis. Sem a opcao o solo continua cinza. So `qr`: o
+OpenFOAMReader do ParaView nao lista `qprimaryRad_0`, entao `qr - 2*qprimaryRad_0`
+(o fluxo solar absorvido do acoplamento) nao esta disponivel aqui.
+
 Sequencia para video (um quadro por tempo gravado, de PASSO em PASSO segundos;
 `--particao I/N` renderiza so os quadros de indice I mod N, para rodar N
 processos em paralelo; os quadros saem como DIRETORIO/quadro_<tempo>.png e o
@@ -65,7 +72,8 @@ def horario(caso, tempo):
     return (inicio + datetime.timedelta(seconds=tempo)).strftime("%d/%m/%Y %H:%M:%S")
 
 
-def executa(caso, saidas, escala, resolucao, linhas=True):
+def executa(caso, saidas, escala, resolucao, linhas=True, solo_fluxo=False,
+            escala_fluxo=None):
     """`saidas` e uma lista de (tempo, arquivo.png); o pipeline e montado uma vez."""
     tempo = saidas[0][0]
     from paraview.simple import (OpenFOAMReader, CellDatatoPointData, Slice, Show,
@@ -90,11 +98,11 @@ def executa(caso, saidas, escala, resolucao, linhas=True):
     leitor.CellArrays = ["T", "U"]
     leitor.UpdatePipeline(tempo)
 
-    def leitor_de(nomes):
+    def leitor_de(nomes, campos=()):
         novo = OpenFOAMReader(FileName=os.path.join(caso, "case.foam"))
         novo.UpdatePipelineInformation()
         novo.MeshRegions = nomes
-        novo.CellArrays = []
+        novo.CellArrays = list(campos)
         novo.UpdatePipeline(tempo)
         return novo
 
@@ -155,7 +163,31 @@ def executa(caso, saidas, escala, resolucao, linhas=True):
         exibe.Ambient = 1.0
         exibe.Diffuse = 0.0
 
-    bloco(solo, [0.80, 0.80, 0.80], recorta=True)
+    if not solo_fluxo:
+        bloco(solo, [0.80, 0.80, 0.80], recorta=True)
+    else:
+        fonte = MergeBlocks(Input=leitor_de(solo, ["qr"]))
+        recorte = Clip(Input=fonte, ClipType="Box")
+        recorte.ClipType.Position = [X0, Y0, -10.0]
+        recorte.ClipType.Length = [X1 - X0, Y1 - Y0, 20.0]
+        recorte.Invert = 1
+        recorte.Exact = 1
+        exibe = Show(recorte, vista)
+        ColorBy(exibe, ("CELLS", "qr"))
+        mapa = GetColorTransferFunction("qr")
+        mapa.ApplyPreset("Inferno (matplotlib)", True)
+        mapa.AutomaticRescaleRangeMode = "Never"
+        mapa.RescaleTransferFunction(escala_fluxo[0], escala_fluxo[1])
+        exibe.LookupTable = mapa
+        barra_solo = GetScalarBar(mapa, vista)
+        barra_solo.Title = "Solo: qr (W/m²)"
+        barra_solo.ComponentTitle = ""
+        barra_solo.TitleColor = barra_solo.LabelColor = [0, 0, 0]
+        barra_solo.WindowLocation = "Any Location"
+        barra_solo.Orientation = "Vertical"
+        barra_solo.Position = [0.80, 0.20]
+        barra_solo.ScalarBarLength = 0.55
+        barra_solo.Visibility = 1
     bloco(superficies, [0.45, 0.45, 0.50])
 
     pontos = Calculator(Input=CellDatatoPointData(Input=leitor))
@@ -244,9 +276,20 @@ def main():
     parser.add_argument("--particao", default="0/1", help="I/N: so os quadros de indice I mod N")
     parser.add_argument("--sem-linhas", action="store_true",
                         help="omite as linhas de corrente")
+    parser.add_argument("--solo-fluxo", action="store_true",
+                        help="pinta o solo pelo qr do OpenFOAM (so visual)")
+    parser.add_argument("--escala-fluxo", metavar="MIN,MAX",
+                        help="escala fixa do fluxo do solo, W/m2, na forma "
+                        "--escala-fluxo=-350,100 (o pvpython reescreve '-350' solto)")
     parser.add_argument("--escala", type=float, nargs=2, metavar=("TMIN_C", "TMAX_C"))
     parser.add_argument("--resolucao", type=int, nargs=2, default=(2000, 1300))
     args = parser.parse_args()
+    if bool(args.solo_fluxo) != bool(args.escala_fluxo):
+        parser.error("--solo-fluxo e --escala-fluxo andam juntos")
+    if args.escala_fluxo:
+        args.escala_fluxo = [float(v) for v in args.escala_fluxo.split(",")]
+        if len(args.escala_fluxo) != 2 or args.escala_fluxo[0] >= args.escala_fluxo[1]:
+            parser.error("--escala-fluxo espera MIN,MAX com MIN < MAX")
     caso = os.path.abspath(args.caso)
     escala = tuple(args.escala) if args.escala else escala_dos_planos(caso)
     destino = os.path.abspath(args.destino)
@@ -266,7 +309,8 @@ def main():
         if args.tempo is None:
             parser.error("--tempo e obrigatorio sem --sequencia")
         saidas = [(args.tempo, destino)]
-    executa(caso, saidas, escala, tuple(args.resolucao), linhas=not args.sem_linhas)
+    executa(caso, saidas, escala, tuple(args.resolucao), linhas=not args.sem_linhas,
+           solo_fluxo=args.solo_fluxo, escala_fluxo=args.escala_fluxo)
 
 
 if __name__ == "__main__":

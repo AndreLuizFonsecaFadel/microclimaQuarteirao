@@ -119,6 +119,8 @@ def linhas_casa(casa, com_cfd=False):
             f(cz["ganho_interno_convectivo_W"]),
             f(cz["fracao_solar_transmitida_direta_ao_ar"]),
             cz["distribuicao_solar_interna"]))
+        if "fatia" in z:
+            out.append("fatia %d" % z["fatia"])
         for c in z["componentes"]:
             out.append("comp %s %s %s %s" % (
                 c["nome"], c["tipo"], c["orientacao"], " ".join(f(c.get(k)) for k in (

@@ -56,6 +56,8 @@ struct CondicoesZona
 struct Zona
 {
     std::string nome;
+    // Fatia da zona nos pesos por face do glue. Ausente: o sufixo _q<n> do nome
+    std::optional<int> fatia;
     double volumeArM3 = 0;
     CondicoesZona condicoes;
     std::vector<Componente> componentes;
