@@ -19,8 +19,10 @@ novos. Branch `cpp-fase1`; casos e rodadas anteriores permanecem intocados.
   somente os casos novos `snappy_A1230_sotao_20261215_vento_congelado` e
   `snappy_A1230_solo_fisico_20261215_{malha,vento_congelado}`.
 - Jobs submetidos: 7814789 (sotao; reconstrucao 7814790) e 7814791 (solo e
-  superficies; reconstrucao 7814792), ambos com 8 processos. Resultados e
-  comparacao por ID/tempo ficam pendentes da conclusao.
+  superficies; reconstrucao 7814792), ambos com 8 processos. No ultimo
+  acompanhamento, os dois estavam `RUNNING`, com `troca_0407.json` e
+  `troca_0376.json`, respectivamente. Resultados e comparacao por ID/tempo
+  ficam pendentes da conclusao.
 
 ## Hipoteses opt-in
 
@@ -41,6 +43,8 @@ novos. Branch `cpp-fase1`; casos e rodadas anteriores permanecem intocados.
   propagacao no pipeline.
 - `ctest`: 8/8 com GCC 8.5.0 e 13.2; bibliotecas OpenFOAM recompiladas para o
   caso novo. O aviso preexistente `-Wdangling-reference` de GCC 13 permanece.
+- Fonte, testes e log inicial: commit remoto `084a7d6`; os resultados brutos
+  das rodadas continuam fora do Git.
 
 ## Pendencias
 
