@@ -1,6 +1,6 @@
 # infoParaInteligencia — microclimaQuarteirao
 
-Atualizado em: 2026-12-16
+Atualizado em: 2026-12-15
 
 Arquivo de retomada. Leia `CLAUDE.md` antes deste arquivo.
 
@@ -1229,16 +1229,55 @@ Nada abaixo foi verificado; sao perguntas ao autor ou checagens a fazer.
 
 ## Proxima acao
 
-O piloto com janelas D83 passou controles limitados de sombra. D86 implementou
-checkpoint conjunto e retomou apos SIGTERM, mas a trajetoria CFD ainda diverge.
-O autor pediu registrar a divergencia e seguir adiante; investigar o estado CFD
-remanescente, definir criterio numerico, validar outras falhas e viabilizar
-tracking solar de 300 s permanecem pendencias, sem liberar retomada para
-producao. O ensaio D87 de 10 s terminou e registrou seis avisos de limitacao
-de `epsilon`; eles devem ser considerados antes de ampliar a duracao. O ensaio
-nao alcanca a primeira atualizacao solar de 300 s nem demonstra convergencia.
-A serie sem relaxacao tambem nao demonstrou convergencia CFD. Fontes,
-meteorologia e simulacao longa permanecem pendentes; a malha de janelas em
-0,5 m e a revisao da radiacao difusa D79 estao no pipeline. As temperaturas
-existentes nao sao resultado fisico.
-Regra: toda decisao entra em `DECISOES.md` com a referencia e o estado dela.
+Estado: pipeline e software prontos; **a fisica ainda nao e razoavel** (so
+coerente). Valores absolutos de temperatura de superficie, sotao e solo nao sao
+resultado fisico; so a comparacao relativa entre cenarios serve. Prompt de
+retomada: `sessoes/prompt_proxima_ia.md`. Evidencias:
+`sessoes/log_sessao_2026-12-16_solo_acoplado_pipeline.md`. O piloto D83/D86/D87
+(retomada apos SIGTERM, avisos de `epsilon`, convergencia CFD nao demonstrada)
+segue como limitacao registrada acima, sem liberar retomada para producao.
+
+Ordem de trabalho (cada item so avanca com o anterior fechado):
+
+1. **Irradiancia (bloqueante).** `solarLoad` `fairWeather` com A = 2229,78
+   (copiado do tutorial `simpleCarSolarPanel`) da 1934 W/m2 no zenite, acima da
+   constante solar (`solarCalculator.C:313`, fato). A = 1230 e hipotese de
+   memoria (ASHRAE, janeiro). Confirmar em fonte, propagar a
+   `termica/prepara_caso_externo.py:248`, `termica/condicoes_teste_15h.json` e
+   `verificacao/ambiente/tutoriais_v2606.md:91`, e refazer em conjunto as
+   rodadas de referencia (sotao, solo, Gmsh se couber). Efeito medido de
+   2229,78 para 1230: pico das zonas -8,7 a -22,2 %.
+   Id: `PENDENTE-d101-irradiancia-fairweather-A`.
+2. **Solo e superficies externas.** Grama a 66-99 C e telhado > 85 C (A = 1230)
+   sao irreais. Faltam evapotranspiracao ou fluxo latente, conducao em
+   profundidade (massa do solo e do asfalto), sombreamento por patch, rugosidade
+   do asfalto e albedo do telhado. Decisao do autor
+   (`PENDENTE-d101-modelo-termico-solo`, `PENDENTE-d101-materiais-solo`).
+3. **Validacao contra dados.** Nao ha medicao. Obter ao menos uma serie real
+   (ar e superficie; ver `FONTES_A_BUSCAR.md`), fixar criterio de aceitacao em K
+   e aplicar por ID D101. Sem isto o modelo e so coerente.
+4. **Forcantes.** Eixo de tempo transiente contra hora local (`startTime 5`) nao
+   verificado; dia tipico de Copacabana; quantificar o efeito do vento
+   congelado; mais de um ciclo diario.
+5. **Envoltoria.** Sotao ACH e forro (hoje ACH 1, R 0,114; literatura 2-10 ACH),
+   janela 20 % uniforme, telhado CAD v4 (14,77 % da classe B), derivacao de
+   superficies a conferir contra as areas do contrato E4.
+6. **Fecho tecnico.** `testa_gravacao_glue_cpp` (IndexError antigo), glue C++
+   com solo, schema em draft-07 (o `jsonschema` 2.6.0 so valida draft 4), videos
+   das rodadas com solo, `-Wdangling-reference` do GCC 13 (hipotese: falso
+   positivo).
+
+Ferramentas prontas: `execucao/pipeline_um_comando.py` (usar `--simular` antes;
+`--sem-solo`, `--solar-a`), `verificacao/termica/valida_plausibilidade_fisica.py`
+(`--referencia`, `--saida`), `termica/grafico_temperaturas_zonas.py`,
+`termica/grafico_temperaturas_solo.py`, `verificacao/termica/sensibilidade_sotao.py`
+e `microclimaQuarteiraoCpp/execucao/verifica_toolchains.sh`. Rodadas de
+referencia (nao versionadas, nunca alterar) em `workspace/d101_cad_e4/`:
+`snappy_construcao_sotao_vento_congelado`,
+`snappy_construcao_solo_vento_congelado` (A 2229,78) e
+`snappy_construcao_solo_A1230_vento_congelado` (A 1230); bibliotecas em
+`workspace/bibliotecas_microclima_solo`. 24 h simuladas levam cerca de 1 h com
+8 processos.
+
+Regra: toda decisao entra em `DECISOES.md` com a referencia e o estado dela, e
+so o integrador consolida; ate la, `PENDENTE-<tema>-<slug>`.
