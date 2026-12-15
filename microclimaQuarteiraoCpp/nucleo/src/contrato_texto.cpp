@@ -64,7 +64,7 @@ bool leLinhaCasa
     if
     (
         chave != "zona" && chave != "fatia" && chave != "arfixo" && chave != "comp"
-     && chave != "cfd" && chave != "lig"
+     && chave != "cfd" && chave != "latente" && chave != "lig"
     )
     {
         return false;
@@ -129,6 +129,22 @@ bool leLinhaCasa
             throw std::invalid_argument("linha 'cfd' antes de 'comp'");
         }
         casa.zonas.back().componentes.back().patchCfd = patch;
+        return true;
+    }
+    if (chave == "latente")
+    {
+        std::string fracao;
+        in >> fracao;
+        if (casa.zonas.back().componentes.empty())
+        {
+            throw std::invalid_argument("linha 'latente' antes de 'comp'");
+        }
+        const double valor = leNumero(fracao);
+        if (valor < 0 || valor > 1)
+        {
+            throw std::invalid_argument("fracao latente fora de [0, 1]");
+        }
+        casa.zonas.back().componentes.back().fracaoEvaporativaSolar = valor;
         return true;
     }
     Componente p;

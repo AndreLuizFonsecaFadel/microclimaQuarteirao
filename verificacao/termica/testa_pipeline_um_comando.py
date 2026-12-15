@@ -28,7 +28,8 @@ class Cenario(unittest.TestCase):
             referencia=self.ref, caso_malha=self.malha, bibliotecas=self.libs,
             composicao=None, solar_a=None, sem_solo=False, sem_faixas=False, simular=True,
             temperatura_profunda=293.15, tempo_vento=36000.0, intervalo_trocas=100,
-            tempo="06:00:00")
+            tempo="06:00:00", fracao_evaporativa_grama=0.0,
+            absortancia_telhado=None)
         self.destinos = (os.path.join(base, "n_malha"), os.path.join(base, "n_cfd"))
 
     def tearDown(self):
@@ -67,7 +68,8 @@ class Cenario(unittest.TestCase):
                           "    absorptionEmissionModel none;\n}\n")
         anterior = pipe.ajusta_solar_a(self.malha, 1230.0)
         self.assertEqual(anterior, "2229.78119355")
-        texto = open(caminho).read()
+        with open(caminho) as arquivo:
+            texto = arquivo.read()
         self.assertIn("A               1230.0;", texto)
         self.assertIn("B               0.142;", texto)
         with open(caminho, "w") as arquivo:
@@ -79,6 +81,15 @@ class Cenario(unittest.TestCase):
         self.args.solar_a = 1230.0
         nomes = [n for n, _ in pipe.plano(self.args, *self.destinos)]
         self.assertEqual(nomes, ["solo", "vento_congelado", "ajuste_solar", "submissao"])
+
+    def test_plano_propaga_opcoes_fisicas_opt_in(self):
+        self.args.fracao_evaporativa_grama = 0.6
+        self.args.absortancia_telhado = 0.4
+        comando = pipe.plano(self.args, *self.destinos)[0][1]
+        self.assertIn("--fracao-evaporativa-grama", comando)
+        self.assertIn("0.6", comando)
+        self.assertIn("--absortancia-telhado", comando)
+        self.assertIn("0.4", comando)
 
     def test_composicao_invalida_barra_o_pre_voo(self):
         caminho = os.path.join(self.tmp.name, "c.json")

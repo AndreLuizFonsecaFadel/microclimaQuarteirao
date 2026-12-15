@@ -102,6 +102,7 @@ Fluxos fluxosExternos(const CompPrep& p, double ts)
     {
         f.solar = *c.absortanciaSolarExterna*c.irradianciaSolarWm2;
     }
+    f.solar -= c.fracaoEvaporativaSolar*std::max(0.0, f.solar);
     f.lw = c.fluxoLwExternoWm2;
     if (c.temperaturaCeuK)
     {
@@ -451,6 +452,10 @@ ResultadoCasa resolve
             if (!c.fluxoSolarAbsorvidoExternoWm2 && !c.absortanciaSolarExterna)
             {
                 invalido("falta absortancia solar em " + c.nome);
+            }
+            if (c.fracaoEvaporativaSolar < 0 || c.fracaoEvaporativaSolar > 1)
+            {
+                invalido("fracao evaporativa fora de [0, 1] em " + c.nome);
             }
             if (c.temperaturaCeuK)
             {

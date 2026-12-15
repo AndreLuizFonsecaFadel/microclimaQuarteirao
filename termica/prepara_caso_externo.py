@@ -248,7 +248,7 @@ solarLoadCoeffs
     sunLoadModel fairWeather;
     skyCloudCoverFraction 0;
     groundReflectivity 0.20;
-    A 2229.78119355;
+    A 1230;
     B 0.142064516129;
     C 0.058064516129;
 

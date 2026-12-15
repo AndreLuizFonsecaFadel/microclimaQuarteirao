@@ -129,6 +129,12 @@ class TestaMateriais(unittest.TestCase):
             100 * (amp / ref_amp - 1.0), math.degrees(fase - ref_fase)))
         self.assertLess(abs(amp / ref_amp - 1.0), 0.15)
 
+    def test_fluxo_latente_opt_in_remove_so_parcela_solar(self):
+        c = casa_de_um_componente(0.1, 2e5)["zonas"][0]["componentes"][0]
+        c["fluxo_solar_absorvido_externo_W_m2"] = 500.0
+        c["fracao_evaporativa_solar"] = 0.6
+        self.assertEqual(modelo_zona.fluxos_externos(c, 293.15)[1], 200.0)
+
 
 if __name__ == "__main__":
     unittest.main()

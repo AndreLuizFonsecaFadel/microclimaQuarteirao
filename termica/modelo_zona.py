@@ -103,6 +103,10 @@ def fluxos_externos(c, t_superficie):
     else:
         q_solar = (c["absortancia_solar_externa"] *
                    c["irradiancia_solar_W_m2"])
+    # HIPOTESE opt-in: gramado irrigado converte uma fracao da radiacao solar
+    # absorvida em fluxo latente. Nao e Penman--Monteith: nao usa umidade,
+    # vento, agua disponivel nem fechamento completo de energia.
+    q_solar -= c.get("fracao_evaporativa_solar", 0.0) * max(0.0, q_solar)
     q_lw = c.get("fluxo_lw_externo_W_m2", 0.0)
     if "temperatura_ceu_K" in c:
         q_lw += (c.get("emissividade_externa", 0.9) * SIGMA *

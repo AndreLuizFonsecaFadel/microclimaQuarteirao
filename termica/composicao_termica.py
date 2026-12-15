@@ -254,6 +254,8 @@ def _aplica_materiais_do_solo(por_nome, material_do_patch, t_solo, catalogo):
             "emissividade_externa": mat["emissividade"],
             "h_interno_W_m2K": materiais.H_INTERNO_RESERVATORIO,
             "temperatura_externa_K": t_solo, "irradiancia_solar_W_m2": 0.0})
+        if mat["fracao_evaporativa_solar"]:
+            comp["fracao_evaporativa_solar"] = mat["fracao_evaporativa_solar"]
         alvo["condicoes_zona"].update({"renovacoes_ar_h": 0.0,
                                        "temperatura_ar_imposta_K": t_solo})
         alvo["material"] = item["material"]

@@ -41,6 +41,8 @@ struct Componente
     double fluxoLwExternoWm2 = 0;
     std::optional<double> temperaturaCeuK;   // se presente, soma o LW do ceu
     double emissividadeExterna = 0.9;
+    // Hipotese opt-in: parcela da radiacao solar absorvida removida como latente
+    double fracaoEvaporativaSolar = 0;
 };
 
 struct CondicoesZona

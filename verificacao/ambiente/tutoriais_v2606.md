@@ -88,7 +88,9 @@ sao fatos lidos nos dicionarios dos tutoriais, para decidir o que reaproveitar.
 - Radiacao `solarLoad` direto (nao `viewFactor`):
   `sunDirectionModel constant`, `sunDirection (-1 0.7 -1.5)`; Los Angeles
   (latitude 34,05, longitude -118,24), dia 22, 10 h.
-  `sunLoadModel fairWeather` com `A 2229.78`, `B 0.142`, `C 0.058`,
+  `sunLoadModel fairWeather` com `A 2229.78`, `B 0.142`, `C 0.058`;
+  **nao reutilizar A no D101**: a tabela ASHRAE de janeiro adota `A 1230`,
+  `B 0.142`, `C 0.058` (fonte em `FONTES_A_BUSCAR.md`, secao 5),
   `groundReflectivity 0.2`, raios refletidos 10 x 10, duas bandas espectrais.
   `wallCoupled true`, `solidCoupled false`.
 - `boundaryRadiationProperties`, por patch: padrao `".*"` `transparent`; corpo e

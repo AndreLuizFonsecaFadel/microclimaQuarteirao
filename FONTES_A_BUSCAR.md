@@ -110,9 +110,16 @@ Fato verificado no codigo: `solarCalculator.C:313` calcula
 `directSolarRad = A / exp(B / sin(beta))`. Com `B = 0,142` e sol no zenite,
 `A = 2229,78` (valor copiado do tutorial `simpleCarSolarPanel`, que e o que o
 projeto usava) da 1934 W/m2, acima da constante solar (1361 W/m2). Os tutoriais
-`externalSolarLoad` e `solarBeamWithTrees` usam `A = 500`. Hipotese (memoria, a
-confirmar na tabela ASHRAE de ceu claro): `A ~ 1230 W/m2` em janeiro, `B 0,142`,
-`C 0,058`. Registrado como `PENDENTE-d101-irradiancia-fairweather-A`.
+`externalSolarLoad` e `solarBeamWithTrees` usam `A = 500`.
+
+**Fonte lida em 2026-12-15:** tabela 7.6 de *Renewable and Efficient Electric
+Power Systems* (2a ed., fonte declarada: ASHRAE 1993) reproduz para janeiro
+`A = 1230 W/m2`, `B = 0,142`, `C = 0,058`; a mesma tripla aparece em tabela de
+ASHRAE clear-sky de material didatico. Portanto os tres coeficientes do caso
+de janeiro foram corrigidos para esses valores. **Limite:** a tabela e de ceu
+claro generico, nao uma calibracao por radiometro em Copacabana; a irradiancia
+absoluta local continua sem validacao. Registrado como
+`PENDENTE-d101-irradiancia-fairweather-A`.
 
 ## 6. Conforto a 1,5 m (D40)
 

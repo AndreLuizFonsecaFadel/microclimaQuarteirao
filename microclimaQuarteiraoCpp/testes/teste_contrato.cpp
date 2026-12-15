@@ -47,6 +47,13 @@ int main()
     mqc::validaPesosContraZonas(g);
     CHECK(g.contrato.casas.size() == 3);
     CHECK(g.cortes.empty());
+    std::istringstream latente(
+        "casa solo 0\n"
+        "zona grama 1 0 1.2 1005 0 0 proporcional_area_opaca\n"
+        "comp piso piso terreno 1 293.15 0.1 1000 0.9 0 0 1 - - 0.78 1000 0 - 0.95\n"
+        "latente 0.6\n");
+    const mqc::ContratoTexto solo = mqc::leContratoTexto(latente);
+    CHECK(solo.contrato.casas[0].zonas[0].componentes[0].fracaoEvaporativaSolar == 0.6);
     CHECK(g.pesos.size() == 12);
     const std::vector<double>& dividido = g.pesos.at("predio-17_terreo_sul");
     int positivos = 0;

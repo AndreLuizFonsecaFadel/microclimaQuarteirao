@@ -136,6 +136,8 @@ def linhas_casa(casa, com_cfd=False):
                     "absortancia_solar_externa", "h_externo_W_m2K",
                     "fluxo_lw_externo_W_m2", "temperatura_ceu_K",
                     "emissividade_externa"))))
+            if c.get("fracao_evaporativa_solar", 0.0):
+                out.append("latente %s" % f(c["fracao_evaporativa_solar"]))
             if com_cfd and "patch_cfd" in c:
                 out.append("cfd %s" % c["patch_cfd"])
     for lig in casa["acoplamentos_interzonais"]:

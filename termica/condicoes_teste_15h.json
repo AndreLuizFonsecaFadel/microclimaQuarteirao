@@ -17,7 +17,7 @@
   },
   "modelo_solar": {
     "modelo": "fairWeather do OpenFOAM v2606",
-    "A_W_m2": 2229.78119355,
+    "A_W_m2": 1230.0,
     "B": 0.142064516129,
     "C": 0.058064516129,
     "refletancia_solo": 0.20,

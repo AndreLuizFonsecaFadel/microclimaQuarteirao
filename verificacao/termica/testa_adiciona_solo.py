@@ -120,6 +120,25 @@ class EdicaoDeDicionarios(unittest.TestCase):
             self.assertIn("emissivity (0.93); absorptivity (0.85)", texto)
             self.assertIn("\"garagem_.*\"", texto)
 
+    def test_opcoes_fisicas_sao_opt_in_e_so_alteram_caso_novo(self):
+        with tempfile.TemporaryDirectory() as base:
+            self.escreve(base, "constant/boundaryRadiationProperties", (
+                '"casa_.*telhado.*"\n{ absorptivity (0.60); }\n'
+                '"casa_.*laje_cobertura.*"\n{ absorptivity (0.60); }\n'))
+            self.escreve(base, "caso_quadrantes.json", json.dumps({"casas": [
+                {"nome": "solo", "zonas": [{"material": "grama",
+                 "componentes": [{}]}]}]}))
+            prepara_solo_cad.aplica_opcoes_fisicas(base, 0.6, 0.4)
+            with open(os.path.join(base, "constant", "boundaryRadiationProperties")) as arquivo:
+                texto = arquivo.read()
+            self.assertEqual(texto.count("absorptivity (0.4)"), 2)
+            with open(os.path.join(base, "caso_quadrantes.json")) as arquivo:
+                dados = json.load(arquivo)
+            self.assertEqual(dados["casas"][0]["zonas"][0]["componentes"][0][
+                "fracao_evaporativa_solar"], 0.6)
+            with self.assertRaises(ValueError):
+                prepara_solo_cad.aplica_opcoes_fisicas(base, 1.1, None)
+
 
 def campo(blocos_por_patch):
     corpo = "".join("    {}\n    {{\n{}\n    }}\n".format(n, b)

@@ -115,6 +115,11 @@ def plano(args, destino_malha, destino_cfd):
                    "--temperatura-profunda", repr(args.temperatura_profunda)]
         if args.sem_faixas:
             comando.append("--sem-faixas")
+        if args.fracao_evaporativa_grama:
+            comando.extend(["--fracao-evaporativa-grama",
+                            repr(args.fracao_evaporativa_grama)])
+        if args.absortancia_telhado is not None:
+            comando.extend(["--absortancia-telhado", repr(args.absortancia_telhado)])
         passos.append(("solo", comando))
         origem_malha = destino_malha
     comando = [py, os.path.join(RAIZ, "execucao", "prepara_vento_congelado.py"),
@@ -147,6 +152,10 @@ def main():
     analisador.add_argument("--tempo", default="06:00:00", help="walltime da simulacao")
     analisador.add_argument("--solar-a", type=float,
                             help="coeficiente A do fairWeather (W/m2) no caso novo")
+    analisador.add_argument("--fracao-evaporativa-grama", type=float, default=0.0,
+                            help="HIPOTESE opt-in: fracao da radiacao da grama removida como latente")
+    analisador.add_argument("--absortancia-telhado", type=float,
+                            help="HIPOTESE opt-in: absortancia de telha/laje de cobertura")
     analisador.add_argument("--bibliotecas", default=BIBLIOTECAS_PADRAO)
     analisador.add_argument("--simular", action="store_true")
     args = analisador.parse_args()

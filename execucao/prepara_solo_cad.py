@@ -23,6 +23,7 @@ Uso: prepara_solo_cad.py <caso_origem> <caso_destino> [--temperatura-profunda K]
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -155,7 +156,47 @@ def troca_controle(caso):
         arquivo.write(texto)
 
 
-def prepara(origem, destino, temperatura_profunda, faixas=True):
+def aplica_opcoes_fisicas(caso, fracao_evaporativa_grama, absortancia_telhado):
+    """Aplica hipoteses opt-in ao caso novo, depois de gerar o contrato.
+
+    A fracao evaporativa remove a parcela indicada da radiacao solar absorvida
+    pela grama como fluxo latente no balanco de zonas. A absortancia altera
+    telhas e a laje exposta; nenhuma delas e medida deste quarteirao.
+    """
+    if not (0.0 <= fracao_evaporativa_grama <= 1.0):
+        raise ValueError("fracao evaporativa fora de [0, 1]")
+    if absortancia_telhado is not None and not (0.0 < absortancia_telhado <= 1.0):
+        raise ValueError("absortancia do telhado fora de (0, 1]")
+    if fracao_evaporativa_grama:
+        caminho = os.path.join(caso, "caso_quadrantes.json")
+        with open(caminho) as arquivo:
+            contrato = json.load(arquivo)
+        for casa in contrato["casas"]:
+            if casa["nome"] != "solo":
+                continue
+            for zona in casa["zonas"]:
+                if zona.get("material") == "grama":
+                    zona["componentes"][0]["fracao_evaporativa_solar"] = (
+                        fracao_evaporativa_grama)
+        with open(caminho, "w") as arquivo:
+            json.dump(contrato, arquivo, indent=2, sort_keys=True)
+            arquivo.write("\n")
+    if absortancia_telhado is not None:
+        caminho = os.path.join(caso, "constant", "boundaryRadiationProperties")
+        with open(caminho) as arquivo:
+            texto = arquivo.read()
+        padrao = re.compile(
+            r'((?:"casa_\.\*(?:telhado|laje_cobertura)\.\*"|'
+            r'"casa_\.\*laje_cobertura\.\*")[\s\S]*?absorptivity \()0\.60(\);)')
+        texto, n = padrao.subn(r"\g<1>{:g}\g<2>".format(absortancia_telhado), texto)
+        if n != 2:
+            raise ValueError("esperava duas absortancias de cobertura, achei {}".format(n))
+        with open(caminho, "w") as arquivo:
+            arquivo.write(texto)
+
+
+def prepara(origem, destino, temperatura_profunda, faixas=True,
+            fracao_evaporativa_grama=0.0, absortancia_telhado=None):
     origem, destino = os.path.abspath(origem), os.path.abspath(destino)
     if os.path.exists(destino):
         raise ValueError("destino ja existe: " + destino)
@@ -172,6 +213,7 @@ def prepara(origem, destino, temperatura_profunda, faixas=True):
         [sys.executable, os.path.join(RAIZ, "termica", "adiciona_solo.py"), destino]
         + ["{}={}".format(p, m) for p, m in MATERIAL_DO_PATCH]
         + ["--temperatura-profunda", repr(temperatura_profunda)])
+    aplica_opcoes_fisicas(destino, fracao_evaporativa_grama, absortancia_telhado)
     subprocess.check_call([
         sys.executable, os.path.join(RAIZ, "verificacao", "termica", "gera_contrato_cpp.py"),
         destino])
@@ -184,6 +226,8 @@ def prepara(origem, destino, temperatura_profunda, faixas=True):
         "patches": {p: {"material": m, "area_m2": areas[p]} for p, m in MATERIAL_DO_PATCH},
         "area_total_m2": total,
         "faixas_de_rua_e_calcada": faixas,
+        "fracao_evaporativa_solar_grama": fracao_evaporativa_grama,
+        "absortancia_telhado": absortancia_telhado,
         "limitacao": "faixas retas; garagens nao separadas",
     }
     with open(os.path.join(destino, "solo_cad.json"), "x") as arquivo:
@@ -199,8 +243,13 @@ def main():
     analisador.add_argument("destino")
     analisador.add_argument("--temperatura-profunda", type=float, default=293.15)
     analisador.add_argument("--sem-faixas", action="store_true")
+    analisador.add_argument("--fracao-evaporativa-grama", type=float, default=0.0,
+                            help="HIPOTESE opt-in: parcela [0,1] da radiacao solar da grama como latente")
+    analisador.add_argument("--absortancia-telhado", type=float,
+                            help="HIPOTESE opt-in: absortancia de telha e laje de cobertura")
     args = analisador.parse_args()
-    prepara(args.origem, args.destino, args.temperatura_profunda, not args.sem_faixas)
+    prepara(args.origem, args.destino, args.temperatura_profunda, not args.sem_faixas,
+            args.fracao_evaporativa_grama, args.absortancia_telhado)
 
 
 if __name__ == "__main__":

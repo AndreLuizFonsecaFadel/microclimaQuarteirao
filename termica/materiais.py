@@ -26,7 +26,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 CATALOGO = os.path.join(AQUI, "materiais.json")
 H_INTERNO_RESERVATORIO = 1000.0
 CHAVES = ("absortancia_solar", "emissividade", "condutividade_W_mK",
-          "capacidade_volumetrica_J_m3K", "origem")
+          "capacidade_volumetrica_J_m3K", "fracao_evaporativa_solar", "origem")
 
 
 def carrega(caminho=CATALOGO):
@@ -41,10 +41,14 @@ def carrega(caminho=CATALOGO):
         if set(mat) != set(CHAVES):
             raise ValueError("material {}: chaves {}".format(nome, sorted(mat)))
         for chave in CHAVES[:-1]:
-            if not (isinstance(mat[chave], (int, float)) and mat[chave] > 0):
+            if not (isinstance(mat[chave], (int, float)) and
+                    (mat[chave] >= 0 if chave == "fracao_evaporativa_solar"
+                     else mat[chave] > 0)):
                 raise ValueError("material {}: {} invalido".format(nome, chave))
         if mat["absortancia_solar"] > 1 or mat["emissividade"] > 1:
             raise ValueError("material {}: alfa/epsilon acima de 1".format(nome))
+        if mat["fracao_evaporativa_solar"] > 1:
+            raise ValueError("material {}: fracao evaporativa acima de 1".format(nome))
     return dados
 
 
