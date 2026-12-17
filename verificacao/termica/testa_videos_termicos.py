@@ -96,6 +96,24 @@ def main():
             tamanhos = [fim - inicio for inicio, fim in intervalos]
             assert max(tamanhos) - min(tamanhos) < 1e-10
         vistas.plt.close(figura)
+        with patch.object(vistas.plt, "close"):
+            vistas.desenha_comparativo(
+                face, "teste", grafico,
+                {"temperatura": (19.0, 21.0), "solar": (0.0, 3.0)},
+                "vento de teste")
+            figura = vistas.plt.gcf()
+        assert len(figura.axes) == 5
+        rosa = figura.axes[-1]
+        assert rosa.get_xlim()[0] < rosa.get_xlim()[1]
+        vistas.plt.close(figura)
+        with patch.object(vistas.plt, "close"):
+            vistas.desenha_comparativo(
+                face, "teste", grafico,
+                {"temperatura": (19.0, 21.0), "solar": (0.0, 3.0)},
+                "vento de teste", invertida=True)
+            figura = vistas.plt.gcf()
+        assert figura.axes[-1].get_xlim()[0] > figura.axes[-1].get_xlim()[1]
+        vistas.plt.close(figura)
         faces = [("casa_A", [(0, 0, 0), (1, 0, 0), (0, 1, 0)], 20.0, 2.0)]
         try:
             vistas.desenha(faces, "solar", "teste", grafico, (0.0, 1.0))

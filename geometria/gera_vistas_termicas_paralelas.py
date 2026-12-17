@@ -247,6 +247,76 @@ def desenha(superficies, grandeza, horario, destino, escala_fixa=None, vento=Non
     plt.close(figura)
 
 
+def desenha_rosa_orientacao(figura, invertida):
+    """Rosa fixa no canto superior esquerdo, na orientacao da camera."""
+    eixo = figura.add_axes([0.018, 0.775, 0.105, 0.135])
+    eixo.set_aspect("equal")
+    if invertida:
+        eixo.set_xlim(6, -6)
+        eixo.set_ylim(6, -6)
+    else:
+        eixo.set_xlim(-6, 6)
+        eixo.set_ylim(-6, 6)
+    rosa_dos_ventos.desenha_2d(eixo, (0, 0), 3.2)
+    eixo.set_axis_off()
+
+
+def desenha_comparativo(superficies, horario, destino, escalas, vento, invertida=False):
+    """Desenha temperatura e insolacao lado a lado, para uma orientacao."""
+    superficies = recorta_primeira_malha(superficies)
+    if set(escalas) != set(("temperatura", "solar")):
+        raise ValueError("escalas de temperatura e solar obrigatorias")
+    vertices = [face[1] for face in superficies]
+    limites = [[p[i] for face in vertices for p in face] for i in range(3)]
+    margem = 2
+    centro_x = (min(limites[0]) + max(limites[0])) / 2.0
+    centro_y = (min(limites[1]) + max(limites[1])) / 2.0
+    alcance = max(max(limites[0]) - min(limites[0]),
+                  max(limites[1]) - min(limites[1])) + 2 * margem
+    angulo = 90 if invertida else -90
+    figura = plt.figure(figsize=(16, 9))
+    for posicao, grandeza in enumerate(("temperatura", "solar"), 1):
+        indice = 2 if grandeza == "temperatura" else 3
+        valores = [face[indice] for face in superficies]
+        vmin, vmax = escalas[grandeza]
+        if min(valores) < vmin or max(valores) > vmax:
+            raise ValueError("escala fixa nao cobre os valores")
+        norma = colors.Normalize(vmin=vmin, vmax=vmax)
+        cmap = plt.get_cmap("coolwarm" if grandeza == "temperatura" else "inferno")
+        eixo = figura.add_subplot(1, 2, posicao, projection="3d")
+        eixo.add_collection3d(Poly3DCollection(
+            vertices, facecolors=[cmap(norma(x)) for x in valores],
+            edgecolors=[((0.8, 0.8, 0.8, 0.8) if grandeza == "solar"
+                         else (0.05, 0.05, 0.05, 0.5))
+                        if "_janela_" in f[0] else (0, 0, 0, 0.08)
+                        for f in superficies], linewidths=0.25))
+        eixo.set_xlim(centro_x - alcance / 2, centro_x + alcance / 2)
+        eixo.set_ylim(centro_y - alcance / 2, centro_y + alcance / 2)
+        eixo.set_zlim(-0.42 * alcance, 0.58 * alcance)
+        if hasattr(eixo, "set_box_aspect"):
+            eixo.set_box_aspect((1, 1, 1))
+        eixo.view_init(elev=25, azim=angulo)
+        eixo.dist = 3.4
+        eixo.set_title("Temperatura da superficie (°C)" if grandeza == "temperatura"
+                       else "Fluxo solar direto absorvido (W/m²)", pad=5)
+        eixo.set_axis_off()
+        escala = ScalarMappable(norm=norma, cmap=cmap)
+        escala.set_array(valores)
+        barra = figura.colorbar(escala, ax=eixo, fraction=0.036, pad=0.012)
+        barra.set_label("°C" if grandeza == "temperatura" else "W/m²")
+    orientacao = "Vista invertida" if invertida else "Norte acima | Leste a direita"
+    figura.suptitle("Superficies externas — {} BRT\n{}".format(horario, orientacao),
+                    fontsize=17, y=0.975)
+    figura.text(0.5, 0.052, vento, ha="center", fontsize=10)
+    figura.text(0.5, 0.018, "Recorte: primeira malha de refino | "
+                "teste experimental; nao e previsao fisica validada",
+                ha="center", fontsize=10)
+    figura.subplots_adjust(left=0.035, right=0.985, bottom=0.085, top=0.87, wspace=0.10)
+    desenha_rosa_orientacao(figura, invertida)
+    figura.savefig(destino, dpi=120)
+    plt.close(figura)
+
+
 def desenha_temperaturas_internas(caso, fim, horario, destino, superficies=None):
     pasta = os.path.join(caso, "termica_trocas")
     arquivos = []

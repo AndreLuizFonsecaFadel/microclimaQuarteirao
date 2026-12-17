@@ -63,3 +63,23 @@ artefatos nao versionados foram movidos, de forma reversivel, para
 
 - Na proxima rodada nova, configurar `garagem_.*` com o mesmo tratamento da
   `calcada`. Nao alterar as rodadas existentes para manter sua reprodutibilidade.
+
+## Padrao solicitado para MP4s termicos
+
+### FATO
+
+- O formato anterior tinha dois arquivos independentes, `temperatura.mp4` e
+  `solar.mp4`, e duas vistas obliquas em cada arquivo. A rosa estava no plano
+  do terreno e podia ficar pouco visivel.
+
+### Alteracao
+
+- Cada quadro passa a comparar temperatura e insolacao lado a lado.
+- `norte_acima.mp4` usa a camera com Norte acima e Leste a direita; a rosa fixa
+  no canto superior esquerdo confirma essa orientacao.
+- `invertida.mp4` usa a camera oposta e a mesma grade, escalas, rosa e margens.
+
+### HIPOTESE
+
+- A comparacao no mesmo instante e o par de orientacoes opostas reduzem a
+  ambiguidade de leitura espacial sem alterar campos ou valores CFD.

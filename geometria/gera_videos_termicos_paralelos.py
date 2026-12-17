@@ -49,19 +49,19 @@ def executa(caso, destino, intervalo, quadros):
     escalas = {"temperatura": (vmin, vmax), "solar": (0.0, max(1.0, solar))}
     os.makedirs(destino)
     with tempfile.TemporaryDirectory(prefix="quadros_", dir=destino) as temporario:
-        for grandeza in ("temperatura", "solar"):
-            pasta = os.path.join(temporario, grandeza)
+        for nome, invertida in (("norte_acima", False), ("invertida", True)):
+            pasta = os.path.join(temporario, nome)
             os.makedirs(pasta)
             for indice in range(1, quadros + 1):
                 tempo = indice * intervalo
                 faces = vistas.le_superficies(caso, str(tempo))
                 horario = (inicio + datetime.timedelta(seconds=tempo)).strftime(
                     "%d/%m/%Y %H:%M:%S")
-                vistas.desenha(faces, grandeza, horario,
-                               os.path.join(pasta, "quadro_{:03d}.png".format(indice)),
-                               escalas[grandeza], vento)
-                print("{} {}/{}".format(grandeza, indice, quadros), flush=True)
-            codifica(pasta, os.path.join(destino, grandeza + ".mp4"), quadros)
+                vistas.desenha_comparativo(
+                    faces, horario, os.path.join(pasta, "quadro_{:03d}.png".format(indice)),
+                    escalas, vento, invertida)
+                print("{} {}/{}".format(nome, indice, quadros), flush=True)
+            codifica(pasta, os.path.join(destino, nome + ".mp4"), quadros)
     fim = intervalo * quadros
     horario = (inicio + datetime.timedelta(seconds=fim)).strftime("%d/%m/%Y %H:%M:%S")
     vistas.desenha_temperaturas_internas(
