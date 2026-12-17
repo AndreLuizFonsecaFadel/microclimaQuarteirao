@@ -51,3 +51,15 @@ artefatos nao versionados foram movidos, de forma reversivel, para
 - Selecionar a face de piso pelo centro evita ampliar artificialmente o
   enquadramento nas transicoes de nivel e e visualmente mais legivel do que
   cortar poligonos na fronteira. Nao altera os resultados CFD.
+
+## Pendencia para a proxima simulacao
+
+### FATO
+
+- A garagem usa hoje `T fixedValue 293,15 K`; a calcada tem tratamento termico
+  proprio no preparo do caso.
+
+### Acao solicitada
+
+- Na proxima rodada nova, configurar `garagem_.*` com o mesmo tratamento da
+  `calcada`. Nao alterar as rodadas existentes para manter sua reprodutibilidade.
