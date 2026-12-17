@@ -26,3 +26,28 @@ A tentativa anterior mudou somente a vista isometrica dos planos de vento e
 gerou artefatos incorretos. O codigo correspondente foi restaurado. Os
 artefatos nao versionados foram movidos, de forma reversivel, para
 `workspace/analises/artefatos_isometricos_revertidos_20261217/`.
+
+## Correcao final solicitada
+
+### FATO
+
+- `le_superficies()` excluia os patches `garagem_*`; por isso essas areas eram
+  fundo branco nos mapas termicos, e nao uma temperatura branca ou ausente.
+- A malha D101/E4 define o primeiro refino no nivel 3: `x=[-22, 22] m` e
+  `y=[-46, 46] m`, obtido do quarteirao de referencia `[-12, 12] x [-36, 36] m`
+  com margem de 10 m em `malha/parametros_malha.json`.
+
+### Alteracao
+
+- Os patches `garagem_*` passam a ser lidos com temperatura e fluxo solar.
+- As duas vistas isometricas dos MP4s termicos usam apenas o primeiro refino;
+  edificacoes ficam completas e as faces de piso sao selecionadas pelo centro
+  dentro desse retangulo.
+- O teste `verificacao/termica/testa_videos_termicos.py` cobre o recorte e a
+  preservacao de garagem.
+
+### HIPOTESE
+
+- Selecionar a face de piso pelo centro evita ampliar artificialmente o
+  enquadramento nas transicoes de nivel e e visualmente mais legivel do que
+  cortar poligonos na fronteira. Nao altera os resultados CFD.

@@ -24,6 +24,10 @@ import rosa_dos_ventos
 
 
 QUADRANTES = ("SO", "NO", "SE", "NE")
+# Caixa de refino de nivel 3 da geometria D101/E4: quarteirao de referencia
+# x=[-12, 12], y=[-36, 36] com margem de 10 m.  E' a primeira malha (a mais
+# proxima das edificacoes) definida em malha/parametros_malha.json.
+PRIMEIRA_MALHA_XY = (-22.0, 22.0, -46.0, 46.0)
 
 
 def identifica_casas(superficies):
@@ -124,7 +128,7 @@ def le_superficies(caso, tempo):
             for nome in ("T", "qprimaryRad_0")
         }
         for nome, inicio, quantidade in confere_malha.le_boundary(pm):
-            if not (nome.startswith("casa_") or nome in (
+            if not (nome.startswith("casa_") or nome.startswith("garagem_") or nome in (
                     "terreno_grama", "rua_asfalto", "calcada")) or not quantidade:
                 continue
             valores = []
@@ -150,7 +154,26 @@ def le_superficies(caso, tempo):
     return superficies
 
 
+def recorta_primeira_malha(superficies):
+    """Mantem edificacoes e faces de piso cujo centro cai no refino nivel 3."""
+    xmin, xmax, ymin, ymax = PRIMEIRA_MALHA_XY
+    resultado = []
+    for face in superficies:
+        nome, vertices = face[0], face[1]
+        if nome.startswith("casa_") or nome.startswith("garagem_"):
+            resultado.append(face)
+            continue
+        centro_x = sum(ponto[0] for ponto in vertices) / len(vertices)
+        centro_y = sum(ponto[1] for ponto in vertices) / len(vertices)
+        if xmin <= centro_x <= xmax and ymin <= centro_y <= ymax:
+            resultado.append(face)
+    if not resultado:
+        raise ValueError("recorte da primeira malha sem superficies")
+    return resultado
+
+
 def desenha(superficies, grandeza, horario, destino, escala_fixa=None, vento=None):
+    superficies = recorta_primeira_malha(superficies)
     indice = 2 if grandeza == "temperatura" else 3
     valores = [face[indice] for face in superficies]
     minimo, maximo = min(valores), max(valores)
@@ -189,8 +212,7 @@ def desenha(superficies, grandeza, horario, destino, escala_fixa=None, vento=Non
                         for f in superficies],
             linewidths=0.25)
         eixo.add_collection3d(colecao)
-        # Enquadramento comum aos videos de vento: preserva todo o terreno e
-        # as casas, com uma folga curta em vez de uma caixa alta vazia.
+        # Enquadramento da primeira malha de refino, com uma folga curta.
         margem = 2
         centro_x = (min(limites[0]) + max(limites[0])) / 2.0
         centro_y = (min(limites[1]) + max(limites[1])) / 2.0
@@ -215,7 +237,8 @@ def desenha(superficies, grandeza, horario, destino, escala_fixa=None, vento=Non
     barra = figura.colorbar(escala, ax=figura.axes, fraction=0.032, pad=0.015)
     barra.set_label(unidade)
     figura.suptitle("{} — {} BRT".format(titulo, horario), fontsize=17, y=0.975, zorder=10)
-    figura.text(0.5, 0.935, detalhe, ha="center", fontsize=11, zorder=10)
+    figura.text(0.5, 0.935, detalhe + " | recorte: primeira malha de refino",
+                ha="center", fontsize=11, zorder=10)
     if vento:
         figura.text(0.5, 0.91, vento, ha="center", fontsize=10, zorder=10)
     figura.text(0.5, 0.018, "Teste experimental; nao e previsao fisica validada",

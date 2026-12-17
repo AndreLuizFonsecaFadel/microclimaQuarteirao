@@ -29,6 +29,11 @@ def main():
     assert casas == {"A": "NO", "B": "SO", "C": "NE", "D": "SE"}
     assert vistas.identifica_casas(superficies + [
         ("terreno_grama", [(-20, -20, 0), (20, -20, 0)], 20.0, 0.0)]) == casas
+    recorte = vistas.recorta_primeira_malha([
+        ("garagem_A", [(30, 60, 0), (31, 60, 0)], 20.0, 0.0),
+        ("terreno_grama", [(0, 0, 0), (1, 0, 0)], 20.0, 0.0),
+        ("rua_asfalto", [(30, 60, 0), (31, 60, 0)], 20.0, 0.0)])
+    assert [face[0] for face in recorte] == ["garagem_A", "terreno_grama"]
     assert [vistas.rotulo_zona("C terreo_q{}".format(i), casas) for i in range(4)] == [
         "NE-T/SO", "NE-T/NO", "NE-T/SE", "NE-T/NE"]
     assert vistas.rotulo_zona("C superior_q2", casas) == "NE-S/SE"
