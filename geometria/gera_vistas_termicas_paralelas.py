@@ -30,7 +30,9 @@ def identifica_casas(superficies):
     limites = {}
     for nome, vertices, _, _ in superficies:
         partes = nome.split("_")
-        if len(partes) < 3 or partes[0] != "casa":
+        if partes[0] != "casa":
+            continue
+        if len(partes) < 3:
             raise ValueError("patch de casa invalido: " + nome)
         coordenadas = limites.setdefault(partes[1], [[], []])
         for ponto in vertices:
@@ -122,7 +124,8 @@ def le_superficies(caso, tempo):
             for nome in ("T", "qprimaryRad_0")
         }
         for nome, inicio, quantidade in confere_malha.le_boundary(pm):
-            if not nome.startswith("casa_") or not quantidade:
+            if not (nome.startswith("casa_") or nome in (
+                    "terreno_grama", "rua_asfalto", "calcada")) or not quantidade:
                 continue
             valores = []
             for campo in ("T", "qprimaryRad_0"):
@@ -156,14 +159,14 @@ def desenha(superficies, grandeza, horario, destino, escala_fixa=None, vento=Non
         vmax = math.ceil(maximo * 10) / 10.0
         if vmin == vmax:
             vmin, vmax = vmin - 0.1, vmax + 0.1
-        titulo = "Temperatura das superficies das casas"
+        titulo = "Temperatura das superficies: casas e chao"
         unidade = "Temperatura da face externa (°C)"
         detalhe = "Min {:.4f} °C | max {:.4f} °C | amplitude {:.4f} °C".format(
             minimo, maximo, maximo - minimo)
         cmap = plt.get_cmap("coolwarm")
     else:
         vmin, vmax = 0.0, max(1.0, maximo)
-        titulo = "Fluxo solar direto absorvido pelas casas"
+        titulo = "Fluxo solar direto absorvido: casas e chao"
         unidade = "Fluxo solar direto absorvido (W/m²)"
         detalhe = "Max {:.2e} W/m²; nao inclui radiacao difusa".format(maximo)
         cmap = plt.get_cmap("inferno")
@@ -265,7 +268,7 @@ def desenha_temperaturas_internas(caso, fim, horario, destino, superficies=None)
         for nome, valores in sorted(series.items()):
             grupo = nome.rsplit("_q", 1)[0]
             grupos.setdefault(grupo, []).append((nome, valores))
-        figura, eixos = plt.subplots(len(grupos), 1, figsize=(12, 12),
+        figura, eixos = plt.subplots(len(grupos), 1, figsize=(12, max(12, 3.8 * len(grupos))),
                                      sharex=True, squeeze=False)
         for eixo, (grupo, curvas) in zip(eixos[:, 0], sorted(grupos.items())):
             for nome, valores in curvas:
@@ -283,7 +286,11 @@ def desenha_temperaturas_internas(caso, fim, horario, destino, superficies=None)
         figura.suptitle("Temperaturas internas ate {} BRT\n"
                        "Escalas verticais independentes; teste experimental{}".format(
                            horario, explicacao))
-        figura.tight_layout(rect=(0, 0, 1, 0.94 if tem_quadrantes else 0.96))
+        # Matplotlib 3.0 pode levantar TypeError em tight_layout quando ha
+        # muitos paineis/legendas (sotao + solo). Espacamento explicito e
+        # deterministico evita abortar o pos-processamento depois dos MP4.
+        figura.subplots_adjust(left=0.10, right=0.98, bottom=0.06,
+                               top=0.91 if tem_quadrantes else 0.94, hspace=0.48)
     else:
         figura, eixo = plt.subplots(figsize=(12, 6))
         for nome, valores in sorted(series.items()):

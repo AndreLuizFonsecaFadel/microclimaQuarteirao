@@ -139,6 +139,16 @@ class EdicaoDeDicionarios(unittest.TestCase):
             with self.assertRaises(ValueError):
                 prepara_solo_cad.aplica_opcoes_fisicas(base, 1.1, None)
 
+    def test_controle_aceita_ancora_sem_sufixo_de_cobertura(self):
+        with tempfile.TemporaryDirectory() as base:
+            self.escreve(base, "system/controlDict", (
+                '    qParede\n    {\n        patches         ( "casa_.*" );\n    }\n'
+                '    media_casa_A_parede_norte\n    {\n    }\n'))
+            prepara_solo_cad.troca_controle(base)
+            with open(os.path.join(base, "system", "controlDict")) as arquivo:
+                texto = arquivo.read()
+            self.assertIn("media_terreno_grama", texto)
+
 
 def campo(blocos_por_patch):
     corpo = "".join("    {}\n    {{\n{}\n    }}\n".format(n, b)

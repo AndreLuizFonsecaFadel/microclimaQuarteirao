@@ -44,6 +44,9 @@ X0, X1, Y0, Y1 = -30.0, 30.0, -40.0, 70.0
 OPACIDADE_SUPERIOR = 0.5
 ESPACAMENTO_SEMENTES = 1.5
 MARGEM_ENTRADA = 0.5
+# O recorte em planta e identico ao dos videos de vento. Em projecao isometrica,
+# 46 ocupa melhor a tela 16:9 sem cortar casas ou terreno desse mesmo recorte.
+ESCALA_CAMERA_PADRAO = 46.0
 
 
 def escala_dos_planos(caso):
@@ -72,8 +75,8 @@ def horario(caso, tempo):
     return (inicio + datetime.timedelta(seconds=tempo)).strftime("%d/%m/%Y %H:%M:%S")
 
 
-def executa(caso, saidas, escala, resolucao, linhas=True, solo_fluxo=False,
-            escala_fluxo=None):
+def executa(caso, saidas, escala, resolucao, escala_camera=ESCALA_CAMERA_PADRAO,
+            linhas=True, solo_fluxo=False, escala_fluxo=None):
     """`saidas` e uma lista de (tempo, arquivo.png); o pipeline e montado uma vez."""
     tempo = saidas[0][0]
     from paraview.simple import (OpenFOAMReader, CellDatatoPointData, Slice, Show,
@@ -110,7 +113,9 @@ def executa(caso, saidas, escala, resolucao, linhas=True, solo_fluxo=False,
     vista.ViewSize = list(resolucao)
     vista.ViewTime = tempo
     vista.Background = [1.0, 1.0, 1.0]
-    vista.OrientationAxesVisibility = 1
+    # A legenda textual ja declara os eixos; retirar o triedro libera o canto
+    # para a cena e evita margem visual adicional.
+    vista.OrientationAxesVisibility = 0
     vista.UseColorPaletteForBackground = 0
     vista.EnableRenderOnInteraction = 0
     vista.CameraParallelProjection = 1
@@ -185,8 +190,8 @@ def executa(caso, saidas, escala, resolucao, linhas=True, solo_fluxo=False,
         barra_solo.TitleColor = barra_solo.LabelColor = [0, 0, 0]
         barra_solo.WindowLocation = "Any Location"
         barra_solo.Orientation = "Vertical"
-        barra_solo.Position = [0.80, 0.20]
-        barra_solo.ScalarBarLength = 0.55
+        barra_solo.Position = [0.84, 0.15]
+        barra_solo.ScalarBarLength = 0.66
         barra_solo.Visibility = 1
     bloco(superficies, [0.45, 0.45, 0.50])
 
@@ -223,8 +228,8 @@ def executa(caso, saidas, escala, resolucao, linhas=True, solo_fluxo=False,
     barra.TitleColor = barra.LabelColor = [0, 0, 0]
     barra.WindowLocation = "Any Location"
     barra.Orientation = "Vertical"
-    barra.Position = [0.90, 0.20]
-    barra.ScalarBarLength = 0.55
+    barra.Position = [0.92, 0.15]
+    barra.ScalarBarLength = 0.66
     barra.RangeLabelFormat = "%-#6.1f"
     barra.Visibility = 1
 
@@ -237,20 +242,23 @@ def executa(caso, saidas, escala, resolucao, linhas=True, solo_fluxo=False,
         e.Position = [x, y]
         return t
 
-    titulo = texto("", 0.02, 0.94, 22)
+    titulo = texto("", 0.015, 0.965, 19)
     texto("z = 4,5 m (transparente, {:.0f} %) sobre z = 1,5 m. "
           "Escala fixa {:g} a {:g} °C (a mesma dos videos de planos).".format(
-              100 * OPACIDADE_SUPERIOR, escala[0], escala[1]), 0.02, 0.90, 14)
+              100 * OPACIDADE_SUPERIOR, escala[0], escala[1]), 0.015, 0.937, 12)
     if linhas:
         texto("Linhas pretas: linhas de corrente instantaneas do vetor horizontal em cada plano, "
-              "semeadas uniformemente na entrada do ar (nao sao trajetorias).", 0.02, 0.87, 14)
+              "semeadas uniformemente na entrada do ar (nao sao trajetorias).", 0.015, 0.915, 11)
     texto("Isometrica vista do sudeste; eixos: x leste, y norte, z cima. Piloto experimental "
-          "nao validado.", 0.02, 0.03, 13)
+          "nao validado.", 0.015, 0.012, 10)
 
+    # O primeiro Render inicializa a camera automaticamente. Configurar a
+    # projecao depois dele impede que esse reset anule o zoom padronizado.
+    Render(vista)
     vista.CameraFocalPoint = [0.5 * (X0 + X1), 0.5 * (Y0 + Y1), 3.0]
     vista.CameraPosition = [0.5 * (X0 + X1) + 200.0, 0.5 * (Y0 + Y1) - 200.0, 3.0 + 200.0]
     vista.CameraViewUp = [0, 0, 1]
-    vista.CameraParallelScale = 48.0
+    vista.CameraParallelScale = escala_camera
     cena = GetAnimationScene()
     cena.UpdateAnimationUsingDataTimeSteps()
     for t, destino in saidas:
@@ -283,6 +291,8 @@ def main():
                         "--escala-fluxo=-350,100 (o pvpython reescreve '-350' solto)")
     parser.add_argument("--escala", type=float, nargs=2, metavar=("TMIN_C", "TMAX_C"))
     parser.add_argument("--resolucao", type=int, nargs=2, default=(2000, 1300))
+    parser.add_argument("--escala-camera", type=float, default=ESCALA_CAMERA_PADRAO,
+                        help="escala paralela isometrica; padrao 46 para o mesmo recorte dos planos")
     args = parser.parse_args()
     if bool(args.solo_fluxo) != bool(args.escala_fluxo):
         parser.error("--solo-fluxo e --escala-fluxo andam juntos")
@@ -290,6 +300,8 @@ def main():
         args.escala_fluxo = [float(v) for v in args.escala_fluxo.split(",")]
         if len(args.escala_fluxo) != 2 or args.escala_fluxo[0] >= args.escala_fluxo[1]:
             parser.error("--escala-fluxo espera MIN,MAX com MIN < MAX")
+    if args.escala_camera <= 0:
+        parser.error("--escala-camera deve ser positiva")
     caso = os.path.abspath(args.caso)
     escala = tuple(args.escala) if args.escala else escala_dos_planos(caso)
     destino = os.path.abspath(args.destino)
@@ -309,8 +321,9 @@ def main():
         if args.tempo is None:
             parser.error("--tempo e obrigatorio sem --sequencia")
         saidas = [(args.tempo, destino)]
-    executa(caso, saidas, escala, tuple(args.resolucao), linhas=not args.sem_linhas,
-           solo_fluxo=args.solo_fluxo, escala_fluxo=args.escala_fluxo)
+    executa(caso, saidas, escala, tuple(args.resolucao), args.escala_camera,
+           linhas=not args.sem_linhas, solo_fluxo=args.solo_fluxo,
+           escala_fluxo=args.escala_fluxo)
 
 
 if __name__ == "__main__":

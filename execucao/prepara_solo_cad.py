@@ -148,9 +148,12 @@ def troca_controle(caso):
     texto = texto.replace(
         antigo, '        patches         ( "casa_.*" terreno_grama rua_asfalto calcada );\n')
     extra = "".join(MEDIA.format(nome=n) for n, _ in MATERIAL_DO_PATCH)
-    ancora = "    media_casa_A_parede_norte__cobertura\n"
-    if texto.count(ancora) != 1:
-        raise ValueError("ancora das medias nao encontrada no controlDict")
+    ancoras = ("    media_casa_A_parede_norte__cobertura\n",
+               "    media_casa_A_parede_norte\n")
+    encontradas = [a for a in ancoras if texto.count(a) == 1]
+    if len(encontradas) != 1:
+        raise ValueError("ancora das medias nao encontrada ou ambigua no controlDict")
+    ancora = encontradas[0]
     texto = texto.replace(ancora, extra + ancora)
     with open(caminho, "w") as arquivo:
         arquivo.write(texto)
