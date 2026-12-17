@@ -176,7 +176,7 @@ def desenha(superficies, grandeza, horario, destino, escala_fixa=None, vento=Non
                 and vmin <= minimo and maximo <= vmax):
             raise ValueError("escala fixa nao cobre os valores")
     norma = colors.Normalize(vmin=vmin, vmax=vmax)
-    figura = plt.figure(figsize=(16, 8))
+    figura = plt.figure(figsize=(16, 9))
     vertices = [face[1] for face in superficies]
     limites = [[p[i] for face in vertices for p in face] for i in range(3)]
     for posicao, angulo in ((121, -58), (122, 122)):
@@ -189,32 +189,37 @@ def desenha(superficies, grandeza, horario, destino, escala_fixa=None, vento=Non
                         for f in superficies],
             linewidths=0.25)
         eixo.add_collection3d(colecao)
-        margem = 10
+        # Enquadramento comum aos videos de vento: preserva todo o terreno e
+        # as casas, com uma folga curta em vez de uma caixa alta vazia.
+        margem = 2
         centro_x = (min(limites[0]) + max(limites[0])) / 2.0
         centro_y = (min(limites[1]) + max(limites[1])) / 2.0
         alcance = max(max(limites[0]) - min(limites[0]),
                       max(limites[1]) - min(limites[1])) + 2 * margem
         eixo.set_xlim(centro_x - alcance / 2, centro_x + alcance / 2)
         eixo.set_ylim(centro_y - alcance / 2, centro_y + alcance / 2)
-        eixo.set_zlim(-0.35 * alcance, 0.65 * alcance)
+        # Sobe discretamente o plano do terreno sem alterar a amplitude
+        # vertical, reservando a faixa superior para os textos do video.
+        eixo.set_zlim(-0.42 * alcance, 0.58 * alcance)
         if hasattr(eixo, "set_box_aspect"):
             eixo.set_box_aspect((1, 1, 1))
         eixo.view_init(elev=25, azim=angulo)
-        eixo.dist = 5.5
+        eixo.dist = 3.4
         centro = ((max(limites[0]) + 5, min(limites[1]) - 5) if angulo == -58
                   else (min(limites[0]) - 5, max(limites[1]) + 5))
         desenha_rosa(eixo, centro, 3.5)
         eixo.set_axis_off()
-    figura.suptitle("{} — {} BRT".format(titulo, horario), fontsize=18)
-    figura.text(0.5, 0.89, detalhe, ha="center", fontsize=12)
-    if vento:
-        figura.text(0.5, 0.85, vento, ha="center", fontsize=11)
-    figura.text(0.5, 0.035, "Teste experimental; nao e previsao fisica validada",
-                ha="center", fontsize=11)
+    figura.subplots_adjust(left=0.01, right=0.88, bottom=0.045, top=0.885, wspace=0.02)
     escala = ScalarMappable(norm=norma, cmap=cmap)
     escala.set_array(valores)
-    barra = figura.colorbar(escala, ax=figura.axes, fraction=0.028, pad=0.04)
+    barra = figura.colorbar(escala, ax=figura.axes, fraction=0.032, pad=0.015)
     barra.set_label(unidade)
+    figura.suptitle("{} — {} BRT".format(titulo, horario), fontsize=17, y=0.975, zorder=10)
+    figura.text(0.5, 0.935, detalhe, ha="center", fontsize=11, zorder=10)
+    if vento:
+        figura.text(0.5, 0.91, vento, ha="center", fontsize=10, zorder=10)
+    figura.text(0.5, 0.018, "Teste experimental; nao e previsao fisica validada",
+                ha="center", fontsize=10, zorder=10)
     figura.savefig(destino, dpi=120)
     plt.close(figura)
 
