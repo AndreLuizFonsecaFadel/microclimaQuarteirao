@@ -423,3 +423,22 @@ transmissao solar continuara independente desse estado de massa.
 - Nao usar estes dois abortos para inferir ventilacao ou temperatura. A proxima
   acao e reproduzir o estado inicial estavel do smoke historico em novo caso e
   testar primeiro sem mudar a lei de vazao; so depois validar o cenario 1 ACH.
+
+## Diagnostico do estado inicial do smoke (2026-12-18)
+
+### FATO
+
+- A comparacao de `processor0/0` do smoke historico que concluiu com o caso
+  1 ACH que abortou encontrou 303,15 K no `T` interno, contornos externos e
+  referencias termicas do caso estavel, contra 293,15 K no novo caso.
+- O novo smoke foi preparado para hora solar 15 h, mas
+  `prepara_amanhecer.py` sempre o reinicializa em 05 h/293,15 K antes de a
+  opcao posterior alterar somente a hora da radiacao. Assim, a forcante e o
+  estado inicial nao representam o mesmo instante.
+
+### HIPOTESE
+
+- Essa inconsistencia de 10 K, junto da inicializacao observada de campos
+  `externalCoupled`, e a explicacao mais provavel do FPE em
+  `constrainPressure`; ainda nao e causalidade demonstrada. O teste seguinte
+  deve preservar 303,15 K e repetir o smoke sem alterar Cd, areas ou patches.
