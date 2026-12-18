@@ -1243,6 +1243,11 @@ voltou a passar.
 aberta ao no D101 declarado no contrato generico, e o resolvedor multizona soma
 sua parcela sensivel nesse no. O resultado registra vazao da abertura e ACH de
 fundo separadamente. O caminho legado segue apenas para contratos antigos.
+**FATO (2026-12-18):** cinco ensaios controlados de rede e balanco termico
+passaram: janela protegida, lateral, frontal, frontal--porta--janela e
+frontal--porta--escada--janela superior. Cada rede fechou massa abaixo de
+1e-9 kg/s e transferiu calor ao no D101 de entrada. As pressoes foram impostas
+(+10, +2 e -5 Pa), portanto isto nao e ainda uma medicao CFD das posicoes.
 
 ## Proxima acao
 
@@ -1290,7 +1295,10 @@ Ordem de trabalho (cada item so avanca com o anterior fechado):
    Antes de rodada longa com janela aberta, adaptar o resolvedor termico aos
    nos D101 declarados e calibrar/limitar Cd e area efetiva contra medicao.
    **Implementacao do primeiro trecho concluida:** falta rodar um caso CFD
-   curto com contrato D101 e, depois, calibrar/limitar Cd e area efetiva.
+   curto com contrato D101 e, depois, calibrar/limitar Cd e area efetiva. Para
+   usar porta e escada em caso CFD, falta transformar suas configuracoes ja
+   nomeadas em arestas internas do manifesto; os ensaios controlados exercitam
+   essa topologia diretamente.
    A primeira entrega deve ser uma lei de vazao entre zonas/exterior, com teste
    analitico de conservacao de massa e energia, limites de seguranca para fluxo
    bidirecional e comparacao C++ x Python. A geometria da escada so deve ganhar

@@ -254,3 +254,41 @@ transmissao solar continuara independente desse estado de massa.
 - Preparar um caso novo curto com contrato D101 e uma janela aberta para
   exercitar simultaneamente os grupos `casasCoupled` e `janelasAbertas` no CFD.
   Uma rodada longa permanece bloqueada por essa fumaca e pela calibracao.
+
+## Ensaios de orientacao e caminhos internos (2026-12-18)
+
+### FATO
+
+- `testa_ensaios_aberturas_orientacao.py` executou cinco redes D101 e o
+  resolvedor termico generico. Em todas, o residuo de massa por zona foi menor
+  que `1e-9 kg/s`, a abertura de entrada aqueceu o no correspondente e portas
+  ou escada seguiram o sentido de pressao calculado.
+
+| Ensaio | Caminho exercitado | Soma dos modulos externos [kg/s] | maior delta termico [K] |
+|---|---|---:|---:|
+| 1 | janela protegida norte + referencia frontal | 4,692462615 | 19,786081819 |
+| 2 | janela lateral leste + referencia protegida | 3,205562226 | 19,688783331 |
+| 3 | janela frontal sul + referencia protegida | 4,692462615 | 19,786081819 |
+| 4 | janela frontal -> porta interna -> janela lateral | 4,692462615 | 19,786081819 |
+| 5 | janela frontal -> porta -> escada -> janela superior | 4,631390351 | 19,517795429 |
+
+- As portas usaram a area geometrica declarada de 0,8 x 2,1 m. A escada usou
+  a projecao da caixa de 1,0 x 4,0 m somente para exercitar a rede.
+
+### HIPOTESE
+
+- O ensaio impoe +10 Pa na face frontal, +2 Pa na lateral e -5 Pa na face
+  protegida/sotavento, com Cd 0,60, densidade 1,2 kg/m3 e ar de entrada a
+  320 K. Esses valores explicam as vazoes altas e nao representam resultado
+  CFD ou medicao.
+- Uma unica janela exterior isolada fecha em vazao liquida nula nesta lei
+  estacionaria. Cada ensaio inclui uma segunda abertura exterior de referencia
+  para permitir conservacao de massa; ventilacao bidirecional por unico vao
+  permanece fora do modelo.
+
+### Limite e proxima entrega
+
+- O catalogo ja nomeia portas, mas o preparador ainda publica no manifesto CFD
+  somente janelas exteriores. Porta e escada foram injetadas como arestas da
+  rede neste ensaio; falta serializa-las a partir do cenario opt-in para a
+  fumaca CFD curta.
