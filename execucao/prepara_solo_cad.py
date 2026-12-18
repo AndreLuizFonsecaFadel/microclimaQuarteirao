@@ -102,7 +102,7 @@ def divide_faixas(caso):
     shutil.rmtree(os.path.join(pm, "sets"), ignore_errors=True)
 
 
-def troca_bloco_t(caso, valor):
+def troca_bloco_t(caso, valor, garagens=()):
     caminho = os.path.join(caso, "0", "T")
     with open(caminho) as arquivo:
         texto = arquivo.read()
@@ -111,34 +111,36 @@ def troca_bloco_t(caso, valor):
               "    \"(calcada|garagem_.*)\" { type fixedValue; value uniform 293.15; }\n")
     if texto.count(antigo) != 1:
         raise ValueError("bloco de T do chao nao reconhecido em 0/T")
+    garagens = tuple(garagens)
     novo = "".join(BLOCO_T.format(nome=nome, valor=valor)
-                   for nome in ("terreno_grama", "rua_asfalto", "calcada"))
-    novo += "    \"garagem_.*\" {{ type fixedValue; value uniform {}; }}\n".format(valor)
+                   for nome in ("terreno_grama", "rua_asfalto", "calcada") + tuple(garagens))
     with open(caminho, "w") as arquivo:
         arquivo.write(texto.replace(antigo, novo))
 
 
-def troca_radiacao(caso, catalogo):
+def troca_radiacao(caso, catalogo, patches_material):
     caminho = os.path.join(caso, "constant", "boundaryRadiationProperties")
     with open(caminho) as arquivo:
         texto = arquivo.read()
-    antigo = '"(terreno_grama|rua_asfalto|calcada|garagem_.*)"\n{'
-    if texto.count(antigo) != 1:
+    padrao = re.compile(
+        r'"\(terreno_grama\|rua_asfalto\|calcada\|garagem_\.\*\)"\s*'
+        r'\{\s*type opaqueDiffusive;\s*wallAbsorptionEmissionModel\s*'
+        r'\{[^{}]*\}\s*\}', re.S)
+    if len(padrao.findall(texto)) != 1:
         raise ValueError("bloco de radiacao do chao nao reconhecido")
-    # garagens seguem com o bloco antigo: nao tem material declarado
     novo = ""
-    for patch, material in MATERIAL_DO_PATCH:
+    for patch, material in patches_material:
         m = catalogo["materiais"][material]
         novo += ('{p}\n{{\n    type opaqueDiffusive;\n    wallAbsorptionEmissionModel\n'
                  '    {{ type multiBandAbsorption; emissivity ({e:g}); '
                  'absorptivity ({a:g}); }}\n}}\n').format(
                      p=patch, e=m["emissividade"], a=m["absortancia_solar"])
-    texto = texto.replace(antigo, novo + '"garagem_.*"\n{')
+    texto = padrao.sub(novo.rstrip(), texto)
     with open(caminho, "w") as arquivo:
         arquivo.write(texto)
 
 
-def troca_controle(caso):
+def troca_controle(caso, patches_material):
     caminho = os.path.join(caso, "system", "controlDict")
     with open(caminho) as arquivo:
         texto = arquivo.read()
@@ -146,8 +148,9 @@ def troca_controle(caso):
     if texto.count(antigo) != 1:
         raise ValueError("qParede nao reconhecido no controlDict")
     texto = texto.replace(
-        antigo, '        patches         ( "casa_.*" terreno_grama rua_asfalto calcada );\n')
-    extra = "".join(MEDIA.format(nome=n) for n, _ in MATERIAL_DO_PATCH)
+        antigo, '        patches         ( "casa_.*" {} );\n'.format(
+            " ".join(p for p, _ in patches_material)))
+    extra = "".join(MEDIA.format(nome=n) for n, _ in patches_material)
     ancoras = ("    media_casa_A_parede_norte__cobertura\n",
                "    media_casa_A_parede_norte\n")
     encontradas = [a for a in ancoras if texto.count(a) == 1]
@@ -209,29 +212,32 @@ def prepara(origem, destino, temperatura_profunda, faixas=True,
     shutil.copytree(origem, destino)
     if faixas:
         divide_faixas(destino)
-    troca_bloco_t(destino, "{:.15g}".format(temperatura_profunda))
-    troca_radiacao(destino, catalogo)
-    troca_controle(destino)
+    garagens = sorted(nome for nome, _, n in confere_malha.le_boundary(
+        os.path.join(destino, "constant", "polyMesh")) if nome.startswith("garagem_") and n)
+    patches_material = MATERIAL_DO_PATCH + tuple((nome, "concreto") for nome in garagens)
+    troca_bloco_t(destino, "{:.15g}".format(temperatura_profunda), garagens)
+    troca_radiacao(destino, catalogo, patches_material)
+    troca_controle(destino, patches_material)
     subprocess.check_call(
         [sys.executable, os.path.join(RAIZ, "termica", "adiciona_solo.py"), destino]
-        + ["{}={}".format(p, m) for p, m in MATERIAL_DO_PATCH]
+        + ["{}={}".format(p, m) for p, m in patches_material]
         + ["--temperatura-profunda", repr(temperatura_profunda)])
     aplica_opcoes_fisicas(destino, fracao_evaporativa_grama, absortancia_telhado)
     subprocess.check_call([
         sys.executable, os.path.join(RAIZ, "verificacao", "termica", "gera_contrato_cpp.py"),
         destino])
-    areas = adiciona_solo.areas_dos_patches(destino, [p for p, _ in MATERIAL_DO_PATCH])
+    areas = adiciona_solo.areas_dos_patches(destino, [p for p, _ in patches_material])
     total = sum(areas.values())
     manifesto = {
         "versao": 1, "origem": origem,
         "temperatura_profunda_K": temperatura_profunda,
         "catalogo": catalogo["versao"],
-        "patches": {p: {"material": m, "area_m2": areas[p]} for p, m in MATERIAL_DO_PATCH},
+        "patches": {p: {"material": m, "area_m2": areas[p]} for p, m in patches_material},
         "area_total_m2": total,
         "faixas_de_rua_e_calcada": faixas,
         "fracao_evaporativa_solar_grama": fracao_evaporativa_grama,
         "absortancia_telhado": absortancia_telhado,
-        "limitacao": "faixas retas; garagens nao separadas",
+        "limitacao": "faixas retas; garagem acoplada como concreto/calcada",
     }
     with open(os.path.join(destino, "solo_cad.json"), "x") as arquivo:
         json.dump(manifesto, arquivo, indent=2, sort_keys=True)

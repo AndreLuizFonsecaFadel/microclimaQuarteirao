@@ -89,17 +89,17 @@ class EdicaoDeDicionarios(unittest.TestCase):
             arquivo.write(texto)
         return destino
 
-    def test_temperatura_preserva_garagem_e_acopla_o_chao(self):
+    def test_temperatura_acopla_garagem_como_calcada(self):
         with tempfile.TemporaryDirectory() as base:
             self.escreve(base, "0/T", (
                 "    terreno_grama { type fixedValue; value uniform 293.15; }\n"
                 "    rua_asfalto { type fixedValue; value uniform 293.15; }\n"
                 "    \"(calcada|garagem_.*)\" { type fixedValue; value uniform 293.15; }\n"))
-            prepara_solo_cad.troca_bloco_t(base, "290")
+            prepara_solo_cad.troca_bloco_t(base, "290", ("garagem_A",))
             with open(os.path.join(base, "0/T")) as arquivo:
                 texto = arquivo.read()
-            self.assertEqual(texto.count("externalCoupledTemperature"), 3)
-            self.assertIn("\"garagem_.*\" { type fixedValue; value uniform 290; }", texto)
+            self.assertEqual(texto.count("externalCoupledTemperature"), 4)
+            self.assertIn("garagem_A\n    {\n        type externalCoupledTemperature;", texto)
             self.assertNotIn("calcada|garagem", texto)
 
     def test_dicionario_irreconhecivel_aborta(self):
@@ -112,13 +112,19 @@ class EdicaoDeDicionarios(unittest.TestCase):
         with tempfile.TemporaryDirectory() as base:
             self.escreve(base, "constant/boundaryRadiationProperties",
                          "\"(terreno_grama|rua_asfalto|calcada|garagem_.*)\"\n{\n"
-                         "    type opaqueDiffusive;\n}\n")
-            prepara_solo_cad.troca_radiacao(base, prepara_solo_cad.materiais.carrega())
+                         "    type opaqueDiffusive;\n"
+                         "    wallAbsorptionEmissionModel\n"
+                         "    { type multiBandAbsorption; emissivity (0.90); absorptivity (0.60); }\n}\n")
+            prepara_solo_cad.troca_radiacao(
+                base, prepara_solo_cad.materiais.carrega(),
+                prepara_solo_cad.MATERIAL_DO_PATCH + (("garagem_A", "concreto"),))
             with open(os.path.join(base, "constant/boundaryRadiationProperties")) as arq:
                 texto = arq.read()
             self.assertIn("emissivity (0.95); absorptivity (0.78)", texto)
             self.assertIn("emissivity (0.93); absorptivity (0.85)", texto)
-            self.assertIn("\"garagem_.*\"", texto)
+            self.assertIn("garagem_A", texto)
+            self.assertIn("emissivity (0.9); absorptivity (0.6)", texto)
+            self.assertNotIn('"(terreno_grama|rua_asfalto|calcada|garagem_.*)"', texto)
 
     def test_opcoes_fisicas_sao_opt_in_e_so_alteram_caso_novo(self):
         with tempfile.TemporaryDirectory() as base:
@@ -144,7 +150,7 @@ class EdicaoDeDicionarios(unittest.TestCase):
             self.escreve(base, "system/controlDict", (
                 '    qParede\n    {\n        patches         ( "casa_.*" );\n    }\n'
                 '    media_casa_A_parede_norte\n    {\n    }\n'))
-            prepara_solo_cad.troca_controle(base)
+            prepara_solo_cad.troca_controle(base, prepara_solo_cad.MATERIAL_DO_PATCH)
             with open(os.path.join(base, "system", "controlDict")) as arquivo:
                 texto = arquivo.read()
             self.assertIn("media_terreno_grama", texto)
