@@ -63,6 +63,7 @@ def catalogo_e4():
                     "id": porta["id"], "tipo": "porta",
                     "zonas": list(porta["zonas_conectadas"]),
                     "area_maxima_m2": porta["largura_m"] * porta["altura_m"],
+                    "coeficiente_descarga": COEFICIENTE_DESCARGA_PADRAO,
                     "estado": "fechada", "fracao_aberta": 0.0}
             for orientacao in ("norte", "sul", "leste", "oeste"):
                 for indice in range(len(cfg["inicio_fachada_9m_m"])):
@@ -74,10 +75,6 @@ def catalogo_e4():
                                                indice + 1)],
                         "zona_d101": _zona_d101(codigo, nivel, orientacao,
                                                   indice + 1),
-                        # O contrato termico ainda agrega A/B/D por casa e C
-                        # por pavimento. Este e apenas um adaptador de
-                        # compatibilidade; zona_d101 permanece a referencia
-                        # geometrica para o resolvedor multizona real.
                         "zona_modelo": (codigo.upper() if codigo != "c"
                                         else "C/" + nivel),
                         "area_maxima_m2": cfg["largura_m"] * cfg["altura_m"],
@@ -86,6 +83,18 @@ def catalogo_e4():
                         "estado": "fechada", "fracao_aberta": 0.0,
                         "coeficiente_descarga": COEFICIENTE_DESCARGA_PADRAO,
                         "fracao_solar_transmitida": 1.0}
+        for vertical in apartamento.get("componentes_verticais", []):
+            if vertical.get("tipo") != "escada":
+                continue
+            caixa = vertical["caixa_local_m"]
+            # HIPOTESE: a area livre equivalente e a projecao horizontal da
+            # caixa da escada; deve ser calibrada antes de uso preditivo.
+            resultado[vertical["id"]] = {
+                "id": vertical["id"], "tipo": "escada",
+                "zonas": [vertical["zona_inferior"], vertical["zona_superior"]],
+                "area_maxima_m2": (caixa[2] - caixa[0]) * (caixa[3] - caixa[1]),
+                "coeficiente_descarga": COEFICIENTE_DESCARGA_PADRAO,
+                "estado": "fechada", "fracao_aberta": 0.0}
     return resultado
 
 
@@ -136,9 +145,9 @@ def carrega_configuracao(caminho=None):
             raise ValueError("coeficiente_descarga invalido em " + identificador)
         catalogo[identificador]["estado"] = estado
         catalogo[identificador]["fracao_aberta"] = float(fracao)
+        catalogo[identificador]["coeficiente_descarga"] = float(cd)
         if catalogo[identificador]["tipo"] == "janela":
             catalogo[identificador]["fracao_solar_transmitida"] = float(solar)
-            catalogo[identificador]["coeficiente_descarga"] = float(cd)
     return catalogo
 
 
@@ -182,6 +191,21 @@ def manifesto_cfd(catalogo, areas_malha_m2):
             "area_efetiva_m2": area * dado["fracao_aberta"],
             "coeficiente_descarga": dado["coeficiente_descarga"],
             "fracao_solar_transmitida": dado["fracao_solar_transmitida"]})
+    return saida
+
+
+def arestas_internas(catalogo):
+    """Portas e escadas abertas serializadas para a mesma rede de pressao."""
+    saida = []
+    for dado in ativas(catalogo):
+        if dado["tipo"] not in ("porta", "escada"):
+            continue
+        saida.append({"id": dado["id"], "tipo": dado["tipo"],
+                      "zona_a": dado["zonas"][0], "zona_b": dado["zonas"][1],
+                      "area_efetiva_m2": (dado["area_maxima_m2"] *
+                                            dado["fracao_aberta"]),
+                      "fracao_aberta": dado["fracao_aberta"],
+                      "coeficiente_descarga": dado["coeficiente_descarga"]})
     return saida
 
 

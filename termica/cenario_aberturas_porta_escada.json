@@ -1,0 +1,16 @@
+{
+  "aberturas": {
+    "entidade:c/terreo/janela/sul-2": {
+      "estado": "aberta"
+    },
+    "entidade:c/terreo/porta/sul": {
+      "estado": "aberta"
+    },
+    "entidade:c/terreo-superior/escada/principal": {
+      "estado": "aberta"
+    },
+    "entidade:c/superior/janela/sul-1": {
+      "estado": "aberta"
+    }
+  }
+}

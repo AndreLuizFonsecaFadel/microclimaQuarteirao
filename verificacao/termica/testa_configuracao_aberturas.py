@@ -20,11 +20,15 @@ def falha(condicao, texto):
 
 def main():
     base = configuracao.carrega_configuracao()
-    falha(len(base) == 60, "E4 deve ter 20 portas e 40 janelas nomeadas")
+    falha(len(base) == 61, "E4 deve ter 20 portas, 40 janelas e uma escada")
     falha(not configuracao.ativas(base), "padrao deve manter tudo fechado")
     portas = [x for x in base.values() if x["tipo"] == "porta"]
     janelas = [x for x in base.values() if x["tipo"] == "janela"]
-    falha(len(portas) == 20 and len(janelas) == 40, "contagem por tipo")
+    escadas = [x for x in base.values() if x["tipo"] == "escada"]
+    falha(len(portas) == 20 and len(janelas) == 40 and len(escadas) == 1,
+          "contagem por tipo")
+    falha(escadas[0]["area_maxima_m2"] == 4.0,
+          "projecao da caixa da escada deve virar area opt-in")
     falha(base["entidade:a/terreo/janela/norte-1"]["patch_cfd_individual"] ==
           "casa_A_janela_norte_1", "patch individual da janela A")
     falha(base["entidade:c/superior/janela/leste-2"]["patch_cfd_individual"] ==
@@ -62,6 +66,18 @@ def main():
               "fracao de abertura reduz a area efetiva, nao a malha")
         falha(manifesto[0]["coeficiente_descarga"] == .6,
               "Cd hipotetico deve ser explicito no contrato")
+        interno = configuracao.carrega_configuracao()
+        porta = "entidade:c/terreo/porta/oeste"
+        escada = "entidade:c/terreo-superior/escada/principal"
+        with open(arq.name, "w") as saida:
+            json.dump({"aberturas": {porta: {"estado": "aberta"},
+                                      escada: {"estado": "aberta"}}}, saida)
+        interno = configuracao.carrega_configuracao(arq.name)
+        arestas = configuracao.arestas_internas(interno)
+        falha(len(arestas) == 2 and any(x["tipo"] == "escada" and
+                                         x["area_efetiva_m2"] == 4.0
+                                         for x in arestas),
+              "porta e escada abertas devem entrar na rede")
         componentes = [{"patch_cfd": "casa_A_janela_norte_1",
                         "transmitancia_solar": .75}]
         prepara.aplica_transmissao_solar_janelas(componentes, escolhido)
@@ -79,7 +95,7 @@ def main():
         falha(not os.path.exists(destino), "recusa nao deve criar destino")
     finally:
         os.unlink(arq.name)
-    print("OK: catalogo de 60 aberturas e solar independente da abertura de ar")
+    print("OK: catalogo de 61 aberturas e solar independente da abertura de ar")
 
 
 if __name__ == "__main__":

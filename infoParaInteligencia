@@ -1257,6 +1257,15 @@ devolve `T.in` aos dois grupos. A saida bruta permanece somente em `workspace/`.
 **HIPOTESE/LIMITE:** o grupo de janela aberta nao publica qDot; sua troca
 sensivel entra pela vazao de ar e a conducao de face e zerada nesse grupo. Isto
 exercita a cadeia, mas nao valida valores absolutos nem substitui calibracao.
+**FATO (porta e escada opt-in, 2026-12-18):** o cenario
+`termica/cenario_aberturas_porta_escada.json` e o caso novo
+`workspace/d101_cidade_e4_semantica/smoke_d101_porta_escada_v1` concluiram 2 s
+fisicos, 12 trocas e 8 processos. O manifesto agora serializa portas e escada
+e a cadeia janela terreo--porta--escada--janela superior fechou a rede: na
+troca 12, as janelas tiveram +/-5,241038095 kg/s e porta/escada o mesmo modulo.
+**HIPOTESE/LIMITE:** a escada usa area livre equivalente de 4,0 m2 pela
+projecao da caixa, Cd=0,60 e rho medio das faces externas. Sao escolhas de
+integracao nao calibradas; valores absolutos continuam nao utilizaveis.
 
 ## Proxima acao
 

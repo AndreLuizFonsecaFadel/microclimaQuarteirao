@@ -230,12 +230,26 @@ def calcula_aberturas(diretorio, manifesto, indice):
                          "area_m2": dado["area_efetiva_m2"],
                          "cd": dado["coeficiente_descarga"],
                          "rho_kg_m3": densidade[patch]})
-    zonas = sorted(set(x["zona"] for x in entradas))
-    rede = aberturas.resolve_rede_pressao(zonas, entradas)
+    rho_medio = sum(densidade.values()) / float(len(densidade))
+    internas = []
+    for dado in manifesto.get("aberturas_internas", []):
+        internas.append({"nome": dado["id"], "zona_a": dado["zona_a"],
+                         "zona_b": dado["zona_b"],
+                         "area_m2": dado["area_efetiva_m2"],
+                         "cd": dado["coeficiente_descarga"],
+                         # HIPOTESE: sem patch interno, usa a media rho das
+                         # faces externas publicadas nesta mesma troca CFD.
+                         "rho_kg_m3": rho_medio})
+    zonas = sorted(set([x["zona"] for x in entradas] +
+                       [x["zona_a"] for x in internas] +
+                       [x["zona_b"] for x in internas]))
+    rede = aberturas.resolve_rede_pressao(zonas, entradas, internas)
     return {"blocos": blocos, "por_patch": por_patch, "pressao": pressao, "densidade": densidade,
             "temperatura_externa": temperatura, "rede": rede,
             "vazoes": dict((x["nome"], x["vazao_entrando_kg_s"])
-                           for x in rede["aberturas"])}
+                           for x in rede["aberturas"]),
+            "vazoes_internas": dict((x["nome"], x["vazao_a_para_b_kg_s"])
+                                      for x in rede["aberturas_internas"])}
 
 
 def aplica_ventilacao_aberturas(entrada, dados):
@@ -276,6 +290,30 @@ def aplica_ventilacao_aberturas(entrada, dados):
     if ausentes:
         raise ValueError("zona de abertura ausente no contrato: " +
                          ", ".join(sorted(ausentes)))
+    internas = dados.get("rede", {}).get("aberturas_internas", [])
+    for casa in entrada["casas"]:
+        if "zonas" not in casa:
+            continue
+        nomes = {}
+        for zona in casa["zonas"]:
+            try:
+                identificador = ids.zona_de_nome_execucao(zona["nome"])
+            except ValueError:
+                try:
+                    identificador = ids.zona_de_apelido(casa["nome"], zona["nome"])
+                except ValueError:
+                    continue
+            nomes[identificador] = zona["nome"]
+        arestas = []
+        for abertura in internas:
+            a, b = abertura["zona_a"], abertura["zona_b"]
+            if a in nomes and b in nomes:
+                arestas.append({"nome": abertura["nome"],
+                                "zona_a": nomes[a], "zona_b": nomes[b],
+                                "vazao_massa_kg_s": abertura[
+                                    "vazao_a_para_b_kg_s"]})
+        if arestas:
+            casa["aberturas_ar"] = arestas
 
 
 def processa_aberturas(dados, resultado):
@@ -312,7 +350,8 @@ def processa_aberturas(dados, resultado):
     return {"pressoes_zona_Pa": dados["rede"]["pressoes_zona_Pa"],
             "pressoes_externas_Pa": dados["pressao"],
             "temperaturas_externas_K": dados["temperatura_externa"],
-            "vazoes_kg_s": vazoes}
+            "vazoes_kg_s": vazoes,
+            "vazoes_internas_kg_s": dados.get("vazoes_internas", {})}
 
 
 def processa_troca(diretorio, blocos, entrada_base, temperatura_ceu,

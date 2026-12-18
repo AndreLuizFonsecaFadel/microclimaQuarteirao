@@ -46,6 +46,22 @@ def testa_abertura_na_zona_d101():
         raise AssertionError("apelido legado nao voltou ao ID D101")
 
 
+def testa_abertura_interna_no_alias_legado():
+    """Porta/escada sem patch devem chegar aos aliases E4 corretos."""
+    a = "zona:c/terreo/sudoeste"
+    b = "zona:c/superior/sudoeste"
+    contrato = {"casas": [{"nome": "C", "zonas": [
+        {"nome": "terreo_q0", "condicoes_zona": {}},
+        {"nome": "superior_q0", "condicoes_zona": {}}]}]}
+    externo.aplica_ventilacao_aberturas(contrato, {
+        "por_patch": {}, "vazoes": {}, "temperatura_externa": {},
+        "rede": {"aberturas_internas": [{"nome": "escada",
+            "zona_a": a, "zona_b": b, "vazao_a_para_b_kg_s": .25}]}})
+    aresta = contrato["casas"][0]["aberturas_ar"][0]
+    if aresta["zona_a"] != "terreo_q0" or aresta["zona_b"] != "superior_q0":
+        raise AssertionError("aresta interna nao alcançou aliases E4")
+
+
 def patches_esperados():
     patches = []
     for casa in acopla.CASAS:
@@ -111,6 +127,7 @@ def main():
         if any(linha[1:] != [0.0, 1.0] for linha in linhas):
             raise AssertionError("retorno nao equivale a fixedValue")
         testa_abertura_na_zona_d101()
+        testa_abertura_interna_no_alias_legado()
         print("OK: protocolo D72, ponderacao, 27 patches, duas zonas e T.in")
     finally:
         shutil.rmtree(tmp)

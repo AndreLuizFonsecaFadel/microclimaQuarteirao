@@ -320,3 +320,29 @@ transmissao solar continuara independente desse estado de massa.
 
 - Serializar porta e escada do cenario opt-in em `aberturas_cfd.json`, depois
   repetir esta fumaca com janela--porta--escada--janela superior.
+
+## Porta e escada serializadas no smoke CFD
+
+### FATO
+
+- `configuracao_aberturas.py` agora inclui as 20 portas, 40 janelas e a escada
+  principal da casa C. Todos os elementos continuam fechados por padrao.
+- `aberturas_cfd.json` passou a carregar `aberturas_internas`; o callback as
+  resolve na mesma rede de pressao e entrega as arestas ao contrato termico.
+- O caso novo `workspace/d101_cidade_e4_semantica/smoke_d101_porta_escada_v1`
+  concluiu 2 s fisicos, 12 trocas e 8 processos. Na troca final, as duas
+  janelas tiveram modulo 5,241038095 kg/s e porta/escada reproduziram esse
+  modulo na cadeia interna.
+
+### HIPOTESE E LIMITES
+
+- A escada recebeu area equivalente de 4,0 m2, calculada pela projecao
+  horizontal da caixa, e Cd=0,60. Sem patch interno, rho usa a media das faces
+  externas da troca. Nenhum desses valores foi calibrado.
+- O smoke demonstra topologia, conservacao da rede e transmissao ao modelo
+  termico; nao e validacao de vazao, temperatura ou conforto absolutos.
+
+### Proxima entrega
+
+- Calibrar Cd/areas e obter dados medidos antes de usar aberturas em rodada
+  longa ou interpretar temperaturas absolutas.

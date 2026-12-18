@@ -882,7 +882,9 @@ snGradSchemes { default corrected; }
             "estado": ("patchs de massa e retorno p/T/rho preparados; "
                        "balanco sensivel por abertura pendente"),
             "janelas_abertas": configuracao_aberturas.manifesto_cfd(
-                configuracao, areas_janelas)}, indent=2, sort_keys=True) + "\n")
+                configuracao, areas_janelas),
+            "aberturas_internas": configuracao_aberturas.arestas_internas(
+                configuracao)}, indent=2, sort_keys=True) + "\n")
         grava(os.path.join(destino, "case.foam"), "")
     escreve_constantes(destino, transiente, intervalo_sol_s, janelas_reais,
                        hora_local_h)
