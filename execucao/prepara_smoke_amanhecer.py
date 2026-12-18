@@ -19,8 +19,8 @@ def troca(caminho, padrao, novo, quantidade=None):
         arquivo.write(texto)
 
 
-def prepara(base, destino):
-    prepara_amanhecer.prepara(base, destino)
+def prepara(base, destino, temperatura_inicial_K=293.15):
+    prepara_amanhecer.prepara(base, destino, temperatura_inicial_K)
     for campo in ("U", "k", "epsilon"):
         caminho = os.path.join(destino, "0", campo)
         troca(caminho, r"(\bUref\s+)0\.5;", r"\g<1>0.25;", 1)
@@ -57,8 +57,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base")
     parser.add_argument("destino")
+    parser.add_argument("--temperatura-inicial", type=float, default=293.15)
     args = parser.parse_args()
-    prepara(os.path.abspath(args.base), os.path.abspath(args.destino))
+    prepara(os.path.abspath(args.base), os.path.abspath(args.destino),
+            args.temperatura_inicial)
 
 
 if __name__ == "__main__":

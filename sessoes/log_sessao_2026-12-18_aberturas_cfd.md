@@ -442,3 +442,24 @@ transmissao solar continuara independente desse estado de massa.
   `externalCoupled`, e a explicacao mais provavel do FPE em
   `constrainPressure`; ainda nao e causalidade demonstrada. O teste seguinte
   deve preservar 303,15 K e repetir o smoke sem alterar Cd, areas ou patches.
+
+## Repeticao a 303,15 K do smoke 1 ACH (2026-12-18)
+
+### FATO
+
+- Os preparadores aceitam agora `--temperatura-inicial`; a opcao foi propagada
+  ate o caso de 20 zonas e coberta pelos testes de tempo/transiente.
+- O caso novo `smoke_d101_todas_aberturas_1ach_v4` foi conferido antes da fila:
+  `T` interno e entradas externas em 303,15 K; o manifesto preservou 40
+  janelas, 20 portas, escada, Cd=0,20 e fracao=0,01141881125.
+- Mesmo assim, o job `7830353` abortou em `t=0,12 s` dentro de
+  `constrainPressure`, igual aos v2/v3. A reconstrucao `7830354` ficou com
+  dependencia nunca satisfeita. A hipotese de que somente a temperatura
+  inicial causava o FPE esta refutada.
+
+### PROXIMA ACAO
+
+- O defeito ocorre antes do callback e da primeira medicao de vazao. Comparar
+  `controlDict`, campos de fluxo e caminho de decomposicao do smoke historico
+  que concluiu antes de modificar qualquer condicao de contorno ou alegar
+  confirmacao CFD da meta 1 ACH.

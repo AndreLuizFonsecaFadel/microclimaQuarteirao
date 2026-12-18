@@ -79,7 +79,7 @@ def main():
                 if not valido or not math.isclose(delta, esperado):
                     raise AssertionError("delta esparso incorreto: " + texto)
         destino = os.path.join(pasta, "caso")
-        def prepara_base(base, caso):
+        def prepara_base(base, caso, temperatura_inicial):
             os.makedirs(os.path.join(caso, "system"))
             with open(os.path.join(caso, "system", "controlDict"), "w") as f:
                 f.write("endTime 10;\ndeltaT 0.5;\nwriteControl timeStep;\n"
@@ -125,7 +125,7 @@ def main():
         destino_quadrantes = os.path.join(pasta, "quadrantes")
 
         def prepara_quadrantes_base(base, caso, delta, maximo, duracao,
-                                    gravacoes, hidrostatico):
+                                    gravacoes, hidrostatico, temperatura_inicial):
             os.makedirs(os.path.join(caso, "system"))
             with open(os.path.join(caso, "system", "controlDict"), "w") as f:
                 f.write("endTime {};\ndeltaT {};\nmaxDeltaT {:.17g};\n"
@@ -163,7 +163,7 @@ def main():
                                ["prepara_quadrantes_adaptativo.py", "base",
                                 destino_sem_hidro, "--sem-hidrostatico"]):
             prepara_quadrantes_adaptativo.main()
-        if chamada.call_args[0][-1] is not False:
+        if chamada.call_args[0][-2] is not False:
             raise AssertionError("--sem-hidrostatico nao chegou ao preparador")
     print("OK: tempo adaptativo monotono, sequencial e consistente com deltaT")
 

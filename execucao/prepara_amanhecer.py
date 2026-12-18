@@ -2,6 +2,7 @@
 """Prepara ensaio experimental de 05h a 09h em 50 passos CFD."""
 import argparse
 import json
+import math
 import os
 import re
 import shutil
@@ -21,9 +22,12 @@ def substitui_entrada(texto, chave, valor):
     return texto
 
 
-def prepara(base, destino):
+def prepara(base, destino, temperatura_inicial_K=293.15):
     if os.path.exists(destino):
         raise ValueError("destino ja existe: " + destino)
+    if (not math.isfinite(temperatura_inicial_K)
+            or temperatura_inicial_K <= 0.0):
+        raise ValueError("temperatura inicial invalida")
     for nome in ("0", "constant", "system"):
         shutil.copytree(os.path.join(base, nome), os.path.join(destino, nome))
     # O manifesto e contrato do callback, nao uma saida de rodada. Preserva-o
@@ -37,12 +41,12 @@ def prepara(base, destino):
         raise ValueError("caso-base requer janelas reais")
     contrato["instante"]["data"] = "2026-01-15"
     contrato["instante"]["hora_local"] = "05:00:00"
-    contrato["temperatura_ceu_K"] = 293.15
+    contrato["temperatura_ceu_K"] = temperatura_inicial_K
     for casa in contrato["casas"]:
         zonas = casa.get("zonas", [casa])
         for zona in zonas:
             for componente in zona["componentes"]:
-                componente["temperatura_externa_K"] = 293.15
+                componente["temperatura_externa_K"] = temperatura_inicial_K
                 componente["irradiancia_solar_W_m2"] = 0.0
                 componente["fluxo_lw_externo_W_m2"] = 0.0
     resultado = modelo_zona.calcula_dados(contrato)
@@ -53,8 +57,8 @@ def prepara(base, destino):
             valores = [zona["temperatura_ar_interno_K"]]
             for face in zona["superficies"].values():
                 valores.extend(face.values())
-            if any(abs(valor - 293.15) > 1e-6 for valor in valores):
-                raise ValueError("estado inicial das zonas nao e uniforme a 20 C")
+            if any(abs(valor - temperatura_inicial_K) > 1e-6 for valor in valores):
+                raise ValueError("estado inicial das zonas nao e uniforme")
     with open(os.path.join(destino, "caso_janelas.json"), "w") as f:
         json.dump(contrato, f, indent=2, sort_keys=True)
         f.write("\n")
@@ -64,7 +68,8 @@ def prepara(base, destino):
     if re.search(r"\bnonuniform\b", texto):
         raise ValueError("campo T inicial nao suporta valores nao uniformes")
     texto, quantidade = re.subn(
-        r"\buniform\s+[-+0-9.eE]+(?=\s*;)", "uniform 293.15", texto)
+        r"\buniform\s+[-+0-9.eE]+(?=\s*;)",
+        "uniform {:.12g}".format(temperatura_inicial_K), texto)
     if quantidade < 2:
         raise ValueError("campo T inicial nao contem valores uniformes esperados")
     with open(caminho, "w") as f:
@@ -86,15 +91,18 @@ def prepara(base, destino):
     with open(caminho, "w") as f:
         f.write(texto)
     os.makedirs(os.path.join(destino, "comms"))
-    print("Preparado: 05:00--09:00, 50 passos de 288 s, temperaturas iniciais 20 C.")
+    print("Preparado: 05:00--09:00, 50 passos de 288 s, T inicial={} K.".format(
+        temperatura_inicial_K))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base")
     parser.add_argument("destino")
+    parser.add_argument("--temperatura-inicial", type=float, default=293.15)
     args = parser.parse_args()
-    prepara(os.path.abspath(args.base), os.path.abspath(args.destino))
+    prepara(os.path.abspath(args.base), os.path.abspath(args.destino),
+            args.temperatura_inicial)
 
 
 if __name__ == "__main__":

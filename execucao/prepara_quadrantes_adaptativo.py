@@ -15,7 +15,7 @@ import gera_quadrantes
 
 
 def prepara(base, destino, duracao, periodo, gravacoes, hora_inicial=5,
-            hidrostatico=True):
+            hidrostatico=True, temperatura_inicial_K=293.15):
     if not math.isfinite(periodo) or periodo <= 0:
         raise ValueError("periodo deve ser positivo")
     if not math.isfinite(duracao) or duracao <= 0 or gravacoes <= 0:
@@ -25,7 +25,8 @@ def prepara(base, destino, duracao, periodo, gravacoes, hora_inicial=5,
     etapas = max(0, math.ceil(duracao / periodo) - 1)
     teto_final = 0.2 * 1.1 ** etapas
     prepara_smoke_adaptativo.prepara(
-        base, destino, 0.1, teto_final, duracao, gravacoes, hidrostatico)
+        base, destino, 0.1, teto_final, duracao, gravacoes, hidrostatico,
+        temperatura_inicial_K)
     if hora_inicial != 5:
         caminho = os.path.join(destino, "caso_janelas.json")
         with open(caminho) as arquivo:
@@ -80,10 +81,11 @@ def main():
                         help="hora local inteira; opcao destinada a testes solares")
     parser.add_argument("--sem-hidrostatico", action="store_true",
                         help="preserva a pressao inicial do caso-base")
+    parser.add_argument("--temperatura-inicial", type=float, default=293.15)
     args = parser.parse_args()
     prepara(os.path.abspath(args.base), os.path.abspath(args.destino),
             args.duracao, args.periodo, args.gravacoes, args.hora_inicial,
-            not args.sem_hidrostatico)
+            not args.sem_hidrostatico, args.temperatura_inicial)
 
 
 if __name__ == "__main__":

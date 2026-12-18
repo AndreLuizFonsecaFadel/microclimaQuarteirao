@@ -40,13 +40,13 @@ def prepara_pressao_hidrostatica(caso):
 
 
 def prepara(base, destino, delta_inicial, max_delta, duracao=10.0, gravacoes=10,
-            hidrostatico=False):
+            hidrostatico=False, temperatura_inicial_K=293.15):
     if (not math.isfinite(delta_inicial) or not math.isfinite(max_delta) or
             not 0 < delta_inicial <= max_delta):
         raise ValueError("delta inicial deve ser positivo e nao exceder maxDeltaT")
     if not math.isfinite(duracao) or duracao <= 0 or gravacoes <= 0:
         raise ValueError("duracao e numero de gravacoes devem ser positivos")
-    prepara_smoke_amanhecer.prepara(base, destino)
+    prepara_smoke_amanhecer.prepara(base, destino, temperatura_inicial_K)
     if hidrostatico:
         prepara_pressao_hidrostatica(destino)
     control = os.path.join(destino, "system", "controlDict")
@@ -92,10 +92,11 @@ def main():
     parser.add_argument("--duracao", type=float, default=10.0)
     parser.add_argument("--gravacoes", type=int, default=10)
     parser.add_argument("--hidrostatico", action="store_true")
+    parser.add_argument("--temperatura-inicial", type=float, default=293.15)
     args = parser.parse_args()
     prepara(os.path.abspath(args.base), os.path.abspath(args.destino),
             args.delta_inicial, args.max_delta, args.duracao, args.gravacoes,
-            args.hidrostatico)
+            args.hidrostatico, args.temperatura_inicial)
 
 
 if __name__ == "__main__":
