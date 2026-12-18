@@ -99,3 +99,18 @@ artefatos nao versionados foram movidos, de forma reversivel, para
 
 - Esses angulos tornam mais legiveis as fachadas leste e oeste, respectivamente;
   o ganho visual deve ser confirmado nos MP4s, sem inferir mudanca na irradiancia.
+
+## Grafico de superficies do solo
+
+### FATO
+
+- O grafico de zonas le `temperatura_ar_interno_K`. Nas zonas-reservatorio de
+  solo esse campo e imposto a 293,15 K e, por definicao, permanece em 20 °C.
+- A temperatura que varia esta no campo CFD `T` dos patches
+  `terreno_grama`, `rua_asfalto` e `calcada`.
+
+### Acao solicitada
+
+- O proximo grafico deve apresentar a media temporal do campo CFD `T` para os
+  tres patches. Nao incluir a temperatura interna imposta do reservatorio de
+  solo, pois ela nao descreve a superficie.
