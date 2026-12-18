@@ -78,6 +78,13 @@ def main():
                                          x["area_efetiva_m2"] == 4.0
                                          for x in arestas),
               "porta e escada abertas devem entrar na rede")
+        with open(arq.name, "w") as saida:
+            json.dump({"todas_abertas": True}, saida)
+        todas = configuracao.carrega_configuracao(arq.name)
+        falha(len(configuracao.ativas(todas)) == 61,
+              "cenario todas_abertas deve abrir catalogo inteiro")
+        falha(len(configuracao.arestas_internas(todas)) == 21,
+              "cenario todas_abertas deve incluir portas e escada")
         componentes = [{"patch_cfd": "casa_A_janela_norte_1",
                         "transmitancia_solar": .75}]
         prepara.aplica_transmissao_solar_janelas(componentes, escolhido)

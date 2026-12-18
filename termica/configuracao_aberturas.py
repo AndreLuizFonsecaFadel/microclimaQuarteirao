@@ -120,6 +120,12 @@ def carrega_configuracao(caminho=None):
     with open(caminho) as arq:
         entrada = json.load(arq)
     sobrescritas = entrada.get("aberturas", {})
+    if entrada.get("todas_abertas", False):
+        if not isinstance(entrada["todas_abertas"], bool):
+            raise ValueError("todas_abertas deve ser booleano")
+        sobrescritas = dict(sobrescritas)
+        for identificador in catalogo:
+            sobrescritas.setdefault(identificador, {"estado": "aberta"})
     if not isinstance(sobrescritas, dict):
         raise ValueError("aberturas deve ser objeto por ID")
     for identificador, dado in sobrescritas.items():

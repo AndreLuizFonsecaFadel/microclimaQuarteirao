@@ -346,3 +346,24 @@ transmissao solar continuara independente desse estado de massa.
 
 - Calibrar Cd/areas e obter dados medidos antes de usar aberturas em rodada
   longa ou interpretar temperaturas absolutas.
+
+## Smoke com todas as aberturas abertas
+
+### FATO
+
+- `cenario_aberturas_todas.json` abre explicitamente todo o catalogo: 40
+  janelas exteriores, 20 portas internas e uma escada. O padrao sem cenario
+  permanece fechado.
+- O caso novo `workspace/d101_cidade_e4_semantica/smoke_d101_todas_aberturas_v3`
+  concluiu 2 s fisicos, 12 trocas e 8 processos. Na troca 12, a rede de 20
+  zonas fechou 40 vazoes externas e 21 internas com residuo maximo de
+  7,43e-10 kg/s; modulos externo/interno: 264,83 e 85,08 kg/s.
+- A rede completa revelou necessidade de busca de passo na atualizacao de
+  Newton; o teste unitario passou a cobrir uma rede ciclica de 20 nos.
+
+### HIPOTESE E LIMITES
+
+- O adaptador CFD permite residual operacional de 1e-7 kg/s e ate 1000
+  iteracoes para a rede densa; o resultado final deste smoke foi mais estrito.
+- As vazoes altas decorrem de areas/Cd hipoteticos e do dominio de 2 s; so
+  demonstram topologia e acoplamento, nao ventilacao real.

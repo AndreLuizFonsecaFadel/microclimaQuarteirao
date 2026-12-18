@@ -243,7 +243,12 @@ def calcula_aberturas(diretorio, manifesto, indice):
     zonas = sorted(set([x["zona"] for x in entradas] +
                        [x["zona_a"] for x in internas] +
                        [x["zona_b"] for x in internas]))
-    rede = aberturas.resolve_rede_pressao(zonas, entradas, internas)
+    # A rede completa E4 tem 20 nos, 40 janelas e 21 arestas internas. O
+    # residual absoluto de 1e-7 kg/s e desprezivel perante as vazoes deste
+    # smoke e evita estagnacao numerica da jacobiana por diferenca finita.
+    # HIPOTESE: este teto e de integracao; nao e criterio de validacao fisica.
+    rede = aberturas.resolve_rede_pressao(
+        zonas, entradas, internas, tolerancia_kg_s=1e-7, max_iter=1000)
     return {"blocos": blocos, "por_patch": por_patch, "pressao": pressao, "densidade": densidade,
             "temperatura_externa": temperatura, "rede": rede,
             "vazoes": dict((x["nome"], x["vazao_entrando_kg_s"])

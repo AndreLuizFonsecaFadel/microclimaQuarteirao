@@ -1266,6 +1266,15 @@ troca 12, as janelas tiveram +/-5,241038095 kg/s e porta/escada o mesmo modulo.
 **HIPOTESE/LIMITE:** a escada usa area livre equivalente de 4,0 m2 pela
 projecao da caixa, Cd=0,60 e rho medio das faces externas. Sao escolhas de
 integracao nao calibradas; valores absolutos continuam nao utilizaveis.
+**FATO (fumaca todas as aberturas, 2026-12-18):** o cenario opt-in
+`termica/cenario_aberturas_todas.json` abriu as 40 janelas, 20 portas e uma
+escada. O caso novo `workspace/d101_cidade_e4_semantica/smoke_d101_todas_aberturas_v3`
+concluiu 2 s fisicos, 12 trocas e 8 processos. Na troca final, 20 zonas, 40
+vazoes externas e 21 internas fecharam massa com residuo maximo
+7,43e-10 kg/s; modulos somados externo/interno foram 264,83/85,08 kg/s.
+**HIPOTESE/LIMITE:** a rede densa exigiu teto de convergencia operacional de
+1e-7 kg/s e 1000 iteracoes no adaptador CFD; o residuo efetivo final foi menor.
+Vazoes seguem sem calibracao e nao sao fisicamente interpretaveis.
 
 ## Proxima acao
 

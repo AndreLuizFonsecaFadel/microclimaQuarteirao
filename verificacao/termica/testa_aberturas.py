@@ -70,6 +70,25 @@ class AberturasTest(unittest.TestCase):
         self.assertAlmostEqual(entradas["a"] - porta, 0.0, places=8)
         self.assertAlmostEqual(entradas["b"] + porta, 0.0, places=8)
 
+    def test_rede_densa_com_busca_de_passo(self):
+        zonas = ["z{}".format(i) for i in range(20)]
+        externas = [{"nome": "e{}".format(i), "zona": zona,
+                      "pressao_externa_Pa": 8.0 if i % 2 else -8.0,
+                      "area_m2": 2.0, "cd": .6, "rho_kg_m3": 1.2}
+                     for i, zona in enumerate(zonas)]
+        internas = [{"nome": "p{}".format(i), "zona_a": zonas[i],
+                      "zona_b": zonas[(i + 1) % len(zonas)], "area_m2": 1.68,
+                      "cd": .6, "rho_kg_m3": 1.2}
+                     for i in range(len(zonas))]
+        rede = aberturas.resolve_rede_pressao(zonas, externas, internas)
+        massa = dict((z, 0.0) for z in zonas)
+        for x in rede["aberturas"]:
+            massa[x["zona"]] += x["vazao_entrando_kg_s"]
+        for x in rede["aberturas_internas"]:
+            massa[x["zona_a"]] -= x["vazao_a_para_b_kg_s"]
+            massa[x["zona_b"]] += x["vazao_a_para_b_kg_s"]
+        self.assertLess(max(abs(x) for x in massa.values()), 1e-8)
+
 
 if __name__ == "__main__":
     unittest.main()

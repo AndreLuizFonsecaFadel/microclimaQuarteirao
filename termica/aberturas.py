@@ -165,7 +165,16 @@ def resolve_rede_pressao(zonas, aberturas, aberturas_internas=(),
                 linha.append((balancos(pp)[i] - r[i]) / h)
             jac.append(linha)
         dp = _resolve_linear(jac, [-x for x in r])
-        p = [p[i] + dp[i] for i in range(len(p))]
+        norma = max(abs(x) for x in r)
+        passo = 1.0
+        while passo >= 1.0 / 1024.0:
+            candidato = [p[i] + passo * dp[i] for i in range(len(p))]
+            if max(abs(x) for x in balancos(candidato)) < norma:
+                p = candidato
+                break
+            passo *= 0.5
+        else:
+            raise ValueError("Newton da rede de pressao nao reduziu o residuo")
     else:
         raise ValueError("rede de pressao nao convergiu")
 
