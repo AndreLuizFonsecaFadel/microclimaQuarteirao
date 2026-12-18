@@ -152,3 +152,34 @@ transmissao solar continuara independente desse estado de massa.
   janela aberta nao sao resultado fisico utilizavel. A proxima entrega deve
   injetar essa parcela conservativa no integrador termico e testar duas janelas
   abertas submetidas a pressoes externas distintas.
+
+## Energia de ventilacao e substituicao de ACH (2026-12-18)
+
+### FATO
+
+- O contrato termico agora aceita `ventilacao_aberturas`. Para cada fluxo que
+  entra na zona, soma `mdot*cp*(Texterna-Tzona)`; o fluxo de saida e implicito
+  pelo fechamento de massa e leva a temperatura da propria zona.
+- Uma zona com ao menos uma janela aberta recebe, por padrao, a declaracao
+  explicita `renovacoes_residuais_h = 0`: sua renovacao de fundo anterior de
+  1/h nao e somada a ventilacao das janelas. Sem janela aberta, 1/h permanece.
+- O teste analitico confirma: entrada de 0,1 kg/s zera a infiltracao de fundo,
+  aparece como 0,1 kg/s de abertura, aquece a zona quando o ar de entrada esta
+  quente e fecha o residuo energetico.
+- O smoke serial de 2 s com o novo cenario de duas janelas da casa A concluiu
+  duas trocas. Na segunda, as pressoes medias foram 101636,9584 Pa (norte) e
+  101639,6511 Pa (sul); a rede devolveu respectivamente -2,269239330144 e
+  +2,269239330140 kg/s. A soma foi menor que 5e-12 kg/s e o registro termico
+  confirmou ACH de fundo igual a zero.
+
+### HIPOTESE
+
+- O fechamento usa a temperatura media da face CFD como temperatura do ar que
+  entra. Cd, area efetiva e o volume interno ainda nao foram calibrados; a
+  vazao de aproximadamente 2,27 kg/s deste smoke e demonstracao de conexao,
+  nao resultado fisico plausivel.
+
+### Proxima entrega
+
+- Calibrar/limitar Cd e area efetiva, e trocar o alias termico por zonas D101
+  reais antes de uma rodada longa com janelas abertas.

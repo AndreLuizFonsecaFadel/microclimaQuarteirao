@@ -1,0 +1,15 @@
+{
+  "descricao": "Ensaio de ventilacao: duas janelas exteriores abertas na casa A; a transmissao solar permanece independente.",
+  "aberturas": {
+    "entidade:a/terreo/janela/norte-1": {
+      "estado": "aberta",
+      "fracao_aberta": 1.0,
+      "fracao_solar_transmitida": 1.0
+    },
+    "entidade:a/terreo/janela/sul-1": {
+      "estado": "aberta",
+      "fracao_aberta": 1.0,
+      "fracao_solar_transmitida": 1.0
+    }
+  }
+}

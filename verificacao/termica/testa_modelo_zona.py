@@ -89,6 +89,41 @@ def teste_fluxo_externo_direto():
           "balanco com fluxo externo direto")
 
 
+def teste_abertura_substitui_renovacao_de_fundo():
+    componente = {
+        "nome": "parede", "tipo": "parede", "orientacao": "norte",
+        "area_m2": 10.0, "resistencia_condutiva_m2K_W": 0.5,
+        "h_interno_W_m2K": 5.0, "emissividade_interna": 0.9,
+        "absortancia_solar_externa": 0.0, "transmitancia_solar": 0.0,
+        "temperatura_externa_K": 300.0, "h_externo_W_m2K": 10.0,
+        "irradiancia_solar_W_m2": 0.0, "fluxo_lw_externo_W_m2": 0.0
+    }
+    casa = {
+        "nome": "abertura", "volume_ar_m3": 100.0,
+        "condicoes_zona": {
+            "renovacoes_ar_h": 1.0, "rho_ar_kg_m3": 1.2,
+            "cp_ar_J_kgK": 1005.0, "ganho_interno_convectivo_W": 0.0,
+            "fracao_solar_transmitida_direta_ao_ar": 0.0,
+            "distribuicao_solar_interna": "proporcional_area_opaca",
+            "ventilacao_aberturas": {
+                "substitui_renovacao_de_fundo": True,
+                "renovacoes_residuais_h": 0.0,
+                "entradas": [{"vazao_kg_s": 0.1, "temperatura_K": 320.0}]
+            }
+        },
+        "componentes": [componente]
+    }
+    r = modelo_zona.resolve_casa(casa)
+    perto(r["vazao_infiltracao_kg_s"], 0.0, 1e-12,
+          "abertura substitui ACH de fundo")
+    perto(r["vazao_aberturas_entrando_kg_s"], 0.1, 1e-12,
+          "vazao de abertura registrada")
+    if r["balanco"]["aberturas_para_ar_W"] <= 0.0:
+        raise AssertionError("entrada quente deve aquecer a zona")
+    perto(r["balanco"]["residuo_zona_W"], 0.0, 1e-7,
+          "balanco com abertura")
+
+
 def teste_caso_gerado(caso):
     if len(caso["casas"]) != 4:
         raise AssertionError("caso deve conter quatro casas")
@@ -168,6 +203,7 @@ def main():
     teste_analitico_uma_superficie()
     teste_isotermico(caso)
     teste_fluxo_externo_direto()
+    teste_abertura_substitui_renovacao_de_fundo()
     teste_caso_gerado(caso)
     teste_multizona_isotermico(caso)
     print("OK: analitico, isotermico, multizona, fluxo CFD direto, geometria e balancos")

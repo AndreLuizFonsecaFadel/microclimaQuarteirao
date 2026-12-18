@@ -137,6 +137,39 @@ def capacidade_areal(c, nome):
     return valor
 
 
+def ventilacao_zona(zona, casa, temperatura_fundo_K):
+    """Devolve a renovacao de fundo e entradas por aberturas.
+
+    A abertura fornece somente fluxos de entrada: o fluxo de saida leva a
+    propria temperatura da zona e ja esta implicito pelo fechamento de massa.
+    Por padrao ela substitui a renovacao de fundo (ACH), evitando dupla
+    contagem. Um contrato pode declarar explicitamente uma renovacao residual.
+    """
+    cond = zona["condicoes_zona"] if "condicoes_zona" in zona else zona
+    dados = cond.get("ventilacao_aberturas")
+    ach = cond["renovacoes_ar_h"]
+    entradas = []
+    if dados is not None:
+        if not isinstance(dados, dict):
+            raise ValueError("ventilacao_aberturas deve ser objeto")
+        if dados.get("substitui_renovacao_de_fundo", True):
+            ach = dados.get("renovacoes_residuais_h", 0.0)
+        for entrada in dados.get("entradas", []):
+            mdot = entrada.get("vazao_kg_s")
+            temp = entrada.get("temperatura_K")
+            if (not isinstance(mdot, (int, float)) or
+                    not isinstance(temp, (int, float)) or
+                    not math.isfinite(mdot) or not math.isfinite(temp) or
+                    mdot < 0.0 or temp <= 0.0):
+                raise ValueError("entrada de ventilacao invalida")
+            entradas.append((float(mdot), float(temp)))
+    if (not isinstance(ach, (int, float)) or not math.isfinite(ach) or
+            ach < 0.0):
+        raise ValueError("renovacoes residuais invalidas")
+    mdot_fundo = ach * casa["volume_ar_m3"] * cond["rho_ar_kg_m3"] / 3600.0
+    return mdot_fundo, temperatura_fundo_K, entradas
+
+
 def resolve_casa_zona_unica(casa, tolerancia=1e-7, max_iter=60,
                             estado_anterior=None, delta_t_s=None):
     comp = casa["componentes"]
@@ -147,8 +180,7 @@ def resolve_casa_zona_unica(casa, tolerancia=1e-7, max_iter=60,
     t_ext_ar = (sum(c["area_m2"] * c["temperatura_externa_K"] for c in comp
                     if c["orientacao"] != "solo") /
                 sum(c["area_m2"] for c in comp if c["orientacao"] != "solo"))
-    mdot = (zona["renovacoes_ar_h"] * casa["volume_ar_m3"] *
-            zona["rho_ar_kg_m3"] / 3600.0)
+    mdot, t_fundo, entradas_aberturas = ventilacao_zona(zona, casa, t_ext_ar)
     solar_transmitido, solar_ar, solar_depositado = prepara_solar_interno(comp, zona)
 
     # x = [T_ar, T_so(0..n-1), T_si(0..n-1)]
@@ -203,8 +235,10 @@ def resolve_casa_zona_unica(casa, tolerancia=1e-7, max_iter=60,
             r_ext.append(residuo_ext)
             r_int.append(residuo_int)
             q_conv_zona += c["area_m2"] * q_conv
-        q_vent = mdot * zona["cp_ar_J_kgK"] * (t_ext_ar - t_ar)
-        r_zona_W = (q_conv_zona + q_vent + zona["ganho_interno_convectivo_W"] +
+        q_vent = mdot * zona["cp_ar_J_kgK"] * (t_fundo - t_ar)
+        q_aberturas = sum(m * zona["cp_ar_J_kgK"] * (t - t_ar)
+                          for m, t in entradas_aberturas)
+        r_zona_W = (q_conv_zona + q_vent + q_aberturas + zona["ganho_interno_convectivo_W"] +
                     solar_ar)
         if estado is not None:
             capacidade_ar = (casa["volume_ar_m3"] *
@@ -284,8 +318,10 @@ def resolve_casa_zona_unica(casa, tolerancia=1e-7, max_iter=60,
                                                 c["transmitancia_solar"], 8),
             "fluxo_solar_depositado_interno_W_m2": round(solar_depositado[i], 8)
         })
-    q_vent = mdot * zona["cp_ar_J_kgK"] * (t_ext_ar - t_ar)
-    balanco_zona = (q_conv_total + q_vent + zona["ganho_interno_convectivo_W"] +
+    q_vent = mdot * zona["cp_ar_J_kgK"] * (t_fundo - t_ar)
+    q_aberturas = sum(m * zona["cp_ar_J_kgK"] * (t - t_ar)
+                      for m, t in entradas_aberturas)
+    balanco_zona = (q_conv_total + q_vent + q_aberturas + zona["ganho_interno_convectivo_W"] +
                     solar_ar)
     armazenamento_ar = 0.0
     armazenamento_superficies = 0.0
@@ -311,10 +347,12 @@ def resolve_casa_zona_unica(casa, tolerancia=1e-7, max_iter=60,
         "temperatura_radiante_media_K": round(tmrt, 6),
         "temperatura_radiante_media_C": round(tmrt - 273.15, 6),
         "vazao_infiltracao_kg_s": round(mdot, 10),
+        "vazao_aberturas_entrando_kg_s": round(sum(m for m, t in entradas_aberturas), 10),
         "solar_transmitido_janelas_W": round(solar_transmitido, 8),
         "balanco": {
             "conveccao_superficies_para_ar_W": round(q_conv_total, 8),
             "infiltracao_para_ar_W": round(q_vent, 8),
+            "aberturas_para_ar_W": round(q_aberturas, 8),
             "ganhos_internos_convectivos_W": zona["ganho_interno_convectivo_W"],
             "solar_direto_para_ar_W": round(solar_ar, 8),
             "armazenamento_ar_W": round(armazenamento_ar, 8),
@@ -379,8 +417,9 @@ def resolve_casa_multizona(casa, tolerancia=1e-7, max_iter=60,
                          for c in externos_ar) /
                      sum(c["area_m2"] for c in externos_ar))
         cond = zona["condicoes_zona"]
-        mdot.append(cond["renovacoes_ar_h"] * zona["volume_ar_m3"] *
-                    cond["rho_ar_kg_m3"] / 3600.0)
+        fundo, _, entradas = ventilacao_zona(zona, casa, t_ext[-1])
+        mdot.append(fundo)
+        zona["_entradas_aberturas"] = entradas
         solar.append(prepara_solar_interno(completos[i], cond))
 
     # x = Tar(2), Tso/Tsi dos componentes externos de cada zona e uma
@@ -471,11 +510,13 @@ def resolve_casa_multizona(casa, tolerancia=1e-7, max_iter=60,
 
             cond = zonas[iz]["condicoes_zona"]
             q_vent = mdot[iz] * cond["cp_ar_J_kgK"] * (t_ext[iz] - tares[iz])
+            q_aberturas = sum(m * cond["cp_ar_J_kgK"] * (t - tares[iz])
+                              for m, t in zona.get("_entradas_aberturas", []))
             mdot_inter = casa.get("troca_ar_interzonal_kg_s", 0.0)
             outro = 1 - iz
             q_inter_ar = (mdot_inter * cond["cp_ar_J_kgK"] *
                           (tares[outro] - tares[iz]))
-            r_zona = (q_conv_zona + q_vent + q_inter_ar +
+            r_zona = (q_conv_zona + q_vent + q_aberturas + q_inter_ar +
                       cond["ganho_interno_convectivo_W"] + solar[iz][1])
             if estado is not None:
                 anterior_laje = anteriores[
@@ -592,10 +633,12 @@ def resolve_casa_multizona(casa, tolerancia=1e-7, max_iter=60,
         })
         cond = zonas[iz]["condicoes_zona"]
         q_vent = mdot[iz] * cond["cp_ar_J_kgK"] * (t_ext[iz] - tares[iz])
+        q_aberturas = sum(m * cond["cp_ar_J_kgK"] * (t - tares[iz])
+                          for m, t in zona.get("_entradas_aberturas", []))
         mdot_inter = casa.get("troca_ar_interzonal_kg_s", 0.0)
         q_inter_ar = (mdot_inter * cond["cp_ar_J_kgK"] *
                       (tares[1 - iz] - tares[iz]))
-        balanco = (q_conv_total + q_vent + q_inter_ar +
+        balanco = (q_conv_total + q_vent + q_aberturas + q_inter_ar +
                    cond["ganho_interno_convectivo_W"] + solar[iz][1])
         armazenamento_ar = 0.0
         armazenamento_superficies = 0.0
@@ -629,10 +672,13 @@ def resolve_casa_multizona(casa, tolerancia=1e-7, max_iter=60,
             "temperatura_radiante_media_K": round(tmrt, 6),
             "temperatura_radiante_media_C": round(tmrt - 273.15, 6),
             "vazao_infiltracao_kg_s": round(mdot[iz], 10),
+            "vazao_aberturas_entrando_kg_s": round(sum(
+                m for m, t in zona.get("_entradas_aberturas", [])), 10),
             "solar_transmitido_janelas_W": round(solar[iz][0], 8),
             "balanco": {
                 "conveccao_superficies_para_ar_W": round(q_conv_total, 8),
                 "infiltracao_para_ar_W": round(q_vent, 8),
+                "aberturas_para_ar_W": round(q_aberturas, 8),
                 "troca_ar_interzonal_para_ar_W": round(q_inter_ar, 8),
                 "ganhos_internos_convectivos_W": cond["ganho_interno_convectivo_W"],
                 "solar_direto_para_ar_W": round(solar[iz][1], 8),

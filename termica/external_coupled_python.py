@@ -186,18 +186,15 @@ def escreve_retorno_generic(caminho, blocos, valores):
     grava_atomico(caminho, "\n".join(linhas) + "\n")
 
 
-def processa_aberturas(diretorio, manifesto, resultado, indice):
-    """Fecha a rede de pressao e prepara p/T/U de patches de massa.
-
-    A velocidade e distribuida pela area da malha; somente a lei de orificio
-    usa a area efetiva configurada. A parcela sensivel no balanco da zona sera
-    acrescentada quando o contrato transiente aceitar ganhos por abertura.
-    """
+def calcula_aberturas(diretorio, manifesto, indice):
+    """Le p/rho/T e fecha a rede de pressao das janelas abertas."""
     blocos = le_blocos_geometria(os.path.join(diretorio, "patchFaces"))
     dados_p = le_linhas_numericas(os.path.join(diretorio, "p.out"), 2)
     dados_rho = le_linhas_numericas(os.path.join(diretorio, "rho.out"), 2)
+    dados_t = le_linhas_numericas(os.path.join(diretorio, "T.out"), 2)
     pressao = medias_generic(blocos, dados_p, indice)
     densidade = medias_generic(blocos, dados_rho, indice)
+    temperatura = medias_generic(blocos, dados_t, indice)
     por_patch = {x["patch_cfd"]: x for x in manifesto["janelas_abertas"]}
     if set(por_patch) != set(x[0] for x in blocos):
         raise ValueError("patches de abertura divergem do manifesto")
@@ -210,7 +207,51 @@ def processa_aberturas(diretorio, manifesto, resultado, indice):
                          "rho_kg_m3": densidade[patch]})
     zonas = sorted(set(x["zona"] for x in entradas))
     rede = aberturas.resolve_rede_pressao(zonas, entradas)
-    vazoes = {x["nome"]: x["vazao_entrando_kg_s"] for x in rede["aberturas"]}
+    return {"blocos": blocos, "por_patch": por_patch, "pressao": pressao, "densidade": densidade,
+            "temperatura_externa": temperatura, "rede": rede,
+            "vazoes": dict((x["nome"], x["vazao_entrando_kg_s"])
+                           for x in rede["aberturas"])}
+
+
+def aplica_ventilacao_aberturas(entrada, dados):
+    """Insere entradas de ar e substitui ACH de fundo nas zonas afetadas."""
+    por_zona = {}
+    for patch, vazao in dados["vazoes"].items():
+        if vazao > 0.0:
+            zona = dados["por_patch"][patch]["zona_modelo"]
+            por_zona.setdefault(zona, []).append({
+                "vazao_kg_s": vazao,
+                "temperatura_K": dados["temperatura_externa"][patch]})
+    for casa in entrada["casas"]:
+        if "zonas" in casa:
+            for zona in casa["zonas"]:
+                chave = casa["nome"] + "/" + zona["nome"]
+                if chave in por_zona or any(
+                        dados["por_patch"][p]["zona_modelo"] == chave
+                        for p in dados["por_patch"]):
+                    zona["condicoes_zona"]["ventilacao_aberturas"] = {
+                        "substitui_renovacao_de_fundo": True,
+                        "renovacoes_residuais_h": 0.0,
+                        "entradas": por_zona.get(chave, [])}
+        elif casa["nome"] in set(x["zona_modelo"] for x in
+                                  dados["por_patch"].values()):
+            casa["condicoes_zona"]["ventilacao_aberturas"] = {
+                "substitui_renovacao_de_fundo": True,
+                "renovacoes_residuais_h": 0.0,
+                "entradas": por_zona.get(casa["nome"], [])}
+
+
+def processa_aberturas(dados, resultado):
+    """Devolve p/T/U ao CFD depois de resolver o no termico.
+
+    A velocidade e distribuida pela area da malha; somente a lei de orificio
+    usa a area efetiva configurada. A parcela sensivel ja foi incluida no
+    contrato termico antes da solucao desta troca.
+    """
+    blocos = dados["blocos"]
+    por_patch = dados["por_patch"]
+    densidade = dados["densidade"]
+    vazoes = dados["vazoes"]
     retorno_p = {}
     retorno_u = {}
     retorno_t = {}
@@ -227,16 +268,20 @@ def processa_aberturas(diretorio, manifesto, resultado, indice):
         # mdot<0: ar sai da zona e entra no CFD; nesse sentido T e imposta.
         retorno_t[patch] = "0 0 {:.12g} 0 {}".format(
             temperatura, 1 if mdot < 0.0 else 0)
+    diretorio = dados["diretorio"]
     escreve_retorno_generic(os.path.join(diretorio, "p.in"), blocos, retorno_p)
     escreve_retorno_generic(os.path.join(diretorio, "U.in"), blocos, retorno_u)
     escreve_retorno_generic(os.path.join(diretorio, "T.in"), blocos, retorno_t)
-    return {"pressoes_zona_Pa": rede["pressoes_zona_Pa"],
+    return {"pressoes_zona_Pa": dados["rede"]["pressoes_zona_Pa"],
+            "pressoes_externas_Pa": dados["pressao"],
+            "temperaturas_externas_K": dados["temperatura_externa"],
             "vazoes_kg_s": vazoes}
 
 
 def processa_troca(diretorio, blocos, entrada_base, temperatura_ceu,
                    relaxacao, indice, diretorio_resultados,
-                   estado_anterior=None, delta_t_s=None, tempo_s=None):
+                   estado_anterior=None, delta_t_s=None, tempo_s=None,
+                   dados_aberturas=None):
     dados_t = le_linhas_numericas(os.path.join(diretorio, "T.out"), 4)
     dados_qr = le_linhas_numericas(os.path.join(diretorio, "qr.out"), 2)
     with open(entrada_base) as f:
@@ -248,6 +293,8 @@ def processa_troca(diretorio, blocos, entrada_base, temperatura_ceu,
     medias = calcula_medias(blocos, dados_t, dados_qr, indice, dados_primario)
     entrada = acopla.prepara_entrada_medias(
         medias, entrada_base, temperatura_ceu, "externalCoupled")
+    if dados_aberturas is not None:
+        aplica_ventilacao_aberturas(entrada, dados_aberturas)
     if delta_t_s is None:
         resultado = modelo_zona.calcula_dados(entrada)
     else:
@@ -346,6 +393,16 @@ def executa(args):
             if identidade is not None and checkpoint.configuracao(caso) != identidade["controlDict"]:
                 raise ValueError("configuracao do controlDict mudou durante a rodada")
             indice += 1
+            dados_aberturas = None
+            if manifesto_aberturas is not None:
+                prontos_aberturas = all(os.path.isfile(os.path.join(
+                    diretorio_aberturas, nome)) for nome in
+                    ("patchFaces", "p.out", "rho.out", "T.out", "U.out"))
+                if not prontos_aberturas:
+                    raise ValueError("externalCoupled nao entregou p/T/U/rho das janelas")
+                dados_aberturas = calcula_aberturas(
+                    diretorio_aberturas, manifesto_aberturas, indice)
+                dados_aberturas["diretorio"] = diretorio_aberturas
             resultado = processa_troca(
                 diretorio, blocos, os.path.abspath(args.entrada_base),
                 args.temperatura_ceu_K, args.relaxacao, indice,
@@ -354,15 +411,10 @@ def executa(args):
                  if args.transiente else None),
                 args.delta_t_s if args.transiente else None,
                 (indice * args.delta_t_s
-                 if args.transiente else None))
+                 if args.transiente else None), dados_aberturas)
             if manifesto_aberturas is not None:
-                prontos_aberturas = all(os.path.isfile(os.path.join(
-                    diretorio_aberturas, nome)) for nome in
-                    ("patchFaces", "p.out", "rho.out", "T.out", "U.out"))
-                if not prontos_aberturas:
-                    raise ValueError("externalCoupled nao entregou p/T/U/rho das janelas")
                 resultado["aberturas_cfd"] = processa_aberturas(
-                    diretorio_aberturas, manifesto_aberturas, resultado, indice)
+                    dados_aberturas, resultado)
                 # processa_troca registra a parte termica antes de receber
                 # p/rho; sobrescreve o mesmo instante com a evidencia da rede.
                 grava_json(os.path.join(args.diretorio_resultados,
