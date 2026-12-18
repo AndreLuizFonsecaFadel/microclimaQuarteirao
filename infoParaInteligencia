@@ -1248,6 +1248,15 @@ passaram: janela protegida, lateral, frontal, frontal--porta--janela e
 frontal--porta--escada--janela superior. Cada rede fechou massa abaixo de
 1e-9 kg/s e transferiu calor ao no D101 de entrada. As pressoes foram impostas
 (+10, +2 e -5 Pa), portanto isto nao e ainda uma medicao CFD das posicoes.
+**FATO (fumaca CFD D101 com nos abertos, 2026-12-18):** o caso novo
+`workspace/d101_cidade_e4_semantica/smoke_d101_nos_abertos_v10` concluiu 2 s
+fisicos com 12 trocas e 8 processos. Ele uniu `casasCoupled`,
+`janelasAbertas`, o contrato por quadrantes e duas janelas abertas da casa A.
+O callback recebe p/rho/T/U das aberturas, fecha a ventilacao por no D101 e
+devolve `T.in` aos dois grupos. A saida bruta permanece somente em `workspace/`.
+**HIPOTESE/LIMITE:** o grupo de janela aberta nao publica qDot; sua troca
+sensivel entra pela vazao de ar e a conducao de face e zerada nesse grupo. Isto
+exercita a cadeia, mas nao valida valores absolutos nem substitui calibracao.
 
 ## Proxima acao
 

@@ -4,6 +4,7 @@ import argparse
 import copy
 import json
 import os
+import re
 import sys
 
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
@@ -40,11 +41,86 @@ def _componentes_por_construcao(c, base, casa, andar, i, medidas):
     return resultado
 
 
+def _patch_componente(casa, componente, andar):
+    """Patch da envoltoria, incluindo janela individual da casa C.
+
+    Paredes de C usam ``parede_norte_terreo``. Janelas individuais preservam o
+    indice no fim: ``janela_norte_terreo_1``. O formato agrupado historico nao
+    tem esse indice e continua com o piso como sufixo final.
+    """
+    nome = componente["nome"]
+    base = "casa_{}_{}".format(casa, nome)
+    if casa != "C" or not nome.startswith(("parede_", "janela_")):
+        return base
+    if nome.startswith("janela_") and nome.rsplit("_", 1)[-1].isdigit():
+        sem_indice, indice = nome.rsplit("_", 1)
+        return "casa_{}_{}_{}_{}".format(casa, sem_indice, andar, indice)
+    return base + "_" + andar
+
+
+def configura_adaptativo(caso):
+    """Ativa, opt-in, os controles do supervisor multizona adaptativo."""
+    caminho = os.path.join(caso, "system", "controlDict")
+    with open(caminho) as arquivo:
+        texto = arquivo.read()
+    if "limitePassoQuadrantes" in texto:
+        raise ValueError("controle adaptativo ja presente")
+    substituicoes = (
+        (r"(?m)^(\s*deltaT\s+)[^;]+;", r"\g<1>0.1;"),
+        (r"(?m)^(\s*writeControl\s+)\w+;", r"\g<1>runTime;"))
+    for padrao, novo in substituicoes:
+        texto, quantidade = re.subn(padrao, novo, texto)
+        if quantidade != 1:
+            raise ValueError("controle ausente ou ambiguo: " + padrao)
+    marcador = "functions\n{"
+    if texto.count(marcador) != 1:
+        raise ValueError("secao functions ausente ou ambigua")
+    limite = """
+    limitePassoQuadrantes
+    {
+        type controlePasso;
+        libs (libmicroclimaControlePasso);
+        tetoInicial 0.2;
+        periodo 1800;
+        fator 1.1;
+        intervaloEscrita 1;
+    }
+"""
+    caminho_tempo = os.path.normpath(os.path.join(
+        os.path.dirname(__file__), "../execucao/tempo_cfd_adaptativo.inc"))
+    with open(caminho_tempo) as arquivo:
+        publicador_tempo = arquivo.read()
+    texto = texto.replace("deltaT 0.1;", "deltaT 0.1;\nadjustTimeStep yes;\nmaxCo 0.95;\nmaxDeltaT 0.2;", 1)
+    texto = texto.replace(marcador, marcador + "\n" + limite +
+                          "\n" + publicador_tempo, 1)
+    with open(caminho, "w") as arquivo:
+        arquivo.write(texto)
+
+
+def temperatura_ceu_do_contrato(contrato):
+    """Eleva ao contrato o unico valor ja declarado nos componentes."""
+    if "temperatura_ceu_K" not in contrato:
+        valores_ceu = set()
+        for casa in contrato["casas"]:
+            pavimentos = casa.get("zonas", [casa])
+            for pavimento in pavimentos:
+                for componente in pavimento["componentes"]:
+                    if "temperatura_ceu_K" in componente:
+                        valores_ceu.add(componente["temperatura_ceu_K"])
+        if len(valores_ceu) != 1:
+            raise ValueError("temperatura de ceu ausente ou ambigua no contrato")
+        # O contrato de origem registra este dado em cada componente. O
+        # callback por quadrantes o recebe uma unica vez no nivel superior.
+        contrato["temperatura_ceu_K"] = valores_ceu.pop()
+    return contrato["temperatura_ceu_K"]
+
+
 def gera(caso):
     with open(os.path.join(caso, "caso_janelas.json")) as f:
         contrato = json.load(f)
     if not contrato.get("janelas_reais"):
         raise ValueError("requer caso com janelas reais")
+    temperatura_ceu_do_contrato(contrato)
     p = geometria.le_parametros()
     infos = geometria.le_casas()
     dimensoes = geometria.dimensoes(p)
@@ -98,9 +174,7 @@ def gera(caso):
                     if c["orientacao"] == "solo":
                         c["area_m2"] /= 4.0
                     else:
-                        patch = "casa_{}_{}".format(nome, c["nome"])
-                        if nome == "C" and c["nome"].startswith(("parede_", "janela_")):
-                            patch += "_" + andar
+                        patch = _patch_componente(nome, c, andar)
                         if patch not in medidas:
                             zona["componentes"].extend(
                                 _componentes_por_construcao(
@@ -161,11 +235,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("caso")
     parser.add_argument("saida")
+    parser.add_argument("--adaptativo", action="store_true",
+                        help="instala controles para roda_termico_adaptativo.py")
     args = parser.parse_args()
     dados = gera(os.path.abspath(args.caso))
     with open(args.saida, "x") as f:
         json.dump(dados, f, indent=2, sort_keys=True)
         f.write("\n")
+    if args.adaptativo:
+        configura_adaptativo(os.path.abspath(args.caso))
     print("Contrato experimental criado: " + args.saida)
 
 

@@ -27,6 +27,9 @@ import sys
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CASAS = ("A", "B", "C", "D")
 ORIENTACOES = ("norte", "sul", "leste", "oeste")
+# Hipotese herdada do acoplador externo historico; permanece explicitamente
+# registrada no contrato ate haver serie meteorologica validada.
+TEMPERATURA_CEU_PADRAO_K = 298.15
 sys.path.insert(0, os.path.join(RAIZ, "geometria"))
 import gera_geometria as gg  # noqa: E402
 import gera_janelas_piloto as janelas  # noqa: E402
@@ -631,7 +634,7 @@ __JANELAS_ABERTAS__
     if janelas_abertas:
         grupo_aberturas = """                janelasAbertas
                 {
-                    writeFields (p rho T U);
+                    writeFields (p rho T U qr qprimaryRad_0);
                     readFields (p T U);
                 }
 """
@@ -706,6 +709,7 @@ def cria_contrato_janelas(destino, hora_local_h=None, janelas_individuais=False,
         medidas = json.load(f)["patches"]
     with open(os.path.join(RAIZ, "termica", "caso_permanente_15h.json")) as f:
         contrato = json.load(f)
+    contrato["temperatura_ceu_K"] = TEMPERATURA_CEU_PADRAO_K
     if hora_local_h is not None:
         contrato["instante"]["hora_local"] = "{:02d}:00:00".format(hora_local_h)
     pm = os.path.join(destino, "constant", "polyMesh")

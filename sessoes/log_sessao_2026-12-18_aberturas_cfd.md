@@ -292,3 +292,31 @@ transmissao solar continuara independente desse estado de massa.
   somente janelas exteriores. Porta e escada foram injetadas como arestas da
   rede neste ensaio; falta serializa-las a partir do cenario opt-in para a
   fumaca CFD curta.
+
+## Fumaca CFD com janelas abertas e contrato D101
+
+### FATO
+
+- O caso novo `workspace/d101_cidade_e4_semantica/smoke_d101_nos_abertos_v10`
+  concluiu 2 s fisicos, 12 trocas e 8 processos. Ele acionou os grupos
+  `casasCoupled` e `janelasAbertas` simultaneamente, com as janelas norte-1 e
+  sul-1 da casa A abertas.
+- A preparacao agora instala opt-in os controles adaptativos exigidos pelo
+  supervisor, preserva a convencao de nome de janelas individuais da casa C e
+  carrega a temperatura de ceu do contrato externo.
+- O callback combina as superficies fechadas e as janelas abertas, fecha a
+  ventilacao pelo ID D101 e escreve `T.in` para ambos os grupos.
+
+### HIPOTESE E LIMITES
+
+- A temperatura de ceu de 298,15 K e herdada do valor padrao ja existente no
+  acoplador externo; nao e medicao meteorologica.
+- `janelasAbertas` fornece T, qr e radiacao primaria, mas nao qDot. Para esse
+  grupo o fluxo sensivel de envoltoria foi posto em zero e a troca sensivel e
+  contabilizada pela vazao de ar. Portanto o ensaio verifica encanamento, nao
+  plausibilidade fisica absoluta.
+
+### Proxima entrega
+
+- Serializar porta e escada do cenario opt-in em `aberturas_cfd.json`, depois
+  repetir esta fumaca com janela--porta--escada--janela superior.

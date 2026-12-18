@@ -169,7 +169,11 @@ def temperatura_zona(resultado, zona_referencia):
                 try:
                     identificador = ids.zona_de_nome_execucao(zona["nome"])
                 except ValueError:
-                    continue
+                    try:
+                        identificador = ids.zona_de_apelido(
+                            dado["nome"], zona["nome"])
+                    except ValueError:
+                        continue
                 if identificador == zona_referencia:
                     return zona["temperatura_ar_interno_C"] + 273.15
         raise ValueError("zona D101 ausente no resultado: " + zona_referencia)
@@ -252,7 +256,10 @@ def aplica_ventilacao_aberturas(entrada, dados):
                 try:
                     chave = ids.zona_de_nome_execucao(zona["nome"])
                 except ValueError:
-                    chave = casa["nome"] + "/" + zona["nome"]
+                    try:
+                        chave = ids.zona_de_apelido(casa["nome"], zona["nome"])
+                    except ValueError:
+                        chave = casa["nome"] + "/" + zona["nome"]
                 if chave in declaradas:
                     encontradas.add(chave)
                     zona["condicoes_zona"]["ventilacao_aberturas"] = {

@@ -128,23 +128,52 @@ def grava_entrada(diretorio, destino, indice):
 
 
 def processa(diretorio, blocos, pesos, areas_geometricas, contrato, estado,
-             delta, tempo, indice, diretorio_resultados, relaxacao=0.2):
+             delta, tempo, indice, diretorio_resultados, relaxacao=0.2,
+             aberturas=None):
     destino = os.environ.get(VARIAVEL_GRAVACAO)
     if destino:
         grava_entrada(diretorio, destino, indice)
-    por_t = ext.separa_por_patch(
-        blocos, ext.le_linhas_numericas(os.path.join(diretorio, "T.out"), 4))
-    por_qr = ext.separa_por_patch(
-        blocos, ext.le_linhas_numericas(os.path.join(diretorio, "qr.out"), 2))
-    por_primario = ext.separa_por_patch(
-        blocos, ext.le_linhas_numericas(
-            os.path.join(diretorio, "qprimaryRad_0.out"), 2))
-    for patch, quantidade in blocos:
+    grupos = [(diretorio, blocos, pesos, areas_geometricas)]
+    if aberturas is not None:
+        grupos.append(aberturas)
+    por_t = {}
+    por_qr = {}
+    por_primario = {}
+    todos_blocos = []
+    todos_pesos = {}
+    todas_areas = {}
+    for indice_grupo, (diretorio_grupo, blocos_grupo, pesos_grupo,
+                        areas_grupo) in enumerate(grupos):
+        if any(patch in todos_pesos for patch, quantidade in blocos_grupo):
+            raise ValueError("patch duplicado entre grupos externalCoupled")
+        linhas_t = ext.le_linhas_numericas(
+            os.path.join(diretorio_grupo, "T.out"), 1)
+        # O grupo de abertura publica T como condicao mista (sem area e sem
+        # qDot). A area vem da geometria recebida; o fluxo sensivel dessa
+        # abertura entra no balanco pela vazao de ar, nao por conducao.
+        if indice_grupo and aberturas is not None:
+            cruas = ext.separa_por_patch(blocos_grupo, linhas_t)
+            linhas_t = []
+            for patch, quantidade in blocos_grupo:
+                for i in range(quantidade):
+                    linhas_t.append([areas_grupo[patch][i], cruas[patch][i][0],
+                                     0.0, 0.0])
+        por_t.update(ext.separa_por_patch(blocos_grupo, linhas_t))
+        por_qr.update(ext.separa_por_patch(
+            blocos_grupo, ext.le_linhas_numericas(
+                os.path.join(diretorio_grupo, "qr.out"), 2)))
+        por_primario.update(ext.separa_por_patch(
+            blocos_grupo, ext.le_linhas_numericas(
+                os.path.join(diretorio_grupo, "qprimaryRad_0.out"), 2)))
+        todos_blocos.extend(blocos_grupo)
+        todos_pesos.update(pesos_grupo)
+        todas_areas.update(areas_grupo)
+    for patch, quantidade in todos_blocos:
         for i in range(quantidade):
             dados = por_t[patch][i] + por_qr[patch][i] + por_primario[patch][i]
             if not all(math.isfinite(valor) for valor in dados):
                 raise ValueError("dado nao finito em {} face {}".format(patch, i))
-            if not math.isclose(por_t[patch][i][0], areas_geometricas[patch][i],
+            if not math.isclose(por_t[patch][i][0], todas_areas[patch][i],
                                 rel_tol=1e-3, abs_tol=1e-5):
                 raise ValueError("area por face inconsistente em {} face {}".format(
                     patch, i))
@@ -163,7 +192,7 @@ def processa(diretorio, blocos, pesos, areas_geometricas, contrato, estado,
                     raise ValueError("componente duplicado: {}".format(chave))
                 usadas.add(chave)
                 areas = [linha[0] * fatias.peso_da_fatia(peso, quadrante)
-                         for linha, peso in zip(por_t[patch], pesos[patch])]
+                         for linha, peso in zip(por_t[patch], todos_pesos[patch])]
                 area = sum(areas)
                 if area <= 0 or not math.isclose(
                         area, componente["area_m2"], rel_tol=1e-3, abs_tol=1e-6):
@@ -184,11 +213,11 @@ def processa(diretorio, blocos, pesos, areas_geometricas, contrato, estado,
                 componente["fluxo_solar_absorvido_externo_W_m2"] = alfa * irradiancia
                 componente["fluxo_conveccao_externo_para_superficie_W_m2"] = -qdot
                 componente["temperatura_ceu_K"] = entrada["temperatura_ceu_K"]
-    for patch, quantidade in blocos:
+    for patch, quantidade in todos_blocos:
         for i in range(quantidade):
             if por_t[patch][i][0] <= 0:
                 raise ValueError("area CFD nao positiva: " + patch)
-            for q, peso in enumerate(pesos[patch][i]):
+            for q, peso in enumerate(todos_pesos[patch][i]):
                 if peso > 0.0 and (patch, q) not in usadas:
                     raise ValueError("face sem componente termico: {} q{}".format(patch, q))
     casas = [multizona_quadrantes.resolve(
@@ -202,15 +231,18 @@ def processa(diretorio, blocos, pesos, areas_geometricas, contrato, estado,
                 if "patch_cfd" in componente:
                     temperaturas[(componente["patch_cfd"], q)] = superficies[
                         componente["nome"]]["temperatura_face_externa_K"]
-    linhas = ["# Values: refValue refGrad valueFraction"]
-    for patch, quantidade in blocos:
-        linhas.append("# Patch: " + patch)
-        for i in range(quantidade):
-            alvo = sum(peso * temperaturas[(patch, q)]
-                       for q, peso in enumerate(pesos[patch][i]) if peso > 0.0)
-            anterior = por_t[patch][i][1]
-            aplicada = anterior + relaxacao * (alvo - anterior)
-            linhas.append("{:.12g} 0 1".format(aplicada))
+    def retorno(blocos_grupo):
+        linhas = ["# Values: refValue refGrad valueFraction"]
+        for patch, quantidade in blocos_grupo:
+            linhas.append("# Patch: " + patch)
+            for i in range(quantidade):
+                alvo = sum(peso * temperaturas[(patch, q)]
+                           for q, peso in enumerate(todos_pesos[patch][i])
+                           if peso > 0.0)
+                anterior = por_t[patch][i][1]
+                aplicada = anterior + relaxacao * (alvo - anterior)
+                linhas.append("{:.12g} 0 1".format(aplicada))
+        return "\n".join(linhas) + "\n"
     resultado = {"versao": 1, "metodologia": "quadrantes CFD por face",
                  "estado": "piloto experimental; nao e validacao fisica",
                  "delta_t_s": delta, "tempo_transiente_s": tempo,
@@ -219,7 +251,10 @@ def processa(diretorio, blocos, pesos, areas_geometricas, contrato, estado,
         os.makedirs(diretorio_resultados)
     ext.grava_json(os.path.join(
         diretorio_resultados, "troca_{:04d}.json".format(indice)), resultado)
-    ext.grava_atomico(os.path.join(diretorio, "T.in"), "\n".join(linhas) + "\n")
+    ext.grava_atomico(os.path.join(diretorio, "T.in"), retorno(blocos))
+    if aberturas is not None:
+        ext.grava_atomico(os.path.join(aberturas[0], "T.in"),
+                          retorno(aberturas[1]))
     if destino:
         pasta = os.path.join(destino, "{:04d}".format(indice))
         shutil.copyfile(os.path.join(diretorio, "T.in"), os.path.join(pasta, "T.in"))

@@ -50,7 +50,10 @@ def executa(caso):
             manifesto_aberturas = json.load(arquivo)
         if not manifesto_aberturas.get("janelas_abertas"):
             manifesto_aberturas = None
-    ceu = contrato["temperatura_ceu_K"]
+    # O contrato por quadrantes nao usa a temperatura de ceu diretamente:
+    # cada troca recebe os fluxos de radiacao publicados pelo CFD.  O
+    # contrato historico de uma zona ainda precisa deste dado.
+    ceu = None if usa_quadrantes else contrato["temperatura_ceu_K"]
     estado_inicial = (quadrantes.inicializa(contrato) if usa_quadrantes else
                       modelo_zona.extrai_estado_temico(
                           modelo_zona.calcula_dados(contrato)))
@@ -60,6 +63,9 @@ def executa(caso):
     blocos = None
     pesos = None
     areas_geometricas = None
+    blocos_aberturas = None
+    pesos_aberturas = None
+    areas_aberturas = None
     indice_cfd_anterior = 0
     inicio = time.time()
     while True:
@@ -85,6 +91,12 @@ def executa(caso):
                 if usa_quadrantes:
                     pesos, areas_geometricas = quadrantes.prepara_pesos(
                         dados, blocos, contrato.get("pesos_declarados"))
+                    if manifesto_aberturas is not None:
+                        blocos_aberturas = ext.le_blocos_geometria(
+                            os.path.join(dados_aberturas, "patchFaces"))
+                        pesos_aberturas, areas_aberturas = quadrantes.prepara_pesos(
+                            dados_aberturas, blocos_aberturas,
+                            contrato.get("pesos_declarados"))
             if frequencia == 1:
                 indice_cfd, tempo, delta = tempo_adaptativo.le_passo(
                     os.path.join(comms, "tempo_cfd"), indice_cfd_anterior, estado["tempo_s"])
@@ -106,7 +118,9 @@ def executa(caso):
                 resultado = quadrantes.processa(
                     dados, blocos, pesos, areas_geometricas, contrato_troca,
                     estado["estado_termico"], delta, tempo, indice,
-                    os.path.join(caso, "termica_trocas"))
+                    os.path.join(caso, "termica_trocas"), aberturas=(
+                        dados_aberturas, blocos_aberturas, pesos_aberturas,
+                        areas_aberturas) if dados_aberturas_troca is not None else None)
             else:
                 resultado = ext.processa_troca(
                     dados, blocos, entrada, ceu, 0.2, indice,

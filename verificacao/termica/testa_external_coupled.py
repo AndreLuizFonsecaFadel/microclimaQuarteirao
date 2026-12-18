@@ -40,6 +40,10 @@ def testa_abertura_na_zona_d101():
     temperatura = externo.temperatura_zona({"casas": [resultado]}, zona_id)
     if temperatura <= 300.0:
         raise AssertionError("entrada quente nao atingiu o no D101")
+    apelido = {"casas": [{"nome": "A", "zonas": [
+        {"nome": "terreo_q1", "temperatura_ar_interno_C": 31.0}]}]}
+    if externo.temperatura_zona(apelido, zona_id) != 304.15:
+        raise AssertionError("apelido legado nao voltou ao ID D101")
 
 
 def patches_esperados():
