@@ -21,7 +21,7 @@ def configura():
         return json.load(f)
 
 
-def janelas(config):
+def janelas(config, individuais=False):
     for chave in ("largura_m", "altura_m", "peitoril_por_pavimento_m",
                   "tolerancia_selecao_m", "erro_relativo_area_maximo"):
         if not math.isfinite(config[chave]) or config[chave] <= 0:
@@ -64,8 +64,16 @@ def janelas(config):
                         not (boxes[0][1][eixo] <= boxes[1][0][eixo] or
                              boxes[1][1][eixo] <= boxes[0][0][eixo])):
                     raise ValueError("configuracao invalida em " + patch)
-                grupos[patch] = {"casa": nome, "orientacao": ori,
-                                 "pavimento": andar, "caixas_m": boxes}
+                if individuais:
+                    for indice, caixa in enumerate(boxes):
+                        nome_individual = "{}_{}".format(patch, indice + 1)
+                        grupos[nome_individual] = {
+                            "casa": nome, "orientacao": ori,
+                            "pavimento": andar, "indice": indice + 1,
+                            "caixas_m": [caixa]}
+                else:
+                    grupos[patch] = {"casa": nome, "orientacao": ori,
+                                     "pavimento": andar, "caixas_m": boxes}
     return grupos
 
 
@@ -167,7 +175,8 @@ def resultado(destino, grupos, config):
         if triangulos:
             gg.escreve_stl(os.path.join(pasta, nome + ".stl"), nome, triangulos)
         if nome in grupos:
-            esperada = 2 * config["largura_m"] * config["altura_m"]
+            esperada = (len(grupos[nome]["caixas_m"]) * config["largura_m"] *
+                        config["altura_m"])
             erro_relativo = abs(area - esperada) / esperada
             if quantidade == 0 or erro_relativo > config["erro_relativo_area_maximo"]:
                 raise ValueError("{}: area da malha {:.6f} m2; esperada {:.6f}"
@@ -203,6 +212,8 @@ def main():
     parser.add_argument("--destino", required=True)
     parser.add_argument("--verificar", action="store_true",
                         help="verifica patches ja criados no destino")
+    parser.add_argument("--individuais", action="store_true",
+                        help="um patch por janela fisica, para cenarios de abertura")
     parser.add_argument("--cenario", choices=gg.CENARIOS, default="E4")
     args = parser.parse_args()
     base = os.path.abspath(args.base)
@@ -210,7 +221,7 @@ def main():
     if not args.verificar and os.path.exists(destino):
         raise ValueError("destino ja existe: " + destino)
     config = configura()
-    grupos = {nome: dado for nome, dado in janelas(config).items()
+    grupos = {nome: dado for nome, dado in janelas(config, args.individuais).items()
               if dado["casa"] in gg.CASAS_POR_CENARIO[args.cenario]}
     if not grupos:
         raise ValueError("cenario sem janelas: " + args.cenario)

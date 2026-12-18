@@ -25,6 +25,11 @@
   Um cenario sobrescreve apenas as abertas por `estado` e `fracao_aberta`; ver
   `termica/cenario_aberturas_exemplo.json`. A configuracao ainda nao converte
   a abertura em patch CFD, portanto e declarativa e nao muda rodadas atuais.
+- `geometria/gera_janelas_piloto.py --individuais` produz 40 patches, um por
+  janela fisica, sobre as faces ja existentes da malha copiada. Nao remalha e
+  preserva o modo agrupado atual como padrao. O catalogo associa cada ID de
+  janela ao patch individual futuro; falta o adaptador termico para consumir
+  essa variante no caso CFD.
 - `verificacao/termica/testa_aberturas.py` passou oito testes, inclusive duas
   janelas e duas zonas ligadas por porta. Tambem passaram `testa_modelo_zona.py`,
   `testa_multizona_quadrantes.py` e `ctest` 8/8.

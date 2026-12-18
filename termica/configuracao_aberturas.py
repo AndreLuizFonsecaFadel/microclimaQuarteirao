@@ -45,8 +45,17 @@ def catalogo_e4():
                         "id": identificador, "tipo": "janela",
                         "zonas": [],
                         "area_maxima_m2": cfg["largura_m"] * cfg["altura_m"],
+                        "patch_cfd_individual": _patch_janela(
+                            codigo, nivel, orientacao, indice + 1),
                         "estado": "fechada", "fracao_aberta": 0.0}
     return resultado
+
+
+def _patch_janela(codigo, nivel, orientacao, indice):
+    """Nome de patch de uma base criada com --individuais."""
+    sufixo_piso = "_" + nivel if codigo == "c" else ""
+    return "casa_{}_janela_{}{}_{}".format(
+        codigo.upper(), orientacao, sufixo_piso, indice)
 
 
 def carrega_configuracao(caminho=None):

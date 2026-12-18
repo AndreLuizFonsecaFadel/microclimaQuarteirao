@@ -24,6 +24,10 @@ def main():
     portas = [x for x in base.values() if x["tipo"] == "porta"]
     janelas = [x for x in base.values() if x["tipo"] == "janela"]
     falha(len(portas) == 20 and len(janelas) == 40, "contagem por tipo")
+    falha(base["entidade:a/terreo/janela/norte-1"]["patch_cfd_individual"] ==
+          "casa_A_janela_norte_1", "patch individual da janela A")
+    falha(base["entidade:c/superior/janela/leste-2"]["patch_cfd_individual"] ==
+          "casa_C_janela_leste_superior_2", "patch individual da janela C")
     alvo = "entidade:a/terreo/janela/norte-1"
     arq = tempfile.NamedTemporaryFile(mode="w", delete=False)
     try:
