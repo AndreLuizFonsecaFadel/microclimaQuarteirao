@@ -56,6 +56,7 @@ struct ResultadoRedePressao
     std::map<std::string, double> pressoesZonaPa;
     std::vector<VazaoPressaoExterna> externas;
     std::vector<VazaoPressaoInterna> internas;
+    int numeroComponentes = 0;
     int iteracoesNewton = 0;
     double residuoMaximoKgS = 0;
 };

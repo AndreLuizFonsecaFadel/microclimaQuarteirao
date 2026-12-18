@@ -16,6 +16,10 @@
   caminhos em paralelo, bifurcacoes e ciclos; retorna pressoes e vazoes. O
   teste C++ confere a solucao Python de duas zonas (pressoes +2/-2 Pa) e uma
   bifurcacao com duas portas em paralelo topologico.
+- A biblioteca identifica componentes desconectadas e as resolve na mesma
+  chamada, sem criar fluxo entre elas. Cada componente exige ao menos uma
+  abertura externa; o teste cobre duas casas independentes, cada uma com duas
+  janelas e pressao resultante de 0 Pa no caso simetrico.
 - `verificacao/termica/testa_aberturas.py` passou oito testes, inclusive duas
   janelas e duas zonas ligadas por porta. Tambem passaram `testa_modelo_zona.py`,
   `testa_multizona_quadrantes.py` e `ctest` 8/8.

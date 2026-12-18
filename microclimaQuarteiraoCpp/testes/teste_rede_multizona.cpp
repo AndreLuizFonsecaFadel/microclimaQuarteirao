@@ -55,5 +55,17 @@ int main()
     CHECK(bifurcada.residuoMaximoKgS < 1e-9);
     CHECK(bifurcada.internas.at(0).vazaoAParaBKgS > 0);
     CHECK(bifurcada.internas.at(1).vazaoAParaBKgS > 0);
+    const auto desconectada = mqc::resolveRedePressao
+    (
+        {"casa_1", "casa_2"},
+        {{"c1_leste", "casa_1", 3, 1, .6, 1.2},
+         {"c1_oeste", "casa_1", -3, 1, .6, 1.2},
+         {"c2_leste", "casa_2", 5, 1, .6, 1.2},
+         {"c2_oeste", "casa_2", -5, 1, .6, 1.2}}
+    );
+    CHECK(desconectada.numeroComponentes == 2);
+    CHECK(desconectada.residuoMaximoKgS < 1e-9);
+    CHECK_PROXIMO(desconectada.pressoesZonaPa.at("casa_1"), 0, 1e-9);
+    CHECK_PROXIMO(desconectada.pressoesZonaPa.at("casa_2"), 0, 1e-9);
     return mqcTeste::resultado();
 }

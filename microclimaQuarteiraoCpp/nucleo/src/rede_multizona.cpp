@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <map>
+#include <queue>
 #include <set>
 #include <sstream>
 #include <stdexcept>
@@ -101,20 +102,38 @@ ResultadoRedePressao resolveRedePressao
         validaOrificio(a.areaM2, a.cd, a.rhoKgM3);
         conexoes.push_back({indice.at(a.zonaA), indice.at(a.zonaB)});
     }
-    // Toda componente deve tocar o exterior, senao ha uma pressao relativa livre.
-    std::set<int> alcanca;
-    for (std::size_t i = 0; i < porZona.size(); ++i) if (!porZona[i].empty()) alcanca.insert(int(i));
-    bool mudou = true;
-    while (mudou)
+    // Particiona explicitamente os componentes: casas/pavimentos sem porta
+    // entre si sao redes fisicamente independentes, mas podem ser resolvidas
+    // na mesma chamada. Cada uma precisa de pelo menos uma face externa.
+    std::vector<std::vector<int>> adj(zonas.size());
+    for (const auto& c : conexoes)
     {
-        mudou = false;
-        for (const auto& c : conexoes)
-        {
-            if (alcanca.count(c.first) && !alcanca.count(c.second)) { alcanca.insert(c.second); mudou = true; }
-            if (alcanca.count(c.second) && !alcanca.count(c.first)) { alcanca.insert(c.first); mudou = true; }
-        }
+        adj[c.first].push_back(c.second);
+        adj[c.second].push_back(c.first);
     }
-    if (alcanca.size() != zonas.size()) throw std::invalid_argument("componente da rede sem abertura externa");
+    std::vector<int> componente(zonas.size(), -1);
+    int numeroComponentes = 0;
+    for (std::size_t inicio = 0; inicio < zonas.size(); ++inicio)
+    {
+        if (componente[inicio] >= 0) continue;
+        bool temExterior = false;
+        std::queue<int> fila;
+        fila.push(int(inicio)); componente[inicio] = numeroComponentes;
+        while (!fila.empty())
+        {
+            const int i = fila.front(); fila.pop();
+            temExterior = temExterior || !porZona[i].empty();
+            for (int vizinho : adj[i])
+                if (componente[vizinho] < 0)
+                {
+                    componente[vizinho] = numeroComponentes;
+                    fila.push(vizinho);
+                }
+        }
+        if (!temExterior)
+            throw std::invalid_argument("componente da rede sem abertura externa");
+        ++numeroComponentes;
+    }
     media /= externas.size();
     std::vector<double> p(zonas.size(), media);
     for (std::size_t i = 0; i < zonas.size(); ++i)
@@ -139,6 +158,7 @@ ResultadoRedePressao resolveRedePressao
         return r;
     };
     ResultadoRedePressao out;
+    out.numeroComponentes = numeroComponentes;
     for (int it = 0; it < maxIter; ++it)
     {
         const auto r = balancos(p);
