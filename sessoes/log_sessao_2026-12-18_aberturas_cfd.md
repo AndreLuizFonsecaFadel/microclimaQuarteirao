@@ -30,6 +30,13 @@
   preserva o modo agrupado atual como padrao. O catalogo associa cada ID de
   janela ao patch individual futuro; falta o adaptador termico para consumir
   essa variante no caso CFD.
+- `prepara_caso_externo.py --janelas-individuais` propaga a variante para o
+  contrato termico: cada janela vira um componente com sua area e
+  `patch_cfd` individual, e escreve condicoes termicas para os 40 patches.
+  O smoke na base `d101_cidade_e4_semantica/base` foi recusado corretamente:
+  ela ja contem patches agrupados. A proxima preparacao deve partir de uma
+  copia da malha exterior limpa, sem patches de janela, para entao criar os
+  individuais; nenhum caso existente foi modificado.
 - `verificacao/termica/testa_aberturas.py` passou oito testes, inclusive duas
   janelas e duas zonas ligadas por porta. Tambem passaram `testa_modelo_zona.py`,
   `testa_multizona_quadrantes.py` e `ctest` 8/8.

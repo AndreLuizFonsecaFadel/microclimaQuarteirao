@@ -127,7 +127,7 @@ def valores_iniciais_zona(janelas_reais=False):
     return saida
 
 
-def escreve_topologia(destino, janelas_reais=False):
+def escreve_topologia(destino, janelas_reais=False, janelas_individuais=False):
     normais_paredes = {
         "norte": "(0 -1 0)", "sul": "(0 1 0)",
         "leste": "(-1 0 0)", "oeste": "(1 0 0)"
@@ -176,7 +176,8 @@ def escreve_topologia(destino, janelas_reais=False):
     grava(os.path.join(destino, "system", "createPatchDict"), cria)
     alteracoes_janelas = ""
     if janelas_reais:
-        for nome in sorted(janelas.janelas(janelas.configura())):
+        for nome in sorted(janelas.janelas(
+                janelas.configura(), individuais=janelas_individuais)):
             alteracoes_janelas += """
     %s
     {
@@ -341,7 +342,8 @@ def campo(nome, dimensoes, interno, fronteira):
                 dimensoes, interno, fronteira))
 
 
-def escreve_campos(destino, temps, temperatura_ar_externo_K, janelas_reais=False):
+def escreve_campos(destino, temps, temperatura_ar_externo_K, janelas_reais=False,
+                   janelas_individuais=False):
     paredes = []
     for casa in CASAS:
         if casa == "C":
@@ -350,15 +352,21 @@ def escreve_campos(destino, temps, temperatura_ar_externo_K, janelas_reais=False
                     paredes.append((nome_patch_parede(casa, ori, zona),
                                      temps[casa][zona]["parede_" + ori]))
                     if janelas_reais:
-                        paredes.append((acopla.nome_patch_janela(casa, ori, zona),
-                                        temps[casa][zona]["janela_" + ori]))
+                        base = acopla.nome_patch_janela(casa, ori, zona)
+                        nomes = ([base + "_1", base + "_2"] if janelas_individuais
+                                 else [base])
+                        paredes.extend((nome, temps[casa][zona]["janela_" + ori])
+                                       for nome in nomes)
         else:
             for ori in ORIENTACOES:
                 paredes.append((nome_patch_parede(casa, ori),
                                  temps[casa]["parede_" + ori]))
                 if janelas_reais:
-                    paredes.append((acopla.nome_patch_janela(casa, ori),
-                                    temps[casa]["janela_" + ori]))
+                    base = acopla.nome_patch_janela(casa, ori)
+                    nomes = ([base + "_1", base + "_2"] if janelas_individuais
+                             else [base])
+                    paredes.extend((nome, temps[casa]["janela_" + ori])
+                                   for nome in nomes)
         for ori in partes_cobertura(casa):
             valor = temps[casa]["superior"][ori] if casa == "C" else temps[casa][ori]
             paredes.append(("casa_{}_{}".format(casa, ori), valor))
@@ -622,7 +630,7 @@ functions
     grava(os.path.join(destino, "system", "controlDict"), controle)
 
 
-def cria_contrato_janelas(destino, hora_local_h=None):
+def cria_contrato_janelas(destino, hora_local_h=None, janelas_individuais=False):
     with open(os.path.join(destino, "janelas.json")) as f:
         medidas = json.load(f)["patches"]
     with open(os.path.join(RAIZ, "termica", "caso_permanente_15h.json")) as f:
@@ -651,8 +659,11 @@ def cria_contrato_janelas(destino, hora_local_h=None):
             comp = {c["nome"]: c for c in zona["componentes"]}
             for ori in ORIENTACOES:
                 patch = acopla.nome_patch_janela(casa["nome"], ori, zona["nome"])
-                area = area_patch(patch)
-                if abs(area - medidas[patch]["area_malha_m2"]) > 1e-6:
+                patches = ([patch + "_1", patch + "_2"] if janelas_individuais
+                           else [patch])
+                area = sum(area_patch(nome) for nome in patches)
+                if any(abs(area_patch(nome) - medidas[nome]["area_malha_m2"]) > 1e-6
+                       for nome in patches):
                     raise ValueError("area de janela mudou apos criar patches: " + patch)
                 parede = comp["parede_" + ori]
                 janela = comp["janela_" + ori]
@@ -662,6 +673,15 @@ def cria_contrato_janelas(destino, hora_local_h=None):
                 parede["area_m2"] = round(area_patch(
                     acopla.nome_patch_parede(casa["nome"], ori, zona["nome"])), 8)
                 janela["area_m2"] = round(area, 8)
+                if janelas_individuais:
+                    indice = zona["componentes"].index(janela)
+                    zona["componentes"].pop(indice)
+                    for numero, nome in enumerate(patches):
+                        parte = dict(janela)
+                        parte["nome"] = janela["nome"] + "_" + str(numero + 1)
+                        parte["area_m2"] = round(area_patch(nome), 8)
+                        parte["patch_cfd"] = nome
+                        zona["componentes"].insert(indice + numero, parte)
                 total += area
         casa["area_janelas_total_m2"] = round(total, 8)
         casa["controle_geometrico"]["areas_recompostas_conferidas"] = False
@@ -680,13 +700,15 @@ def cria_contrato_janelas(destino, hora_local_h=None):
 
 def prepara(base, destino, duracao, frequencia_acoplamento=20,
             transiente=False, delta_t_s=1.0, intervalo_sol_s=300.0,
-            janelas_reais=False, hora_local_h=None):
+            janelas_reais=False, hora_local_h=None, janelas_individuais=False):
     if os.path.exists(destino):
         raise ValueError("destino ja existe: " + destino)
     if duracao <= 0.0:
         raise ValueError("duracao deve ser positiva")
     if janelas_reais and not transiente:
         raise ValueError("janelas reais requerem o piloto transiente")
+    if janelas_individuais and not janelas_reais:
+        raise ValueError("janelas individuais requerem --janelas-reais")
     if hora_local_h is not None and (not janelas_reais or
                                      not 0 <= hora_local_h < 24):
         raise ValueError("hora local requer janelas reais e valor entre 0 e 23")
@@ -737,20 +759,24 @@ snGradSchemes { default corrected; }
           "solvers {}\n")
     if janelas_reais:
         config_janelas = janelas.configura()
-        grupos_janelas = janelas.janelas(config_janelas)
+        grupos_janelas = janelas.janelas(config_janelas, janelas_individuais)
         pm = os.path.join(destino, "constant", "polyMesh")
         existentes = {nome for nome, inicio, quantidade in
                        janelas.cm.le_boundary(pm) if "_janela_" in nome}
         if existentes and existentes != set(grupos_janelas):
+            if janelas_individuais:
+                raise ValueError(
+                    "janelas individuais exigem base sem patches de janela; "
+                    "a base atual ja contem patches agrupados ou semanticos")
             raise ValueError("malha possui conjunto incompleto de patches de janela")
         if not existentes:
             janelas.escreve_dicionarios(destino, grupos_janelas)
             janelas.executa("topoSet", destino)
             janelas.executa("createPatch", destino, ("-overwrite",))
         janelas.resultado(destino, grupos_janelas, config_janelas)
-    escreve_topologia(destino, janelas_reais)
+    escreve_topologia(destino, janelas_reais, janelas_individuais)
     if janelas_reais:
-        cria_contrato_janelas(destino, hora_local_h)
+        cria_contrato_janelas(destino, hora_local_h, janelas_individuais)
         grava(os.path.join(destino, "case.foam"), "")
     escreve_constantes(destino, transiente, intervalo_sol_s, janelas_reais,
                        hora_local_h)
@@ -758,7 +784,7 @@ snGradSchemes { default corrected; }
         condicoes_termicas = json.load(f)
     escreve_campos(destino, valores_iniciais_zona(janelas_reais),
                    condicoes_termicas["temperaturas"]["ar_externo_K"],
-                   janelas_reais)
+                   janelas_reais, janelas_individuais)
     escreve_sistema(destino, duracao, frequencia_acoplamento,
                     transiente, delta_t_s, janelas_reais)
     subprocess.check_call(["setExprFields", "-case", destino])
@@ -777,6 +803,7 @@ snGradSchemes { default corrected; }
             "frequencia_acoplamento": frequencia_acoplamento,
             "intervalo_sol_s": intervalo_sol_s if transiente else None,
             "janelas_reais": janelas_reais,
+            "janelas_individuais": janelas_individuais,
             "hora_local_h": 15 if hora_local_h is None else hora_local_h
         }, f, indent=2, sort_keys=True)
         f.write("\n")
@@ -794,6 +821,7 @@ def main():
     parser.add_argument("--delta-t-s", type=float, default=1.0)
     parser.add_argument("--intervalo-sol-s", type=float, default=300.0)
     parser.add_argument("--janelas-reais", action="store_true")
+    parser.add_argument("--janelas-individuais", action="store_true")
     parser.add_argument("--hora-local-h", type=int)
     args = parser.parse_args()
     duracao = args.duracao_s if args.transiente else args.iteracoes
@@ -802,7 +830,7 @@ def main():
     prepara(os.path.abspath(args.base), os.path.abspath(args.destino),
             duracao, args.frequencia_acoplamento, args.transiente,
             args.delta_t_s, args.intervalo_sol_s, args.janelas_reais,
-            args.hora_local_h)
+            args.hora_local_h, args.janelas_individuais)
     return 0
 
 
