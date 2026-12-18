@@ -20,6 +20,8 @@ sys.path.insert(0, os.path.join(RAIZ, "termica"))
 import acopla_externo_interno as acopla
 import aberturas
 import checkpoint_transiente as checkpoint
+sys.path.insert(0, os.path.join(RAIZ, "geometria"))
+import identificadores_e4 as ids
 import modelo_zona
 
 
@@ -152,8 +154,26 @@ def medias_generic(blocos, linhas, indice):
     return saida
 
 
-def temperatura_zona(resultado, zona_modelo):
-    casa, separador, nivel = zona_modelo.partition("/")
+def zona_referencia_abertura(dado):
+    """ID D101 preferencial; mantem manifestos legados compativeis."""
+    if "zona_d101" in dado:
+        return dado["zona_d101"]
+    return dado["zona_modelo"]
+
+
+def temperatura_zona(resultado, zona_referencia):
+    """Temperatura da zona legada ou do ID D101 declarado no manifesto."""
+    if zona_referencia.startswith("zona:"):
+        for dado in resultado["casas"]:
+            for zona in dado.get("zonas", []):
+                try:
+                    identificador = ids.zona_de_nome_execucao(zona["nome"])
+                except ValueError:
+                    continue
+                if identificador == zona_referencia:
+                    return zona["temperatura_ar_interno_C"] + 273.15
+        raise ValueError("zona D101 ausente no resultado: " + zona_referencia)
+    casa, separador, nivel = zona_referencia.partition("/")
     for dado in resultado["casas"]:
         if dado["nome"] != casa:
             continue
@@ -162,7 +182,7 @@ def temperatura_zona(resultado, zona_modelo):
         for zona in dado.get("zonas", []):
             if zona["nome"] == nivel:
                 return zona["temperatura_ar_interno_C"] + 273.15
-    raise ValueError("zona termica ausente no resultado: " + zona_modelo)
+    raise ValueError("zona termica ausente no resultado: " + zona_referencia)
 
 
 def vetor_normal_patch(nome):
@@ -200,7 +220,8 @@ def calcula_aberturas(diretorio, manifesto, indice):
         raise ValueError("patches de abertura divergem do manifesto")
     entradas = []
     for patch, dado in sorted(por_patch.items()):
-        entradas.append({"nome": patch, "zona": dado["zona_modelo"],
+        entradas.append({"nome": patch,
+                         "zona": zona_referencia_abertura(dado),
                          "pressao_externa_Pa": pressao[patch],
                          "area_m2": dado["area_efetiva_m2"],
                          "cd": dado["coeficiente_descarga"],
@@ -218,27 +239,36 @@ def aplica_ventilacao_aberturas(entrada, dados):
     por_zona = {}
     for patch, vazao in dados["vazoes"].items():
         if vazao > 0.0:
-            zona = dados["por_patch"][patch]["zona_modelo"]
+            zona = zona_referencia_abertura(dados["por_patch"][patch])
             por_zona.setdefault(zona, []).append({
                 "vazao_kg_s": vazao,
                 "temperatura_K": dados["temperatura_externa"][patch]})
+    declaradas = set(zona_referencia_abertura(dado)
+                     for dado in dados["por_patch"].values())
+    encontradas = set()
     for casa in entrada["casas"]:
         if "zonas" in casa:
             for zona in casa["zonas"]:
-                chave = casa["nome"] + "/" + zona["nome"]
-                if chave in por_zona or any(
-                        dados["por_patch"][p]["zona_modelo"] == chave
-                        for p in dados["por_patch"]):
+                try:
+                    chave = ids.zona_de_nome_execucao(zona["nome"])
+                except ValueError:
+                    chave = casa["nome"] + "/" + zona["nome"]
+                if chave in declaradas:
+                    encontradas.add(chave)
                     zona["condicoes_zona"]["ventilacao_aberturas"] = {
                         "substitui_renovacao_de_fundo": True,
                         "renovacoes_residuais_h": 0.0,
                         "entradas": por_zona.get(chave, [])}
-        elif casa["nome"] in set(x["zona_modelo"] for x in
-                                  dados["por_patch"].values()):
+        elif casa["nome"] in declaradas:
+            encontradas.add(casa["nome"])
             casa["condicoes_zona"]["ventilacao_aberturas"] = {
                 "substitui_renovacao_de_fundo": True,
                 "renovacoes_residuais_h": 0.0,
                 "entradas": por_zona.get(casa["nome"], [])}
+    ausentes = declaradas - encontradas
+    if ausentes:
+        raise ValueError("zona de abertura ausente no contrato: " +
+                         ", ".join(sorted(ausentes)))
 
 
 def processa_aberturas(dados, resultado):
@@ -264,7 +294,7 @@ def processa_aberturas(dados, resultado):
         velocidade = [mdot * n / (rho * area) for n in normal]
         retorno_p[patch] = "0 0 0 0 0"
         retorno_u[patch] = "(0 0 0) (0 0 0) ({:.12g} {:.12g} {:.12g}) (0 0 0) 1".format(*velocidade)
-        temperatura = temperatura_zona(resultado, dado["zona_modelo"])
+        temperatura = temperatura_zona(resultado, zona_referencia_abertura(dado))
         # mdot<0: ar sai da zona e entra no CFD; nesse sentido T e imposta.
         retorno_t[patch] = "0 0 {:.12g} 0 {}".format(
             temperatura, 1 if mdot < 0.0 else 0)

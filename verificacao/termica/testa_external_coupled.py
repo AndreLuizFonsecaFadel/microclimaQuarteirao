@@ -10,6 +10,36 @@ RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 sys.path.insert(0, os.path.join(RAIZ, "termica"))
 import acopla_externo_interno as acopla
 import external_coupled_python as externo
+import gera_contrato_d101
+import multizona_quadrantes
+
+
+def testa_abertura_na_zona_d101():
+    """A abertura deve atingir o no semantico, nao um alias por casa."""
+    zona_id = "zona:a/terreo/noroeste"
+    contrato = gera_contrato_d101.gera(
+        {"zonas": [{"id": zona_id, "volume_ar_m3": 100.0}],
+         "entidades": []},
+        [{"zona": zona_id, "tipo": "parede", "orientacao": "norte",
+          "area_m2": 10.0, "patch": "parede-a"}])
+    dados = {
+        "por_patch": {"janela-a": {"zona_d101": zona_id}},
+        "vazoes": {"janela-a": 0.1},
+        "temperatura_externa": {"janela-a": 320.0}}
+    externo.aplica_ventilacao_aberturas(contrato, dados)
+    zona = contrato["casas"][0]["zonas"][0]
+    abertura = zona["condicoes_zona"]["ventilacao_aberturas"]
+    if abertura["renovacoes_residuais_h"] != 0.0:
+        raise AssertionError("abertura D101 deve substituir ACH de fundo")
+    resultado = multizona_quadrantes.resolve(contrato["casas"][0])
+    zona_saida = resultado["zonas"][0]
+    if zona_saida["vazao_infiltracao_kg_s"] != 0.0:
+        raise AssertionError("ACH nao foi removido somente no no aberto")
+    if abs(zona_saida["vazao_aberturas_entrando_kg_s"] - 0.1) > 1e-12:
+        raise AssertionError("vazao nao foi registrada no no D101")
+    temperatura = externo.temperatura_zona({"casas": [resultado]}, zona_id)
+    if temperatura <= 300.0:
+        raise AssertionError("entrada quente nao atingiu o no D101")
 
 
 def patches_esperados():
@@ -76,6 +106,7 @@ def main():
             raise AssertionError("T.in nao tem uma linha por face")
         if any(linha[1:] != [0.0, 1.0] for linha in linhas):
             raise AssertionError("retorno nao equivale a fixedValue")
+        testa_abertura_na_zona_d101()
         print("OK: protocolo D72, ponderacao, 27 patches, duas zonas e T.in")
     finally:
         shutil.rmtree(tmp)

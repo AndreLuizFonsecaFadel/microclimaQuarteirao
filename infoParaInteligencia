@@ -1239,6 +1239,10 @@ atual ainda soma por casa/pavimento; ele nao resolve ainda os nos D101 reais.
 renovacao de fundo usava indevidamente o volume total da casa em cada no; foi
 corrigida para usar `volume_ar_m3` da zona e `testa_multizona_quadrantes.py`
 voltou a passar.
+**FATO (2026-12-18):** o supervisor adaptativo agora encaminha uma janela
+aberta ao no D101 declarado no contrato generico, e o resolvedor multizona soma
+sua parcela sensivel nesse no. O resultado registra vazao da abertura e ACH de
+fundo separadamente. O caminho legado segue apenas para contratos antigos.
 
 ## Proxima acao
 
@@ -1285,6 +1289,8 @@ Ordem de trabalho (cada item so avanca com o anterior fechado):
    (janelas/portas fechadas, portas internas so por conducao, escada sem troca).
    Antes de rodada longa com janela aberta, adaptar o resolvedor termico aos
    nos D101 declarados e calibrar/limitar Cd e area efetiva contra medicao.
+   **Implementacao do primeiro trecho concluida:** falta rodar um caso CFD
+   curto com contrato D101 e, depois, calibrar/limitar Cd e area efetiva.
    A primeira entrega deve ser uma lei de vazao entre zonas/exterior, com teste
    analitico de conservacao de massa e energia, limites de seguranca para fluxo
    bidirecional e comparacao C++ x Python. A geometria da escada so deve ganhar

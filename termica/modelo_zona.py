@@ -169,7 +169,8 @@ def ventilacao_zona(zona, casa, temperatura_fundo_K):
     # Em uma casa multizona, a renovacao de fundo e proporcional ao volume do
     # no, nao ao volume agregado da casa. O caso de zona unica nao possui este
     # campo e conserva o volume da casa.
-    volume = zona.get("volume_ar_m3", casa["volume_ar_m3"])
+    volume = (zona["volume_ar_m3"] if "volume_ar_m3" in zona
+              else casa["volume_ar_m3"])
     mdot_fundo = ach * volume * cond["rho_ar_kg_m3"] / 3600.0
     return mdot_fundo, temperatura_fundo_K, entradas
 

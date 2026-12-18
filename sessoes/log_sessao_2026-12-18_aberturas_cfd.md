@@ -223,3 +223,34 @@ transmissao solar continuara independente desse estado de massa.
   `testa_interrupcao_real.py` exigem argumentos de caso; por isso nao possuem
   modo autonomo sem argumento. `testa_gravacao_glue_cpp.py` ainda falha sem
   argumento com `IndexError`, pendencia ja registrada em `infoParaInteligencia`.
+
+## Janela externa ligada ao no D101 (2026-12-18)
+
+### FATO
+
+- O resolvedor multizona generico passou a aceitar
+  `ventilacao_aberturas` no mesmo contrato que ja representa as zonas D101.
+  Para um no com abertura, a entrada soma `mdot*cp*(Texterna-Tzona)` e o ACH
+  de fundo e substituido apenas nesse no.
+- O supervisor `external_coupled_adaptativo.py` le `aberturas_cfd.json`, fecha
+  a rede de pressao por `zona_d101`, aplica a ventilacao a uma copia do
+  contrato daquela troca e devolve p/T/U das janelas. Contratos legados ainda
+  usam `zona_modelo` como compatibilidade.
+- O teste novo cria `zona:a/terreo/noroeste`, aplica 0,1 kg/s a 320 K e
+  confirma que a vazao fica no proprio no, ACH de fundo fica em zero e a
+  temperatura desse no sobe acima de 300 K. Passaram tambem
+  `testa_multizona_quadrantes.py`, `testa_gera_contrato_d101.py`,
+  `testa_modelo_zona.py`, `testa_acoplamento.py`,
+  `testa_configuracao_aberturas.py` e `testa_composicao_termica.py`.
+
+### HIPOTESE
+
+- A temperatura media da face CFD ainda representa o ar que entra, e Cd/area
+  efetiva continuam sem calibracao. O teste analitico confirma encanamento e
+  conservacao local; nao valida uma vazao ou temperatura absoluta reais.
+
+### Proxima entrega
+
+- Preparar um caso novo curto com contrato D101 e uma janela aberta para
+  exercitar simultaneamente os grupos `casasCoupled` e `janelasAbertas` no CFD.
+  Uma rodada longa permanece bloqueada por essa fumaca e pela calibracao.

@@ -86,6 +86,8 @@ def resolve(casa, estado_anterior=None, delta_t_s=None, tolerancia=1e-6,
             raise ValueError("area ou volume nao positivo em " + zona["nome"])
         cond = zona["condicoes_zona"]
         solar = modelo.prepara_solar_interno(todas, cond)
+        mdot_fundo, t_fundo, entradas_aberturas = modelo.ventilacao_zona(
+            zona, casa, t_ext)
         anterior = anteriores.get(zona["nome"])
         if anterior is not None:
             faces = anterior["superficies"]
@@ -112,7 +114,9 @@ def resolve(casa, estado_anterior=None, delta_t_s=None, tolerancia=1e-6,
                       "componentes": componentes, "interfaces": interfaces,
                       "todas": todas, "area": area, "t_ext": t_ext,
                       "solar": solar, "anterior": anterior,
-                      "t_imposta": t_imposta})
+                      "t_imposta": t_imposta, "mdot_fundo": mdot_fundo,
+                      "t_fundo": t_fundo,
+                      "entradas_aberturas": entradas_aberturas})
 
     indices = {}
     for iz, dado in enumerate(dados):
@@ -164,9 +168,10 @@ def resolve(casa, estado_anterior=None, delta_t_s=None, tolerancia=1e-6,
             if d["t_imposta"] is not None:
                 r[d["it"]] = tar - d["t_imposta"]
                 continue
-            mdot = (cond["renovacoes_ar_h"] * zona["volume_ar_m3"] *
-                    cond["rho_ar_kg_m3"] / 3600.0)
-            q_ar += mdot * cond["cp_ar_J_kgK"] * (d["t_ext"] - tar)
+            q_ar += (d["mdot_fundo"] * cond["cp_ar_J_kgK"] *
+                     (d["t_fundo"] - tar))
+            q_ar += sum(mdot * cond["cp_ar_J_kgK"] * (temperatura - tar)
+                        for mdot, temperatura in d["entradas_aberturas"])
             for outro, mdot_abertura in aberturas_por_zona[zona["nome"]]:
                 # A abertura transfere energia oposta nas duas zonas,
                 # independentemente do sinal que codifica sua direcao A->B.
@@ -219,9 +224,13 @@ def resolve(casa, estado_anterior=None, delta_t_s=None, tolerancia=1e-6,
         for j, (lig, ci) in enumerate(d["interfaces"]):
             superficies.append({"nome": lig["nome"],
                                 "temperatura_face_interna_K": x[d["inter"][j]]})
-        resultado.append({"nome": zona["nome"], "temperatura_ar_interno_K": tar,
-                          "temperatura_ar_interno_C": tar - 273.15,
-                          "superficies": superficies})
+        resultado.append({
+            "nome": zona["nome"], "temperatura_ar_interno_K": tar,
+            "temperatura_ar_interno_C": tar - 273.15,
+            "vazao_infiltracao_kg_s": d["mdot_fundo"],
+            "vazao_aberturas_entrando_kg_s": sum(
+                mdot for mdot, temperatura in d["entradas_aberturas"]),
+            "superficies": superficies})
     fluxos = []
     for lig in ligacoes:
         a = x[indices[(lig["nome"], lig["zona_a"])]]

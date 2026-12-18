@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Callback experimental MPI que usa tempo e deltaT publicados pelo CFD."""
 import argparse
+import copy
 import json
 import os
 import sys
@@ -42,6 +43,13 @@ def executa(caso):
             frequencia = json.load(arquivo).get("intervalo_trocas_passos", 1)
     if not contrato.get("janelas_reais"):
         raise ValueError("requer janelas reais")
+    caminho_aberturas = os.path.join(caso, "aberturas_cfd.json")
+    manifesto_aberturas = None
+    if os.path.isfile(caminho_aberturas):
+        with open(caminho_aberturas) as arquivo:
+            manifesto_aberturas = json.load(arquivo)
+        if not manifesto_aberturas.get("janelas_abertas"):
+            manifesto_aberturas = None
     ceu = contrato["temperatura_ceu_K"]
     estado_inicial = (quadrantes.inicializa(contrato) if usa_quadrantes else
                       modelo_zona.extrai_estado_temico(
@@ -64,8 +72,13 @@ def executa(caso):
                    os.path.isfile(os.path.join(dados, "qr.out")) and
                    os.path.isfile(os.path.join(dados, "qprimaryRad_0.out")) and
                    os.path.isfile(os.path.join(dados, "patchFaces")) and
-                   (not usa_quadrantes or
+                    (not usa_quadrantes or
                     os.path.isfile(os.path.join(dados, "patchPoints"))))
+        if prontos and manifesto_aberturas is not None:
+            dados_aberturas = os.path.join(comms, "janelasAbertas")
+            if not all(os.path.isfile(os.path.join(dados_aberturas, nome))
+                       for nome in ("patchFaces", "p.out", "rho.out", "T.out", "U.out")):
+                raise ValueError("externalCoupled nao entregou p/T/U/rho das janelas")
         if prontos:
             if blocos is None:
                 blocos = ext.le_blocos_geometria(os.path.join(dados, "patchFaces"))
@@ -80,9 +93,18 @@ def executa(caso):
                     os.path.join(comms, "tempo_cfd"), indice_cfd_anterior,
                     estado["tempo_s"], frequencia)
             indice = estado["passos"] + 1
+            dados_aberturas_troca = None
+            if manifesto_aberturas is not None:
+                dados_aberturas_troca = ext.calcula_aberturas(
+                    dados_aberturas, manifesto_aberturas, indice)
+                dados_aberturas_troca["diretorio"] = dados_aberturas
             if usa_quadrantes:
+                contrato_troca = copy.deepcopy(contrato)
+                if dados_aberturas_troca is not None:
+                    ext.aplica_ventilacao_aberturas(contrato_troca,
+                                                    dados_aberturas_troca)
                 resultado = quadrantes.processa(
-                    dados, blocos, pesos, areas_geometricas, contrato,
+                    dados, blocos, pesos, areas_geometricas, contrato_troca,
                     estado["estado_termico"], delta, tempo, indice,
                     os.path.join(caso, "termica_trocas"))
             else:
@@ -90,6 +112,12 @@ def executa(caso):
                     dados, blocos, entrada, ceu, 0.2, indice,
                     os.path.join(caso, "termica_trocas"), estado["estado_termico"],
                     delta, tempo)
+            if dados_aberturas_troca is not None:
+                resultado["aberturas_cfd"] = ext.processa_aberturas(
+                    dados_aberturas_troca, resultado)
+                ext.grava_json(os.path.join(caso, "termica_trocas",
+                                            "troca_{:04d}.json".format(indice)),
+                               resultado)
             estado = {"versao": 1, "tempo_s": tempo, "passos": indice,
                       "estado_termico": modelo_zona.extrai_estado_temico(resultado)}
             indice_cfd_anterior = indice_cfd
