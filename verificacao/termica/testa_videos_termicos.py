@@ -103,6 +103,10 @@ def main():
                 "vento de teste")
             figura = vistas.plt.gcf()
         assert len(figura.axes) == 5
+        eixos_3d = [eixo for eixo in figura.axes if hasattr(eixo, "azim")]
+        assert len(eixos_3d) == 2
+        assert set(eixo.azim for eixo in eixos_3d) == {vistas.AZIMUTE_NORTE_ACIMA}
+        assert set(eixo.elev for eixo in eixos_3d) == {vistas.ELEVACAO_OBSERVADOR}
         rosa = figura.axes[-1]
         assert rosa.get_xlim()[0] < rosa.get_xlim()[1]
         vistas.plt.close(figura)
@@ -112,6 +116,8 @@ def main():
                 {"temperatura": (19.0, 21.0), "solar": (0.0, 3.0)},
                 "vento de teste", invertida=True)
             figura = vistas.plt.gcf()
+        eixos_3d = [eixo for eixo in figura.axes if hasattr(eixo, "azim")]
+        assert set(eixo.azim for eixo in eixos_3d) == {vistas.AZIMUTE_SUL_ACIMA}
         assert figura.axes[-1].get_xlim()[0] > figura.axes[-1].get_xlim()[1]
         vistas.plt.close(figura)
         faces = [("casa_A", [(0, 0, 0), (1, 0, 0), (0, 1, 0)], 20.0, 2.0)]

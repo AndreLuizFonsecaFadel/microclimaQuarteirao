@@ -28,6 +28,13 @@ QUADRANTES = ("SO", "NO", "SE", "NE")
 # x=[-12, 12], y=[-36, 36] com margem de 10 m.  E' a primeira malha (a mais
 # proxima das edificacoes) definida em malha/parametros_malha.json.
 PRIMEIRA_MALHA_XY = (-22.0, 22.0, -46.0, 46.0)
+# A vista Norte acima parte do observador ao sul e avanca 30 graus para leste;
+# a invertida parte do norte e avanca 30 graus para oeste. Os angulos seguem a
+# convencao de azimute do mplot3d.
+AZIMUTE_NORTE_ACIMA = -60
+AZIMUTE_SUL_ACIMA = 120
+ELEVACAO_OBSERVADOR = 25
+DISTANCIA_OBSERVADOR = 3.4
 
 
 def identifica_casas(superficies):
@@ -273,7 +280,7 @@ def desenha_comparativo(superficies, horario, destino, escalas, vento, invertida
     centro_y = (min(limites[1]) + max(limites[1])) / 2.0
     alcance = max(max(limites[0]) - min(limites[0]),
                   max(limites[1]) - min(limites[1])) + 2 * margem
-    angulo = 90 if invertida else -90
+    angulo = AZIMUTE_SUL_ACIMA if invertida else AZIMUTE_NORTE_ACIMA
     figura = plt.figure(figsize=(16, 9))
     for posicao, grandeza in enumerate(("temperatura", "solar"), 1):
         indice = 2 if grandeza == "temperatura" else 3
@@ -295,8 +302,8 @@ def desenha_comparativo(superficies, horario, destino, escalas, vento, invertida
         eixo.set_zlim(-0.42 * alcance, 0.58 * alcance)
         if hasattr(eixo, "set_box_aspect"):
             eixo.set_box_aspect((1, 1, 1))
-        eixo.view_init(elev=25, azim=angulo)
-        eixo.dist = 3.4
+        eixo.view_init(elev=ELEVACAO_OBSERVADOR, azim=angulo)
+        eixo.dist = DISTANCIA_OBSERVADOR
         eixo.set_title("Temperatura da superficie (°C)" if grandeza == "temperatura"
                        else "Fluxo solar direto absorvido (W/m²)", pad=5)
         eixo.set_axis_off()

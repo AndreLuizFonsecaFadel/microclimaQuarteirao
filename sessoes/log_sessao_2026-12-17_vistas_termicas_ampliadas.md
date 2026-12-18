@@ -83,3 +83,19 @@ artefatos nao versionados foram movidos, de forma reversivel, para
 
 - A comparacao no mesmo instante e o par de orientacoes opostas reduzem a
   ambiguidade de leitura espacial sem alterar campos ou valores CFD.
+
+## Posicao do observador solicitada
+
+### Alteracao
+
+- Nos dois painéis de cada MP4, temperatura e insolacao usam o mesmo azimute,
+  elevacao, distancia e limites da camera.
+- Em `norte_acima.mp4`, o observador fica 30 graus a leste da posicao sul
+  (`azimute -60 graus`) para revelar paredes de incidencia matinal.
+- Em `invertida.mp4`, fica 30 graus a oeste da posicao norte (`azimute 120
+  graus`) para revelar paredes de incidencia vespertina.
+
+### HIPOTESE
+
+- Esses angulos tornam mais legiveis as fachadas leste e oeste, respectivamente;
+  o ganho visual deve ser confirmado nos MP4s, sem inferir mudanca na irradiancia.
