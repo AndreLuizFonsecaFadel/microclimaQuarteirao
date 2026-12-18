@@ -20,6 +20,11 @@
   chamada, sem criar fluxo entre elas. Cada componente exige ao menos uma
   abertura externa; o teste cobre duas casas independentes, cada uma com duas
   janelas e pressao resultante de 0 Pa no caso simetrico.
+- `termica/configuracao_aberturas.py` materializa um catalogo de 60 aberturas
+  E4 por ID semantico (20 portas e 40 janelas individuais), todas fechadas.
+  Um cenario sobrescreve apenas as abertas por `estado` e `fracao_aberta`; ver
+  `termica/cenario_aberturas_exemplo.json`. A configuracao ainda nao converte
+  a abertura em patch CFD, portanto e declarativa e nao muda rodadas atuais.
 - `verificacao/termica/testa_aberturas.py` passou oito testes, inclusive duas
   janelas e duas zonas ligadas por porta. Tambem passaram `testa_modelo_zona.py`,
   `testa_multizona_quadrantes.py` e `ctest` 8/8.

@@ -1,0 +1,13 @@
+{
+  "descricao": "Exemplo: uma janela semiaberta e uma porta interna aberta; todas as demais permanecem fechadas.",
+  "aberturas": {
+    "entidade:a/terreo/janela/norte-1": {
+      "estado": "aberta",
+      "fracao_aberta": 0.5
+    },
+    "entidade:a/terreo/porta/sul": {
+      "estado": "aberta",
+      "fracao_aberta": 1.0
+    }
+  }
+}
