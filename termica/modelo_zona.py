@@ -166,7 +166,11 @@ def ventilacao_zona(zona, casa, temperatura_fundo_K):
     if (not isinstance(ach, (int, float)) or not math.isfinite(ach) or
             ach < 0.0):
         raise ValueError("renovacoes residuais invalidas")
-    mdot_fundo = ach * casa["volume_ar_m3"] * cond["rho_ar_kg_m3"] / 3600.0
+    # Em uma casa multizona, a renovacao de fundo e proporcional ao volume do
+    # no, nao ao volume agregado da casa. O caso de zona unica nao possui este
+    # campo e conserva o volume da casa.
+    volume = zona.get("volume_ar_m3", casa["volume_ar_m3"])
+    mdot_fundo = ach * volume * cond["rho_ar_kg_m3"] / 3600.0
     return mdot_fundo, temperatura_fundo_K, entradas
 
 
@@ -511,7 +515,8 @@ def resolve_casa_multizona(casa, tolerancia=1e-7, max_iter=60,
             cond = zonas[iz]["condicoes_zona"]
             q_vent = mdot[iz] * cond["cp_ar_J_kgK"] * (t_ext[iz] - tares[iz])
             q_aberturas = sum(m * cond["cp_ar_J_kgK"] * (t - tares[iz])
-                              for m, t in zona.get("_entradas_aberturas", []))
+                              for m, t in zonas[iz].get(
+                                  "_entradas_aberturas", []))
             mdot_inter = casa.get("troca_ar_interzonal_kg_s", 0.0)
             outro = 1 - iz
             q_inter_ar = (mdot_inter * cond["cp_ar_J_kgK"] *
@@ -634,7 +639,7 @@ def resolve_casa_multizona(casa, tolerancia=1e-7, max_iter=60,
         cond = zonas[iz]["condicoes_zona"]
         q_vent = mdot[iz] * cond["cp_ar_J_kgK"] * (t_ext[iz] - tares[iz])
         q_aberturas = sum(m * cond["cp_ar_J_kgK"] * (t - tares[iz])
-                          for m, t in zona.get("_entradas_aberturas", []))
+                          for m, t in zonas[iz].get("_entradas_aberturas", []))
         mdot_inter = casa.get("troca_ar_interzonal_kg_s", 0.0)
         q_inter_ar = (mdot_inter * cond["cp_ar_J_kgK"] *
                       (tares[1 - iz] - tares[iz]))

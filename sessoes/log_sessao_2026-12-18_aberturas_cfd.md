@@ -183,3 +183,43 @@ transmissao solar continuara independente desse estado de massa.
 
 - Calibrar/limitar Cd e area efetiva, e trocar o alias termico por zonas D101
   reais antes de uma rodada longa com janelas abertas.
+
+## Referencia semantica D101 por janela (2026-12-18)
+
+### FATO
+
+- O catalogo das 40 janelas individuais agora atribui uma zona D101 a cada
+  abertura a partir de sua fachada e de sua posicao geometrica: por exemplo,
+  `entidade:a/terreo/janela/norte-1` referencia
+  `zona:a/terreo/noroeste`; `leste-2` do pavimento superior de C referencia
+  `zona:c/superior/nordeste`.
+- `aberturas_cfd.json` passa a levar tanto `zona_d101` quanto
+  `zona_modelo`. O novo campo `adaptador_zona: legado-agregado` impede que a
+  saida do CFD seja confundida com uma resolucao por quadrante.
+- A bateria revelou e a correcao restaurou uma regressao no balanco
+  multizona: a renovacao de fundo estava usando o volume total da casa em cada
+  zona. Ela agora usa `volume_ar_m3` do proprio no; a paridade com o resolvedor
+  multizona foi restaurada.
+- Passaram compilacao Python, `testa_configuracao_aberturas.py`,
+  `testa_patches_janelas_individuais.py`, `testa_aberturas.py` e
+  `testa_arquitetura_e4.py`, `testa_modelo_zona.py`,
+  `testa_multizona_quadrantes.py` e `testa_acoplamento.py`; `git diff --check`
+  nao apontou espacos invalidos.
+
+### HIPOTESE
+
+- A correspondencia usa a ordenacao atual das duas janelas de cada fachada do
+  piloto E4. Se a geometria permitir mais janelas ou as deslocar entre
+  quadrantes, o gerador deve entregar explicitamente a zona dona, em vez de
+  ampliar esta tabela.
+
+### Limite e proxima entrega
+
+- Isto estabelece a referencia correta, mas nao muda o resolvedor termico
+  agregado. A proxima implementacao deve alimentar os nos D101 reais e so
+  depois usar janelas abertas em rodada longa; Cd e area efetiva continuam sem
+  calibracao experimental.
+- `testa_acoplamento_quadrantes.py`, `testa_gera_quadrantes.py` e
+  `testa_interrupcao_real.py` exigem argumentos de caso; por isso nao possuem
+  modo autonomo sem argumento. `testa_gravacao_glue_cpp.py` ainda falha sem
+  argumento com `IndexError`, pendencia ja registrada em `infoParaInteligencia`.

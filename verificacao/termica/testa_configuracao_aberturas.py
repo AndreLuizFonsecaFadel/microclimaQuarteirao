@@ -29,6 +29,12 @@ def main():
           "casa_A_janela_norte_1", "patch individual da janela A")
     falha(base["entidade:c/superior/janela/leste-2"]["patch_cfd_individual"] ==
           "casa_C_janela_leste_superior_2", "patch individual da janela C")
+    falha(base["entidade:a/terreo/janela/norte-1"]["zona_d101"] ==
+          "zona:a/terreo/noroeste", "norte-1 deve pertencer ao quadrante oeste")
+    falha(base["entidade:a/terreo/janela/sul-2"]["zona_d101"] ==
+          "zona:a/terreo/sudeste", "sul-2 deve pertencer ao quadrante leste")
+    falha(base["entidade:c/superior/janela/leste-2"]["zona_d101"] ==
+          "zona:c/superior/nordeste", "pavimento e quadrante devem compor ID")
     falha(base["entidade:a/terreo/janela/norte-1"]["fracao_solar_transmitida"] == 1.0,
           "solar deve ser integral por padrao, independente do ar")
     alvo = "entidade:a/terreo/janela/norte-1"
@@ -47,7 +53,11 @@ def main():
         manifesto = configuracao.manifesto_cfd(
             aberto, {"casa_A_janela_norte_1": 2.15912689})
         falha(len(manifesto) == 1, "somente janela externa aberta entra no CFD")
+        falha(manifesto[0]["zona_d101"] == "zona:a/terreo/noroeste",
+              "manifesto deve manter a zona D101 real")
         falha(manifesto[0]["zona_modelo"] == "A", "zona legado explicita")
+        falha(manifesto[0]["adaptador_zona"] == "legado-agregado",
+              "adaptador agregado nao pode se passar pelo no D101")
         falha(abs(manifesto[0]["area_efetiva_m2"] - 1.079563445) < 1e-9,
               "fracao de abertura reduz a area efetiva, nao a malha")
         falha(manifesto[0]["coeficiente_descarga"] == .6,

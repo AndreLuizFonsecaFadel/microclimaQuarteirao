@@ -16,6 +16,7 @@ import sys
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(RAIZ, "geometria"))
 import gera_janelas_piloto as janelas
+import identificadores_e4 as ids
 
 
 # HIPOTESE: valor inicial usual para uma abertura de borda viva. O cenario
@@ -23,9 +24,29 @@ import gera_janelas_piloto as janelas
 COEFICIENTE_DESCARGA_PADRAO = 0.60
 
 
+# A numeracao vem de gera_janelas_piloto.janelas(): nas fachadas norte/sul,
+# indice 1 e a primeira caixa no eixo oeste--leste; nas leste/oeste, no eixo
+# sul--norte. O mapa liga a abertura ao quadrante geometricamente contiguo.
+_QUADRANTE_POR_JANELA = {
+    "norte": ("noroeste", "nordeste"),
+    "sul": ("sudoeste", "sudeste"),
+    "leste": ("sudeste", "nordeste"),
+    "oeste": ("sudoeste", "noroeste")}
+
+
 def _arquitetura():
     with open(os.path.join(RAIZ, "geometria", "arquitetura_e4.json")) as arq:
         return json.load(arq)
+
+
+def _zona_d101(codigo, nivel, orientacao, indice):
+    """Zona semantica sob a janela individual da geometria E4 atual."""
+    try:
+        quadrante = _QUADRANTE_POR_JANELA[orientacao][indice - 1]
+    except (KeyError, IndexError):
+        raise ValueError("janela sem quadrante D101: {}-{}".format(
+            orientacao, indice))
+    return ids.zona_id(codigo, nivel, quadrante)
 
 
 def catalogo_e4():
@@ -49,10 +70,14 @@ def catalogo_e4():
                         codigo, nivel, orientacao, indice + 1)
                     resultado[identificador] = {
                         "id": identificador, "tipo": "janela",
-                        "zonas": [],
-                        # O contrato termico legado ainda agrega A/B/D por
-                        # casa e C por pavimento. O adaptador D101 posterior
-                        # substituira este alias pela zona semantica exata.
+                        "zonas": [_zona_d101(codigo, nivel, orientacao,
+                                               indice + 1)],
+                        "zona_d101": _zona_d101(codigo, nivel, orientacao,
+                                                  indice + 1),
+                        # O contrato termico ainda agrega A/B/D por casa e C
+                        # por pavimento. Este e apenas um adaptador de
+                        # compatibilidade; zona_d101 permanece a referencia
+                        # geometrica para o resolvedor multizona real.
                         "zona_modelo": (codigo.upper() if codigo != "c"
                                         else "C/" + nivel),
                         "area_maxima_m2": cfg["largura_m"] * cfg["altura_m"],
@@ -149,7 +174,9 @@ def manifesto_cfd(catalogo, areas_malha_m2):
         area = float(areas_malha_m2[patch])
         saida.append({
             "id": dado["id"], "patch_cfd": patch,
+            "zona_d101": dado["zona_d101"],
             "zona_modelo": dado["zona_modelo"],
+            "adaptador_zona": "legado-agregado",
             "area_malha_m2": area,
             "fracao_aberta": dado["fracao_aberta"],
             "area_efetiva_m2": area * dado["fracao_aberta"],

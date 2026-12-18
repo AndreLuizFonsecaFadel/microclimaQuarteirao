@@ -1230,6 +1230,16 @@ Nada abaixo foi verificado; sao perguntas ao autor ou checagens a fazer.
    Em aberto: infiltracao, dados de aberturas e escadas, nome. Avaliacao e
    medidas: `sessoes/log_sessao_2026-12-01_0742.md`. Nada implementado ainda.
 
+**FATO (2026-12-18):** cada janela exterior individual passou a declarar sua
+zona geometrica D101 no catalogo e no contrato CFD (por exemplo,
+`norte-1` da casa A -> `zona:a/terreo/noroeste`). O campo
+`adaptador_zona: legado-agregado` torna explicito que o acoplamento termico
+atual ainda soma por casa/pavimento; ele nao resolve ainda os nos D101 reais.
+**FATO (2026-12-18):** a verificacao de paridade multizona revelou que a
+renovacao de fundo usava indevidamente o volume total da casa em cada no; foi
+corrigida para usar `volume_ar_m3` da zona e `testa_multizona_quadrantes.py`
+voltou a passar.
+
 ## Proxima acao
 
 Estado: pipeline e software prontos; **a fisica ainda nao e razoavel** (so
@@ -1273,6 +1283,8 @@ Ordem de trabalho (cada item so avanca com o anterior fechado):
    opt-in por intervalo de tempo para janela, porta externa, porta interna e
    escada, com estados `fechada` e `aberta`; manter o padrao atual inalterado
    (janelas/portas fechadas, portas internas so por conducao, escada sem troca).
+   Antes de rodada longa com janela aberta, adaptar o resolvedor termico aos
+   nos D101 declarados e calibrar/limitar Cd e area efetiva contra medicao.
    A primeira entrega deve ser uma lei de vazao entre zonas/exterior, com teste
    analitico de conservacao de massa e energia, limites de seguranca para fluxo
    bidirecional e comparacao C++ x Python. A geometria da escada so deve ganhar
