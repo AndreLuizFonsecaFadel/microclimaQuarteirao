@@ -84,6 +84,16 @@ def testa_janelas_reais(tmp):
         raise AssertionError("janela sem dados CFD foi aceita")
 
 
+def testa_janelas_individuais():
+    componentes = {
+        "janela_norte_1": {"patch_cfd": "casa_A_janela_norte_1"},
+        "janela_norte_2": {"patch_cfd": "casa_A_janela_norte_2"}}
+    esperado = [("casa_A_janela_norte_1", "janela_norte_1"),
+                ("casa_A_janela_norte_2", "janela_norte_2")]
+    if acopla.janelas_reais_da_orientacao(componentes, "A", "norte") != esperado:
+        raise AssertionError("patches individuais de janela nao foram preservados")
+
+
 def main():
     tmp = tempfile.mkdtemp(prefix="teste_acoplamento_D71_")
     try:
@@ -124,6 +134,7 @@ def main():
         if not all(p in patches for p in esperados_c):
             raise AssertionError("temperaturas por pavimento ausentes")
         testa_janelas_reais(tmp)
+        testa_janelas_individuais()
         print("OK: sinais, janelas virtuais, duas zonas e solucao interna D71/D73")
     finally:
         shutil.rmtree(tmp)

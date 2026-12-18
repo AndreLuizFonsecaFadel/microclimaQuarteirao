@@ -242,6 +242,7 @@ def executa_com_lock(args, arquivo_lock):
 def executa(args):
     caminho = os.path.join(os.path.abspath(args.caso), "comms",
                            "termica_supervisor.lock")
+    os.makedirs(os.path.dirname(caminho), exist_ok=True)
     with open(caminho, "a+") as arquivo_lock:
         try:
             fcntl.flock(arquivo_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

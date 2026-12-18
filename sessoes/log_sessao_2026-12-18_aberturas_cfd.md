@@ -82,3 +82,35 @@ temperatura de zona em inflow e criar um caso novo cujo patch geometrico seja
 - A configuracao altera o contrato termico da janela, mas ainda nao transforma
   a janela em abertura de massa do CFD. Isto continua dependente da nova base
   com patches individuais e do adaptador no `zonasTermicas`.
+
+## Base limpa e smoke de patches individuais (2026-12-18)
+
+### FATO
+
+- Foi regenerada a malha Snappy E4 limpa em
+  `workspace/d101_cidade_e4_semantica/malha_janelas_individuais/E4`, somente
+  com paredes e coberturas. Ela nao continha patches de janela legados.
+- O preparador criou 40 patches individuais (80 faces), com area total medida
+  de 81,099 m2 e maior diferenca individual de 7,96 % contra a area ideal. O
+  smoke serial novo `smoke_janelas_individuais_v4` chegou a 2,0 s e concluiu
+  duas trocas do `externalCoupled`.
+- O verificador de area ideal foi corrigido: patch agrupado tem duas caixas
+  (4 m2), mas patch individual tem uma (2 m2). Antes ele exigia 4 m2 tambem no
+  patch individual e rejeitava a base limpa.
+- O callback termico agora associa cada componente individual ao proprio
+  `patch_cfd`; continua aceitando o contrato legado agrupado. O smoke confirmou
+  40 componentes de janela; `casa_A_janela_norte_1` mediu 2,15912689 m2 e
+  manteve transmitancia solar 0,75.
+- `roda_transiente_termico.py` agora cria `comms/` antes do lock; caso novo nao
+  depende de diretorio residual para iniciar o supervisor.
+
+### HIPOTESE
+
+- A diferenca maxima de 7,96 % e aceitavel apenas para este piloto de malha
+  grosseira; nao e uma validacao da area real de caixilhos.
+
+### Proxima entrega
+
+Converter somente os patches declarados abertos no cenario em condicoes de
+fronteira de massa e acoplar a rede de pressao (p, T e rho) ao CFD. A
+transmissao solar continuara independente desse estado de massa.

@@ -81,6 +81,12 @@ def vetor(coords):
     return "(" + " ".join("{:.8g}".format(x) for x in coords) + ")"
 
 
+def area_geometrica_ideal(dado, config):
+    """Area das caixas deste patch; agrupado tem duas, individual tem uma."""
+    return (len(dado["caixas_m"]) * config["largura_m"] *
+            config["altura_m"])
+
+
 def escreve_dicionarios(destino, grupos, topo_nome="topoSetDict",
                         patch_nome="createPatchDict"):
     acoes = []
@@ -146,7 +152,7 @@ def resultado(destino, grupos, config):
         caminho = os.path.join(ideais, nome + ".stl")
         gg.escreve_stl(caminho, nome, triangulos)
         medida, _ = gg.area_e_caixa(gg.le_stl(caminho))
-        if abs(medida - 2 * config["largura_m"] * config["altura_m"]) > 1e-6:
+        if abs(medida - area_geometrica_ideal(dado, config)) > 1e-6:
             raise ValueError("area da geometria ideal incorreta: " + nome)
     resultados = {}
     for nome, (inicio, quantidade) in fronteiras.items():
@@ -175,8 +181,7 @@ def resultado(destino, grupos, config):
         if triangulos:
             gg.escreve_stl(os.path.join(pasta, nome + ".stl"), nome, triangulos)
         if nome in grupos:
-            esperada = (len(grupos[nome]["caixas_m"]) * config["largura_m"] *
-                        config["altura_m"])
+            esperada = area_geometrica_ideal(grupos[nome], config)
             erro_relativo = abs(area - esperada) / esperada
             if quantidade == 0 or erro_relativo > config["erro_relativo_area_maximo"]:
                 raise ValueError("{}: area da malha {:.6f} m2; esperada {:.6f}"

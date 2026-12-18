@@ -55,6 +55,30 @@ def nome_patch_janela(casa, orientacao, zona=None):
     return nome
 
 
+def janelas_reais_da_orientacao(componentes, casa, orientacao, zona=None):
+    """Devolve ``(patch_cfd, nome_componente)`` para janela agrupada ou individual.
+
+    O contrato legado tem um componente ``janela_<orientacao>``; o contrato
+    novo pode ter ``_1``, ``_2`` etc. Cada parte conserva seu proprio patch e
+    portanto recebe a irradiancia e a temperatura de parede correspondentes.
+    """
+    base = "janela_" + orientacao
+    nomes = sorted(nome for nome in componentes
+                   if nome == base or nome.startswith(base + "_"))
+    if not nomes:
+        raise ValueError("componente de janela ausente: " + base)
+    padrao = nome_patch_janela(casa, orientacao, zona)
+    resultado = []
+    for nome in nomes:
+        patch = componentes[nome].get("patch_cfd")
+        if patch is None:
+            if len(nomes) != 1:
+                raise ValueError("patch_cfd ausente em janela individual: " + nome)
+            patch = padrao
+        resultado.append((patch, nome))
+    return resultado
+
+
 def le_media(caso_cfd, patch):
     padrao = os.path.join(caso_cfd, "postProcessing", "media_" + patch,
                           "*", "surfaceFieldValue*.dat")
@@ -101,10 +125,11 @@ def prepara_entrada_medias(medias, entrada_base, temperatura_ceu,
                     grupos.append((nome_patch_parede(casa, ori, zona["nome"]),
                                    nomes, componentes, 0.50))
                     if janelas_reais:
-                        grupos.append((nome_patch_janela(casa, ori, zona["nome"]),
-                                       ("janela_" + ori,), componentes,
-                                       componentes["janela_" + ori][
-                                           "absortancia_solar_externa"]))
+                        for patch, nome in janelas_reais_da_orientacao(
+                                componentes, casa, ori, zona["nome"]):
+                            grupos.append((patch, (nome,), componentes,
+                                           componentes[nome][
+                                               "absortancia_solar_externa"]))
                 if zona["nome"] == "superior":
                     for parte in partes_cobertura(casa):
                         grupos.append(("casa_{}_{}".format(casa, parte),
@@ -117,10 +142,11 @@ def prepara_entrada_medias(medias, entrada_base, temperatura_ceu,
                          ("parede_" + ori, "janela_" + ori))
                 grupos.append((nome_patch_parede(casa, ori), nomes, componentes, 0.50))
                 if janelas_reais:
-                    grupos.append((nome_patch_janela(casa, ori),
-                                   ("janela_" + ori,), componentes,
-                                   componentes["janela_" + ori][
-                                       "absortancia_solar_externa"]))
+                    for patch, nome in janelas_reais_da_orientacao(
+                            componentes, casa, ori):
+                        grupos.append((patch, (nome,), componentes,
+                                       componentes[nome][
+                                           "absortancia_solar_externa"]))
             for parte in partes_cobertura(casa):
                 grupos.append(("casa_{}_{}".format(casa, parte),
                                (parte,), componentes, 0.60))
@@ -199,8 +225,9 @@ def temperaturas_patches(entrada, resultado):
                     nomes = ("parede_" + ori, "janela_" + ori)
                     if janelas_reais:
                         temp = cs[nomes[0]]["temperatura_face_externa_K"]
-                        saida[nome_patch_janela(casa, ori, zona["nome"])] = (
-                            cs[nomes[1]]["temperatura_face_externa_K"])
+                        for patch, nome in janelas_reais_da_orientacao(
+                                ce, casa, ori, zona["nome"]):
+                            saida[patch] = cs[nome]["temperatura_face_externa_K"]
                     else:
                         area = sum(ce[n]["area_m2"] for n in nomes)
                         temp = sum(ce[n]["area_m2"] *
@@ -218,8 +245,8 @@ def temperaturas_patches(entrada, resultado):
                 nomes = ("parede_" + ori, "janela_" + ori)
                 if janelas_reais:
                     temp = cs[nomes[0]]["temperatura_face_externa_K"]
-                    saida[nome_patch_janela(casa, ori)] = (
-                        cs[nomes[1]]["temperatura_face_externa_K"])
+                    for patch, nome in janelas_reais_da_orientacao(ce, casa, ori):
+                        saida[patch] = cs[nome]["temperatura_face_externa_K"]
                 else:
                     area = sum(ce[n]["area_m2"] for n in nomes)
                     temp = sum(ce[n]["area_m2"] * cs[n]["temperatura_face_externa_K"]

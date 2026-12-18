@@ -22,6 +22,10 @@ def main():
             raise AssertionError("particao de janela falhou: " + nome)
         if any(x["caixas_m"][0] not in dado["caixas_m"] for x in partes):
             raise AssertionError("caixa individual fora da janela: " + nome)
+        if janelas.area_geometrica_ideal(dado, cfg) != 4.0:
+            raise AssertionError("area agrupada incorreta: " + nome)
+        if any(janelas.area_geometrica_ideal(x, cfg) != 2.0 for x in partes):
+            raise AssertionError("area individual incorreta: " + nome)
     print("OK: 40 janelas fisicas podem receber patch individual sem remalhar")
 
 
