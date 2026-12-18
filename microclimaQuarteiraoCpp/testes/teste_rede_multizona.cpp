@@ -30,5 +30,30 @@ int main()
     {
         CHECK(true);
     }
+    const auto pressao = mqc::resolveRedePressao
+    (
+        {"a", "b"},
+        {{"entrada", "a", 6, 1, .6, 1.2}, {"saida", "b", -6, 1, .6, 1.2}},
+        {{"porta", "a", "b", 1, .6, 1.2}}
+    );
+    CHECK(pressao.residuoMaximoKgS < 1e-9);
+    // Oraculo Python termica/aberturas.py: mesmos dados, Newton e h=1e-3.
+    CHECK_PROXIMO(pressao.pressoesZonaPa.at("a"), 2.0, 1e-7);
+    CHECK_PROXIMO(pressao.pressoesZonaPa.at("b"), -2.0, 1e-7);
+    CHECK(pressao.internas.at(0).vazaoAParaBKgS > 0);
+    CHECK_PROXIMO(pressao.externas.at(0).vazaoEntrandoKgS,
+                  pressao.internas.at(0).vazaoAParaBKgS, 1e-8);
+    CHECK_PROXIMO(pressao.externas.at(1).vazaoEntrandoKgS,
+                  -pressao.internas.at(0).vazaoAParaBKgS, 1e-8);
+    const auto bifurcada = mqc::resolveRedePressao
+    (
+        {"a", "b", "c"},
+        {{"entrada", "a", 8, 1, .6, 1.2}, {"saida_b", "b", -4, 1, .6, 1.2},
+         {"saida_c", "c", -4, 1, .6, 1.2}},
+        {{"porta_b", "a", "b", 1, .6, 1.2}, {"porta_c", "a", "c", 1, .6, 1.2}}
+    );
+    CHECK(bifurcada.residuoMaximoKgS < 1e-9);
+    CHECK(bifurcada.internas.at(0).vazaoAParaBKgS > 0);
+    CHECK(bifurcada.internas.at(1).vazaoAParaBKgS > 0);
     return mqcTeste::resultado();
 }

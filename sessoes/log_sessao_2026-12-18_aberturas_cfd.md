@@ -12,6 +12,10 @@
   precisa de referencia externa; caso contrario e recusado como indeterminado.
 - O contrato C++ ganhou registro `abertura`; o oraculo Python e o C++ foram
   comparados para a mesma porta com os dois sinais de vazao.
+- A rede de pressao foi portada para `mqc::resolveRedePressao`: aceita N nos,
+  caminhos em paralelo, bifurcacoes e ciclos; retorna pressoes e vazoes. O
+  teste C++ confere a solucao Python de duas zonas (pressoes +2/-2 Pa) e uma
+  bifurcacao com duas portas em paralelo topologico.
 - `verificacao/termica/testa_aberturas.py` passou oito testes, inclusive duas
   janelas e duas zonas ligadas por porta. Tambem passaram `testa_modelo_zona.py`,
   `testa_multizona_quadrantes.py` e `ctest` 8/8.

@@ -1,12 +1,174 @@
 #include "mqc/rede_multizona.hpp"
 
 #include <algorithm>
+#include <cmath>
+#include <map>
 #include <set>
 #include <sstream>
 #include <stdexcept>
 
 namespace mqc
 {
+
+namespace
+{
+
+void validaOrificio(double area, double cd, double rho)
+{
+    if (!std::isfinite(area) || !std::isfinite(cd) || !std::isfinite(rho)
+        || area <= 0 || cd <= 0 || cd > 1 || rho <= 0)
+    {
+        throw std::invalid_argument("area, Cd ou densidade invalidos");
+    }
+}
+
+std::vector<double> resolveLinear(std::vector<std::vector<double>> a,
+                                  std::vector<double> b)
+{
+    const std::size_t n = b.size();
+    for (std::size_t col = 0; col < n; ++col)
+    {
+        std::size_t pivo = col;
+        for (std::size_t i = col + 1; i < n; ++i)
+        {
+            if (std::abs(a[i][col]) > std::abs(a[pivo][col])) pivo = i;
+        }
+        if (std::abs(a[pivo][col]) < 1e-14)
+        {
+            throw std::runtime_error("jacobiana singular da rede de pressao");
+        }
+        std::swap(a[col], a[pivo]);
+        std::swap(b[col], b[pivo]);
+        const double d = a[col][col];
+        for (std::size_t j = col; j < n; ++j) a[col][j] /= d;
+        b[col] /= d;
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            if (i == col) continue;
+            const double f = a[i][col];
+            for (std::size_t j = col; j < n; ++j) a[i][j] -= f*a[col][j];
+            b[i] -= f*b[col];
+        }
+    }
+    return b;
+}
+
+} // namespace
+
+double vazaoMassaOrificio(double dp, double area, double cd, double rho)
+{
+    if (!std::isfinite(dp)) throw std::invalid_argument("parametro de abertura nao finito");
+    validaOrificio(area, cd, rho);
+    if (dp == 0) return 0;
+    return (dp > 0 ? 1.0 : -1.0)*cd*area*std::sqrt(2.0*rho*std::abs(dp));
+}
+
+ResultadoRedePressao resolveRedePressao
+(
+    const std::vector<std::string>& zonas,
+    const std::vector<AberturaPressaoExterna>& externas,
+    const std::vector<AberturaPressaoInterna>& internas,
+    double tolerancia, int maxIter
+)
+{
+    if (zonas.empty() || tolerancia <= 0 || maxIter < 1)
+        throw std::invalid_argument("parametros invalidos da rede de pressao");
+    std::map<std::string, int> indice;
+    for (std::size_t i = 0; i < zonas.size(); ++i)
+    {
+        if (zonas[i].empty() || !indice.emplace(zonas[i], int(i)).second)
+            throw std::invalid_argument("zonas invalidas na rede de pressao");
+    }
+    if (externas.empty()) throw std::invalid_argument("rede sem abertura externa");
+    std::set<std::string> ids;
+    std::vector<std::vector<const AberturaPressaoExterna*>> porZona(zonas.size());
+    double media = 0;
+    for (const auto& a : externas)
+    {
+        if (a.id.empty() || !ids.insert(a.id).second || !indice.count(a.zona)
+            || !std::isfinite(a.pressaoExternaPa))
+            throw std::invalid_argument("abertura externa invalida");
+        validaOrificio(a.areaM2, a.cd, a.rhoKgM3);
+        porZona[indice.at(a.zona)].push_back(&a);
+        media += a.pressaoExternaPa;
+    }
+    std::vector<std::pair<int, int>> conexoes;
+    for (const auto& a : internas)
+    {
+        if (a.id.empty() || !ids.insert(a.id).second || !indice.count(a.zonaA)
+            || !indice.count(a.zonaB) || a.zonaA == a.zonaB)
+            throw std::invalid_argument("abertura interna invalida");
+        validaOrificio(a.areaM2, a.cd, a.rhoKgM3);
+        conexoes.push_back({indice.at(a.zonaA), indice.at(a.zonaB)});
+    }
+    // Toda componente deve tocar o exterior, senao ha uma pressao relativa livre.
+    std::set<int> alcanca;
+    for (std::size_t i = 0; i < porZona.size(); ++i) if (!porZona[i].empty()) alcanca.insert(int(i));
+    bool mudou = true;
+    while (mudou)
+    {
+        mudou = false;
+        for (const auto& c : conexoes)
+        {
+            if (alcanca.count(c.first) && !alcanca.count(c.second)) { alcanca.insert(c.second); mudou = true; }
+            if (alcanca.count(c.second) && !alcanca.count(c.first)) { alcanca.insert(c.first); mudou = true; }
+        }
+    }
+    if (alcanca.size() != zonas.size()) throw std::invalid_argument("componente da rede sem abertura externa");
+    media /= externas.size();
+    std::vector<double> p(zonas.size(), media);
+    for (std::size_t i = 0; i < zonas.size(); ++i)
+        if (!porZona[i].empty())
+        {
+            p[i] = 0;
+            for (const auto* a : porZona[i]) p[i] += a->pressaoExternaPa;
+            p[i] /= porZona[i].size();
+        }
+    const auto balancos = [&](const std::vector<double>& pp)
+    {
+        std::vector<double> r(zonas.size(), 0);
+        for (std::size_t i = 0; i < zonas.size(); ++i)
+            for (const auto* a : porZona[i])
+                r[i] += vazaoMassaOrificio(a->pressaoExternaPa - pp[i], a->areaM2, a->cd, a->rhoKgM3);
+        for (std::size_t k = 0; k < internas.size(); ++k)
+        {
+            const auto& a = internas[k]; const auto c = conexoes[k];
+            const double m = vazaoMassaOrificio(pp[c.first] - pp[c.second], a.areaM2, a.cd, a.rhoKgM3);
+            r[c.first] -= m; r[c.second] += m;
+        }
+        return r;
+    };
+    ResultadoRedePressao out;
+    for (int it = 0; it < maxIter; ++it)
+    {
+        const auto r = balancos(p);
+        double norma = 0; for (double x : r) norma = std::max(norma, std::abs(x));
+        if (norma < tolerancia)
+        {
+            out.iteracoesNewton = it; out.residuoMaximoKgS = norma; break;
+        }
+        std::vector<std::vector<double>> jac(zonas.size(), std::vector<double>(zonas.size()));
+        for (std::size_t j = 0; j < zonas.size(); ++j)
+        {
+            auto pp = p; pp[j] += 1e-3; const auto rp = balancos(pp);
+            for (std::size_t i = 0; i < zonas.size(); ++i) jac[i][j] = (rp[i] - r[i])/1e-3;
+        }
+        std::vector<double> menos(r.size());
+        for (std::size_t i = 0; i < r.size(); ++i) menos[i] = -r[i];
+        const auto dp = resolveLinear(jac, menos);
+        for (std::size_t i = 0; i < p.size(); ++i) p[i] += dp[i];
+        if (it + 1 == maxIter) throw std::runtime_error("rede de pressao nao convergiu");
+    }
+    for (std::size_t i = 0; i < zonas.size(); ++i) out.pressoesZonaPa[zonas[i]] = p[i];
+    for (const auto& a : externas)
+        out.externas.push_back({a.id, a.zona, vazaoMassaOrificio(a.pressaoExternaPa - p[indice.at(a.zona)], a.areaM2, a.cd, a.rhoKgM3)});
+    for (std::size_t k = 0; k < internas.size(); ++k)
+    {
+        const auto& a = internas[k]; const auto c = conexoes[k];
+        out.internas.push_back({a.id, a.zonaA, a.zonaB, vazaoMassaOrificio(p[c.first] - p[c.second], a.areaM2, a.cd, a.rhoKgM3)});
+    }
+    return out;
+}
 
 void RedeMultizona::adicionaNo(const NoRede& no)
 {

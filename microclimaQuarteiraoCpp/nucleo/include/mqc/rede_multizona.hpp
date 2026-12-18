@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <map>
 #include <vector>
 
 namespace mqc
@@ -22,6 +23,52 @@ struct ArestaRede
     std::string noA;
     std::string noB;
 };
+
+// Rede de pressao opt-in. Convencoes: vazao externa positiva entra na zona;
+// vazao interna positiva vai de zonaA para zonaB. As pressoes externas devem
+// vir do adaptador CFD; o nucleo nao inventa condicoes de contorno.
+struct AberturaPressaoExterna
+{
+    std::string id, zona;
+    double pressaoExternaPa = 0, areaM2 = 0, cd = 0, rhoKgM3 = 0;
+};
+
+struct AberturaPressaoInterna
+{
+    std::string id, zonaA, zonaB;
+    double areaM2 = 0, cd = 0, rhoKgM3 = 0;
+};
+
+struct VazaoPressaoExterna
+{
+    std::string id, zona;
+    double vazaoEntrandoKgS = 0;
+};
+
+struct VazaoPressaoInterna
+{
+    std::string id, zonaA, zonaB;
+    double vazaoAParaBKgS = 0;
+};
+
+struct ResultadoRedePressao
+{
+    std::map<std::string, double> pressoesZonaPa;
+    std::vector<VazaoPressaoExterna> externas;
+    std::vector<VazaoPressaoInterna> internas;
+    int iteracoesNewton = 0;
+    double residuoMaximoKgS = 0;
+};
+
+double vazaoMassaOrificio(double deltaPPa, double areaM2, double cd,
+                          double rhoKgM3);
+ResultadoRedePressao resolveRedePressao
+(
+    const std::vector<std::string>& zonas,
+    const std::vector<AberturaPressaoExterna>& externas,
+    const std::vector<AberturaPressaoInterna>& internas = {},
+    double toleranciaKgS = 1e-9, int maxIter = 50
+);
 
 class RedeMultizona
 {
