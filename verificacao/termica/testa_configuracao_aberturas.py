@@ -85,6 +85,19 @@ def main():
               "cenario todas_abertas deve abrir catalogo inteiro")
         falha(len(configuracao.arestas_internas(todas)) == 21,
               "cenario todas_abertas deve incluir portas e escada")
+        calibrado = configuracao.carrega_configuracao(os.path.join(
+            RAIZ, "termica", "cenario_aberturas_1ach.json"))
+        falha(len(configuracao.ativas(calibrado)) == 61,
+              "cenario 1 ACH deve manter todas as arestas abertas")
+        exemplo_calibrado = calibrado[alvo]
+        falha(abs(exemplo_calibrado["coeficiente_descarga"] - .2) < 1e-12,
+              "cenario 1 ACH deve declarar Cd calibrado")
+        falha(abs(exemplo_calibrado["fracao_aberta"] - .01141881125) < 1e-12,
+              "cenario 1 ACH deve declarar area efetiva calibrada")
+        falha(abs(exemplo_calibrado["coeficiente_descarga"] *
+                  exemplo_calibrado["fracao_aberta"] / .6 -
+                  .0038062704167) < 1e-8,
+              "produto Cd-area deve reproduzir o fator da meta 1 ACH")
         componentes = [{"patch_cfd": "casa_A_janela_norte_1",
                         "transmitancia_solar": .75}]
         prepara.aplica_transmissao_solar_janelas(componentes, escolhido)

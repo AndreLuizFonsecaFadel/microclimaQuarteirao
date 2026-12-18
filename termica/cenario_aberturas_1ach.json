@@ -1,0 +1,7 @@
+{
+  "todas_abertas": true,
+  "padrao_abertura": {
+    "coeficiente_descarga": 0.2,
+    "fracao_aberta": 0.01141881125
+  }
+}

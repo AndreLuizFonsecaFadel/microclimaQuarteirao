@@ -367,3 +367,29 @@ transmissao solar continuara independente desse estado de massa.
   iteracoes para a rede densa; o resultado final deste smoke foi mais estrito.
 - As vazoes altas decorrem de areas/Cd hipoteticos e do dominio de 2 s; so
   demonstram topologia e acoplamento, nao ventilacao real.
+
+## Cenario opt-in normalizado para 1 troca/h (2026-12-18)
+
+### FATO
+
+- O cenario novo `termica/cenario_aberturas_1ach.json` mantem abertas as 40
+  janelas, 20 portas e a escada, sem tocar no padrao fechado nem em caso
+  existente. Ele declara `Cd=0,20` e `fracao_aberta=0,01141881125` para cada
+  elemento.
+- Na troca 12 do smoke `smoke_d101_todas_aberturas_v3`, a entrada exterior foi
+  132,413082837 kg/s. Com rho=1,2 kg/m3 e 20 zonas de 75,6 m3, isto equivale a
+  262,724370708 trocas/h para o conjunto de 1.512 m3.
+- O produto `Cd x area efetiva` do novo cenario e
+  0,003806270417 do produto anterior. Como todas as condutancias da rede foram
+  multiplicadas pelo mesmo fator, a solucao de pressao permanece a mesma e as
+  vazoes escalam linearmente: 262,724370708 x 0,003806270417 = 1,000000000
+  troca/h. O teste do catalogo confere os 61 elementos e o produto declarado.
+
+### HIPOTESE E LIMITE
+
+- A reparticao do fator em Cd=0,20 e 1,141881125% da area nominal nao vem de
+  levantamento de janela, porta, escada ou ensaio de pressao. E uma regulagem
+  numerica para este campo CFD de 2 s, nao uma caracterizacao de ventilacao
+  residencial real.
+- Antes de uma rodada longa ou interpretacao termica, executar smoke com este
+  cenario e calibrar area efetiva/Cd contra medicao de vazao ou pressao.
