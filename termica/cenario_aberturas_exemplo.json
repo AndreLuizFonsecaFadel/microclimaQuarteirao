@@ -1,9 +1,10 @@
 {
-  "descricao": "Exemplo: uma janela semiaberta e uma porta interna aberta; todas as demais permanecem fechadas.",
+  "descricao": "Exemplo: uma janela semiaberta, com transmissao solar integral do vidro, e uma porta interna aberta; ar e irradiacao sao configurados separadamente.",
   "aberturas": {
     "entidade:a/terreo/janela/norte-1": {
       "estado": "aberta",
-      "fracao_aberta": 0.5
+      "fracao_aberta": 0.5,
+      "fracao_solar_transmitida": 1.0
     },
     "entidade:a/terreo/porta/sul": {
       "estado": "aberta",

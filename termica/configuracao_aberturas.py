@@ -2,8 +2,9 @@
 """Catalogo e selecao opt-in de portas e janelas do E4.
 
 O catalogo usa IDs semanticos, nao nomes de patch. Toda abertura nasce
-fechada; um cenario apenas declara as excecoes abertas. A geometria/CFD ainda
-nao muda neste estagio: a saida e a lista de arestas ativas para a rede.
+fechada; um cenario apenas declara as excecoes abertas. A transmissao solar da
+janela e um controle distinto: ``fracao_solar_transmitida`` multiplica a
+transmitancia do vidro, inclusive se a abertura de ar estiver fechada.
 """
 from __future__ import print_function
 
@@ -47,7 +48,8 @@ def catalogo_e4():
                         "area_maxima_m2": cfg["largura_m"] * cfg["altura_m"],
                         "patch_cfd_individual": _patch_janela(
                             codigo, nivel, orientacao, indice + 1),
-                        "estado": "fechada", "fracao_aberta": 0.0}
+                        "estado": "fechada", "fracao_aberta": 0.0,
+                        "fracao_solar_transmitida": 1.0}
     return resultado
 
 
@@ -64,7 +66,8 @@ def carrega_configuracao(caminho=None):
     Formato minimo::
 
       {"aberturas": {"entidade:a/terreo/janela/norte-1":
-          {"estado": "aberta", "fracao_aberta": 0.5}}}
+          {"estado": "aberta", "fracao_aberta": 0.5,
+           "fracao_solar_transmitida": 1.0}}}
     """
     catalogo = catalogo_e4()
     if caminho is None:
@@ -85,8 +88,16 @@ def carrega_configuracao(caminho=None):
             raise ValueError("fracao_aberta invalida em " + identificador)
         if estado == "fechada" and fracao != 0:
             raise ValueError("abertura fechada exige fracao_aberta 0 em " + identificador)
+        solar = dado.get("fracao_solar_transmitida", 1.0)
+        if "fracao_solar_transmitida" in dado and catalogo[identificador]["tipo"] != "janela":
+            raise ValueError("somente janela recebe fracao_solar_transmitida: " + identificador)
+        if (not isinstance(solar, (int, float)) or not math.isfinite(solar) or
+                not 0 <= solar <= 1):
+            raise ValueError("fracao_solar_transmitida invalida em " + identificador)
         catalogo[identificador]["estado"] = estado
         catalogo[identificador]["fracao_aberta"] = float(fracao)
+        if catalogo[identificador]["tipo"] == "janela":
+            catalogo[identificador]["fracao_solar_transmitida"] = float(solar)
     return catalogo
 
 
@@ -94,6 +105,15 @@ def ativas(catalogo):
     """Arestas fisicamente abertas; fechadas nao entram na rede de ar."""
     return [dado for _, dado in sorted(catalogo.items())
             if dado["estado"] == "aberta" and dado["fracao_aberta"] > 0]
+
+
+def janelas_por_patch(catalogo):
+    """Indexa cada patch individual pela configuracao de sua janela."""
+    resultado = {}
+    for dado in catalogo.values():
+        if dado["tipo"] == "janela":
+            resultado[dado["patch_cfd_individual"]] = dado
+    return resultado
 
 
 def main():

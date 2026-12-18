@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.join(RAIZ, "geometria"))
 import gera_geometria as gg  # noqa: E402
 import gera_janelas_piloto as janelas  # noqa: E402
 import acopla_externo_interno as acopla  # noqa: E402
+import configuracao_aberturas as configuracao_aberturas  # noqa: E402
 CASAS_INFO = gg.le_casas()
 
 
@@ -630,7 +631,24 @@ functions
     grava(os.path.join(destino, "system", "controlDict"), controle)
 
 
-def cria_contrato_janelas(destino, hora_local_h=None, janelas_individuais=False):
+def aplica_transmissao_solar_janelas(componentes, catalogo):
+    """Aplica o controle solar independente ao contrato por patch individual.
+
+    ``fracao_solar_transmitida`` nao consulta estado/fracao_aberta: ar e
+    radiacao sao fenomenos configurados separadamente.
+    """
+    por_patch = configuracao_aberturas.janelas_por_patch(catalogo)
+    for componente in componentes:
+        janela = por_patch.get(componente.get("patch_cfd"))
+        if janela is None:
+            continue
+        componente["transmitancia_solar"] *= janela["fracao_solar_transmitida"]
+
+
+def cria_contrato_janelas(destino, hora_local_h=None, janelas_individuais=False,
+                          configuracao=None):
+    if configuracao is None:
+        configuracao = configuracao_aberturas.carrega_configuracao()
     with open(os.path.join(destino, "janelas.json")) as f:
         medidas = json.load(f)["patches"]
     with open(os.path.join(RAIZ, "termica", "caso_permanente_15h.json")) as f:
@@ -683,6 +701,8 @@ def cria_contrato_janelas(destino, hora_local_h=None, janelas_individuais=False)
                         parte["patch_cfd"] = nome
                         zona["componentes"].insert(indice + numero, parte)
                 total += area
+            if janelas_individuais:
+                aplica_transmissao_solar_janelas(zona["componentes"], configuracao)
         casa["area_janelas_total_m2"] = round(total, 8)
         casa["controle_geometrico"]["areas_recompostas_conferidas"] = False
         casa["controle_geometrico"]["fachadas"] = (
@@ -694,13 +714,17 @@ def cria_contrato_janelas(destino, hora_local_h=None, janelas_individuais=False)
                     if c["tipo"] == "janela"), 8) for zona in zonas}
     contrato["janelas_reais"] = True
     contrato["fonte_janelas"] = "janelas.json e polyMesh deste caso"
+    if janelas_individuais:
+        contrato["transmissao_solar_janelas"] = (
+            "fracao_solar_transmitida independente de estado/fracao_aberta")
     grava(os.path.join(destino, "caso_janelas.json"),
           json.dumps(contrato, indent=2, sort_keys=True) + "\n")
 
 
 def prepara(base, destino, duracao, frequencia_acoplamento=20,
             transiente=False, delta_t_s=1.0, intervalo_sol_s=300.0,
-            janelas_reais=False, hora_local_h=None, janelas_individuais=False):
+            janelas_reais=False, hora_local_h=None, janelas_individuais=False,
+            cenario_aberturas=None):
     if os.path.exists(destino):
         raise ValueError("destino ja existe: " + destino)
     if duracao <= 0.0:
@@ -709,9 +733,13 @@ def prepara(base, destino, duracao, frequencia_acoplamento=20,
         raise ValueError("janelas reais requerem o piloto transiente")
     if janelas_individuais and not janelas_reais:
         raise ValueError("janelas individuais requerem --janelas-reais")
+    if cenario_aberturas is not None and not janelas_individuais:
+        raise ValueError("cenario de aberturas requer --janelas-individuais")
     if hora_local_h is not None and (not janelas_reais or
                                      not 0 <= hora_local_h < 24):
         raise ValueError("hora local requer janelas reais e valor entre 0 e 23")
+    configuracao = (configuracao_aberturas.carrega_configuracao(cenario_aberturas)
+                    if janelas_reais else None)
     if transiente:
         if delta_t_s <= 0.0:
             raise ValueError("delta_t_s deve ser positivo")
@@ -776,7 +804,8 @@ snGradSchemes { default corrected; }
         janelas.resultado(destino, grupos_janelas, config_janelas)
     escreve_topologia(destino, janelas_reais, janelas_individuais)
     if janelas_reais:
-        cria_contrato_janelas(destino, hora_local_h, janelas_individuais)
+        cria_contrato_janelas(destino, hora_local_h, janelas_individuais,
+                              configuracao)
         grava(os.path.join(destino, "case.foam"), "")
     escreve_constantes(destino, transiente, intervalo_sol_s, janelas_reais,
                        hora_local_h)
@@ -804,6 +833,8 @@ snGradSchemes { default corrected; }
             "intervalo_sol_s": intervalo_sol_s if transiente else None,
             "janelas_reais": janelas_reais,
             "janelas_individuais": janelas_individuais,
+            "cenario_aberturas": (os.path.relpath(cenario_aberturas, RAIZ)
+                                    if cenario_aberturas else None),
             "hora_local_h": 15 if hora_local_h is None else hora_local_h
         }, f, indent=2, sort_keys=True)
         f.write("\n")
@@ -822,6 +853,7 @@ def main():
     parser.add_argument("--intervalo-sol-s", type=float, default=300.0)
     parser.add_argument("--janelas-reais", action="store_true")
     parser.add_argument("--janelas-individuais", action="store_true")
+    parser.add_argument("--cenario-aberturas")
     parser.add_argument("--hora-local-h", type=int)
     args = parser.parse_args()
     duracao = args.duracao_s if args.transiente else args.iteracoes
@@ -830,7 +862,8 @@ def main():
     prepara(os.path.abspath(args.base), os.path.abspath(args.destino),
             duracao, args.frequencia_acoplamento, args.transiente,
             args.delta_t_s, args.intervalo_sol_s, args.janelas_reais,
-            args.hora_local_h, args.janelas_individuais)
+            args.hora_local_h, args.janelas_individuais,
+            args.cenario_aberturas)
     return 0
 
 

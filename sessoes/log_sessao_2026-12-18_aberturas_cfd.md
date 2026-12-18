@@ -53,3 +53,32 @@ densidade das faces CFD nem devolve condicoes ao patch. A proxima entrega deve
 adaptar o `zonasTermicas` para ler pressao/temperatura no patch, aplicar
 temperatura de zona em inflow e criar um caso novo cujo patch geometrico seja
 `patch`, nao `wall`.
+
+## Transmissao solar independente (2026-12-18)
+
+### FATO
+
+- `fracao_solar_transmitida` foi incluida no catalogo de cada janela; o padrao
+  e 1,0. Ela nao consulta `estado` nem `fracao_aberta`, que continuam sendo
+  somente da troca de ar.
+- No contrato com `--janelas-individuais`,
+  `--cenario-aberturas ARQUIVO` multiplica a transmitancia solar do vidro pelo
+  fator da janela correspondente. Assim, uma janela fechada para o ar e com
+  fator solar 0,25 continua transmitindo 25 % da parcela antes transmitida pelo
+  vidro. Portas nao aceitam esse campo.
+- `testa_configuracao_aberturas.py` cobre esse caso (ar fechado, solar 0,25),
+  a multiplicacao 0,75 x 0,25 = 0,1875 no contrato e a recusa antecipada de
+  cenario sem patches individuais. Tambem passaram `testa_acoplamento.py`,
+  `testa_transiente.py` e `testa_patches_janelas_individuais.py`.
+
+### HIPOTESE
+
+- O fator solar representa a fracao transmitida pela janela como um todo. Ele
+  nao calcula ainda o feixe, a posicao de incidencia nem a sombra projetada no
+  interior; estes exigem geometria/traçado interno posterior.
+
+### Limite
+
+- A configuracao altera o contrato termico da janela, mas ainda nao transforma
+  a janela em abertura de massa do CFD. Isto continua dependente da nova base
+  com patches individuais e do adaptador no `zonasTermicas`.

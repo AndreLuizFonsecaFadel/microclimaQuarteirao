@@ -10,6 +10,7 @@ import tempfile
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(__file__), "../.."))
 sys.path.insert(0, os.path.join(RAIZ, "termica"))
 import configuracao_aberturas as configuracao
+import prepara_caso_externo as prepara
 
 
 def falha(condicao, texto):
@@ -28,18 +29,37 @@ def main():
           "casa_A_janela_norte_1", "patch individual da janela A")
     falha(base["entidade:c/superior/janela/leste-2"]["patch_cfd_individual"] ==
           "casa_C_janela_leste_superior_2", "patch individual da janela C")
+    falha(base["entidade:a/terreo/janela/norte-1"]["fracao_solar_transmitida"] == 1.0,
+          "solar deve ser integral por padrao, independente do ar")
     alvo = "entidade:a/terreo/janela/norte-1"
     arq = tempfile.NamedTemporaryFile(mode="w", delete=False)
     try:
-        json.dump({"aberturas": {alvo: {"estado": "aberta", "fracao_aberta": .5}}}, arq)
+        json.dump({"aberturas": {alvo: {"estado": "fechada", "fracao_aberta": 0.0,
+                                          "fracao_solar_transmitida": .25}}}, arq)
         arq.close()
         escolhido = configuracao.carrega_configuracao(arq.name)
-        falha(len(configuracao.ativas(escolhido)) == 1, "uma abertura ativa")
-        falha(configuracao.ativas(escolhido)[0]["area_maxima_m2"] == 2.0,
-              "area nominal da janela")
+        falha(not configuracao.ativas(escolhido), "ar fechado nao entra na rede")
+        falha(escolhido[alvo]["area_maxima_m2"] == 2.0, "area nominal da janela")
+        falha(escolhido[alvo]["fracao_solar_transmitida"] == .25,
+              "solar nao depende de abertura de ar")
+        componentes = [{"patch_cfd": "casa_A_janela_norte_1",
+                        "transmitancia_solar": .75}]
+        prepara.aplica_transmissao_solar_janelas(componentes, escolhido)
+        falha(componentes[0]["transmitancia_solar"] == .1875,
+              "contrato deve receber fator solar independente")
+        destino = arq.name + "-nao-criado"
+        try:
+            prepara.prepara("/base-inexistente", destino, 1.0,
+                            cenario_aberturas=arq.name)
+        except ValueError as erro:
+            falha("--janelas-individuais" in str(erro),
+                  "cenario sem patches individuais deve ser recusado")
+        else:
+            raise AssertionError("cenario sem patches individuais foi aceito")
+        falha(not os.path.exists(destino), "recusa nao deve criar destino")
     finally:
         os.unlink(arq.name)
-    print("OK: catalogo de 60 aberturas, padrao fechado e sobrescrita valida")
+    print("OK: catalogo de 60 aberturas e solar independente da abertura de ar")
 
 
 if __name__ == "__main__":
