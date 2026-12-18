@@ -393,3 +393,33 @@ transmissao solar continuara independente desse estado de massa.
   residencial real.
 - Antes de uma rodada longa ou interpretacao termica, executar smoke com este
   cenario e calibrar area efetiva/Cd contra medicao de vazao ou pressao.
+
+## Tentativa de smoke CFD do cenario 1 ACH (2026-12-18)
+
+### FATO
+
+- O caso `smoke_d101_todas_aberturas_1ach_v2` foi gerado e submetido como job
+  `7830048`. Ele abortou em `t=0,12 s` com sinal FPE (8), dentro de
+  `constrainPressure`/operacao de divisao do `buoyantPimpleFoam`; a
+  reconstrucao `7830049` ficou com dependencia nunca satisfeita.
+- A investigacao mostrou que o caminho de smoke descartava
+  `aberturas_cfd.json` e forçava a inicializacao hidrostatica. O preparador
+  agora preserva o manifesto quando ele existe e `prepara_quadrantes_adaptativo.py`
+  aceita `--sem-hidrostatico`; os testes de tempo e transiente passaram.
+- O caso corrigido `smoke_d101_todas_aberturas_1ach_v3` confirmou no manifesto
+  40 janelas, 20 portas, uma escada, Cd=0,20 e fracao=0,01141881125. Mesmo sem
+  inicializacao hidrostatica, o job `7830158` abortou no mesmo instante e no
+  mesmo ponto do solver; `7830159` tambem ficou dependente nunca satisfeita.
+- Em ambos os abortos, a falha ocorreu antes da primeira troca callback/termica.
+  Portanto nao ha vazao CFD nova e a meta de 1 troca/h so esta verificada pela
+  escala analitica da rede, nao pelo smoke CFD.
+
+### HIPOTESE E PROXIMA ACAO
+
+- O zero usado por `constrainPressure` parece pertencer ao estado CFD inicial
+  do smoke de todas as aberturas, mas essa causa ainda nao foi isolada: o
+  smoke historico v3 concluiu e deve ser comparado campo a campo antes de
+  alterar uma condicao de contorno.
+- Nao usar estes dois abortos para inferir ventilacao ou temperatura. A proxima
+  acao e reproduzir o estado inicial estavel do smoke historico em novo caso e
+  testar primeiro sem mudar a lei de vazao; so depois validar o cenario 1 ACH.

@@ -154,6 +154,17 @@ def main():
                 raise AssertionError("configuracao incorreta: " + campo)
         if "writeControl runTime;" not in controle:
             raise AssertionError("gravacao nao usa runTime")
+        destino_sem_hidro = os.path.join(pasta, "quadrantes-sem-hidro")
+        with mock.patch.object(prepara_quadrantes_adaptativo.prepara_smoke_adaptativo,
+                               "prepara", side_effect=prepara_quadrantes_base) as chamada, \
+             mock.patch.object(prepara_quadrantes_adaptativo.gera_quadrantes,
+                               "gera", return_value={"quadrantes": {}}), \
+             mock.patch.object(sys, "argv",
+                               ["prepara_quadrantes_adaptativo.py", "base",
+                                destino_sem_hidro, "--sem-hidrostatico"]):
+            prepara_quadrantes_adaptativo.main()
+        if chamada.call_args[0][-1] is not False:
+            raise AssertionError("--sem-hidrostatico nao chegou ao preparador")
     print("OK: tempo adaptativo monotono, sequencial e consistente com deltaT")
 
 

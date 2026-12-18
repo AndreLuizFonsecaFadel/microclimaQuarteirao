@@ -26,6 +26,11 @@ def prepara(base, destino):
         raise ValueError("destino ja existe: " + destino)
     for nome in ("0", "constant", "system"):
         shutil.copytree(os.path.join(base, nome), os.path.join(destino, nome))
+    # O manifesto e contrato do callback, nao uma saida de rodada. Preserva-o
+    # quando o caso-base declara aberturas opt-in.
+    manifesto = os.path.join(base, "aberturas_cfd.json")
+    if os.path.isfile(manifesto):
+        shutil.copy2(manifesto, os.path.join(destino, "aberturas_cfd.json"))
     with open(os.path.join(base, "caso_janelas.json")) as f:
         contrato = json.load(f)
     if not contrato.get("janelas_reais"):
