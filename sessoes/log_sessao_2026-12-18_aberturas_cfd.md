@@ -114,3 +114,41 @@ temperatura de zona em inflow e criar um caso novo cujo patch geometrico seja
 Converter somente os patches declarados abertos no cenario em condicoes de
 fronteira de massa e acoplar a rede de pressao (p, T e rho) ao CFD. A
 transmissao solar continuara independente desse estado de massa.
+
+## Patches de massa e retorno CFD (2026-12-18)
+
+### FATO
+
+- `--cenario-aberturas` com `--janelas-individuais` agora transforma somente
+  as janelas exteriores abertas em patches `patch` do grupo `janelasAbertas`.
+  Janelas fechadas permanecem `wall` no grupo `casasCoupled`; nenhum caso de
+  referencia foi alterado.
+- O preparador grava `aberturas_cfd.json` com ID, patch, zona do adaptador
+  legado, area medida da malha, fracao aberta, area efetiva e Cd. A area
+  efetiva entra na lei de orificio; a velocidade devolvida e distribuida na
+  area inteira do patch, sem remalhar para 50 %, 25 % ou 10 %.
+- O `externalCoupled` nativo grava `p`, `rho`, `T` e `U` do grupo de janelas.
+  O callback le p/rho, resolve a rede de pressao, devolve U normal e devolve T
+  da zona somente no sentido zona--CFD; para CFD--zona, T usa gradiente nulo.
+  O retorno da rede fica registrado no JSON de cada troca.
+- Smoke serial novo de 1 s em
+  `workspace/d101_cidade_e4_semantica/smoke_aberturas_cfd_preparo_v4` concluiu
+  uma troca. O cenario tem apenas uma janela exterior aberta, portanto a rede
+  devolveu vazao de modulo menor que `1e-9 kg/s`, como exige o balanco de massa
+  estacionario. O patch aberto nao recebeu mais `wallHeatFlux`.
+- Passaram `testa_configuracao_aberturas.py`, `testa_acoplamento.py`,
+  `testa_transiente.py`, `testa_patches_janelas_individuais.py` e
+  `testa_arquitetura_e4.py`.
+
+### HIPOTESE
+
+- O Cd padrao 0,60 e uma hipotese de abertura de borda viva. O cenario pode
+  sobrescreve-lo por janela; o valor nao foi calibrado contra medicao.
+
+### Limite e proxima entrega
+
+- A rede ja impõe o fluxo ao CFD, mas sua parcela sensivel ainda nao e somada
+  ao balanco transiente da zona. Assim, temperaturas absolutas de casos com
+  janela aberta nao sao resultado fisico utilizavel. A proxima entrega deve
+  injetar essa parcela conservativa no integrador termico e testar duas janelas
+  abertas submetidas a pressoes externas distintas.

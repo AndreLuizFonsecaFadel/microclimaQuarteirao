@@ -128,7 +128,8 @@ def valores_iniciais_zona(janelas_reais=False):
     return saida
 
 
-def escreve_topologia(destino, janelas_reais=False, janelas_individuais=False):
+def escreve_topologia(destino, janelas_reais=False, janelas_individuais=False,
+                      janelas_abertas=()):
     normais_paredes = {
         "norte": "(0 -1 0)", "sul": "(0 1 0)",
         "leste": "(-1 0 0)", "oeste": "(1 0 0)"
@@ -175,17 +176,24 @@ def escreve_topologia(destino, janelas_reais=False, janelas_individuais=False):
     cria += ");\n"
     grava(os.path.join(destino, "system", "topoSetDict"), topo)
     grava(os.path.join(destino, "system", "createPatchDict"), cria)
+    abertas = set(janelas_abertas)
     alteracoes_janelas = ""
     if janelas_reais:
         for nome in sorted(janelas.janelas(
                 janelas.configura(), individuais=janelas_individuais)):
+            if nome in abertas:
+                tipo = "patch"
+                grupos = "(janelasAbertas)"
+            else:
+                tipo = "wall"
+                grupos = "(casasCoupled wall)"
             alteracoes_janelas += """
     %s
     {
-        type wall;
-        inGroups (casasCoupled wall);
+        type %s;
+        inGroups %s;
     }
-""" % nome
+""" % (nome, tipo, grupos)
     grava(os.path.join(destino, "system", "changeDictionaryDict"),
           cabecalho("dictionary", "changeDictionaryDict", "system") + """
 boundary
@@ -344,7 +352,7 @@ def campo(nome, dimensoes, interno, fronteira):
 
 
 def escreve_campos(destino, temps, temperatura_ar_externo_K, janelas_reais=False,
-                   janelas_individuais=False):
+                   janelas_individuais=False, janelas_abertas=()):
     paredes = []
     for casa in CASAS:
         if casa == "C":
@@ -378,6 +386,13 @@ def escreve_campos(destino, temps, temperatura_ar_externo_K, janelas_reais=False
         htcRefTemperature cell;
         value uniform %.10g;
     }""" % x for x in paredes)
+    t_abertas = "".join("""    {0}
+    {{
+        type externalCoupled;
+        refValue uniform __T_AR__; refGradient uniform 0; valueFraction uniform 0;
+        value uniform __T_AR__;
+    }}
+""".format(nome) for nome in sorted(janelas_abertas))
     t_bc = """    sul { type fixedValue; value uniform __T_AR__; }
     norte { type inletOutlet; inletValue uniform __T_AR__; value uniform __T_AR__; }
     topo { type inletOutlet; inletValue uniform __T_AR__; value uniform __T_AR__; }
@@ -386,13 +401,21 @@ def escreve_campos(destino, temps, temperatura_ar_externo_K, janelas_reais=False
     rua_asfalto { type fixedValue; value uniform 323.15; }
     "(calcada|garagem_.*)" { type fixedValue; value uniform 315.15; }
 %s
+%s
     "(casa_.*_paredes|casa_.*_telhado|casa_.*_laje_cobertura)" { type zeroGradient; }
-""" % t_casas
+""" % (t_casas, t_abertas)
     t_ar_texto = "{:.10g}".format(temperatura_ar_externo_K)
     t_bc = t_bc.replace("__T_AR__", t_ar_texto)
     grava(os.path.join(destino, "0", "T"), campo(
         "T", "[0 0 0 1 0 0 0]", t_ar_texto, t_bc))
 
+    u_abertas = "".join("""    {0}
+    {{
+        type externalCoupled;
+        refValue uniform (0 0 0); refGradient uniform (0 0 0); valueFraction uniform 1;
+        value uniform (0 0 0);
+    }}
+""".format(nome) for nome in sorted(janelas_abertas))
     u_bc = """    sul
     {
         type atmBoundaryLayerInletVelocity;
@@ -404,7 +427,8 @@ def escreve_campos(destino, temps, temperatura_ar_externo_K, janelas_reais=False
     topo { type fixedShearStress; tau (0 0.00083803 0); value uniform (0 0 0); }
     "(oeste|leste)" { type symmetry; }
     "(terreno_grama|rua_asfalto|calcada|garagem_.*|casa_.*)" { type noSlip; }
-"""
+%s
+""" % u_abertas
     grava(os.path.join(destino, "0", "U"), campo("U", "[0 1 -1 0 0 0 0]", "(0 0.5 0)", u_bc))
 
     k_bc = """    sul
@@ -419,7 +443,9 @@ def escreve_campos(destino, temps, temperatura_ar_externo_K, janelas_reais=False
     "(oeste|leste)" { type symmetry; }
     "(terreno_grama|rua_asfalto|calcada|garagem_.*|casa_.*)"
     { type kqRWallFunction; value uniform 0.00279344; }
-"""
+%s
+""" % "".join("""    {0} {{ type inletOutlet; inletValue uniform 0.00279344; value uniform 0.00279344; }}
+""".format(nome) for nome in sorted(janelas_abertas))
     grava(os.path.join(destino, "0", "k"), campo("k", "[0 2 -2 0 0 0 0]", "0.00279344", k_bc))
 
     eps_bc = """    sul
@@ -434,7 +460,9 @@ def escreve_campos(destino, temps, temperatura_ar_externo_K, janelas_reais=False
     "(oeste|leste)" { type symmetry; }
     "(terreno_grama|rua_asfalto|calcada|garagem_.*|casa_.*)"
     { type epsilonWallFunction; Cmu 0.09; kappa 0.4; value uniform 2.43e-5; }
-"""
+%s
+""" % "".join("""    {0} {{ type inletOutlet; inletValue uniform 2.43e-5; value uniform 2.43e-5; }}
+""".format(nome) for nome in sorted(janelas_abertas))
     grava(os.path.join(destino, "0", "epsilon"), campo("epsilon", "[0 2 -3 0 0 0 0]", "2.43e-5", eps_bc))
 
     nut_bc = """    "(sul|norte|topo)" { type calculated; value uniform 0; }
@@ -443,30 +471,45 @@ def escreve_campos(destino, temps, temperatura_ar_externo_K, janelas_reais=False
     { type atmNutkWallFunction; kappa 0.4; Cmu 0.09; z0 uniform 0.01; value uniform 0; }
     "(rua_asfalto|calcada|garagem_.*|casa_.*)"
     { type nutkWallFunction; value uniform 0; }
-"""
+%s
+""" % "".join("""    {0} {{ type calculated; value uniform 0; }}
+""".format(nome) for nome in sorted(janelas_abertas))
     grava(os.path.join(destino, "0", "nut"), campo("nut", "[0 2 -1 0 0 0 0]", "0", nut_bc))
 
     alphat_bc = """    "(sul|norte|topo)" { type calculated; value uniform 0; }
     "(oeste|leste)" { type symmetry; }
     "(terreno_grama|rua_asfalto|calcada|garagem_.*|casa_.*)"
     { type compressible::alphatWallFunction; Prt 0.85; value uniform 0; }
-"""
+%s
+""" % "".join("""    {0} {{ type calculated; value uniform 0; }}
+""".format(nome) for nome in sorted(janelas_abertas))
     grava(os.path.join(destino, "0", "alphat"), campo("alphat", "[1 -1 -1 0 0 0 0]", "0", alphat_bc))
 
+    p_abertas = "".join("""    {0}
+    {{
+        type externalCoupled;
+        refValue uniform 101325; refGradient uniform 0; valueFraction uniform 0;
+        value uniform 101325;
+    }}
+""".format(nome) for nome in sorted(janelas_abertas))
     p_bc = """    \"(oeste|leste)\" { type symmetry; }
     \"(sul|norte|topo|terreno_grama|rua_asfalto|calcada|garagem_.*|casa_.*)\"
-    { type calculated; value uniform 101325; }"""
+    { type calculated; value uniform 101325; }
+%s""" % p_abertas
     grava(os.path.join(destino, "0", "p"), campo("p", "[1 -1 -2 0 0 0 0]", "101325", p_bc))
     prgh_bc = """    norte { type prghPressure; p uniform 101325; value uniform 101325; }
     "(sul|topo|terreno_grama|rua_asfalto|calcada|garagem_.*|casa_.*)"
     { type fixedFluxPressure; value uniform 101325; }
     "(oeste|leste)" { type symmetry; }
-"""
+%s
+""" % "".join("""    {0} {{ type fixedFluxPressure; value uniform 101325; }}
+""".format(nome) for nome in sorted(janelas_abertas))
     grava(os.path.join(destino, "0", "p_rgh"), campo("p_rgh", "[1 -1 -2 0 0 0 0]", "101325", prgh_bc))
 
 
 def escreve_sistema(destino, duracao, frequencia_acoplamento,
-                    transiente=False, delta_t_s=1.0, janelas_reais=False):
+                    transiente=False, delta_t_s=1.0, janelas_reais=False,
+                    janelas_abertas=()):
     grava(os.path.join(destino, "system", "setExprFieldsDict"), cabecalho(
         "dictionary", "setExprFieldsDict", "system") + r"""
 expressions
@@ -554,7 +597,7 @@ relaxationFactors
     funcoes = """    qParede
     {
         type wallHeatFlux; libs (fieldFunctionObjects); model wall;
-        patches ("casa_.*"); writeControl writeTime; writeFields true;
+        patches (casasCoupled); writeControl writeTime; writeFields true;
     }
     acoplamentoCasas
     {
@@ -571,6 +614,7 @@ relaxationFactors
                     writeFields (T qr);
                     readFields (T);
                 }
+__JANELAS_ABERTAS__
             }
         }
         waitInterval 1;
@@ -583,6 +627,15 @@ relaxationFactors
     }
 """
     funcoes = funcoes.replace("__FREQUENCIA__", str(frequencia_acoplamento))
+    grupo_aberturas = ""
+    if janelas_abertas:
+        grupo_aberturas = """                janelasAbertas
+                {
+                    writeFields (p rho T U);
+                    readFields (p T U);
+                }
+"""
+    funcoes = funcoes.replace("__JANELAS_ABERTAS__", grupo_aberturas)
     if janelas_reais:
         funcoes = funcoes.replace(
             "writeFields (T qr);",
@@ -699,6 +752,11 @@ def cria_contrato_janelas(destino, hora_local_h=None, janelas_individuais=False,
                         parte["nome"] = janela["nome"] + "_" + str(numero + 1)
                         parte["area_m2"] = round(area_patch(nome), 8)
                         parte["patch_cfd"] = nome
+                        janela_cfg = configuracao_aberturas.janelas_por_patch(
+                            configuracao).get(nome)
+                        parte["abertura_cfd_ativa"] = bool(
+                            janela_cfg and janela_cfg["estado"] == "aberta" and
+                            janela_cfg["fracao_aberta"] > 0.0)
                         zona["componentes"].insert(indice + numero, parte)
                 total += area
             if janelas_individuais:
@@ -802,10 +860,25 @@ snGradSchemes { default corrected; }
             janelas.executa("topoSet", destino)
             janelas.executa("createPatch", destino, ("-overwrite",))
         janelas.resultado(destino, grupos_janelas, config_janelas)
-    escreve_topologia(destino, janelas_reais, janelas_individuais)
+    janelas_abertas = []
+    if janelas_individuais:
+        janelas_abertas = [dado["patch_cfd_individual"] for dado in
+                           configuracao_aberturas.ativas(configuracao)
+                           if dado["tipo"] == "janela"]
+    escreve_topologia(destino, janelas_reais, janelas_individuais,
+                      janelas_abertas)
     if janelas_reais:
         cria_contrato_janelas(destino, hora_local_h, janelas_individuais,
                               configuracao)
+        with open(os.path.join(destino, "janelas.json")) as arq:
+            areas_janelas = dict((nome, dado["area_malha_m2"])
+                                 for nome, dado in json.load(arq)["patches"].items())
+        grava(os.path.join(destino, "aberturas_cfd.json"), json.dumps({
+            "versao": 1,
+            "estado": ("patchs de massa e retorno p/T/rho preparados; "
+                       "balanco sensivel por abertura pendente"),
+            "janelas_abertas": configuracao_aberturas.manifesto_cfd(
+                configuracao, areas_janelas)}, indent=2, sort_keys=True) + "\n")
         grava(os.path.join(destino, "case.foam"), "")
     escreve_constantes(destino, transiente, intervalo_sol_s, janelas_reais,
                        hora_local_h)
@@ -813,9 +886,9 @@ snGradSchemes { default corrected; }
         condicoes_termicas = json.load(f)
     escreve_campos(destino, valores_iniciais_zona(janelas_reais),
                    condicoes_termicas["temperaturas"]["ar_externo_K"],
-                   janelas_reais, janelas_individuais)
+                   janelas_reais, janelas_individuais, janelas_abertas)
     escreve_sistema(destino, duracao, frequencia_acoplamento,
-                    transiente, delta_t_s, janelas_reais)
+                    transiente, delta_t_s, janelas_reais, janelas_abertas)
     subprocess.check_call(["setExprFields", "-case", destino])
     with open(os.path.join(destino, "METADADOS.json"), "w") as f:
         json.dump({
@@ -833,6 +906,7 @@ snGradSchemes { default corrected; }
             "intervalo_sol_s": intervalo_sol_s if transiente else None,
             "janelas_reais": janelas_reais,
             "janelas_individuais": janelas_individuais,
+            "janelas_abertas_cfd": janelas_abertas,
             "cenario_aberturas": (os.path.relpath(cenario_aberturas, RAIZ)
                                     if cenario_aberturas else None),
             "hora_local_h": 15 if hora_local_h is None else hora_local_h

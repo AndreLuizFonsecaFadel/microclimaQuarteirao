@@ -127,6 +127,8 @@ def prepara_entrada_medias(medias, entrada_base, temperatura_ceu,
                     if janelas_reais:
                         for patch, nome in janelas_reais_da_orientacao(
                                 componentes, casa, ori, zona["nome"]):
+                            if componentes[nome].get("abertura_cfd_ativa"):
+                                continue
                             grupos.append((patch, (nome,), componentes,
                                            componentes[nome][
                                                "absortancia_solar_externa"]))
@@ -144,6 +146,8 @@ def prepara_entrada_medias(medias, entrada_base, temperatura_ceu,
                 if janelas_reais:
                     for patch, nome in janelas_reais_da_orientacao(
                             componentes, casa, ori):
+                        if componentes[nome].get("abertura_cfd_ativa"):
+                            continue
                         grupos.append((patch, (nome,), componentes,
                                        componentes[nome][
                                            "absortancia_solar_externa"]))
@@ -227,6 +231,8 @@ def temperaturas_patches(entrada, resultado):
                         temp = cs[nomes[0]]["temperatura_face_externa_K"]
                         for patch, nome in janelas_reais_da_orientacao(
                                 ce, casa, ori, zona["nome"]):
+                            if ce[nome].get("abertura_cfd_ativa"):
+                                continue
                             saida[patch] = cs[nome]["temperatura_face_externa_K"]
                     else:
                         area = sum(ce[n]["area_m2"] for n in nomes)
@@ -246,6 +252,8 @@ def temperaturas_patches(entrada, resultado):
                 if janelas_reais:
                     temp = cs[nomes[0]]["temperatura_face_externa_K"]
                     for patch, nome in janelas_reais_da_orientacao(ce, casa, ori):
+                        if ce[nome].get("abertura_cfd_ativa"):
+                            continue
                         saida[patch] = cs[nome]["temperatura_face_externa_K"]
                 else:
                     area = sum(ce[n]["area_m2"] for n in nomes)

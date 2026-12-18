@@ -42,6 +42,16 @@ def main():
         falha(escolhido[alvo]["area_maxima_m2"] == 2.0, "area nominal da janela")
         falha(escolhido[alvo]["fracao_solar_transmitida"] == .25,
               "solar nao depende de abertura de ar")
+        aberto = configuracao.carrega_configuracao(
+            os.path.join(RAIZ, "termica", "cenario_aberturas_exemplo.json"))
+        manifesto = configuracao.manifesto_cfd(
+            aberto, {"casa_A_janela_norte_1": 2.15912689})
+        falha(len(manifesto) == 1, "somente janela externa aberta entra no CFD")
+        falha(manifesto[0]["zona_modelo"] == "A", "zona legado explicita")
+        falha(abs(manifesto[0]["area_efetiva_m2"] - 1.079563445) < 1e-9,
+              "fracao de abertura reduz a area efetiva, nao a malha")
+        falha(manifesto[0]["coeficiente_descarga"] == .6,
+              "Cd hipotetico deve ser explicito no contrato")
         componentes = [{"patch_cfd": "casa_A_janela_norte_1",
                         "transmitancia_solar": .75}]
         prepara.aplica_transmissao_solar_janelas(componentes, escolhido)

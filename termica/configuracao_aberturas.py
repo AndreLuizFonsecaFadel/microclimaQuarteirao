@@ -18,6 +18,11 @@ sys.path.insert(0, os.path.join(RAIZ, "geometria"))
 import gera_janelas_piloto as janelas
 
 
+# HIPOTESE: valor inicial usual para uma abertura de borda viva. O cenario
+# pode sobrescreve-lo por janela; nenhum resultado e validado com este valor.
+COEFICIENTE_DESCARGA_PADRAO = 0.60
+
+
 def _arquitetura():
     with open(os.path.join(RAIZ, "geometria", "arquitetura_e4.json")) as arq:
         return json.load(arq)
@@ -45,10 +50,16 @@ def catalogo_e4():
                     resultado[identificador] = {
                         "id": identificador, "tipo": "janela",
                         "zonas": [],
+                        # O contrato termico legado ainda agrega A/B/D por
+                        # casa e C por pavimento. O adaptador D101 posterior
+                        # substituira este alias pela zona semantica exata.
+                        "zona_modelo": (codigo.upper() if codigo != "c"
+                                        else "C/" + nivel),
                         "area_maxima_m2": cfg["largura_m"] * cfg["altura_m"],
                         "patch_cfd_individual": _patch_janela(
                             codigo, nivel, orientacao, indice + 1),
                         "estado": "fechada", "fracao_aberta": 0.0,
+                        "coeficiente_descarga": COEFICIENTE_DESCARGA_PADRAO,
                         "fracao_solar_transmitida": 1.0}
     return resultado
 
@@ -89,15 +100,20 @@ def carrega_configuracao(caminho=None):
         if estado == "fechada" and fracao != 0:
             raise ValueError("abertura fechada exige fracao_aberta 0 em " + identificador)
         solar = dado.get("fracao_solar_transmitida", 1.0)
+        cd = dado.get("coeficiente_descarga", COEFICIENTE_DESCARGA_PADRAO)
         if "fracao_solar_transmitida" in dado and catalogo[identificador]["tipo"] != "janela":
             raise ValueError("somente janela recebe fracao_solar_transmitida: " + identificador)
         if (not isinstance(solar, (int, float)) or not math.isfinite(solar) or
                 not 0 <= solar <= 1):
             raise ValueError("fracao_solar_transmitida invalida em " + identificador)
+        if (not isinstance(cd, (int, float)) or not math.isfinite(cd) or
+                not 0 < cd <= 1):
+            raise ValueError("coeficiente_descarga invalido em " + identificador)
         catalogo[identificador]["estado"] = estado
         catalogo[identificador]["fracao_aberta"] = float(fracao)
         if catalogo[identificador]["tipo"] == "janela":
             catalogo[identificador]["fracao_solar_transmitida"] = float(solar)
+            catalogo[identificador]["coeficiente_descarga"] = float(cd)
     return catalogo
 
 
@@ -114,6 +130,32 @@ def janelas_por_patch(catalogo):
         if dado["tipo"] == "janela":
             resultado[dado["patch_cfd_individual"]] = dado
     return resultado
+
+
+def manifesto_cfd(catalogo, areas_malha_m2):
+    """Contrato das janelas abertas para o adaptador CFD de massa.
+
+    Apenas janelas exteriores abertas recebem um patch de massa. A fracao
+    aberta reduz a area efetiva da lei de orificio, sem exigir nova malha.
+    ``areas_malha_m2`` deve vir do artefato de malha criado para este caso.
+    """
+    saida = []
+    for dado in ativas(catalogo):
+        if dado["tipo"] != "janela":
+            continue
+        patch = dado["patch_cfd_individual"]
+        if patch not in areas_malha_m2 or areas_malha_m2[patch] <= 0.0:
+            raise ValueError("area de malha ausente para " + patch)
+        area = float(areas_malha_m2[patch])
+        saida.append({
+            "id": dado["id"], "patch_cfd": patch,
+            "zona_modelo": dado["zona_modelo"],
+            "area_malha_m2": area,
+            "fracao_aberta": dado["fracao_aberta"],
+            "area_efetiva_m2": area * dado["fracao_aberta"],
+            "coeficiente_descarga": dado["coeficiente_descarga"],
+            "fracao_solar_transmitida": dado["fracao_solar_transmitida"]})
+    return saida
 
 
 def main():
