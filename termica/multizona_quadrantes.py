@@ -21,6 +21,19 @@ def resolve(casa, estado_anterior=None, delta_t_s=None, tolerancia=1e-6,
         raise ValueError("estado anterior nao corresponde as zonas")
     if casa.get("troca_ar_interzonal_kg_s", 0.0) != 0:
         raise ValueError("troca de ar interzonal nao implementada")
+    aberturas_ar = casa.get("aberturas_ar", [])
+    aberturas_por_zona = dict((nome, []) for nome in nomes)
+    nomes_aberturas = set()
+    for abertura in aberturas_ar:
+        nome = abertura["nome"]
+        a, b = abertura["zona_a"], abertura["zona_b"]
+        mdot = abertura["vazao_massa_kg_s"]
+        if (not nome or nome in nomes_aberturas or a not in aberturas_por_zona or
+                b not in aberturas_por_zona or a == b or not math.isfinite(mdot)):
+            raise ValueError("abertura de ar invalida: " + nome)
+        nomes_aberturas.add(nome)
+        aberturas_por_zona[a].append((b, mdot))
+        aberturas_por_zona[b].append((a, mdot))
 
     vizinhos = [[] for z in zonas]
     vistos = set()
@@ -154,6 +167,11 @@ def resolve(casa, estado_anterior=None, delta_t_s=None, tolerancia=1e-6,
             mdot = (cond["renovacoes_ar_h"] * zona["volume_ar_m3"] *
                     cond["rho_ar_kg_m3"] / 3600.0)
             q_ar += mdot * cond["cp_ar_J_kgK"] * (d["t_ext"] - tar)
+            for outro, mdot_abertura in aberturas_por_zona[zona["nome"]]:
+                # A abertura transfere energia oposta nas duas zonas,
+                # independentemente do sinal que codifica sua direcao A->B.
+                q_ar += (abs(mdot_abertura) * cond["cp_ar_J_kgK"] *
+                         (v[dados[nomes.index(outro)]["it"]] - tar))
             q_ar += cond["ganho_interno_convectivo_W"] + d["solar"][1]
             if ant is not None:
                 cap = zona["volume_ar_m3"] * cond["rho_ar_kg_m3"] * cond["cp_ar_J_kgK"]

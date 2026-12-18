@@ -64,7 +64,7 @@ bool leLinhaCasa
     if
     (
         chave != "zona" && chave != "fatia" && chave != "arfixo" && chave != "comp"
-     && chave != "cfd" && chave != "latente" && chave != "lig"
+     && chave != "cfd" && chave != "latente" && chave != "lig" && chave != "abertura"
     )
     {
         return false;
@@ -94,6 +94,15 @@ bool leLinhaCasa
            >> l.hZonaBWm2K >> l.emissividadeZonaA >> l.emissividadeZonaB;
         l.capacidadeArealJm2K = leOpcional(cap);
         casa.ligacoes.push_back(l);
+        return true;
+    }
+    if (chave == "abertura")
+    {
+        AberturaAr a;
+        std::string vazao;
+        in >> a.nome >> a.zonaA >> a.zonaB >> vazao;
+        a.vazaoMassaKgS = leNumero(vazao);
+        casa.aberturasAr.push_back(a);
         return true;
     }
     if (casa.zonas.empty())

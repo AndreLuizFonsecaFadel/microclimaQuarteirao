@@ -7,8 +7,14 @@
 - Foi adicionada `termica/aberturas.py`, lei opt-in de orificio:
   `mdot = Cd A sinal(dp) sqrt(2 rho |dp|)`. A transferencia sensivel e
   conservativa entre os dois nos: suas potencias sempre somam zero.
-- `verificacao/termica/testa_aberturas.py` passou cinco testes. Tambem passaram
-  `testa_modelo_zona.py` e `testa_multizona_quadrantes.py` sem regressao.
+- A rede de pressao resolve por Newton as pressoes de N zonas, as aberturas
+  exterior--zona e as arestas internas (porta/escada). Cada componente da rede
+  precisa de referencia externa; caso contrario e recusado como indeterminado.
+- O contrato C++ ganhou registro `abertura`; o oraculo Python e o C++ foram
+  comparados para a mesma porta com os dois sinais de vazao.
+- `verificacao/termica/testa_aberturas.py` passou oito testes, inclusive duas
+  janelas e duas zonas ligadas por porta. Tambem passaram `testa_modelo_zona.py`,
+  `testa_multizona_quadrantes.py` e `ctest` 8/8.
 
 ## HIPOTESE
 
@@ -17,9 +23,8 @@
 
 ## Limite e proxima entrega
 
-Nao foi submetido smoke CFD: converter apenas a condicao termica atual para
-um patch aberto sem implementar o balanco de massa/pressao e a troca de
-entalpia seria fisicamente enganoso. A proxima entrega deve acrescentar ao
-contrato a abertura e seu no de pressao, adaptar o `zonasTermicas` para ler
-`phi`/temperatura no patch, aplicar temperatura de zona em inflow para o CFD e
-criar um caso novo cujo patch geometrico seja `patch`, nao `wall`.
+Nao foi submetido smoke CFD: a rede ainda nao recebe pressao, temperatura e
+densidade das faces CFD nem devolve condicoes ao patch. A proxima entrega deve
+adaptar o `zonasTermicas` para ler pressao/temperatura no patch, aplicar
+temperatura de zona em inflow e criar um caso novo cujo patch geometrico seja
+`patch`, nao `wall`.

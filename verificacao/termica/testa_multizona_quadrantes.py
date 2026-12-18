@@ -81,6 +81,14 @@ def main():
     t = temperaturas(aquecido)
     if not (t["q0"] > t["q1"] > t["q3"] and abs(t["q1"] - t["q2"]) < 1e-8):
         raise AssertionError("resposta dos quadrantes nao respeitou simetria")
+    com_ar = copy.deepcopy(quatro)
+    com_ar["aberturas_ar"] = [{"nome": "porta_q0_q3", "zona_a": "q0",
+                                "zona_b": "q3", "vazao_massa_kg_s": 0.1}]
+    com_fluxo_ar = multizona_quadrantes.resolve(
+        com_ar, estado_anterior=est, delta_t_s=300, tolerancia=1e-7)
+    ta = temperaturas(com_fluxo_ar)
+    if not (ta["q0"] < t["q0"] and ta["q3"] > t["q3"]):
+        raise AssertionError("abertura de ar nao transferiu calor no sentido esperado")
     print("OK: solver multizona reproduz duas zonas e conserva interface")
 
 

@@ -146,6 +146,9 @@ def linhas_casa(casa, com_cfd=False):
                 "area_m2", "resistencia_condutiva_m2K_W",
                 "capacidade_areal_J_m2K", "h_zona_a_W_m2K", "h_zona_b_W_m2K",
                 "emissividade_zona_a", "emissividade_zona_b"))))
+    for a in casa.get("aberturas_ar", []):
+        out.append("abertura %s %s %s %s" % (
+            a["nome"], a["zona_a"], a["zona_b"], f(a["vazao_massa_kg_s"])))
     return out
 
 
@@ -274,6 +277,17 @@ def main():
                 c["irradiancia_solar_W_m2"] = 500.0
     caso(out, ident("A_solar_direto_ao_ar_trans"), solar_ar, estado, 10.0)
 
+    # Porta interna: a mesma troca sensivel deve ocorrer para os dois sinais
+    # da convencao A->B. Isto protege a paridade Python/C++ da rede opt-in.
+    for vazao in (0.12, -0.12):
+        porta = copy.deepcopy(quente)
+        porta["aberturas_ar"] = [{
+            "nome": "porta_q0_q3", "zona_a": porta["zonas"][0]["nome"],
+            "zona_b": porta["zonas"][3]["nome"],
+            "vazao_massa_kg_s": vazao}]
+        caso(out, ident("A_porta_%s" % ("ida" if vazao > 0 else "volta")),
+             porta, estado, 300.0)
+
     invertida = copy.deepcopy(quente)
     for lig in invertida["acoplamentos_interzonais"]:
         lig["zona_a"], lig["zona_b"] = lig["zona_b"], lig["zona_a"]
@@ -327,6 +341,11 @@ def main():
     e = copy.deepcopy(a)
     e["troca_ar_interzonal_kg_s"] = 0.5
     caso(out, ident("erro_troca_ar"), e)
+
+    e = copy.deepcopy(a)
+    e["aberturas_ar"] = [{"nome": "porta", "zona_a": e["zonas"][0]["nome"],
+                            "zona_b": "nao_existe", "vazao_massa_kg_s": 0.1}]
+    caso(out, ident("erro_abertura_zona_invalida"), e)
 
     e = copy.deepcopy(a)
     e["zonas"][1]["nome"] = e["zonas"][0]["nome"]

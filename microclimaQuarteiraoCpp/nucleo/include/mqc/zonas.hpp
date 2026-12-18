@@ -80,12 +80,23 @@ struct Ligacao
     double emissividadeZonaA = 0, emissividadeZonaB = 0;
 };
 
+// Abertura de ar entre duas zonas bem misturadas. Vazao positiva vai de A para
+// B; a potencia sensivel e aplicada com sinais opostos, logo e conservativa.
+// A lei que calcula a vazao a partir das pressoes fica no adaptador CFD.
+struct AberturaAr
+{
+    std::string nome;
+    std::string zonaA, zonaB;
+    double vazaoMassaKgS = 0;
+};
+
 struct Casa
 {
     std::string nome;
-    double trocaArInterzonalKgS = 0;   // diferente de zero: ainda nao suportado
+    double trocaArInterzonalKgS = 0;   // legado: diferente de zero e recusado
     std::vector<Zona> zonas;
     std::vector<Ligacao> ligacoes;
+    std::vector<AberturaAr> aberturasAr;
 };
 
 struct EstadoSuperficie

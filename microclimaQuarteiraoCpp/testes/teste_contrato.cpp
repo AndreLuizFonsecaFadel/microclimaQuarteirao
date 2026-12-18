@@ -54,6 +54,15 @@ int main()
         "latente 0.6\n");
     const mqc::ContratoTexto solo = mqc::leContratoTexto(latente);
     CHECK(solo.contrato.casas[0].zonas[0].componentes[0].fracaoEvaporativaSolar == 0.6);
+    std::istringstream abertura(
+        "casa A 0\n"
+        "zona sala 10 1 1.2 1005 0 0 proporcional_area_opaca\n"
+        "zona quarto 10 1 1.2 1005 0 0 proporcional_area_opaca\n"
+        "abertura porta sala quarto -0.12\n");
+    const mqc::ContratoTexto comAbertura = mqc::leContratoTexto(abertura);
+    CHECK(comAbertura.contrato.casas[0].aberturasAr.size() == 1);
+    CHECK_PROXIMO(comAbertura.contrato.casas[0].aberturasAr[0].vazaoMassaKgS,
+                  -0.12, 1e-14);
     CHECK(g.pesos.size() == 12);
     const std::vector<double>& dividido = g.pesos.at("predio-17_terreo_sul");
     int positivos = 0;

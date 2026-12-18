@@ -36,6 +36,40 @@ class AberturasTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             aberturas.vazao_massa_orificio(1, 1, 1.1, 1.2)
 
+    def test_rede_duas_janelas_fecha_massa(self):
+        rede = aberturas.resolve_rede_pressao(
+            ["sala"],
+            [{"nome": "leste", "zona": "sala", "pressao_externa_Pa": 4.0,
+              "area_m2": 1.0, "cd": .6, "rho_kg_m3": 1.2},
+             {"nome": "oeste", "zona": "sala", "pressao_externa_Pa": -4.0,
+              "area_m2": 1.0, "cd": .6, "rho_kg_m3": 1.2}])
+        vazoes = [a["vazao_entrando_kg_s"] for a in rede["aberturas"]]
+        self.assertAlmostEqual(sum(vazoes), 0.0, places=8)
+        self.assertGreater(vazoes[0], 0.0)
+        self.assertLess(vazoes[1], 0.0)
+
+    def test_rede_recusa_zona_sem_saida(self):
+        with self.assertRaises(ValueError):
+            aberturas.resolve_rede_pressao(["a", "b"], [
+                {"nome": "x", "zona": "a", "pressao_externa_Pa": 0.0,
+                 "area_m2": 1.0, "cd": .6, "rho_kg_m3": 1.2}])
+
+    def test_rede_porta_transporta_entre_duas_zonas(self):
+        externas = [
+            {"nome": "a_entrada", "zona": "a", "pressao_externa_Pa": 6.0,
+             "area_m2": 1.0, "cd": .6, "rho_kg_m3": 1.2},
+            {"nome": "b_saida", "zona": "b", "pressao_externa_Pa": -6.0,
+             "area_m2": 1.0, "cd": .6, "rho_kg_m3": 1.2}]
+        interna = [{"nome": "porta", "zona_a": "a", "zona_b": "b",
+                    "area_m2": 1.0, "cd": .6, "rho_kg_m3": 1.2}]
+        rede = aberturas.resolve_rede_pressao(["a", "b"], externas, interna)
+        porta = rede["aberturas_internas"][0]["vazao_a_para_b_kg_s"]
+        self.assertGreater(porta, 0.0)
+        entradas = dict((x["zona"], x["vazao_entrando_kg_s"])
+                        for x in rede["aberturas"])
+        self.assertAlmostEqual(entradas["a"] - porta, 0.0, places=8)
+        self.assertAlmostEqual(entradas["b"] + porta, 0.0, places=8)
+
 
 if __name__ == "__main__":
     unittest.main()

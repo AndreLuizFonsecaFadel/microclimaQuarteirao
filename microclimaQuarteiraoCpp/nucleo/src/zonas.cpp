@@ -114,7 +114,9 @@ Fluxos fluxosExternos(const CompPrep& p, double ts)
 class Modelo
 {
 public:
+    struct AberturaPrep { int zonaA, zonaB; double mdot; };
     std::vector<ZonaPrep> zonas;
+    std::vector<AberturaPrep> aberturas;
     std::size_t n = 0;
     bool transiente = false;
     double dt = 0;
@@ -183,6 +185,19 @@ public:
                 cond.renovacoesArH*zona.volumeArM3*cond.rhoArKgM3/3600.0;
             qAr += mdot*cond.cpArJKgK*(d.tExt - tar);
             qAr += cond.ganhoInternoConvectivoW + d.paraAr;
+            for (const AberturaPrep& a : aberturas)
+            {
+                if (a.zonaA == static_cast<int>(&d - zonas.data()))
+                {
+                    const ZonaPrep& outra = zonas[a.zonaB];
+                    qAr += std::abs(a.mdot)*cond.cpArJKgK*(v[outra.it] - tar);
+                }
+                else if (a.zonaB == static_cast<int>(&d - zonas.data()))
+                {
+                    const ZonaPrep& outra = zonas[a.zonaA];
+                    qAr += std::abs(a.mdot)*cond.cpArJKgK*(v[outra.it] - tar);
+                }
+            }
             if (transiente)
             {
                 const double cap =
@@ -253,6 +268,24 @@ ResultadoCasa resolve
     modelo.transiente = transiente;
     modelo.dt = transiente ? *deltaTS : 0.0;
     modelo.zonas.resize(casa.zonas.size());
+
+    std::unordered_set<std::string> nomesAbertura;
+    for (const AberturaAr& a : casa.aberturasAr)
+    {
+        const auto ia = indiceZona.find(a.zonaA);
+        const auto ib = indiceZona.find(a.zonaB);
+        if (!nomesAbertura.insert(a.nome).second || a.nome.empty()
+            || ia == indiceZona.end() || ib == indiceZona.end() || ia == ib
+            || !std::isfinite(a.vazaoMassaKgS))
+        {
+            invalido("abertura de ar invalida: " + a.nome);
+        }
+        modelo.aberturas.push_back
+        (
+            {static_cast<int>(ia->second), static_cast<int>(ib->second),
+             a.vazaoMassaKgS}
+        );
+    }
 
     // Ligacoes: cada uma vira uma face em cada zona
     std::vector<std::vector<std::size_t>> ligsDaZona(casa.zonas.size());
