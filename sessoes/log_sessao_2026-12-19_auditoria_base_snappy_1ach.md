@@ -117,3 +117,62 @@ Passaram: `py_compile` dos arquivos alterados,
    finita) em ensaio de diferenca unica.
 3. Nao usar o 1 ACH para resultado fisico enquanto ele nao concluir a rodada
    controlada de 2 s e uma extensao de estabilidade apropriada.
+
+## Repeticao basal: 05 h por 4 s
+
+Por solicitacao posterior, foram preparados em
+`workspace/d101_cidade_e4_semantica/auditoria_base_snappy_1ach/smokes_05h_4s/`
+os casos `smoke_v3_05h_4s` e `smoke_1ach_05h_4s`. Ambos usam hora local
+05:00:00, ceu a 293,15 K, `Uref=0,25 m/s`, 4 s, quatro gravacoes e oito
+subdominios. O perfil hidrostatico padrao foi aplicado.
+
+### Controle experimental verificado
+
+| Grupo | Arquivos | MD5 distintos v3 x 1 ACH | Variacao |
+|---|---:|---:|---:|
+| `0/` | 8 | 0 | 0 % |
+| `constant/` | 17 | 0 | 0 % |
+| `system/` | 8 | 0 | 0 % |
+| `caso_janelas.json` | 1 | 0 | 0 % |
+| `caso_quadrantes.json` | 1 | 0 | 0 % |
+| `aberturas_cfd.json` | 1 | 1 | 100 % planejado |
+
+Os MD5 do manifesto foram `09f59a197c380e1c6e6d30b708ee26f5` (v3) e
+`c448965db17e72b268f97d142d9efc8e` (1 ACH). Ambos os casos passaram pela
+validacao e pela submissao seca antes da fila.
+
+### FATO
+
+- A referencia v3 (`7832999`) e o 1 ACH (`7833001`) falharam em 20 s de
+  relogio, com `ExitCode 8:0`, oito processos e o mesmo ultimo instante
+  `Time = 0.12` s.
+- Nenhum dos dois chegou a uma troca do callback termico; portanto a rede de
+  pressao, a relaxacao termica e o manifesto de aberturas ainda nao foram
+  avaliados por esta repeticao.
+- O erro comum e `Floating point exception` no
+  `Foam::constrainPressure`, durante a primeira iteracao PIMPLE. As
+  reconstrucoes dependentes `7833000` e `7833002` foram canceladas, pois as
+  simulacoes haviam falhado.
+
+### Parecer
+
+O smoke de 05 h e um controle basal apropriado de reprodutibilidade, mas o
+preparador hidrostatico atual nao passa esse controle nesta base. Como v3 e
+1 ACH falharam de modo indistinguivel antes do acoplamento, seria incorreto
+atribuir esse resultado ao 1 ACH ou usá-lo para aprovar a rede de nos. O smoke
+solar de 15 h continua sendo o unico que exerceu a rede: nele o v3 concluiu e
+o 1 ACH falhou posteriormente no Newton.
+
+### HIPOTESE
+
+O perfil hidrostatico de 05 h pode deixar `p` e `p_rgh` internamente
+incoerentes: o preparador recalcula o campo de `p`, mas so escreve a expressao
+hidrostatica no contorno norte de `p_rgh`. A sequencia e compativel com o
+local da FPE, mas ainda nao e prova causal.
+
+### Pendencias adicionais
+
+4. Verificar em ensaio isolado a consistencia de `p`, `p_rgh`, `rho` e `gh`
+   no instante inicial de 05 h, incluindo o campo interno de `p_rgh`.
+5. So depois de esse controle v3 concluir 4 s, repetir o 1 ACH como diferenca
+   unica e comparar a estabilidade da rede de pressao.
