@@ -176,3 +176,59 @@ local da FPE, mas ainda nao e prova causal.
    no instante inicial de 05 h, incluindo o campo interno de `p_rgh`.
 5. So depois de esse controle v3 concluir 4 s, repetir o 1 ACH como diferenca
    unica e comparar a estabilidade da rede de pressao.
+
+## Controles solares de ar e irradiacao: 15 h por 4 s
+
+O contraste solicitado entre ar e irradiacao foi executado a 15 h, pois a
+irradiacao nao e exercitada a 05 h. Os tres casos estao em
+`workspace/d101_cidade_e4_semantica/auditoria_base_snappy_1ach/controles_15h_4s_aberturas/`.
+Todos usam a malha recriada, 8 processos, 4 s, quatro gravacoes, o mesmo
+estado solar inicial e 40 componentes de janela com transmitancia solar 0,75
+(fracao solar do cenario = 1,0). O caminho 05 h continua um controle basal
+separado e falho, descrito acima.
+
+### Controle experimental verificado
+
+| Caso | Ar nas janelas | Portas/escada | Area efetiva externa (m2) | Variacao contra aberto original |
+|---|---|---|---:|---:|
+| `ar_fechado_solar` | 0 patches; fechadas | 0 ligacoes; fechadas | 0 | -100 % |
+| `ar_aberto_original` | 40 patches; Cd 0,60, fracao 1 | 21 ligacoes abertas | 81,09867237529 | referencia |
+| `ar_1ach` | 40 patches; Cd 0,20, fracao 0,01141881125 | 21 ligacoes, mesma fracao | 0,92605043248 | -98,858 % |
+
+Os tres passaram por validacao e submissao seca. A configuracao fechada usa o
+catalogo padrao: as aberturas nao participam da rede de ar, mas a transmissao
+solar das janelas permanece ativa, por regra explicita de
+`configuracao_aberturas.py`.
+
+### FATO
+
+| Caso | Jobs simulacao/reconstrucao | Estado | Ultima troca valida | Tempo fisico | Percentual de 4 s | Erro |
+|---|---|---|---:|---:|---:|---|
+| `ar_fechado_solar` | 7833003 / 7833004 | ambos `COMPLETED` | 24 | 4,000000 s | 100 % | nenhum |
+| `ar_aberto_original` | 7833005 / 7833006 | `FAILED 1:0` / cancelada | 19 | 2,90633709 s | 72,658 % | Newton da rede nao reduziu residuo |
+| `ar_1ach` | 7833007 / 7833008 | `FAILED 1:0` / cancelada | 7 | 1,19584000 s | 29,896 % | Newton da rede nao reduziu residuo |
+
+- No ultimo intercambio valido, o caso fechado teve residuo termico maximo
+  `3,94950617988e-07 W/m2`. No aberto original, o residuo foi
+  `2,25090147410e-07 W/m2`, modulo de vazao externa
+  `386,047038 kg/s` e interna `102,740947 kg/s`. No 1 ACH, o residuo foi
+  `7,38194913197e-07 W/m2`, modulo externo `0,203274212 kg/s` e interno
+  `0,153731782 kg/s`.
+- Os dois casos com ar aberto falharam no callback Python com a mesma
+  mensagem: `ERRO: Newton da rede de pressao nao reduziu o residuo`. O caso
+  fechado concluiu sem que essa rede fosse chamada.
+
+### Parecer
+
+A irradiacao e a termica por si so nao impedem o smoke solar: o caso fechado
+com a mesma transmissao solar completou 4 s. A perda de estabilidade aparece
+quando a rede de pressao recebe aberturas de ar, tanto com a area/Cd originais
+quanto com o 1 ACH. O 1 ACH falha antes, mas este ensaio nao permite concluir
+que sua condutancia menor seja a causa unica, pois a configuracao totalmente
+aberta tambem falha.
+
+O proximo teste deve instrumentar somente a iteracao Newton para os dois
+casos abertos no intercambio imediatamente posterior ao ultimo valido. Deve
+registrar norma do residuo, pressao por zona, passo tentado e motivo de recusa
+da busca de passo. Nao mudar simultaneamente area, Cd, portas, passo CFD ou
+relaxacao termica.
