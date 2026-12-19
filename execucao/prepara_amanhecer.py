@@ -22,7 +22,8 @@ def substitui_entrada(texto, chave, valor):
     return texto
 
 
-def prepara(base, destino, temperatura_inicial_K=293.15):
+def prepara(base, destino, temperatura_inicial_K=293.15,
+            preserva_estado_inicial=False):
     if os.path.exists(destino):
         raise ValueError("destino ja existe: " + destino)
     if (not math.isfinite(temperatura_inicial_K)
@@ -35,6 +36,16 @@ def prepara(base, destino, temperatura_inicial_K=293.15):
     manifesto = os.path.join(base, "aberturas_cfd.json")
     if os.path.isfile(manifesto):
         shutil.copy2(manifesto, os.path.join(destino, "aberturas_cfd.json"))
+    if preserva_estado_inicial:
+        # A base para um instante solar diferente de 05 h ja contem U, k,
+        # epsilon, T e os valores dos patches calculados para aquele instante.
+        # Reinicializa-los aqui mistura a forcante de uma hora com o estado de
+        # outra e nao e um estado inicial fisicamente coerente.
+        shutil.copy2(os.path.join(base, "caso_janelas.json"),
+                     os.path.join(destino, "caso_janelas.json"))
+        os.makedirs(os.path.join(destino, "comms"))
+        print("Preparado preservando o estado inicial calculado da base.")
+        return
     with open(os.path.join(base, "caso_janelas.json")) as f:
         contrato = json.load(f)
     if not contrato.get("janelas_reais"):

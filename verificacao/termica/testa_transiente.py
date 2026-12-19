@@ -62,6 +62,16 @@ def testa_amanhecer(caso):
         if not all(item in control for item in
                    ("endTime 14400;", "deltaT 288;", "writeInterval 1;")):
             raise AssertionError("intervalo ou numero de passos incorreto")
+        destino_preservado = os.path.join(pasta, "preservado")
+        prepara_amanhecer.prepara(base, destino_preservado,
+                                  preserva_estado_inicial=True)
+        for nome in ("0/T", "caso_janelas.json"):
+            with open(os.path.join(base, nome), "rb") as origem:
+                esperado = origem.read()
+            with open(os.path.join(destino_preservado, nome), "rb") as saida:
+                obtido = saida.read()
+            if obtido != esperado:
+                raise AssertionError("estado inicial preservado divergiu: " + nome)
 
 
 def main():

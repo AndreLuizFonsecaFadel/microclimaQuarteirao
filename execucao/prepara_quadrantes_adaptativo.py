@@ -26,7 +26,7 @@ def prepara(base, destino, duracao, periodo, gravacoes, hora_inicial=5,
     teto_final = 0.2 * 1.1 ** etapas
     prepara_smoke_adaptativo.prepara(
         base, destino, 0.1, teto_final, duracao, gravacoes, hidrostatico,
-        temperatura_inicial_K)
+        temperatura_inicial_K, hora_inicial != 5)
     if hora_inicial != 5:
         caminho = os.path.join(destino, "caso_janelas.json")
         with open(caminho) as arquivo:
@@ -37,7 +37,8 @@ def prepara(base, destino, duracao, periodo, gravacoes, hora_inicial=5,
             arquivo.write("\n")
         prepara_smoke_amanhecer.troca(
             os.path.join(destino, "constant", "radiationProperties"),
-            r"(?m)^(\s*startTime\s+)5;", r"\g<1>{};".format(hora_inicial), 1)
+            r"(?m)^(\s*startTime\s+)[^;]+;",
+            r"\g<1>{};".format(hora_inicial), 1)
     contrato = gera_quadrantes.gera(destino)
     contrato["quadrantes"]["estado"] = (
         "acoplamento experimental por face; nao validado fisicamente")

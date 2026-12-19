@@ -40,13 +40,15 @@ def prepara_pressao_hidrostatica(caso):
 
 
 def prepara(base, destino, delta_inicial, max_delta, duracao=10.0, gravacoes=10,
-            hidrostatico=False, temperatura_inicial_K=293.15):
+            hidrostatico=False, temperatura_inicial_K=293.15,
+            preserva_estado_inicial=False):
     if (not math.isfinite(delta_inicial) or not math.isfinite(max_delta) or
             not 0 < delta_inicial <= max_delta):
         raise ValueError("delta inicial deve ser positivo e nao exceder maxDeltaT")
     if not math.isfinite(duracao) or duracao <= 0 or gravacoes <= 0:
         raise ValueError("duracao e numero de gravacoes devem ser positivos")
-    prepara_smoke_amanhecer.prepara(base, destino, temperatura_inicial_K)
+    prepara_smoke_amanhecer.prepara(base, destino, temperatura_inicial_K,
+                                    preserva_estado_inicial)
     if hidrostatico:
         prepara_pressao_hidrostatica(destino)
     control = os.path.join(destino, "system", "controlDict")
